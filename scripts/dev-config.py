@@ -29,7 +29,10 @@ def main():
         file.chmod(0o600)
     write("postgres.env", {"POSTGRES_PASSWORD": config["postgres"], "POSTGRES_DB": "steerarco"})
     write("init.env", {"DATABASE_URL": f"postgresql://postgres:{config['postgres']}@postgres/steerarco",
-                      "STEERARCO_MODE": "local-fixture", "STEERARCO_INIT_CREDENTIALS_JSON": json.dumps(config, separators=(",", ":"))})
+                      "STEERARCO_MODE": "local-fixture",
+                      "STEERARCO_INIT_CREDENTIALS_JSON": json.dumps(
+                          {role: config[role] for role in ("api", "worker", "broker", "recovery", "writer", "janitor")},
+                          separators=(",", ":"))})
     for role in ("api", "worker", "broker", "recovery", "writer", "janitor"):
         values = {"DATABASE_URL": f"postgresql://fixture_{role}:{config[role]}@postgres/steerarco",
                   "STEERARCO_MODE": "local-fixture"}
@@ -50,6 +53,7 @@ def main():
         write(f"{role}.env", values)
     runtime = ROOT / ".runtime"
     runtime.mkdir(mode=0o700, exist_ok=True)
+    runtime.chmod(0o700)
     operator_file = runtime / "operator-bootstrap"
     operator_file.write_text(config["operator_key"] + "\n")
     operator_file.chmod(0o600)

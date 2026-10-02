@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from '../../client/node_modules/@playwright/test/index.mjs';
 
 export default defineConfig({
@@ -7,8 +8,8 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   workers: 1,
   fullyParallel: false,
-  reporter: [['list'], ['json', { outputFile: '../../reports/browser-results.json' }]],
-  outputDir: '../../.runtime/browser-artifacts',
+  reporter: [['list'], ['json', { outputFile: resolve(import.meta.dirname, '../../reports/browser-results.json') }]],
+  outputDir: resolve(import.meta.dirname, '../../.runtime/browser-artifacts'),
   use: {
     baseURL: process.env.STEERARCO_BROWSER_URL || 'http://127.0.0.1:8000',
     browserName: 'chromium',

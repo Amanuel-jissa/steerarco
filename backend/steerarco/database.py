@@ -60,6 +60,21 @@ class Database:
     def __init__(self, dsn: str | None = None):
         self.dsn = dsn or os.environ['DATABASE_URL']
 
+    def startup_check(self) -> dict[str, str]:
+        """Fail closed before workers acquire attempts; no startup repair or resend."""
+        before = datetime.now(timezone.utc)
+        with psycopg.connect(self.dsn, row_factory=dict_row) as conn:
+            info = conn.execute("SELECT current_setting('server_version_num') AS version, current_setting('fsync') AS fsync, current_setting('synchronous_commit') AS synchronous_commit, clock_timestamp() AS server_time").fetchone()
+            installed = {r['version'] for r in conn.execute('SELECT version FROM steerarco.schema_migrations')}
+        after = datetime.now(timezone.utc)
+        if not 180000 <= int(info['version']) < 190000 or info['fsync'] != 'on' or info['synchronous_commit'] not in ('on', 'remote_apply'):
+            raise KernelError('AUTHORITY_UNAVAILABLE')
+        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity'} <= installed:
+            raise KernelError('SCHEMA_VERSION_MISMATCH')
+        if not before.timestamp()-2 <= info['server_time'].timestamp() <= after.timestamp()+2:
+            raise KernelError('CLOCK_SKEW')
+        return wire(info)
+
     @contextmanager
     def connection(self, tenant_id: str, principal_id: str) -> Iterator[psycopg.Connection]:
         with psycopg.connect(self.dsn, row_factory=dict_row) as conn:
@@ -94,6 +109,24 @@ class Database:
                                (route, command_key, Jsonb(payload))).fetchone()
             return wire(row['result'])
 
+    def check_api_command(self, tenant_id: str, principal_id: str, route: str,
+                          key: str, wire_digest: str, result: dict | None = None) -> dict | None:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.record_api_request(%s,%s,%s,%s) AS result',
+                                   (route, key, wire_digest, Jsonb(result) if result is not None else None)).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+            raise KernelError(exc.diag.message_primary) from exc
+
+    def pending_outbox(self, tenant_id: str, principal_id: str, batch_size: int = 100) -> list[dict]:
+        with self.connection(tenant_id, principal_id) as conn:
+            return wire(conn.execute('SELECT steerarco.pending_outbox(%s) AS result', (batch_size,)).fetchone()['result'])
+
+    def acknowledge_outbox(self, tenant_id: str, principal_id: str, event_id: str) -> None:
+        with self.connection(tenant_id, principal_id) as conn:
+            conn.execute('SELECT steerarco.acknowledge_outbox(%s)', (event_id,))
+
     def snapshot(self, tenant_id: str, principal_id: str, root_id: str | None = None) -> dict[str, Any]:
         """Single repeatable read snapshot; no UI inference from partial event streams."""
         with psycopg.connect(self.dsn, row_factory=dict_row) as conn:
@@ -110,6 +143,9 @@ class Database:
                 'reviews': 'SELECT * FROM steerarco.review_challenges',
                 'approvals': 'SELECT * FROM steerarco.approvals',
                 'scopes': 'SELECT * FROM steerarco.scopes',
+                'nodes': 'SELECT * FROM steerarco.node_executions',
+                'validation_reports': 'SELECT * FROM steerarco.validation_reports',
+                'semantic_manifests': 'SELECT * FROM steerarco.semantic_manifests',
                 'budgets': 'SELECT * FROM steerarco.budgets',
                 'tenant_quotas': 'SELECT * FROM steerarco.tenant_quotas',
                 'attempts': 'SELECT * FROM steerarco.attempts',
@@ -125,9 +161,11 @@ class Database:
                 'invoices': 'SELECT * FROM steerarco.invoice_versions',
                 'invoice_pointers': 'SELECT * FROM steerarco.current_invoice_pointer',
                 'receipts': 'SELECT * FROM steerarco.receipts',
+                'evidence': 'SELECT body FROM steerarco.evidence WHERE invalidated_at IS NULL AND expires_at>clock_timestamp()',
             }
             for key, query in queries.items():
                 result[key] = wire(conn.execute(query).fetchall())
+            result['evidence'] = [row['body'] for row in result['evidence']]
             if root_id is not None:
                 result['roots'] = [r for r in result['roots'] if r['root_id'] == str(root_id)]
                 if not result['roots']:
@@ -136,7 +174,7 @@ class Database:
                 scopeids = {r['scope_id'] for r in result['scopes'] if r['root_id'] == str(root_id)}
                 for key in ('operations', 'events', 'obligations', 'scopes'):
                     result[key] = [r for r in result[key] if r['root_id'] == str(root_id)]
-                for key in ('reviews', 'approvals', 'attempts', 'receipts'):
+                for key in ('reviews', 'approvals', 'attempts', 'receipts', 'nodes'):
                     result[key] = [r for r in result[key] if r['operation_id'] in opids]
                 for key in ('budgets', 'reservations'):
                     result[key] = [r for r in result[key] if r['scope_id'] in scopeids]

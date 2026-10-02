@@ -32,7 +32,8 @@ async function login(page: Page, tenant = 'a'): Promise<void> {
   await page.getByLabel('Operator bootstrap key', { exact: true }).fill(operatorKey);
   await page.getByRole('button', { name: 'Sign in as human', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Human session established');
-  await expect(page.getByRole('alert')).toBeEmpty();
+  // Empty notices are hidden by CSS and therefore absent from the accessible tree.
+  await expect(page.locator('#error')).toBeEmpty();
 }
 async function prepare(page: Page, fault = 'accept', profile = 'qualified_fake'): Promise<any> {
   await page.locator('#task-select').selectOption('');
@@ -216,4 +217,49 @@ test('M1 agent token and missing CSRF cannot acquire human approval authority', 
   expect(replies.agent).toMatchObject({status:403,body:{code:'POLICY_DENIED'}});
   expect(replies.failedLogin).toBe(401);
   expect((await get(page, `/local/tasks/${task.root_id}`)).approvals).toEqual([]);
+});
+
+test('E04 material review transport mutations fail browser verification and cannot approve', async ({ page }) => {
+  test.setTimeout(120_000);
+  await login(page);
+  const task = await prepare(page);
+  const mutations = ['recipient', 'sender', 'subject', 'body', 'attachment_filename', 'attachment_bytes', 'attachment_version', 'attachment_size', 'html', 'request_bytes', 'binding_digest', 'operation_identity', 'adapter_config'];
+  let mutation = '';
+  await page.route(`**/v1/local/reviews/${task.review_id}/content`, async route => {
+    const response = await route.fetch();
+    const body = await response.json();
+    if(mutation==='recipient')body.to=['other@example.test'];
+    if(mutation==='sender')body.sender='other-sender@example.test';
+    if(mutation==='subject')body.subject+=' changed';
+    if(mutation==='body')body.body+='\nUnapproved content';
+    if(mutation==='attachment_filename')body.attachment.filename='unapproved.pdf';
+    if(mutation==='attachment_bytes')body.attachment.base64=Buffer.from('different attachment bytes').toString('base64');
+    if(mutation==='attachment_version')body.attachment.version_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    if(mutation==='attachment_size')body.attachment.byte_length='999';
+    if(mutation==='html')body.html='<p>Unapproved HTML content</p>';
+    if(mutation==='request_bytes')body.request_base64=Buffer.from('{}').toString('base64');
+    await route.fulfill({response,json:body});
+  });
+  await page.route(`**/v1/reviews/${task.review_id}`, async route => {
+    const response=await route.fetch();const body=await response.json();
+    if(mutation==='binding_digest')body.binding_digest='0'.repeat(64);
+    if(mutation==='operation_identity')body.operation_binding.operation_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    if(mutation==='adapter_config')body.operation_binding.adapter_config_digest='0'.repeat(64);
+    await route.fulfill({response,json:body});
+  });
+  for (mutation of mutations) {
+    await test.step(mutation, async () => {
+      await page.getByRole('button',{name:'Refresh state',exact:true}).click();
+      await expect(page.getByRole('button',{name:'Refresh state',exact:true})).toBeEnabled();
+      await page.getByRole('tab',{name:'Exact review',exact:true}).click();
+      await expect(page.getByTestId('byte-verification')).toContainText('Byte verification failed');
+      await expect(page.locator('#review-check')).toBeDisabled();
+      await expect(page.getByRole('button',{name:'Approve exact message',exact:true})).toBeDisabled();
+    });
+  }
+  await page.unrouteAll({behavior:'wait'});
+  const durable = await get(page, `/local/tasks/${task.root_id}`);
+  expect(durable.approvals).toEqual([]);
+  expect(durable.attempts).toEqual([]);
+  test.info().annotations.push({type:'transport-negative-cases',description:mutations.join(', ')});
 });

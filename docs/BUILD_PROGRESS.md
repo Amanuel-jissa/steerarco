@@ -101,3 +101,82 @@ and write the Phase 1 handoff and gate report. Stay within Prompt 1.
 
 GitHub remains unchanged: checkpoint publication requires explicit user approval
 after the earlier automatic approval rejection. All checkpoint commits are local.
+
+## Verification resumed from `7162b94`
+
+`7162b94` preserved the full implementation, including untracked task files. The
+subsequent working changes are incremental fixes; the original workspace and
+earlier database/container state remain intact.
+
+- Executed `pytest -q tests/unit`: **48 passed**, with raw log/JUnit under
+  `docs/evidence/resume-7162b94/`.
+- Executed the real PostgreSQL/encrypted-storage recovery suite: **15 passed**
+  in 53.11 seconds. This run captured log/JUnit; the final run must also set the
+  existing recovery evidence-directory option to capture the durable table trace.
+- E01 exercised 100 independent PostgreSQL connections, 16 delegated scopes,
+  root/ancestor accounting, forced backend disconnects, cancellation, cap
+  amendments and revocation. Additional entitlement and transition tests passed;
+  further source/fence/digest hardening is still being verified.
+- Runtime integration observed **8 passing cases and one failing crash-recovery
+  case**. The actual broker SIGKILL preserved UNKNOWN holds/pins; the recovery
+  sweep then exposed an ambiguous SQL column reference. An additive migration
+  fixes that failure; the complete suite must pass again before acceptance.
+- The independent `steerarco-m1-verify` stack is healthy. Actual packet,
+  credential, database-role and filesystem-denial probes passed. A fixed,
+  credential-free gateway provides loopback UI ingress while service networks
+  remain internal.
+- Browser canonicalization passed. The first full browser run exposed a test
+  locator that looked for an empty alert in the accessibility tree although CSS
+  hides empty notices. The assertion now inspects the existing error element;
+  the workflow is still being rerun, not counted as passed.
+- Review found send pins lacked the payload dependency closure. Additive SQL
+  hardening now covers exact content resources, keys, metadata and decoders;
+  SQL/Python digest equivalence and final integration remain under review.
+
+M1 is still **IN PROGRESS**. Exact next action: finish additive database/runtime
+fixes, rerun the browser workflows, checkpoint the stable candidate, execute the
+complete acceptance runner and a true archived-checkout startup, then publish
+the evidence map and Phase 1 handoff locally. No Phase 2 work is enabled.
+
+## Third resumption — incremental checkpoint, still unaccepted
+
+Inspected branch `work`, parent `7162b94`, all tracked diffs and untracked files,
+saved execution outputs and the provisional handoff. The app still has no attached
+terminal. All implementation, migrations and evidence remain in the same
+workspace. `git diff --check` passed; no reset, cleanup or replacement occurred.
+
+Last verified steps:
+
+- Recovery through migration 009: **17 passed in 139.91 seconds**. Raw log,
+  JUnit and durable table trace are in `docs/evidence/recovery-bounded/`.
+  This includes UNKNOWN sequencing, current authority, protected future node
+  capacity, restore success/conflict and both cleanup lock orders.
+- Latest recorded runtime batch: **13 PASS, one FAIL, one ERROR**. Actual broker
+  SIGKILL/restart, unavailable database, clock skew, retry cutoff, exact provider
+  bytes and send-proposal/cleanup mutex orders passed. Remaining failures were
+  fixture sequencing: outbox batches exceeded one worker tick, and a prior case
+  left the shared document recovery unresolved. Corrections are present but
+  the full batch has not been rerun yet.
+- Ledger owner observed eight passing cases, including 100 connections and a
+  mixed concurrent stage. Exact two-agent/one-send and derived-evidence traces
+  are saved. Additional settlement assertions and final-source rerun are pending.
+- Independent SQL hash conformance: six passed. Newly added unit assertions
+  for layout/semantic separation and material contract mutations are unverified.
+- Latest full browser record: **three passed, five failed** against the previous
+  stack. Login initialization, stale-review handling, hash-domain and API list
+  fixes are present. Nine browser cases now exist, including thirteen material
+  review mutations; the updated full run is pending.
+- The rebuilt `steerarco-m1-verify` startup log reports all services healthy
+  through 009. The old interrupted stack and all its volumes remain preserved.
+
+Interrupted dependency: migration 010 records original API command-envelope
+identity; its wrapper exists but API integration and tests are incomplete.
+The cancel endpoint also must honor `REVOKE_RESTORE` without deleting pins/holds.
+These are local command fixes; no uncertain provider operation should be replayed
+to diagnose them. A resumable provisional `PHASE_1_HANDOFF.md` is now present.
+
+Exact next action: complete those two command fixes, rerun only affected tests,
+then run the full stable-source acceptance and archived-checkout checks. Record
+the final requirement/gate decision and checkpoint it. M1 remains **IN PROGRESS**;
+GitHub still has no implementation checkpoint because publication was rejected
+by automatic approval review pending explicit authorization.

@@ -1,0 +1,23 @@
+{
+  "phase": "1",
+  "scope": "Independent PostgreSQL18/Python/Node-profile canonicalization conformance only, not E01/E03 or full E04. Fresh disposable database migrated through006.",
+  "recorded_at": "2026-10-02T20:22:14.346307+00:00",
+  "source_commit": "7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d",
+  "source_state": "working-tree SQL/test additions; exact digests recorded",
+  "command": [
+    "/workspace/steerarco-environment/venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/integration/test_sql_contracts.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": "......                                                                   [100%]\n6 passed in 9.20s\n",
+  "stderr": "",
+  "files_sha256": {
+    "tests/integration/test_sql_contracts.py": "40b0a59da9f13a3670cedcf57a144be26f0d210230324abfa4226590341883a5",
+    "db/006_contract_digests.sql": "80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394",
+    "backend/steerarco/contracts.py": "40505424e052efe4880a3d0b5dfb669446e01fa68d603967b6863b19a66993c1"
+  }
+}

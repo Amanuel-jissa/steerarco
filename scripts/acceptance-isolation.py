@@ -26,17 +26,18 @@ def main():
     provider_id = call(COMPOSE + ["ps", "-q", "fake-provider"])
     provider_ip = call(["docker", "--host=unix:///var/run/docker.sock", "inspect", "--format",
                         "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", provider_id])
-    for service in ("api", "worker", "writer", "janitor"):
+    for service in ("api", "worker", "writer", "janitor", "gateway"):
         probe(service, "import socket; s=socket.socket(); s.settimeout(2); "
               f"result=s.connect_ex(({provider_ip!r},8091)); "
               "assert result != 0, 'unauthorized provider reachability'; print('provider packet path denied')")
-    for service in ("worker", "broker", "writer", "janitor", "fake-provider"):
+    for service in ("worker", "broker", "writer", "janitor", "fake-provider", "gateway"):
         probe(service, "import os; assert not os.getenv('STEERARCO_OPERATOR_KEY'); "
               "assert not os.getenv('STEERARCO_OPERATOR_KEY_FILE'); print('operator credential absent')")
     for service in ("api", "worker", "broker", "fake-provider"):
         probe(service, "from pathlib import Path; assert not Path('/data').exists() or not any(Path('/data').iterdir()); "
               "print('controlled store absent')" if service != "fake-provider" else
               "from pathlib import Path; assert not list(Path('/data').glob('*/*')); print('controlled store absent; own provider log only')")
+    probe("gateway", "import os; assert not os.getenv('DATABASE_URL'); assert not os.getenv('STEERARCO_STORE_TOKEN'); print('ingress has no database/store credentials')")
     name = "/data/.isolation-" + uuid4().hex
     probe("writer", "import os,errno; " + f"p={name!r}; " +
           "fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o400); os.write(fd,b'probe'); os.close(fd)\n"
@@ -56,6 +57,12 @@ def main():
                                f"assert s.connect_ex(({provider_ip!r},8091)) != 0; "
                                "assert not os.getenv('DATABASE_URL'); print('network-free renderer; no database credentials')"])
     print("PASS renderer: " + renderer)
+    bootstrap = call(COMPOSE + ["run", "--rm", "--no-deps", "init-db", "python", "-c",
+                                "import os,json; assert not os.getenv('STEERARCO_OPERATOR_KEY'); "
+                                "keys=set(json.loads(os.environ['STEERARCO_INIT_CREDENTIALS_JSON'])); "
+                                "assert keys=={'api','worker','broker','recovery','writer','janitor'}; "
+                                "print('bootstrap receives SQL credentials only; no operator key')"])
+    print("PASS init-db: " + bootstrap)
     for service in ("api", "writer", "janitor", "worker", "broker"):
         probe(service, "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL']); "
               "r=c.execute('SELECT rolsuper,rolbypassrls,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user').fetchone(); "

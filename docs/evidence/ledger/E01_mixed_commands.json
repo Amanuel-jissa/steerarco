@@ -1,0 +1,1365 @@
+{
+  "source_commit": "7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d",
+  "source_files": {
+    "db/001_core.sql": "37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4",
+    "db/002_kernel.sql": "90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc",
+    "db/003_recovery.sql": "2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39",
+    "db/004_kernel_hardening.sql": "106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf",
+    "db/005_read_projections.sql": "502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c",
+    "db/006_contract_digests.sql": "80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394",
+    "db/007_binding_pins.sql": "45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c",
+    "db/008_recovery_sequencing.sql": "2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005",
+    "db/009_fixed_execution.sql": "326e57431e838dfb5ff2ec32c581ddb66795854fbabd0e707b0c740adb8651c5",
+    "db/010_api_command_identity.sql": "add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8",
+    "tests/integration/test_ledger.py": "e1a3e7b13f9b6888ef1586ab95768e33ebf2972233b2505e44e69350d9789f2f",
+    "backend/steerarco/database.py": "71f9915b864a5dc46a599c73bcabbd297933b587c1ffc362e7aefb0e22e546a0"
+  },
+  "command": [
+    "/workspace/steerarco-environment/venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/integration",
+    "-p",
+    "test_ledger.py",
+    "-v"
+  ],
+  "postgres": "18.0 (Debian 18.0-1.pgdg12+3)",
+  "seed": "17",
+  "scope": "isolated synthetic PostgreSQL ledger; provider qualification excluded",
+  "commands": [
+    [
+      "cancel_operation",
+      {
+        "operation_id": "a56fae70-603c-4398-8b92-3132bcc948ec"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "7dbfcd8e-5fbe-4201-bcf3-1001cebc65d3"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "80124983-f880-4437-bf47-4b3810b63cce"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "15526188-bc81-4b8b-99d7-cf5b12af05c9"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "273bedc7-2540-4ea3-a273-68c6462000ed"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "92acaefc-cd8c-4991-9d67-793e2f310844"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "bf443a12-6928-435c-9d10-309e9b310fa0"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "e0547a1a-6289-417f-bb44-52f8a7963367"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "e61e8096-186d-4020-9f98-e09f3e1b4513"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "ec7fbc55-faff-4d95-ac5e-6484d797d75d"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "cfc57d9f-546b-48a7-bbad-994a212e9f7b"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "57b18ac9-72fb-44ab-bdfe-168793db202f"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "8fd6712e-7a79-4038-9548-f7415b88ee1d"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "7bcf635b-9d3f-43b1-a669-3decf52dbe9d"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "de9fd341-1ed0-4dd2-b02d-58af893eac0e"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "2e7856ea-564d-425d-93a8-e93422ff1817"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "a46b02be-465a-4de0-8f80-4d4621ed4541"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "831ae344-2a4d-43b0-a1eb-4d1bf25963dd"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "26b68fcc-21ae-4a80-b187-d46d5c8aae1d"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "95ec1876-512a-4333-b6fc-375f77a14684"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "6726e379-ef43-468d-a83e-80de517af8b8"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "92be626b-51e4-46f4-b94d-bd5e452bc599"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "114227c9-ea0c-4692-93e1-e8ecbc714681"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "0b3b409d-939a-4c26-b282-3409c1334952"
+      }
+    ],
+    [
+      "cancel_operation",
+      {
+        "operation_id": "879b74fc-b2c7-45ea-bf05-c4eb2576aa7c"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "33c86932-5794-420f-bee8-2b6853c0cf77",
+        "binding_digest": "2677ca68e1f868b57ab7b09fc0732c6dbe52b728cac1576c142aa4b3f7dea467"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "4e576953-8e8d-402d-a1cf-a8848a6ea630",
+        "binding_digest": "17357795a580911c54ab8a21b83d1796e4c3dc6b9bf3b7d7a46116ccbea0fb8b"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "4721a6ec-d55c-49bb-8f7d-54993da6c69d",
+        "binding_digest": "dd5e42b5dce2ef763ddf2de03e9fa9d2b2557686df6f86113448b7ed9174c4e1"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "8348fc95-ccbf-466a-b38e-efc673051320",
+        "binding_digest": "52ce174d2069cb85ec5b582824a2a8fe6338be127c0c6ac8d8225ad148cd4ba8"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "d3eee141-0e65-46a9-9bf9-7feff5975ff8",
+        "binding_digest": "a8726d515ca52d8ad14bb22c012b78f347543727b0e0690f6ba183d460835485"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "f8df960d-4e39-41d6-8875-f7d2da8a63af",
+        "binding_digest": "d01875eb233fe43cdcd7b63e2d8288df6eeb589be8c8a9672b98635878eb4ea7"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "2215c134-b8b0-446c-af9e-f867e72e56ff",
+        "binding_digest": "50168710c8ddb76c68d8b8add1eee600e2a7d851f7d3945e1ba8ce2cded866db"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "d1a5529f-c3bc-4f26-bf9f-4c38472a1a3e",
+        "binding_digest": "f5eb5b5ebde12c3b7cf3bac752ed88e8b4fad71b6ef0564c3a6cc408bc3917da"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "6045a1eb-6e68-4d64-9fba-d72aa78e6c22",
+        "binding_digest": "6e74bd6f6560b0d419650ee6f59509c5603450096fae06a75e197abe59deed3f"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "d72ccee7-70f5-463b-a4e8-38f1d8217adc",
+        "binding_digest": "e579981ad5de18e3c8574b0a91fd61e3cfbfbbd696e9bc2e5b6a0e2c2a7ab8bb"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "abf0e6c7-f7b3-45ca-8197-1c96c7abb6a8",
+        "binding_digest": "014e0e16b6b4db931ada151c03f6601fee9b06fa1cce0720190f0cb3a903bfea"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "29c1145c-ca22-4615-847f-b0ff851e77b2",
+        "binding_digest": "4d4c528effcecdefb6468c2c048ab1ad99ec88a94a1771209287a7a3825f7be6"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "5f51adec-be4c-4da1-8559-bc87f6eb82d2",
+        "binding_digest": "b5bb344cff48e1f546ce78764a9d749f8df5ba692869fd8f1088b4ae3f333714"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "e0e97f23-550b-45f4-b9fc-415dc056b315",
+        "binding_digest": "d84fd6c1772ee51f586e8db9ce34c6c05f618b3b962f42e2c62f8bceda0b73fa"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "f6419284-0533-4594-b244-62a16a7b75c8",
+        "binding_digest": "169cc24f04f918fec14f228be5e729f050d857e3eb5d1ac4e135c1c6787aeb04"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "a00e7bde-3d6c-4d96-a0f7-36b8cd205dd6",
+        "binding_digest": "ffd0fbeacf288ffe5355123aa5a0cd2d16f5354196599220eed069dca34c447b"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "4adcbc73-6e4b-442d-9427-52ae7052212c",
+        "binding_digest": "8bf2c98623cd811798bff89bf1f2996dad95ac0d3492876d4a201c42058f6199"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "337a20cf-7796-4503-b7a6-ca8e33c29aaf",
+        "binding_digest": "e3dee4d724ac3242b887866bf095b8dd66eb9f57d5f20b61fb99254b2a6c0265"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "78eadb93-4c5b-4ec8-98d5-9581b0eaed9f",
+        "binding_digest": "f65406dd93596f23c85775d79a2f7479566073991a0139c06a956a9f4f6dfd65"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "cc3a9a0f-1bbb-4e3b-aee7-5458fd87f90f",
+        "binding_digest": "5002ca4d8be99d0da9ea9a741629ca0a614ee0d1a0f53370aa4e06e8cef8c645"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "1267c213-9d35-4fe5-9a5d-9b36b42631ab",
+        "binding_digest": "2e9b79ed031a0ce1bbc24f6f938fb28d6c1907d491a40997c45ffb694fa51be5"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "abdaaf02-d439-4954-85ee-b32d54d486c3",
+        "binding_digest": "fad23ed6991fc1882d63deb5f02afa39ac01b1d4e14db9638751213e018804b2"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "06aeff65-dd94-4361-a17f-fe9d7feb8e23",
+        "binding_digest": "acedf33e6e46025019bbee43181925779c223a4ddda5d77a7646f2b4f683b664"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "7bb17337-1b17-494e-8009-ad8085c1bdc7",
+        "binding_digest": "cac10b134af0986846791e9c70d9d8f9f529668ea79b5d8961f534f15223b7ae"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "798bb79f-044f-45e0-b8b1-68a60e108361",
+        "binding_digest": "4d782b7b2c525f9e68d9775eb8e5f2a7b57bd8e0080a0d7eae212f6afa143539"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "495e81a6-d26c-4341-92fd-4c40258e9ce3",
+        "binding_digest": "262798c211eb6b31b9e64c770c5632923f345d2b14b2cb9f0e3a2857d4eb1e62"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "63a16431-50f4-417f-b872-df896480c136",
+        "binding_digest": "dd1ef62a5d47fd484f37adb04c3d0c52c4dd6e2886025766a5fb71f9338b46b0"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "cff64ae1-f472-4254-bc8a-54d49d358ed0",
+        "binding_digest": "cff3bd7f0474122341384aa87fdebd2970c3d99da895d01cdb57a59348c458b8"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "300d4329-31a3-4784-abde-f17f03c753bd",
+        "binding_digest": "61c928a11a35834b72e043e774091ec0777592ed1b342a1b99c38b0f3fb71269"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "83ccb212-3921-419d-b71c-92609c513c4e",
+        "binding_digest": "248d53f94b07d38323be9b12003ef88f4d7a66a9d3709a59585b4c9a868946f3"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "9b5ec47d-5f5a-4701-ba95-2a33b51a8276",
+        "binding_digest": "28cacaf3f176f982c5bedacf9d08ed74e9380a571f28b2f619139752324d5f6c"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "e0cd772a-d856-42dd-bb0e-4c93d9f7c1e1",
+        "binding_digest": "5df2fdf87c9a52cf3415edd5dc7d1d6f994caa74af95cb41d4fb933fb604058a"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "01f32075-226f-4862-94c5-a87ffcd5959f",
+        "binding_digest": "3d6764cd6a717d281f7eec7abcfc80ffa150e1654b08978301569d4baa1ffadc"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "da3e8c01-97c3-4654-8f71-13ae4da28e93",
+        "binding_digest": "c555313bc842f43d1aa35d31deadb72ca440630cf2171d3442358e9119983817"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "70ea98bc-4b51-4b2c-8b5f-fad8b1152fa5",
+        "binding_digest": "15702cdbbbf01d0434f9b9b2ae718903e7c466d6067f2b8dc2cbdd190f430955"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "b4fb0d9b-c01e-43aa-9147-cdcc12faeda1",
+        "binding_digest": "28ef0cb4bf458f23e99cc62cea3fad3b7d1cc035c0cd025eccfe186f82c05c58"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "0767b6bc-53d8-46db-bc18-9078ee886074",
+        "binding_digest": "d88356f6c2639e11a6a3b4f87f2f9826a89f315ddd44db0918a7886d08aee7ea"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "54760e8f-4262-45b4-9d35-f9037e3ada44",
+        "binding_digest": "1685d46d057ffd2286de95cab53466e4e3eca15f2e43d6717450fbe43cf30104"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "2f95a6c7-3aee-4567-84dc-5677d6166757",
+        "binding_digest": "5976f2ec2da371e5261e89e4340e28ccacb54a371c9492b4742b1864be535882"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "16a4a945-a107-40a1-97e9-bfbbde795ac1",
+        "binding_digest": "5c37d836350a4d89d848d9a89ea403182288308e4e876cda9ae3195b27a2553c"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "5f38df15-7d09-46a2-b55c-8c1af76727e4",
+        "binding_digest": "67e4e750eddde007d8d4c310560f38a9c3f938fb6ec6fdf54233e101debbafc5"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "1daa6540-c56f-4ab6-aea6-f4f7dfbca613",
+        "binding_digest": "d916a7e0d49e3eda4b9c2a61287ff022ac0e58e291e0c2715651e3dd6a6c104f"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "45370c41-17fd-4b8f-ab85-cdeb07f07ad8",
+        "binding_digest": "be4e9deaa0b3946717b9d0523534a6ad3fbca886a8efce2f3e836c7708fe8041"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "8fd1ebdd-bf55-4bb7-b545-cbaab1342daf",
+        "binding_digest": "347b4cc1086cc0f3b9c52384c68b44f2c7c9c079aa66522aa39a560c0b44b884"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "56170c0f-aea2-480e-aa26-7c301869c235",
+        "binding_digest": "d0fc0c89952a26b22a0fe7f3a722895d2392ac6a98d671f374410d65e5e2ce9d"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "92b310b1-8742-472a-b917-760d34294084",
+        "binding_digest": "0203687887331c4ca4f1309f39918a0309447c7db48aa4d356de5ddbc76c8d7a"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "e62ff8d7-0c91-420e-bd35-dd0a9e470176",
+        "binding_digest": "6ad3ad3f1d9662329d40f0704a94eaa114afc1c986c9a883e118aa37835b476e"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "dc681b28-5162-4122-9b24-02881c390987",
+        "binding_digest": "4e2c83cd68c9353a6115dc2d83ff96632e0cd3c14a0c9a405dbb2826cc872427"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "91fea23b-b0c2-4a3a-b02d-fbcc799d01b9",
+        "binding_digest": "dc3b6cff0164d1642d0efb4c714f7e19f601bb9776391125685c0d324cd64080"
+      }
+    ],
+    [
+      "reserve",
+      {
+        "operation_id": "4cc26f1f-29a1-407f-96aa-c9771d1d807f",
+        "binding_digest": "3ebb3111f952f89aa29dc1090a418fe0a1cb351d28538c71854ddba65557db98"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "25"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "20"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "20"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "10"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "25"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "10"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "20"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "20"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "20"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "amend_budget",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "418532a4-9cfc-4a4f-af5c-a2a25e9bb8ea",
+        "dimension": "send_ops",
+        "approved": "15"
+      }
+    ],
+    [
+      "revoke_scope",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "879c9f3f-5e9c-4e5e-8ffe-fab3c992080e"
+      }
+    ],
+    [
+      "revoke_scope",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "6ad79859-bd8c-43e2-8b51-d60d22de5076"
+      }
+    ],
+    [
+      "revoke_scope",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "c49fe478-f046-4f17-9517-f4097ab04b7e"
+      }
+    ],
+    [
+      "revoke_scope",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "0fbd254b-2209-4931-8128-5af52232e4a0"
+      }
+    ],
+    [
+      "revoke_scope",
+      {
+        "root_id": "6f5e21b4-d882-44ef-88af-5e84383cefb4",
+        "scope_id": "62820cbd-bb58-4295-9f7f-41f31c9112bf"
+      }
+    ],
+    [
+      "finish",
+      {
+        "operation_id": "e6240361-40e4-41de-bea9-3c4dd0054c02",
+        "attempt_number": "1",
+        "fence": "1",
+        "outcome": "ACCEPTED",
+        "evidence": {
+          "fixture_receipt": "ACCEPTED"
+        }
+      }
+    ],
+    [
+      "finish",
+      {
+        "operation_id": "e6240361-40e4-41de-bea9-3c4dd0054c02",
+        "attempt_number": "1",
+        "fence": "1",
+        "outcome": "ACCEPTED",
+        "evidence": {
+          "fixture_receipt": "ACCEPTED"
+        }
+      }
+    ],
+    [
+      "finish",
+      {
+        "operation_id": "e6240361-40e4-41de-bea9-3c4dd0054c02",
+        "attempt_number": "1",
+        "fence": "1",
+        "outcome": "ACCEPTED",
+        "evidence": {
+          "fixture_receipt": "ACCEPTED"
+        }
+      }
+    ],
+    [
+      "finish",
+      {
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "attempt_number": "1",
+        "fence": "1",
+        "outcome": "NO_EFFECT",
+        "evidence": {
+          "fixture_receipt": "NO_EFFECT"
+        }
+      }
+    ],
+    [
+      "finish",
+      {
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "attempt_number": "1",
+        "fence": "1",
+        "outcome": "NO_EFFECT",
+        "evidence": {
+          "fixture_receipt": "NO_EFFECT"
+        }
+      }
+    ]
+  ],
+  "observed": [
+    [
+      0,
+      "cancel_operation",
+      "COMMITTED",
+      6759
+    ],
+    [
+      1,
+      "cancel_operation",
+      "COMMITTED",
+      6760
+    ],
+    [
+      2,
+      "cancel_operation",
+      "COMMITTED",
+      6761
+    ],
+    [
+      3,
+      "cancel_operation",
+      "COMMITTED",
+      6762
+    ],
+    [
+      4,
+      "cancel_operation",
+      "COMMITTED",
+      6763
+    ],
+    [
+      5,
+      "cancel_operation",
+      "COMMITTED",
+      6764
+    ],
+    [
+      6,
+      "cancel_operation",
+      "COMMITTED",
+      6765
+    ],
+    [
+      7,
+      "cancel_operation",
+      "COMMITTED",
+      6766
+    ],
+    [
+      8,
+      "cancel_operation",
+      "COMMITTED",
+      6767
+    ],
+    [
+      9,
+      "cancel_operation",
+      "DISCONNECTED_UNCOMMITTED",
+      6768
+    ],
+    [
+      10,
+      "cancel_operation",
+      "COMMITTED",
+      6769
+    ],
+    [
+      11,
+      "cancel_operation",
+      "COMMITTED",
+      6770
+    ],
+    [
+      12,
+      "cancel_operation",
+      "COMMITTED",
+      6771
+    ],
+    [
+      13,
+      "cancel_operation",
+      "COMMITTED",
+      6772
+    ],
+    [
+      14,
+      "cancel_operation",
+      "COMMITTED",
+      6773
+    ],
+    [
+      15,
+      "cancel_operation",
+      "COMMITTED",
+      6774
+    ],
+    [
+      16,
+      "cancel_operation",
+      "COMMITTED",
+      6775
+    ],
+    [
+      17,
+      "cancel_operation",
+      "COMMITTED",
+      6776
+    ],
+    [
+      18,
+      "cancel_operation",
+      "COMMITTED",
+      6777
+    ],
+    [
+      19,
+      "cancel_operation",
+      "DISCONNECTED_UNCOMMITTED",
+      6779
+    ],
+    [
+      20,
+      "cancel_operation",
+      "COMMITTED",
+      6778
+    ],
+    [
+      21,
+      "cancel_operation",
+      "COMMITTED",
+      6780
+    ],
+    [
+      22,
+      "cancel_operation",
+      "COMMITTED",
+      6781
+    ],
+    [
+      23,
+      "cancel_operation",
+      "COMMITTED",
+      6782
+    ],
+    [
+      24,
+      "cancel_operation",
+      "COMMITTED",
+      6784
+    ],
+    [
+      25,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6783
+    ],
+    [
+      26,
+      "reserve",
+      "COMMITTED",
+      6785
+    ],
+    [
+      27,
+      "reserve",
+      "COMMITTED",
+      6786
+    ],
+    [
+      28,
+      "reserve",
+      "COMMITTED",
+      6787
+    ],
+    [
+      29,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6788
+    ],
+    [
+      30,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6789
+    ],
+    [
+      31,
+      "reserve",
+      "POLICY_DENIED",
+      6791
+    ],
+    [
+      32,
+      "reserve",
+      "POLICY_DENIED",
+      6790
+    ],
+    [
+      33,
+      "reserve",
+      "POLICY_DENIED",
+      6792
+    ],
+    [
+      34,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6793
+    ],
+    [
+      35,
+      "reserve",
+      "POLICY_DENIED",
+      6794
+    ],
+    [
+      36,
+      "reserve",
+      "COMMITTED",
+      6795
+    ],
+    [
+      37,
+      "reserve",
+      "COMMITTED",
+      6796
+    ],
+    [
+      38,
+      "reserve",
+      "COMMITTED",
+      6797
+    ],
+    [
+      39,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6798
+    ],
+    [
+      40,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6799
+    ],
+    [
+      41,
+      "reserve",
+      "COMMITTED",
+      6801
+    ],
+    [
+      42,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6800
+    ],
+    [
+      43,
+      "reserve",
+      "COMMITTED",
+      6802
+    ],
+    [
+      44,
+      "reserve",
+      "DISCONNECTED_UNCOMMITTED",
+      6804
+    ],
+    [
+      45,
+      "reserve",
+      "COMMITTED",
+      6803
+    ],
+    [
+      46,
+      "reserve",
+      "DISCONNECTED_UNCOMMITTED",
+      6805
+    ],
+    [
+      47,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6807
+    ],
+    [
+      48,
+      "reserve",
+      "COMMITTED",
+      6806
+    ],
+    [
+      49,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6808
+    ],
+    [
+      50,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6809
+    ],
+    [
+      51,
+      "reserve",
+      "POLICY_DENIED",
+      6810
+    ],
+    [
+      52,
+      "reserve",
+      "POLICY_DENIED",
+      6811
+    ],
+    [
+      53,
+      "reserve",
+      "POLICY_DENIED",
+      6812
+    ],
+    [
+      54,
+      "reserve",
+      "COMMITTED",
+      6813
+    ],
+    [
+      55,
+      "reserve",
+      "COMMITTED",
+      6814
+    ],
+    [
+      56,
+      "reserve",
+      "COMMITTED",
+      6815
+    ],
+    [
+      57,
+      "reserve",
+      "COMMITTED",
+      6816
+    ],
+    [
+      58,
+      "reserve",
+      "COMMITTED",
+      6817
+    ],
+    [
+      59,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6818
+    ],
+    [
+      60,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6819
+    ],
+    [
+      61,
+      "reserve",
+      "COMMITTED",
+      6820
+    ],
+    [
+      62,
+      "reserve",
+      "COMMITTED",
+      6821
+    ],
+    [
+      63,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6822
+    ],
+    [
+      64,
+      "reserve",
+      "COMMITTED",
+      6823
+    ],
+    [
+      65,
+      "reserve",
+      "COMMITTED",
+      6824
+    ],
+    [
+      66,
+      "reserve",
+      "POLICY_DENIED",
+      6825
+    ],
+    [
+      67,
+      "reserve",
+      "POLICY_DENIED",
+      6826
+    ],
+    [
+      68,
+      "reserve",
+      "COMMITTED",
+      6827
+    ],
+    [
+      69,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6828
+    ],
+    [
+      70,
+      "reserve",
+      "COMMITTED",
+      6829
+    ],
+    [
+      71,
+      "reserve",
+      "BUDGET_EXCEEDED",
+      6830
+    ],
+    [
+      72,
+      "reserve",
+      "COMMITTED",
+      6831
+    ],
+    [
+      73,
+      "reserve",
+      "COMMITTED",
+      6832
+    ],
+    [
+      74,
+      "reserve",
+      "POLICY_DENIED",
+      6833
+    ],
+    [
+      75,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6834
+    ],
+    [
+      76,
+      "amend_budget",
+      "COMMITTED",
+      6835
+    ],
+    [
+      77,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6836
+    ],
+    [
+      78,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6837
+    ],
+    [
+      79,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6838
+    ],
+    [
+      80,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6839
+    ],
+    [
+      81,
+      "amend_budget",
+      "DISCONNECTED_UNCOMMITTED",
+      6840
+    ],
+    [
+      82,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6841
+    ],
+    [
+      83,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6842
+    ],
+    [
+      84,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6843
+    ],
+    [
+      85,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6844
+    ],
+    [
+      86,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6845
+    ],
+    [
+      87,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6846
+    ],
+    [
+      88,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6848
+    ],
+    [
+      89,
+      "amend_budget",
+      "BUDGET_EXCEEDED",
+      6849
+    ],
+    [
+      90,
+      "revoke_scope",
+      "COMMITTED",
+      6850
+    ],
+    [
+      91,
+      "revoke_scope",
+      "COMMITTED",
+      6851
+    ],
+    [
+      92,
+      "revoke_scope",
+      "COMMITTED",
+      6852
+    ],
+    [
+      93,
+      "revoke_scope",
+      "DISCONNECTED_UNCOMMITTED",
+      6847
+    ],
+    [
+      94,
+      "revoke_scope",
+      "COMMITTED",
+      6853
+    ],
+    [
+      95,
+      "finish",
+      "COMMITTED",
+      6855
+    ],
+    [
+      96,
+      "finish",
+      "COMMITTED",
+      6854
+    ],
+    [
+      97,
+      "finish",
+      "COMMITTED",
+      6856
+    ],
+    [
+      98,
+      "finish",
+      "COMMITTED",
+      6857
+    ],
+    [
+      99,
+      "finish",
+      "COMMITTED",
+      6858
+    ]
+  ]
+}

@@ -6,7 +6,8 @@ unless `STEERARCO_MODE=local-fixture`. Fixture agents have no human approval key
 
 Prerequisites: Docker Engine with Compose v2 and BuildKit, Python 3.12, and access to
 the pinned image/package registries. The locked application images and Python wheels
-target Linux amd64; Docker can emulate that architecture on an ARM development host.
+target Linux amd64, including the janitor syscall filter. Use an amd64 Docker host;
+ARM emulation has not been qualified.
 PostgreSQL 18.0, Python 3.12.12, and Node 24.11.1 base images are digest-pinned.
 
 From a fresh checkout:
@@ -40,15 +41,22 @@ idempotently and refuses PostgreSQL versions outside major 18.
 The renderer runs once with no network, credentials, or database; only its output
 volume is mounted read-only in the API. API, worker, broker, store writer and janitor
 use distinct database logins with restricted role grants. Only API receives the
-operator credential; only worker receives the broker dispatch token. Fake-provider
+operator credential; worker and broker share a dispatch token that the API never
+receives. The one-shot bootstrap receives only the SQL credentials it installs. Fake-provider
 traffic is confined to an internal Docker network shared with the broker. All
-application networks are internal; no live Internet route is configured.
+application service networks are internal; no live Internet route is configured
+for the API, worker, broker, writer, janitor, or provider. A credential-free ingress
+gateway publishes the loopback UI port and forwards only to the fixed internal API
+address; it receives no database or store credentials.
 
 Only writer and janitor mount the encrypted controlled-store volume. The writer's
 seccomp profile denies delete, rename, chmod/chown and truncate operations. The
 janitor's profile permits read-only opens and exact deletion while denying
 creation, write-open, rename, chmod/chown and directory creation. Both profiles
-narrow the vendored Docker default deny-by-default profile in
+narrow the vendored Docker default deny-by-default profile. The janitor stacks its
+write-open restriction after interpreter startup, because Docker itself must open
+a writable initialization FIFO before starting the application; this filter is
+irreversible and installed before the janitor imports storage code. The source is
 `deploy/seccomp/docker-default.json`, obtained from
 [moby/profiles](https://github.com/moby/profiles/blob/main/seccomp/default.json).
 Regenerate them with `python3 scripts/build-seccomp.py`. The host/Docker administrator
@@ -68,16 +76,19 @@ PYTHONPATH=backend .venv/bin/python scripts/acceptance.py --stack
 scripts/acceptance-fresh-checkout.sh HEAD
 ```
 
-Browser tests need Chromium; set `CHROMIUM_PATH` to its executable when it is not
+Host acceptance checks also need Node 24 and Chromium; set `CHROMIUM_PATH` to its executable when it is not
 `/usr/bin/chromium`. The CI workflow installs the browser version paired with the
 locked Playwright dependency. `STEERARCO_BROWSER_URL` selects the test UI endpoint.
-Database integration tests use the explicitly supplied test administrator DSN
-documented alongside their test files; use a separate synthetic test database.
+Database integration tests require `STEERARCO_TEST_ADMIN_DSN` identifying a
+separate synthetic PostgreSQL 18 instance; they create their own databases and
+restricted login roles. Set that environment variable before the acceptance command.
 Do not point fault tests at a production or valuable development database.
 
 The acceptance runner writes raw logs, command arguments, seed 17, source commit,
 source/configuration hashes and status into `docs/evidence/phase1-run`. Any missing
 required infrastructure or skipped assertion is `NOT_RUN`, never acceptance PASS.
+It compares deployed source and built UI bytes with the checkout and rejects stale
+containers or mixed application image generations before recording stack evidence.
 The fresh-checkout script uses `git archive HEAD`, creates independent credentials
 and volumes, boots the entire stack, runs denial probes and browser workflows,
 captures logs, and removes only that temporary stack's volumes. Commit the candidate

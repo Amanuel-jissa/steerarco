@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 import psycopg
@@ -31,8 +32,16 @@ def main():
                 if row[0] != digest:
                     raise RuntimeError(f"Applied migration changed: {path.name}")
                 continue
-            conn.execute(path.read_text(), prepare=False)
-            conn.execute("INSERT INTO public.steerarco_migrations(name,sha256) VALUES (%s,%s)", (path.name, digest))
+            source = path.read_text()
+            source, starts = re.subn(r"(?m)^BEGIN;\s*", "", source, count=1)
+            source, ends = re.subn(r"(?m)^COMMIT;(?=(?:\s|--[^\n]*)*\Z)", "", source, count=1)
+            if starts != 1 or ends != 1:
+                raise RuntimeError(f"Migration must have one outer BEGIN/COMMIT: {path.name}")
+            # The schema change and its checksum receipt commit together. A killed
+            # initializer cannot leave an applied-but-unrecorded migration.
+            with conn.transaction():
+                conn.execute(source, prepare=False)
+                conn.execute("INSERT INTO public.steerarco_migrations(name,sha256) VALUES (%s,%s)", (path.name, digest))
             print(f"Applied {path.name} {digest}")
         for role in ("api", "worker", "broker", "recovery", "writer", "janitor"):
             login = f"fixture_{role}"

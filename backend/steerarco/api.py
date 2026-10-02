@@ -82,7 +82,7 @@ class Application:
         result=[]
         for event in s['events']:
             data=event.get('payload',event.get('body',{}));safe={k:v for k,v in data.items() if isinstance(v,(str,bool)) or v is None}
-            result.append({'schema_version':'steerarco.event/1','tenant_id':event['tenant_id'],'root_id':event['root_id'],'event_id':event['event_id'],'sequence':str(event.get('sequence',event.get('seq','0'))),'kind':event['kind'],'occurred_at':event.get('occurred_at',event.get('recorded_at')),'actor_id':data.get('actor_id',fixtures.child_id(event['tenant_id'],'system')),'contract_revision':'1','plan_revision':None,'operation_id':data.get('operation_id'),'node_id':None,'obligation_id':data.get('obligation_id'),'reason_code':data.get('reason'),'safe_payload':safe})
+            result.append({'schema_version':'steerarco.event/1','tenant_id':event['tenant_id'],'root_id':event['root_id'],'event_id':event['event_id'],'sequence':str(event.get('sequence',event.get('seq','0'))),'kind':event['kind'],'occurred_at':event.get('occurred_at',event.get('created_at')),'actor_id':data.get('actor_id',fixtures.child_id(event['tenant_id'],'system')),'contract_revision':'1','plan_revision':None,'operation_id':data.get('operation_id'),'node_id':None,'obligation_id':data.get('obligation_id'),'reason_code':data.get('reason'),'safe_payload':safe})
         return result
     def run(self,identity,root):
         r,s=self.root(identity,root);ops=s['operations'];obligations=s['obligations']
@@ -96,8 +96,11 @@ class Application:
         return {'schema_version':'steerarco.run/1','tenant_id':identity['tenant_id'],'root_id':root,'run_id':fixtures.child_id(root,'run'),'semantic_digest':semantic_digest('ir',op['plan']['ir']) if op else '0'*64,'lifecycle':r['lifecycle'],'outcome':r['outcome'],'health_flags':flags,'as_of_sequence':str(int(r['next_event_seq'])-1),'ledger':[{k:b[k] for k in ('scope_id','dimension','approved','spent','held')} for b in s['budgets']],'unresolved_operation_ids':unknown,'unresolved_obligation_ids':unresolved}
     def read(self,identity,path):
         if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf')}
-        if path=='/local/catalog':return {'invoices':[fixtures.catalog(identity['tenant_id'])]}
-        if path in ('/tasks','/local/tasks'):return {'tasks':[self.details(identity,r['root_id']) for r in self.snapshot(identity)['roots']]}
+        if path=='/local/catalog':
+            state=self.snapshot(identity);invoice=fixtures.catalog(identity['tenant_id'])
+            if not any(c['client_id']==invoice['client_id'] for c in state['clients']):raise ContractError('NOT_FOUND')
+            return {'invoices':[invoice]}
+        if path in ('/tasks','/local/tasks'):return {'tasks':[{k:r[k] for k in ('root_id','lifecycle','outcome','current_revision')} for r in self.snapshot(identity)['roots']]}
         m=re.fullmatch(r'/local/tasks/([0-9a-f-]+)',path)
         if m:return self.details(identity,m[1])
         m=re.fullmatch(r'/tasks/([0-9a-f-]+)(/(graph|events|recovery|nodes))?',path)
@@ -106,10 +109,20 @@ class Application:
             if not m[3]:return self.run(identity,root)
             r,s=self.root(identity,root)
             if m[3]=='events':return self.events(s)
-            if m[3]=='recovery':return {'obligations':s['obligations'],'documents':s['documents']}
+            if m[3]=='recovery':
+                result=[]
+                for obligation in s['obligations']:
+                    snapshot=next(v for v in s['resources'] if v['resource_id']==obligation['snapshot_resource_id'])
+                    view={key:obligation[key] for key in ('tenant_id','root_id','scope_id','obligation_id','revision','target_document_id','original_version_id','original_digest','forward_operation_id','forward_result_version_id','authority_expires_at','ordinary_retention_until','state')}
+                    view.update(schema_version='steerarco.obligation/1',snapshot={'blob_id':snapshot['resource_id'],'storage_generation':snapshot['storage_generation'],'sha256':snapshot['digest'],'byte_length':snapshot['byte_length'],'media_type':'text/plain;charset=utf-8'},key_version_id=obligation['key_resource_id'],restore_action=next(a for a in r['contract']['scope']['allowed_actions'] if a['name']=='docs.restore'),reservation_ids=[v['reservation_id'] for v in s['reservations'] if v.get('obligation_id')==obligation['obligation_id']],dependency_resource_ids=list(dict.fromkeys(v['resource_id'] for v in s['pins'] if v.get('obligation_id')==obligation['obligation_id'])),depends_on_obligation_ids=[])
+                    validate_record(view,'Obligation');result.append(view)
+                return result
             op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
             if op is None:raise ContractError('PLAN_REQUIRED')
-            return op['plan']['ir'] if m[3]=='graph' else {'nodes':op['plan']['ir']['nodes']}
+            if m[3]=='graph':return op['plan']['ir']
+            node=next((n for n in s['nodes'] if n['node_id']==op['node_id'] and n['operation_id']==op['operation_id']),None)
+            if node is None:raise ContractError('MODEL_MISMATCH')
+            return [{'schema_version':'steerarco.node_execution/1','tenant_id':identity['tenant_id'],'root_id':root,'plan_id':node['plan_id'],'node_id':node['node_id'],'revision':str(node['plan_revision']),'state':node['state'],'output_bindings':node['output_bindings'],'operation_id':op['operation_id'],'obligation_ids':[v['obligation_id'] for v in s['obligations']],'reason_code':node['reason_code'],'as_of_sequence':str(int(r['next_event_seq'])-1)}]
         m=re.fullmatch(r'/(local/)?reviews/([0-9a-f-]+)(/content)?',path)
         if m:
             op,rv,s=self.review_operation(identity,m[2]);msg={k:v for k,v in op['manifest'].items() if not k.startswith('_')}
@@ -155,7 +168,7 @@ class Application:
                 if params['contract_revision']!=r['current_revision']:raise ContractError('VERSION_CHANGED')
                 existing=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
                 if existing:return self.result(root,existing['state'],'/v1/tasks/'+root)
-                self.invoke(identity,'read',key+':projection',{'root_id':root,'expected_revision':p['expected_revision']})
+                self.invoke(identity,'read','projection-'+raw_digest(key.encode()),{'root_id':root,'expected_revision':p['expected_revision']})
                 contents=fixtures.content(tenant);pdf=fixtures.invoice_pdf(tenant)
                 folder=os.environ.get('STEERARCO_FIXTURE_DIR')
                 if folder:
@@ -170,19 +183,22 @@ class Application:
                 binding={'mode':'FORWARD','reconciles_operation_id':None,'tenant_id':tenant,'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'effect_slot':'invoice-send-primary','generation':'1','node_id':fixtures.child_id(root,'send-node'),'action':package['action']['action'],'contract_revision':'1','plan_revision':'1','policy_epoch':'1','manifest_digest':semantic_digest('message',msg),'request_digest':rd,'payload':payload,'adapter_config_digest':config_digest,'provider_key':f'sa1-{tenant}-{opid}'}
                 bd=semantic_digest('operation-binding',binding);inv=fixtures.catalog(tenant)
                 op={'operation_id':opid,'tenant_id':tenant,'plan':package,'manifest':msg,'request_bytes':str(len(body))}
-                self.validate_package(op,c)
+                validation=self.validate_package(op,c).to_dict()
                 msg['_fixture_config']=config
-                result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
+                result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'run_id':fixtures.child_id(root,'run'),'validation_report':validation,'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
                 return self.result(root,result.get('state','PROPOSED'),'/v1/tasks/'+root)
             if verb in ('cancel','pause'):
                 result=self.invoke(identity,verb,key,{'root_id':root,'expected_revision':p['expected_revision']});return self.result(root,result.get('state',verb.upper()),'/v1/tasks/'+root)
             op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
             if op is None:raise ContractError('PLAN_REQUIRED')
             if params['plan_digest']!=semantic_digest('ir',op['plan']['ir']):raise ContractError('OPERATION_HASH_MISMATCH')
+            if verb=='resume':
+                result=self.invoke(identity,'resume',key,{'root_id':root,'expected_revision':p['expected_revision']})
+                return self.result(root,'CONFIRMED','/v1/tasks/'+root)
             approved=any(a['operation_id']==op['operation_id'] and a['decision']=='APPROVE' and a['binding_digest']==op['binding_digest'] for a in s['approvals'])
             if not approved:raise ContractError('APPROVAL_REQUIRED')
-            validate_operation_execution(op,c,s['approvals'],blob_bytes={blob:self.store.read(tenant,blob) for blob in referenced_blobs(op)},now=s['server_time'],evidence_records=s['evidence'])
-            reserve=self.invoke(identity,'reserve',key+':reserve',{'operation_id':op['operation_id'],'binding_digest':op['binding_digest']})
+            validation=validate_operation_execution(op,c,s['approvals'],blob_bytes={blob:self.store.read(tenant,blob) for blob in referenced_blobs(op)},now=s['server_time'],evidence_records=s['evidence']).to_dict()
+            reserve=self.invoke(identity,'reserve','reserve-'+raw_digest(key.encode()),{'operation_id':op['operation_id'],'binding_digest':op['binding_digest'],'validation_report':validation})
             result=self.invoke(identity,'commit',key,{'operation_id':op['operation_id'],'binding_digest':op['binding_digest'],'ticket_id':reserve['ticket_id']})
             return self.result(root,result['state'],'/v1/tasks/'+root)
         m=re.fullmatch(r'/reviews/([0-9a-f-]+)/decide',path)
@@ -252,6 +268,7 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=1_000_000:raise ContractError('INVALID_SCHEMA')
             p=strict_loads(self.rfile.read(length))
+            if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
             if self.path=='/v1/local/login':
                 result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
             identity=self.server.app.authenticate(self.headers)
@@ -268,7 +285,7 @@ def main():
     from .recovery import RecoveryService
     key=os.environ.get('STEERARCO_OPERATOR_KEY')
     if not key:key=Path(os.environ['STEERARCO_OPERATOR_KEY_FILE']).read_text().strip()
-    db=Database(os.environ['DATABASE_URL']);store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
+    db=Database(os.environ['DATABASE_URL']);db.startup_check();store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
     server=ThreadingHTTPServer((args.host,args.port),Handler);server.app=Application(db,store,key,os.environ.get('STEERARCO_CHALLENGE_SECRET'),recovery);server.serve_forever()
 
 if __name__=='__main__':main()

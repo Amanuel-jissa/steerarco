@@ -67,7 +67,9 @@ class JSONHandler(BaseHTTPRequestHandler):
     def log_message(self,fmt,*args): pass
     def respond(self,code,value):
         body=json.dumps(value,separators=(',',':')).encode()
-        self.send_response(code);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+        self.send_response(code);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers()
+        try:self.wfile.write(body)
+        except (BrokenPipeError,ConnectionResetError):pass
     def read_body(self):
         length=int(self.headers.get('Content-Length','0'))
         if not 0<length<=MAX_BODY: raise ValueError('INVALID_BODY_SIZE')
@@ -95,7 +97,7 @@ class FakeHandler(JSONHandler):
 
 class Broker:
     def __init__(self,db,store,provider_url: str):
-        self.db=db;self.store=store;self.provider_url=provider_url;self.worker_id=str(uuid4())
+        self.db=db;self.db.startup_check();self.store=store;self.provider_url=provider_url;self.worker_id=str(uuid4())
     def dispatch(self,tenant: str,operation_id: str)->dict:
         name=next((n for n in ('a','b') if fixture_id(n,'tenant')==tenant),None)
         if name is None:raise ValueError('UNKNOWN_FIXTURE_TENANT')

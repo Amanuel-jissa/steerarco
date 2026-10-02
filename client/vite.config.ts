@@ -1,9 +1,10 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
+const environment = loadEnv('development', '.', '');
 export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    proxy: { '/v1': 'http://127.0.0.1:8000', '/health': 'http://127.0.0.1:8000' }
+    proxy: { '/v1': environment.STEERARCO_API_ORIGIN || 'http://127.0.0.1:8000', '/health': environment.STEERARCO_API_ORIGIN || 'http://127.0.0.1:8000' }
   }
 });

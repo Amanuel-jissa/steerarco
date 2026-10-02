@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 from pathlib import Path
 import pytest
 from steerarco.contracts import ContractError, MAX_UINT63, canonical, checked_add, check_transition, digest, int64, normalize, strict_loads, uint63, validate_record
@@ -75,3 +76,27 @@ def test_scope_hierarchy_and_utf16_set_order():
     with pytest.raises(ContractError):validate_budget_scopes([root,{**child,'root_id':childid}])
     assert normalize({'provenance':['\uE000','😀']})['provenance']==['😀','\uE000']
     with pytest.raises(ContractError):checked_add(MAX_UINT63+1,-1,signed=True)
+
+
+@pytest.mark.parametrize('path,value',[
+    (('client_id',),'00000000-0000-4000-8000-000000000001'),
+    (('contact_id',),'00000000-0000-4000-8000-000000000002'),
+    (('goal','args',0,'id'),'00000000-0000-4000-8000-000000000003'),
+    (('goal','name'),'live.other_goal'),
+    (('scope','to'),['other@example.com']),
+    (('scope','source_fields'),['invoice_number','currency']),
+    (('scope','allowed_actions',0,'digest'),'f'*64),
+    (('budgets','send_ops'),'2'),
+    (('limits','max_continuations'),'1'),
+    (('deadline',),'2026-10-02T02:00:00.000000Z'),
+    (('freshness','max_sync_age_seconds'),'120'),
+    (('recovery','automatic_restore'),False),
+])
+def test_material_task_mutations_are_never_normalized_equivalent(path,value):
+    from steerarco.contracts import semantic_digest
+    original=json.loads((ROOT/'examples/task.json').read_text());changed=deepcopy(original)
+    parent=changed
+    for key in path[:-1]:parent=parent[key]
+    parent[path[-1]]=value
+    validate_record(changed,'Contract')
+    assert semantic_digest('task',original)!=semantic_digest('task',changed)

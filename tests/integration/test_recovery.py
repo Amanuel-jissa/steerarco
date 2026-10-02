@@ -73,13 +73,15 @@ def env(tmp_path_factory):
     print(json.dumps({'experiment':'E03','database':name,'server':'PostgreSQL 18','seed':'17','storage':str(store.root)}))
 
 
-def task(env, document=None, cap='2'):
+def task(env, document=None, cap='2', max_nodes=None):
     ids = env['ids']; root = str(uuid4()); scope = str(uuid4())
     c = contract(ids['tenant'], ids['human'], root)
     c['scope']['document_ids'] = [document or str(uuid4())]
     c['budgets']['write_ops'] = cap
     c['budgets']['attempt_calls'] = '8'
-    payload = dict(root_id=root, scope_id=scope, contract=c, contract_digest=semantic_digest('contract',c),
+    if max_nodes is not None:
+        c['limits']['max_nodes'] = max_nodes
+    payload = dict(root_id=root, scope_id=scope, contract=c, contract_digest=semantic_digest('task',c),
                    budgets=c['budgets'], deadline=c['deadline'],allowed_slots=['invoice-send-primary'])
     env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
     env['db'].command(ids['tenant'],ids['human'],'confirm',str(uuid4()),{'root_id':root,'expected_revision':'1','contract_digest':payload['contract_digest'],'challenge_digest':hashlib.sha256(root.encode()).hexdigest()})
@@ -112,6 +114,21 @@ def sqlrun(env, query, args=()):
 
 def ledger(env, scope, dimension='write_ops'):
     return rows(env,'select approved,spent,held from steerarco.budgets where scope_id=%s and dimension=%s',(scope,dimension))[0]
+
+
+def unknown_sibling(env, root, scope, blob):
+    """Inject a durable ambiguous sibling under the same real root/ledger locks."""
+    ids=env['ids']; operation=str(uuid4())
+    with psycopg.connect(env['owner']) as c:
+        c.execute("select set_config('steerarco.tenant_id',%s,true),set_config('steerarco.principal_id',%s,true)",(ids['tenant'],ids['human']))
+        c.execute('select steerarco.lock_chain(%s,%s,%s)',(ids['tenant'],root,scope))
+        c.execute("select steerarco.local_operation(%s,%s,%s,%s,%s,'FORWARD',%s,%s,'mail.send/1',now()+interval '1 hour')",(ids['tenant'],root,scope,operation,'unknown-send-'+operation,blob,Jsonb({'send':'uncertain'})))
+        c.execute("select steerarco.ledger_hold(%s,%s,%s,%s,NULL,'send_ops',1)",(ids['tenant'],root,scope,operation))
+        for state in ('RESERVED','DISPATCH_COMMITTED'):
+            c.execute('update steerarco.operations set state=%s where operation_id=%s',(state,operation))
+        c.execute("update steerarco.operations set state='ATTEMPT_STARTED',attempt_count=1,first_attempt_at=now() where operation_id=%s",(operation,))
+        c.execute("update steerarco.operations set state='OUTCOME_UNKNOWN' where operation_id=%s",(operation,))
+    return operation
 
 
 def assert_error(code, call):
@@ -162,6 +179,27 @@ def test_t05_human_edit_after_preflight_is_preserved(env):
     assert env['store'].read(ids['tenant'],document['blob_id'])==HUMAN_CONTENT.encode()
 
 
+def test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore(env):
+    root,scope,ob=prepared(env); ids=env['ids']; svc=env['service']
+    unknown=unknown_sibling(env,root,scope,ob['new_blob_resource_id'])
+    assert_error('ROOT_EFFECT_PENDING',lambda:svc.overwrite_fixture(ids['tenant'],ids['human'],ob['obligation_id'],str(uuid4()),ob['forward_binding_digest']))
+    blocked=svc.inspect(ids['tenant'],ids['human'],obligation_id=ob['obligation_id'])
+    assert blocked['state']=='PREPARED' and blocked['pins']=='4'
+    assert blocked['head_version_id']==ob['original_version_id']
+    assert ledger(env,scope)=={'approved':2,'spent':0,'held':2}
+    assert ledger(env,scope,'send_ops')=={'approved':1,'spent':0,'held':1}
+    assert rows(env,'select state from steerarco.operations where operation_id=%s',(unknown,))[0]['state']=='OUTCOME_UNKNOWN'
+
+    root,scope,ob=active(env)
+    unknown=unknown_sibling(env,root,scope,ob['new_blob_resource_id'])
+    env['db'].command(ids['tenant'],ids['human'],'cancel',str(uuid4()),{'root_id':root})
+    restored=svc.restore(ids['tenant'],ids['human'],ob['obligation_id'],ob['revision'],ob['forward_result_version_id'],str(uuid4()))
+    assert restored['state']=='RESTORED' and restored['pins']=='0'
+    assert ledger(env,scope)=={'approved':2,'spent':2,'held':0}
+    assert ledger(env,scope,'send_ops')=={'approved':1,'spent':0,'held':1}
+    assert rows(env,'select state from steerarco.operations where operation_id=%s',(unknown,))[0]['state']=='OUTCOME_UNKNOWN'
+
+
 def test_one_unresolved_per_target_and_insufficient_capacity_block_forward(env):
     root,scope,ob=prepared(env);ids=env['ids'];svc=env['service']
     other,_=task(env,document=ob['target_document_id'])
@@ -169,6 +207,24 @@ def test_one_unresolved_per_target_and_insufficient_capacity_block_forward(env):
     root,scope=task(env,cap='1')
     assert_error('BUDGET_EXCEEDED',lambda:svc.prepare_fixture(ids['tenant'],ids['human'],root,str(uuid4())))
     assert ledger(env,scope)=={'approved':1,'spent':0,'held':0}
+
+
+def test_confirmed_node_cap_reserves_capacity_for_promised_restore(env):
+    ids=env['ids'];svc=env['service']
+    root,scope=task(env,max_nodes='1')
+    assert_error('NODE_LIMIT',lambda:svc.prepare_fixture(ids['tenant'],ids['human'],root,str(uuid4())))
+    assert ledger(env,scope)=={'approved':2,'spent':0,'held':0}
+    assert rows(env,'select state from steerarco.operations where root_id=%s',(root,))==[]
+    context=svc.inspect(ids['tenant'],ids['human'],root_id=root)
+    document=svc.inspect(ids['tenant'],ids['human'],document_id=context['contract']['scope']['document_ids'][0])
+    assert env['store'].read(ids['tenant'],document['blob_id'])==ORIGINAL_CONTENT.encode()
+
+    root,scope,ob=prepared(env,max_nodes='2')
+    ob=svc.overwrite_fixture(ids['tenant'],ids['human'],ob['obligation_id'],str(uuid4()),ob['forward_binding_digest'])
+    restored=svc.restore(ids['tenant'],ids['human'],ob['obligation_id'],ob['revision'],ob['forward_result_version_id'],str(uuid4()))
+    assert restored['state']=='RESTORED'
+    assert ledger(env,scope)=={'approved':2,'spent':2,'held':0}
+    assert len(rows(env,'select operation_id from steerarco.operations where root_id=%s',(root,)))==2
 
 
 def test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing(env):

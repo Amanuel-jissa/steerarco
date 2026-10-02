@@ -6,6 +6,8 @@ x-app: &app
   build:
     context: .
     secrets: [proxy_ca]
+    args:
+      STEERARCO_SOURCE_COMMIT: ${STEERARCO_SOURCE_COMMIT:-working-tree}
   init: true
   user: "10001:10001"
   read_only: true
@@ -113,11 +115,22 @@ services:
     command: [python, -m, steerarco.api]
     env_file: .local/api.env
     networks: [database, store, frontend]
-    ports: ["127.0.0.1:${STEERARCO_PORT:-8000}:8000"]
     volumes: [rendered-fixtures:/fixtures:ro]
     depends_on:
       writer: {condition: service_healthy}
       renderer: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  gateway:
+    <<: *app
+    command: [python, -m, steerarco.gateway]
+    networks: [frontend, ingress]
+    ports: ["127.0.0.1:${STEERARCO_PORT:-8000}:8000"]
+    depends_on:
+      api: {condition: service_healthy}
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
       interval: 2s
@@ -130,6 +143,7 @@ networks:
   broker: {internal: true}
   provider: {internal: true}
   frontend: {internal: true}
+  ingress:
 volumes:
   postgres-data:
   controlled-store:

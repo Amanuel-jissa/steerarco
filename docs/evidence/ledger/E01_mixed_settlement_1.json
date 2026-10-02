@@ -1,0 +1,3009 @@
+{
+  "source_commit": "7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d",
+  "source_files": {
+    "db/001_core.sql": "37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4",
+    "db/002_kernel.sql": "90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc",
+    "db/003_recovery.sql": "2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39",
+    "db/004_kernel_hardening.sql": "106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf",
+    "db/005_read_projections.sql": "502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c",
+    "db/006_contract_digests.sql": "80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394",
+    "db/007_binding_pins.sql": "45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c",
+    "db/008_recovery_sequencing.sql": "2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005",
+    "db/009_fixed_execution.sql": "326e57431e838dfb5ff2ec32c581ddb66795854fbabd0e707b0c740adb8651c5",
+    "db/010_api_command_identity.sql": "add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8",
+    "tests/integration/test_ledger.py": "e1a3e7b13f9b6888ef1586ab95768e33ebf2972233b2505e44e69350d9789f2f",
+    "backend/steerarco/database.py": "71f9915b864a5dc46a599c73bcabbd297933b587c1ffc362e7aefb0e22e546a0"
+  },
+  "command": [
+    "/workspace/steerarco-environment/venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/integration",
+    "-p",
+    "test_ledger.py",
+    "-v"
+  ],
+  "postgres": "18.0 (Debian 18.0-1.pgdg12+3)",
+  "seed": "17",
+  "scope": "isolated synthetic PostgreSQL ledger; provider qualification excluded",
+  "observed": {
+    "roots": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "owner_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+        "current_revision": "1",
+        "root_scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "lifecycle": "QUIESCENT",
+        "outcome": "FAILED",
+        "health_flags": [],
+        "deadline": "2026-10-02T21:35:30.727171Z",
+        "next_event_seq": "9",
+        "fixture_config": {},
+        "allowed_slots": [
+          "invoice-send-primary"
+        ],
+        "contract": {
+          "goal": {
+            "op": "atom",
+            "args": [
+              {
+                "id": "ebbb9e76-e205-5bf5-99df-e8d50c573bc7",
+                "kind": "object",
+                "type": "operation"
+              }
+            ],
+            "name": "live.mail_accepted"
+          },
+          "scope": {
+            "cc": [],
+            "to": [
+              "billing-a@example.test"
+            ],
+            "bcc": [],
+            "client_ids": [
+              "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+            ],
+            "document_ids": [
+              "bb9e355a-8ff0-54a5-9465-8739d3a1ebac"
+            ],
+            "source_fields": [
+              "invoice_number",
+              "currency",
+              "total_amount_minor",
+              "client_name"
+            ],
+            "allowed_actions": [
+              {
+                "name": "mail.send",
+                "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                "version": "1"
+              },
+              {
+                "name": "catalog.read_invoice",
+                "digest": "f67075f23e6d5fa95e6478a2dc4d96a9b3227b748f5714b0f82b98c174ecdd8c",
+                "version": "1"
+              },
+              {
+                "name": "docs.select_artifact",
+                "digest": "6c95367cf1348906ac32b4875c00470841499b33c3bd9d5f948fa52dd3198c94",
+                "version": "1"
+              },
+              {
+                "name": "docs.render_invoice",
+                "digest": "a236989e07640b4e628c652802075c69d2113e49a9668dc39d9390f154be13e7",
+                "version": "1"
+              },
+              {
+                "name": "mail.prepare",
+                "digest": "e862ff7d20f07a4a8245b6c5182b82331313a1f9273062f42817e74ba13906b9",
+                "version": "1"
+              },
+              {
+                "name": "review.request",
+                "digest": "0c841c496c7a955a89a9d2fb34cbcb110a395e7f9d4ec73f57e83f33be54d4e7",
+                "version": "1"
+              },
+              {
+                "name": "docs.prepare_recovery",
+                "digest": "2cf01d7f9da84e7bd09d296ab05d57e4edaa9a4d7c5adbe9f4e167697209595b",
+                "version": "1"
+              },
+              {
+                "name": "docs.overwrite",
+                "digest": "a28d9aa1bb1633fc64a8510a086420ee863a039ed82448d2158ff74f1ad9bfd9",
+                "version": "1"
+              },
+              {
+                "name": "docs.restore",
+                "digest": "6464488b39d76879f185dfb7284779fb02064f86090c7d78af76a6c8d047a4a6",
+                "version": "1"
+              }
+            ]
+          },
+          "limits": {
+            "max_depth": "4",
+            "max_nodes": "128",
+            "max_leaves": "16",
+            "max_continuations": "8"
+          },
+          "budgets": {
+            "send_ops": "1",
+            "write_ops": "2",
+            "read_calls": "20",
+            "attempt_calls": "1000",
+            "app_egress_bytes": "10000000"
+          },
+          "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+          "deadline": "2026-10-02T21:35:30.727171Z",
+          "owner_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+          "recovery": {
+            "success_policy": "REQUIRE_OWNER_DECISION",
+            "automatic_restore": true,
+            "authority_ttl_seconds": "259200",
+            "ordinary_retention_seconds": "604800"
+          },
+          "revision": "1",
+          "template": "invoice.send_current",
+          "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+          "freshness": {
+            "mode": "SNAPSHOT",
+            "max_sync_age_seconds": "60",
+            "snapshot_invoice_version": "b42710d9-8f4a-54ec-a314-234658040bbb"
+          },
+          "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+          "contact_id": "fecaaa69-3b60-509d-be80-1f9f73a080d3",
+          "schema_version": "steerarco.task/1"
+        },
+        "contract_digest": "88e067e2109d33a00b90cd70683bd36cb6602a3b91555520f1b5118fea3d52f6"
+      }
+    ],
+    "operations": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "mode": "FORWARD",
+        "reconciles_operation_id": null,
+        "slot_name": "invoice-send-primary",
+        "generation": "1",
+        "node_id": "49a9272f-f592-4423-8092-fb3d49eeba5c",
+        "action_digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+        "contract_revision": "1",
+        "plan_revision": "1",
+        "policy_epoch": "1",
+        "request_digest": "b28f04dacfeeb597976366fd1a715c42e507c1c3be0500746c4b3d58ede1eb0c",
+        "binding_digest": "dd0bd8acdb6cfdc2d54ec6535d8c0180a42bc24720a98e752d8966b8a265e43b",
+        "payload_resource_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+        "adapter_config_digest": "2090676f0eabb900ec3db6c431e1a283d561570e7f6bed55531564fb14a48210",
+        "provider_key": "test-1240d369-9825-45b3-8012-2e045473f6af",
+        "state": "FAILED_NO_EFFECT",
+        "fence": "1",
+        "attempt_count": "1",
+        "dispatch_committed_at": "2026-10-02T20:35:32.135253Z",
+        "first_attempt_at": "2026-10-02T20:35:32.344245Z",
+        "retry_until": "2026-10-02T21:35:30.727171Z",
+        "lease_owner": null,
+        "lease_expires_at": null,
+        "replay_requested": false,
+        "binding": {
+          "mode": "FORWARD",
+          "action": {
+            "name": "mail.send",
+            "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+            "version": "1"
+          },
+          "node_id": "49a9272f-f592-4423-8092-fb3d49eeba5c",
+          "payload": {
+            "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "blob_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+            "media_type": "application/json",
+            "byte_length": "2",
+            "storage_generation": "a45dd9b8-a70c-4c57-bb77-0372be649f83"
+          },
+          "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+          "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+          "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+          "generation": "1",
+          "effect_slot": "invoice-send-primary",
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+          "policy_epoch": "1",
+          "provider_key": "test-1240d369-9825-45b3-8012-2e045473f6af",
+          "plan_revision": "1",
+          "request_digest": "b28f04dacfeeb597976366fd1a715c42e507c1c3be0500746c4b3d58ede1eb0c",
+          "manifest_digest": "0451cfa8d980bbe9fe5f7190a8045b3bfc34d7fe1bc8d33dd7c8d31c85880d71",
+          "contract_revision": "1",
+          "adapter_config_digest": "2090676f0eabb900ec3db6c431e1a283d561570e7f6bed55531564fb14a48210",
+          "reconciles_operation_id": null
+        },
+        "manifest": {
+          "cc": [],
+          "to": [
+            "billing-a@example.test"
+          ],
+          "bcc": [],
+          "body": {
+            "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "blob_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+            "media_type": "application/json",
+            "byte_length": "2",
+            "storage_generation": "a45dd9b8-a70c-4c57-bb77-0372be649f83"
+          },
+          "label": {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "client_ids": [
+              "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+            ],
+            "provenance": [
+              "d6563245-da5d-53ed-a2ee-78566e0c946d"
+            ],
+            "sensitivity": "CONFIDENTIAL",
+            "restrictions": [
+              "single_client",
+              "review_required"
+            ]
+          },
+          "headers": {},
+          "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+          "subject": {
+            "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "blob_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+            "media_type": "application/json",
+            "byte_length": "2",
+            "storage_generation": "a45dd9b8-a70c-4c57-bb77-0372be649f83"
+          },
+          "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+          "attachments": [
+            {
+              "artifact": {
+                "bytes": {
+                  "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                  "blob_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+                  "media_type": "application/json",
+                  "byte_length": "2",
+                  "storage_generation": "a45dd9b8-a70c-4c57-bb77-0372be649f83"
+                },
+                "label": {
+                  "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                  "client_ids": [
+                    "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                  ],
+                  "provenance": [
+                    "d6563245-da5d-53ed-a2ee-78566e0c946d"
+                  ],
+                  "sensitivity": "CONFIDENTIAL",
+                  "restrictions": [
+                    "single_client",
+                    "review_required"
+                  ]
+                },
+                "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                "version_id": "33879473-0247-584d-82e9-24603ad7f009",
+                "document_id": "bb9e355a-8ff0-54a5-9465-8739d3a1ebac",
+                "schema_version": "steerarco.artifact/1",
+                "provenance_evidence_ids": [
+                  "d6563245-da5d-53ed-a2ee-78566e0c946d"
+                ]
+              },
+              "filename": "invoice.pdf"
+            }
+          ],
+          "schema_version": "steerarco.message/1",
+          "sender_mailbox": "accounts@example.test",
+          "catalog_revision": "1",
+          "invoice_version_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+          "sender_identity_id": "7e91f1dd-fac6-5250-974d-c165ebeaa299"
+        },
+        "plan": {
+          "action": {
+            "action": {
+              "name": "mail.send",
+              "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+              "version": "1"
+            },
+            "inputs": [
+              {
+                "name": "message",
+                "type": "message_manifest_ref",
+                "required": true,
+                "client_id": null,
+                "schema_digest": "24990384819974b7b04287a6b34da5f244ca1bdca128a6153718e3efeb10f21a"
+              }
+            ],
+            "adapter": {
+              "name": "fixture.http",
+              "digest": "3d48b39742b61c6144fa699fd3129d46ded47d65088273bd4b1d2e37e212d78a",
+              "version": "1"
+            },
+            "barrier": "NONE",
+            "outputs": [],
+            "effect_class": "IRREVERSIBLE_SEND",
+            "precondition": {
+              "op": "atom",
+              "args": [
+                {
+                  "kind": "var",
+                  "name": "operation",
+                  "type": "operation"
+                }
+              ],
+              "name": "exact_approval_valid"
+            },
+            "recovery_kind": "IRREVERSIBLE",
+            "retry_profile": "CONSERVATIVE_EXTERNAL",
+            "label_function": "labels.join_no_declassify",
+            "schema_version": "steerarco.action/1",
+            "modeled_effects": [
+              {
+                "op": "add_fact",
+                "args": [
+                  {
+                    "kind": "var",
+                    "name": "operation",
+                    "type": "operation"
+                  }
+                ],
+                "name": "modeled.mail_accepted"
+              }
+            ],
+            "parameter_types": {
+              "operation": "operation"
+            },
+            "footprint_function": "mail.exact_footprint",
+            "quantities_function": "mail.logical_send_quantities",
+            "trusted_live_writes": [
+              "live.mail_accepted"
+            ],
+            "observation_verifier": "mail.acceptance_verifier"
+          }
+        },
+        "source_versions": {
+          "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+          "contact_id": "fecaaa69-3b60-509d-be80-1f9f73a080d3",
+          "catalog_revision": "1",
+          "contact_revision": "1",
+          "invoice_version_id": "b42710d9-8f4a-54ec-a314-234658040bbb"
+        },
+        "request_bytes": "2",
+        "requested_by": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+      }
+    ],
+    "reviews": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "review_id": "29969195-3e78-4d4e-9e06-bbfb11851f4d",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "binding_digest": "dd0bd8acdb6cfdc2d54ec6535d8c0180a42bc24720a98e752d8966b8a265e43b",
+        "nonce_digest": "a9b1f82ea8d61bcc3846fc000f1438d7dae801c45e2c578bef446ad8a820080c",
+        "expires_at": "2026-10-02T20:50:31.575456Z"
+      }
+    ],
+    "approvals": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "approval_id": "4439a4c5-f0db-401c-992d-b2cfe93d8340",
+        "review_id": "29969195-3e78-4d4e-9e06-bbfb11851f4d",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+        "binding_digest": "dd0bd8acdb6cfdc2d54ec6535d8c0180a42bc24720a98e752d8966b8a265e43b",
+        "decision": "APPROVE",
+        "policy_epoch": "1",
+        "entitlement_revision": "1",
+        "approved_at": "2026-10-02T20:35:31.742070Z",
+        "commit_before": "2026-10-02T20:45:31.584331Z",
+        "retry_until": "2026-10-02T21:35:30.727171Z",
+        "max_attempts": "3",
+        "max_request_bytes": "2"
+      }
+    ],
+    "scopes": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "parent_scope_id": null,
+        "depth": "0",
+        "principal_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+        "scope_body": {
+          "cc": [],
+          "to": [
+            "billing-a@example.test"
+          ],
+          "bcc": [],
+          "client_ids": [
+            "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+          ],
+          "document_ids": [
+            "bb9e355a-8ff0-54a5-9465-8739d3a1ebac"
+          ],
+          "source_fields": [
+            "invoice_number",
+            "currency",
+            "total_amount_minor",
+            "client_name"
+          ],
+          "allowed_actions": [
+            {
+              "name": "mail.send",
+              "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+              "version": "1"
+            },
+            {
+              "name": "catalog.read_invoice",
+              "digest": "f67075f23e6d5fa95e6478a2dc4d96a9b3227b748f5714b0f82b98c174ecdd8c",
+              "version": "1"
+            },
+            {
+              "name": "docs.select_artifact",
+              "digest": "6c95367cf1348906ac32b4875c00470841499b33c3bd9d5f948fa52dd3198c94",
+              "version": "1"
+            },
+            {
+              "name": "docs.render_invoice",
+              "digest": "a236989e07640b4e628c652802075c69d2113e49a9668dc39d9390f154be13e7",
+              "version": "1"
+            },
+            {
+              "name": "mail.prepare",
+              "digest": "e862ff7d20f07a4a8245b6c5182b82331313a1f9273062f42817e74ba13906b9",
+              "version": "1"
+            },
+            {
+              "name": "review.request",
+              "digest": "0c841c496c7a955a89a9d2fb34cbcb110a395e7f9d4ec73f57e83f33be54d4e7",
+              "version": "1"
+            },
+            {
+              "name": "docs.prepare_recovery",
+              "digest": "2cf01d7f9da84e7bd09d296ab05d57e4edaa9a4d7c5adbe9f4e167697209595b",
+              "version": "1"
+            },
+            {
+              "name": "docs.overwrite",
+              "digest": "a28d9aa1bb1633fc64a8510a086420ee863a039ed82448d2158ff74f1ad9bfd9",
+              "version": "1"
+            },
+            {
+              "name": "docs.restore",
+              "digest": "6464488b39d76879f185dfb7284779fb02064f86090c7d78af76a6c8d047a4a6",
+              "version": "1"
+            }
+          ]
+        },
+        "revoked_at": null
+      }
+    ],
+    "nodes": [],
+    "validation_reports": [],
+    "semantic_manifests": [],
+    "budgets": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "send_ops",
+        "approved": "1",
+        "spent": "0",
+        "held": "0",
+        "revision": "1"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "read_calls",
+        "approved": "20",
+        "spent": "0",
+        "held": "0",
+        "revision": "1"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "write_ops",
+        "approved": "2",
+        "spent": "0",
+        "held": "0",
+        "revision": "1"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "attempt_calls",
+        "approved": "1000",
+        "spent": "1",
+        "held": "0",
+        "revision": "1"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "app_egress_bytes",
+        "approved": "10000000",
+        "spent": "2",
+        "held": "0",
+        "revision": "1"
+      }
+    ],
+    "tenant_quotas": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "dimension": "read_calls",
+        "approved": "1000000000000",
+        "spent": "0",
+        "held": "0"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "dimension": "write_ops",
+        "approved": "1000000000000",
+        "spent": "0",
+        "held": "0"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "dimension": "send_ops",
+        "approved": "1000000000000",
+        "spent": "1",
+        "held": "25"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "dimension": "attempt_calls",
+        "approved": "1000000000000",
+        "spent": "2",
+        "held": "0"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "dimension": "app_egress_bytes",
+        "approved": "1000000000000",
+        "spent": "4",
+        "held": "0"
+      }
+    ],
+    "attempts": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "number": "1",
+        "fence": "1",
+        "request_digest": "b28f04dacfeeb597976366fd1a715c42e507c1c3be0500746c4b3d58ede1eb0c",
+        "started_at": "2026-10-02T20:35:32.337771Z",
+        "ended_at": "2026-10-02T20:35:38.182315Z",
+        "charged_bytes": "2",
+        "outcome": "NO_EFFECT"
+      }
+    ],
+    "events": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "87c8175a-197b-434f-bb24-b08834408002",
+        "sequence": "1",
+        "kind": "task.drafted",
+        "body": {},
+        "created_at": "2026-10-02T20:35:30.922218Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "e4748648-3b19-44cf-bcad-3c4f6ff19016",
+        "sequence": "2",
+        "kind": "task.confirm",
+        "body": {
+          "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+        },
+        "created_at": "2026-10-02T20:35:31.141043Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "1bc1e448-65ba-4778-b75e-63a24ded4a06",
+        "sequence": "3",
+        "kind": "review.requested",
+        "body": {
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af"
+        },
+        "created_at": "2026-10-02T20:35:31.578892Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "aebb6242-b448-40bd-a8b2-8a0d4914668f",
+        "sequence": "4",
+        "kind": "review.decided",
+        "body": {
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af"
+        },
+        "created_at": "2026-10-02T20:35:31.743466Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "0587537d-098c-4e37-982f-abb0361d1b54",
+        "sequence": "5",
+        "kind": "reservation.held",
+        "body": {
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af"
+        },
+        "created_at": "2026-10-02T20:35:31.936873Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "86537d34-b315-498d-970e-289b9a2b7346",
+        "sequence": "6",
+        "kind": "dispatch.committed",
+        "body": {
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af"
+        },
+        "created_at": "2026-10-02T20:35:32.142255Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "6e1a3b35-6d59-49ac-b56c-8ba11fcab64a",
+        "sequence": "7",
+        "kind": "attempt.started",
+        "body": {
+          "number": "1",
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+          "charged_bytes": "2"
+        },
+        "created_at": "2026-10-02T20:35:32.349455Z"
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "root_id": "557bc239-a9e9-44aa-b699-41a9ea0c759b",
+        "event_id": "02aa4fee-e47f-4ec2-946b-898c9e2648c4",
+        "sequence": "8",
+        "kind": "operation.no_effect",
+        "body": {
+          "number": "1",
+          "operation_id": "1240d369-9825-45b3-8012-2e045473f6af"
+        },
+        "created_at": "2026-10-02T20:35:38.225552Z"
+      }
+    ],
+    "obligations": [],
+    "documents": [],
+    "versions": [],
+    "resources": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "81241d8c-873a-4f4f-ae59-10d2642904ce",
+        "kind": "BLOB",
+        "storage_generation": "8707c0ce-d525-46fd-811c-2ccef0516e72",
+        "storage_locator": "81241d8c-873a-4f4f-ae59-10d2642904ce",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:04.422401Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "da4c7f31-6587-4550-b8aa-83ebbf5ebf3f",
+        "kind": "BLOB",
+        "storage_generation": "6b6a065a-3f5a-4487-8b2b-137815d30bcf",
+        "storage_locator": "da4c7f31-6587-4550-b8aa-83ebbf5ebf3f",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:05.179005Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "072f2b79-93cc-41c4-abe0-e2d401a06928",
+        "kind": "BLOB",
+        "storage_generation": "1e32c4b0-f532-4e8a-a040-8d7fb0a92038",
+        "storage_locator": "072f2b79-93cc-41c4-abe0-e2d401a06928",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:05.951546Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "755468d3-18c4-47bd-bec6-c1d7bd4c1771",
+        "kind": "BLOB",
+        "storage_generation": "5a234259-d5c2-4e07-a2ef-d776d79edffc",
+        "storage_locator": "755468d3-18c4-47bd-bec6-c1d7bd4c1771",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:06.450207Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "9e1e69e8-67be-4c8e-83fb-c9a5676fae77",
+        "kind": "BLOB",
+        "storage_generation": "d64aed38-82bf-4ccb-b1c7-88c070a607bf",
+        "storage_locator": "9e1e69e8-67be-4c8e-83fb-c9a5676fae77",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:07.082253Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "f6277a8f-7e05-4a80-bd88-8ffc43af01a6",
+        "kind": "BLOB",
+        "storage_generation": "4e58b06b-0239-4e6d-bf0e-e93fb29a0bbb",
+        "storage_locator": "f6277a8f-7e05-4a80-bd88-8ffc43af01a6",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:07.627201Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "4c3eaf7c-ab22-4863-b317-f8178e17acd9",
+        "kind": "BLOB",
+        "storage_generation": "13d3af64-3c08-4149-ae2c-e9f5c43434e8",
+        "storage_locator": "4c3eaf7c-ab22-4863-b317-f8178e17acd9",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:08.088614Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "31846603-016a-4103-acd7-855f840d558a",
+        "kind": "BLOB",
+        "storage_generation": "2fcb492e-f55b-4747-bcee-70652c96ce1d",
+        "storage_locator": "31846603-016a-4103-acd7-855f840d558a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:08.852968Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "0436f032-c95c-4dc6-9c77-836daf7366aa",
+        "kind": "BLOB",
+        "storage_generation": "34af2ed4-ecfe-45b6-97e2-c4500feef197",
+        "storage_locator": "0436f032-c95c-4dc6-9c77-836daf7366aa",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:09.253942Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "595f24b3-0ce1-4b1d-845c-180049bbc1b3",
+        "kind": "BLOB",
+        "storage_generation": "78427cd9-2dda-45f3-a7aa-7fe707cdab86",
+        "storage_locator": "595f24b3-0ce1-4b1d-845c-180049bbc1b3",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:09.751387Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "0f475fa3-936a-4b02-bac8-a3057bae6246",
+        "kind": "BLOB",
+        "storage_generation": "935e9a7b-4c90-4284-b9ab-8a9eaef41129",
+        "storage_locator": "0f475fa3-936a-4b02-bac8-a3057bae6246",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:10.363142Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "619a7341-6bff-41a6-909a-f8d269bca801",
+        "kind": "BLOB",
+        "storage_generation": "17a08b8e-58dc-478b-a573-3b2b5ee20514",
+        "storage_locator": "619a7341-6bff-41a6-909a-f8d269bca801",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:11.071952Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "db321224-0324-4770-ba16-fb5051882ef4",
+        "kind": "BLOB",
+        "storage_generation": "90e439cf-65a9-473d-95ac-be732e444431",
+        "storage_locator": "db321224-0324-4770-ba16-fb5051882ef4",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:11.723165Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d323b826-387a-4801-9340-23e0e7643ae8",
+        "kind": "BLOB",
+        "storage_generation": "97089e77-67bc-4d2f-9a8b-f056673c7617",
+        "storage_locator": "d323b826-387a-4801-9340-23e0e7643ae8",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:12.226143Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "bfc13fed-fed3-43c6-9620-f64608b329ad",
+        "kind": "BLOB",
+        "storage_generation": "0c730b7d-e048-4c21-956a-b533d23ce943",
+        "storage_locator": "bfc13fed-fed3-43c6-9620-f64608b329ad",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:12.654321Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "2b58121f-2e53-4ad3-9336-0cff91696b1d",
+        "kind": "BLOB",
+        "storage_generation": "53ce76e5-8eae-4ded-bac2-8ec56aab945c",
+        "storage_locator": "2b58121f-2e53-4ad3-9336-0cff91696b1d",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:12.977928Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "7d8255ee-b480-456c-b734-9e1a4b6f9873",
+        "kind": "BLOB",
+        "storage_generation": "9e4a655b-bfe2-4c9b-bd9d-f1d4c761c6a2",
+        "storage_locator": "7d8255ee-b480-456c-b734-9e1a4b6f9873",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:13.450486Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ae5d8e27-64f3-4ae6-b700-8466f9b1aa23",
+        "kind": "BLOB",
+        "storage_generation": "249a40da-d768-4652-8ca5-9f4ecb0da632",
+        "storage_locator": "ae5d8e27-64f3-4ae6-b700-8466f9b1aa23",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:13.821033Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "0bfabe66-d481-4a9c-8694-b2a66fb8a90a",
+        "kind": "BLOB",
+        "storage_generation": "ccd53029-327a-4235-8458-4ad20c19a1ee",
+        "storage_locator": "0bfabe66-d481-4a9c-8694-b2a66fb8a90a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:14.125439Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6ff048b4-e7de-48e4-9337-46b4a329c5d2",
+        "kind": "BLOB",
+        "storage_generation": "e821e809-4032-4c05-a9f2-3d78fabbb0ab",
+        "storage_locator": "6ff048b4-e7de-48e4-9337-46b4a329c5d2",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:14.688563Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "41a3a7f7-f65a-4df8-a9ca-266107f8a908",
+        "kind": "BLOB",
+        "storage_generation": "e73235c1-f831-4887-81d8-d5d75333853d",
+        "storage_locator": "41a3a7f7-f65a-4df8-a9ca-266107f8a908",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:15.143527Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "67d0dc6f-1def-4590-9a19-f7a012804175",
+        "kind": "BLOB",
+        "storage_generation": "c8f09ccc-6ee9-4400-bcae-c869e389a870",
+        "storage_locator": "67d0dc6f-1def-4590-9a19-f7a012804175",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:15.955434Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "414addad-beb2-4c55-96b5-a6717e158c93",
+        "kind": "BLOB",
+        "storage_generation": "ce2ef85a-9b5f-45aa-9bec-75c084549e69",
+        "storage_locator": "414addad-beb2-4c55-96b5-a6717e158c93",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:17.331683Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "94891c88-7cdc-474e-b127-5695f05ea389",
+        "kind": "BLOB",
+        "storage_generation": "624911a1-83b6-4724-b295-f920ebbdafc3",
+        "storage_locator": "94891c88-7cdc-474e-b127-5695f05ea389",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:18.078698Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "88124ffa-f9a2-4563-a3ec-661888021bd6",
+        "kind": "BLOB",
+        "storage_generation": "4841165d-d472-422b-8803-d49c38b7ebfd",
+        "storage_locator": "88124ffa-f9a2-4563-a3ec-661888021bd6",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:19.024182Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "31aafcfc-0ee8-421c-a49b-f36c65f409d2",
+        "kind": "BLOB",
+        "storage_generation": "7a391579-9843-412e-a6bd-f661152c34f4",
+        "storage_locator": "31aafcfc-0ee8-421c-a49b-f36c65f409d2",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:19.458816Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "03ce02e0-1d58-4710-8e48-1e4467a3c3b3",
+        "kind": "BLOB",
+        "storage_generation": "a01958bf-cd30-49ae-ad67-5ad8143030e8",
+        "storage_locator": "03ce02e0-1d58-4710-8e48-1e4467a3c3b3",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:20.177950Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "78d86e62-9fbd-4909-8a34-da768221c61a",
+        "kind": "BLOB",
+        "storage_generation": "161aea08-ee6c-4750-b8c1-50fbc5353d54",
+        "storage_locator": "78d86e62-9fbd-4909-8a34-da768221c61a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:21.173956Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "20e22fec-2a46-4511-b6f5-28e38beff979",
+        "kind": "BLOB",
+        "storage_generation": "5ad26dc8-e46c-4198-b645-bf3b21703507",
+        "storage_locator": "20e22fec-2a46-4511-b6f5-28e38beff979",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:22.290235Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "530533d9-45ca-4e0c-ac68-e50180bbc27b",
+        "kind": "BLOB",
+        "storage_generation": "8a96e59f-473c-4c89-a0a9-c153b61e170f",
+        "storage_locator": "530533d9-45ca-4e0c-ac68-e50180bbc27b",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:22.950343Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "bda7c08f-ddf4-49c6-9ae9-ff8f4323f495",
+        "kind": "BLOB",
+        "storage_generation": "30e95f65-1f89-4d39-a70e-b9e434a59186",
+        "storage_locator": "bda7c08f-ddf4-49c6-9ae9-ff8f4323f495",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:23.540203Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "9ac5a3b3-55e5-4278-bcd5-895cd5ff4469",
+        "kind": "BLOB",
+        "storage_generation": "64f58649-58df-427a-a2f5-46fafdd135be",
+        "storage_locator": "9ac5a3b3-55e5-4278-bcd5-895cd5ff4469",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:23.870966Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d86e08d1-287e-4160-9cbd-a63c13598073",
+        "kind": "BLOB",
+        "storage_generation": "7947c427-1ae3-437d-9d7a-27e91e957804",
+        "storage_locator": "d86e08d1-287e-4160-9cbd-a63c13598073",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:24.034392Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "46ca8146-ad60-476d-b59b-2fb80b6040a1",
+        "kind": "BLOB",
+        "storage_generation": "d0ba4094-0d5b-4192-9903-6dc9cbd9695b",
+        "storage_locator": "46ca8146-ad60-476d-b59b-2fb80b6040a1",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:24.467230Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "7c57b642-00ea-4b3a-a643-3c3f55265b08",
+        "kind": "BLOB",
+        "storage_generation": "2f3844f1-55a5-4a41-857b-e6a9d2fa33d3",
+        "storage_locator": "7c57b642-00ea-4b3a-a643-3c3f55265b08",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:25.070110Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e8794496-b82c-492f-bf9a-e9b45657cc07",
+        "kind": "BLOB",
+        "storage_generation": "008e85ca-6363-4591-a521-5af50e2676f4",
+        "storage_locator": "e8794496-b82c-492f-bf9a-e9b45657cc07",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:25.720867Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "1906e64c-ee95-420f-a8eb-17b3c5b8bf8a",
+        "kind": "BLOB",
+        "storage_generation": "3289cdbc-02ea-4d13-9467-9aa10422188d",
+        "storage_locator": "1906e64c-ee95-420f-a8eb-17b3c5b8bf8a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:26.575470Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "917c5109-5ee7-46ce-b749-81de7d77d2e6",
+        "kind": "BLOB",
+        "storage_generation": "7b60777b-f79e-4161-b4a1-44ffa4116ddb",
+        "storage_locator": "917c5109-5ee7-46ce-b749-81de7d77d2e6",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:27.330058Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e5299ec6-b531-4d48-bd6f-3a2a1e80afa7",
+        "kind": "BLOB",
+        "storage_generation": "905b985d-422a-4f00-bad3-8e8893d757de",
+        "storage_locator": "e5299ec6-b531-4d48-bd6f-3a2a1e80afa7",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:27.942321Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "026bd93c-70be-4eda-a391-d1f50c5d7dfa",
+        "kind": "BLOB",
+        "storage_generation": "24953aa1-bbfe-4ca7-a6cf-108ac20d24f5",
+        "storage_locator": "026bd93c-70be-4eda-a391-d1f50c5d7dfa",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:28.482785Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "b88b93d8-7e5e-475b-a0e8-101467e0b211",
+        "kind": "BLOB",
+        "storage_generation": "5ae8e384-5c79-4fa0-aad8-272c51ca46d0",
+        "storage_locator": "b88b93d8-7e5e-475b-a0e8-101467e0b211",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:29.078927Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e67de88a-a762-4fa9-985d-ebaf23e27d19",
+        "kind": "BLOB",
+        "storage_generation": "9ca63546-ef0a-4730-bfca-87eb6bec45cd",
+        "storage_locator": "e67de88a-a762-4fa9-985d-ebaf23e27d19",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:29.642840Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "91f12d3b-626c-44d9-a87f-c99c48df4492",
+        "kind": "BLOB",
+        "storage_generation": "79af0ca3-274d-4599-82c3-467a949f04fb",
+        "storage_locator": "91f12d3b-626c-44d9-a87f-c99c48df4492",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:30.228582Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "9a9ccba3-47af-4ff6-91f0-209139298505",
+        "kind": "BLOB",
+        "storage_generation": "e47b665a-e8e2-4710-8c2f-ab8f6adeda89",
+        "storage_locator": "9a9ccba3-47af-4ff6-91f0-209139298505",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:31.076991Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6571637a-15a5-4e32-894a-d6f0ccd38123",
+        "kind": "BLOB",
+        "storage_generation": "d3a45788-a764-405c-80ec-668132653519",
+        "storage_locator": "6571637a-15a5-4e32-894a-d6f0ccd38123",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:31.841534Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "90186bf7-96d0-4cba-8ffd-d7a35f3fd9fd",
+        "kind": "BLOB",
+        "storage_generation": "c3e779ed-711e-42eb-bbfe-bae2fc7ddb72",
+        "storage_locator": "90186bf7-96d0-4cba-8ffd-d7a35f3fd9fd",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:32.350560Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "01213b60-446e-4d1e-9746-3a3dfb55d9bb",
+        "kind": "BLOB",
+        "storage_generation": "5cc3110f-8e27-4ce9-a4a6-109debc0b8c4",
+        "storage_locator": "01213b60-446e-4d1e-9746-3a3dfb55d9bb",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:32.950457Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "95f5ae42-bc03-4d3b-bba5-1cb31edf2324",
+        "kind": "BLOB",
+        "storage_generation": "aed75675-7d8c-4e89-91a4-1816c2570980",
+        "storage_locator": "95f5ae42-bc03-4d3b-bba5-1cb31edf2324",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:33.559024Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "c6ac7260-c188-4340-a6d6-3ffc17d64a76",
+        "kind": "BLOB",
+        "storage_generation": "219da0d0-4b46-4baf-833b-cbce95570999",
+        "storage_locator": "c6ac7260-c188-4340-a6d6-3ffc17d64a76",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:34.148799Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "a6f1b0cb-db82-4d3a-b6d4-f6704e3b9904",
+        "kind": "BLOB",
+        "storage_generation": "f547ca96-8c47-4336-9aba-60cff3e359f0",
+        "storage_locator": "a6f1b0cb-db82-4d3a-b6d4-f6704e3b9904",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:34.977481Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "22010a6a-1dfd-40f5-bc24-44d3fc2a81cd",
+        "kind": "BLOB",
+        "storage_generation": "7d10dada-c577-4a76-a04a-6a45c57f1040",
+        "storage_locator": "22010a6a-1dfd-40f5-bc24-44d3fc2a81cd",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:35.877143Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ef3e5662-5cd1-4f8b-92ff-4865d460774a",
+        "kind": "BLOB",
+        "storage_generation": "03872bd6-bd7a-4361-8e85-a1229c6d7738",
+        "storage_locator": "ef3e5662-5cd1-4f8b-92ff-4865d460774a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:36.725904Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "699eb390-ffd7-4280-96a2-1ad72a20f8dc",
+        "kind": "BLOB",
+        "storage_generation": "76c207fd-2f03-47ed-ba85-b29811f6b42d",
+        "storage_locator": "699eb390-ffd7-4280-96a2-1ad72a20f8dc",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:37.174439Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "cd4d026e-070b-4f49-81e6-798f3549d34e",
+        "kind": "BLOB",
+        "storage_generation": "4d9390a3-211b-4533-8889-dcd52bb211b2",
+        "storage_locator": "cd4d026e-070b-4f49-81e6-798f3549d34e",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:37.974249Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "1648ffa7-1349-408a-9c0a-c624c61dba3e",
+        "kind": "BLOB",
+        "storage_generation": "18f4de1c-71c9-4b60-9ca4-95e28a2c0d1c",
+        "storage_locator": "1648ffa7-1349-408a-9c0a-c624c61dba3e",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:38.537906Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d27da76a-e2f7-46e9-8a0a-dab427b5e99e",
+        "kind": "BLOB",
+        "storage_generation": "b5cd94c8-e416-4b4b-94e8-1aeea65f1f83",
+        "storage_locator": "d27da76a-e2f7-46e9-8a0a-dab427b5e99e",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:38.832706Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "f5bde45e-cc55-4828-9355-839f2fdbe826",
+        "kind": "BLOB",
+        "storage_generation": "b6e907dc-bea8-4bbc-80ec-228cfbf499a2",
+        "storage_locator": "f5bde45e-cc55-4828-9355-839f2fdbe826",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:39.324808Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "4a8666b4-31c2-4ef7-9492-540e7d110560",
+        "kind": "BLOB",
+        "storage_generation": "1896519c-f428-4a86-971e-b0ab86ac0223",
+        "storage_locator": "4a8666b4-31c2-4ef7-9492-540e7d110560",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:40.150138Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "05cae740-eedb-438d-9610-45480eaf4a63",
+        "kind": "BLOB",
+        "storage_generation": "7df60456-bc60-41f7-8be2-bb87538a0bfa",
+        "storage_locator": "05cae740-eedb-438d-9610-45480eaf4a63",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:40.924413Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6bce4fc2-4cd1-4f0e-b660-50348f850a1a",
+        "kind": "BLOB",
+        "storage_generation": "dfa85ae3-3531-47cf-8a09-e6301fe6c352",
+        "storage_locator": "6bce4fc2-4cd1-4f0e-b660-50348f850a1a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:41.739334Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "bc69c907-bc82-4681-9f22-c19657dcb1c8",
+        "kind": "BLOB",
+        "storage_generation": "1869c148-d679-4e2a-9b7e-0e4b8985a0b7",
+        "storage_locator": "bc69c907-bc82-4681-9f22-c19657dcb1c8",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:42.243269Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e6828d2a-05c8-4c3d-95de-cc3817d3c8cb",
+        "kind": "BLOB",
+        "storage_generation": "75597c0f-de7d-4577-846e-a96ff2f17f7b",
+        "storage_locator": "e6828d2a-05c8-4c3d-95de-cc3817d3c8cb",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:42.930942Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "cb52a81b-af25-4ce5-a465-af3413f1b29f",
+        "kind": "BLOB",
+        "storage_generation": "e4ce9f8a-9fa7-445c-8eee-8585c794d461",
+        "storage_locator": "cb52a81b-af25-4ce5-a465-af3413f1b29f",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:43.452901Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "b65e47e2-9f02-4ac9-8f33-2450a4a80493",
+        "kind": "BLOB",
+        "storage_generation": "629e2797-b31d-41bd-bafd-5dc89eaab44f",
+        "storage_locator": "b65e47e2-9f02-4ac9-8f33-2450a4a80493",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:43.846547Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "45624198-7929-4804-9701-79c3219df87a",
+        "kind": "BLOB",
+        "storage_generation": "778dad70-24fd-4936-a3d1-5bfd7e79cd2a",
+        "storage_locator": "45624198-7929-4804-9701-79c3219df87a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:44.128030Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d4c50c21-dcc9-4c3e-9654-f55424feff40",
+        "kind": "BLOB",
+        "storage_generation": "664dddad-a1d0-4fba-b01a-6146fd6dbb6a",
+        "storage_locator": "d4c50c21-dcc9-4c3e-9654-f55424feff40",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:44.724575Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "0f1b4a76-207e-45b1-bf64-9f7209275d6a",
+        "kind": "BLOB",
+        "storage_generation": "0217dbeb-4580-4308-8de6-c673921429fa",
+        "storage_locator": "0f1b4a76-207e-45b1-bf64-9f7209275d6a",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:45.161060Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "8db2b169-213a-4af0-a501-36195e020a5d",
+        "kind": "BLOB",
+        "storage_generation": "1c3ab2f8-ad23-443a-a05e-dddb7613e63c",
+        "storage_locator": "8db2b169-213a-4af0-a501-36195e020a5d",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:45.679680Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "1ab708b5-cc27-461b-9882-1aba2215fd78",
+        "kind": "BLOB",
+        "storage_generation": "b7c68008-b188-4c80-a09f-4ada8dbf06de",
+        "storage_locator": "1ab708b5-cc27-461b-9882-1aba2215fd78",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:46.226449Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ddde9412-61df-4c52-93c8-ac560d7f8769",
+        "kind": "BLOB",
+        "storage_generation": "e9b6c5e3-70a1-49fa-835e-ba94b80a8d04",
+        "storage_locator": "ddde9412-61df-4c52-93c8-ac560d7f8769",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:46.743262Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "8cf5f43e-9e96-44a5-a808-33fc76020968",
+        "kind": "BLOB",
+        "storage_generation": "33765e90-9127-4f36-b525-8f6c95ba7c4c",
+        "storage_locator": "8cf5f43e-9e96-44a5-a808-33fc76020968",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:47.222175Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "246d2bbe-5a62-4a2d-9acf-17a43b0ec30f",
+        "kind": "BLOB",
+        "storage_generation": "a0d37e61-bd01-4c53-8cd9-2c3aedcbce42",
+        "storage_locator": "246d2bbe-5a62-4a2d-9acf-17a43b0ec30f",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:47.667791Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d142f751-4a05-4b64-a177-7e137275e103",
+        "kind": "BLOB",
+        "storage_generation": "9717dd2a-309b-45ef-b7d0-522550d4f779",
+        "storage_locator": "d142f751-4a05-4b64-a177-7e137275e103",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:48.241517Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ad32044e-b47d-427a-bd85-dc168f183a32",
+        "kind": "BLOB",
+        "storage_generation": "d1545c8c-0199-4d4b-9094-f6ffcfcd8641",
+        "storage_locator": "ad32044e-b47d-427a-bd85-dc168f183a32",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:48.851382Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "085b06b4-f605-47ca-a4f7-15cc34e0f657",
+        "kind": "BLOB",
+        "storage_generation": "5557bae3-7840-4cae-ab78-8e63ee996034",
+        "storage_locator": "085b06b4-f605-47ca-a4f7-15cc34e0f657",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:49.352010Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e793e7af-44ed-4069-8949-5ea910c3f103",
+        "kind": "BLOB",
+        "storage_generation": "89a94051-b503-4ce5-b452-b1d44ece7022",
+        "storage_locator": "e793e7af-44ed-4069-8949-5ea910c3f103",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:49.654122Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "db9766c4-4583-4bd8-b7cf-adb388aa2f64",
+        "kind": "BLOB",
+        "storage_generation": "84ad33e4-6eea-4834-bc88-ca044cce5abe",
+        "storage_locator": "db9766c4-4583-4bd8-b7cf-adb388aa2f64",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:50.052984Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "bb05d741-52e4-4ac3-8f50-a35ffd04c576",
+        "kind": "BLOB",
+        "storage_generation": "d30960dc-cfda-4acf-93e7-f6a24ff9c3dd",
+        "storage_locator": "bb05d741-52e4-4ac3-8f50-a35ffd04c576",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:50.758196Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "64bf8475-fd06-41fd-acb8-263b41ee701c",
+        "kind": "BLOB",
+        "storage_generation": "8520dc51-75a6-463b-b944-3ac426f4491b",
+        "storage_locator": "64bf8475-fd06-41fd-acb8-263b41ee701c",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:51.277053Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "b7b7b8d4-dd6a-4cd4-949b-7f16ed427977",
+        "kind": "BLOB",
+        "storage_generation": "b8ff3c2a-9634-4df7-b7e6-5787e3ab38ce",
+        "storage_locator": "b7b7b8d4-dd6a-4cd4-949b-7f16ed427977",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:51.681573Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "0d82d20f-58c2-4a83-8d95-a8c686ab7076",
+        "kind": "BLOB",
+        "storage_generation": "372b3afe-d54e-4786-bb6c-54f6232be2f4",
+        "storage_locator": "0d82d20f-58c2-4a83-8d95-a8c686ab7076",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:52.129986Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "abaf2597-96ab-4b26-8890-82c51eed37e5",
+        "kind": "BLOB",
+        "storage_generation": "3452f2b7-a333-4a79-ad61-ba9a4753127a",
+        "storage_locator": "abaf2597-96ab-4b26-8890-82c51eed37e5",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:52.556689Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "104e4b8e-460d-4860-84f4-0d8c71724d76",
+        "kind": "BLOB",
+        "storage_generation": "46a21060-ab5f-485b-9b0b-7991495a70a0",
+        "storage_locator": "104e4b8e-460d-4860-84f4-0d8c71724d76",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:53.020587Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "9d283544-c21d-457a-af2e-6212e5a0d912",
+        "kind": "BLOB",
+        "storage_generation": "f5bb4719-816e-4dfc-b9f1-65c8b59bcb32",
+        "storage_locator": "9d283544-c21d-457a-af2e-6212e5a0d912",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:53.687019Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "db483b63-a626-4fa0-9044-1625913899e8",
+        "kind": "BLOB",
+        "storage_generation": "ebdffc4a-31e4-42bf-863e-b0b8dc86343f",
+        "storage_locator": "db483b63-a626-4fa0-9044-1625913899e8",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:54.346961Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "3add8063-b2f6-49c2-800c-963ed52b51a7",
+        "kind": "BLOB",
+        "storage_generation": "88e62b8b-c534-4f22-817b-705843736bed",
+        "storage_locator": "3add8063-b2f6-49c2-800c-963ed52b51a7",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:54.762808Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "3addcb23-fbd5-4b8e-916c-633d64577475",
+        "kind": "BLOB",
+        "storage_generation": "d5d386a0-e6b2-407b-8617-0c60555c9200",
+        "storage_locator": "3addcb23-fbd5-4b8e-916c-633d64577475",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:55.169957Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "9bf78c2b-640f-42c1-99b9-3370fb24e53b",
+        "kind": "BLOB",
+        "storage_generation": "68e720f1-e601-4033-b315-eb81c1cb06cd",
+        "storage_locator": "9bf78c2b-640f-42c1-99b9-3370fb24e53b",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:55.649377Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "7d5d4c43-a085-47bb-8c94-ff482fd27080",
+        "kind": "BLOB",
+        "storage_generation": "b0917210-1a5c-478e-8bee-6a755307e043",
+        "storage_locator": "7d5d4c43-a085-47bb-8c94-ff482fd27080",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:56.327513Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "1fa1bb3f-f321-4fee-9c46-9cbd5b6fd5ea",
+        "kind": "BLOB",
+        "storage_generation": "60b31012-b77a-4f6c-ba76-652b809ce562",
+        "storage_locator": "1fa1bb3f-f321-4fee-9c46-9cbd5b6fd5ea",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:56.884440Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "e150a85b-01db-4f3d-affe-ade509036182",
+        "kind": "BLOB",
+        "storage_generation": "a83e7952-e7cc-4deb-b211-20408373bb39",
+        "storage_locator": "e150a85b-01db-4f3d-affe-ade509036182",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:57.447516Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "a812ab67-c804-4e69-b8db-0dc8f6f943dc",
+        "kind": "BLOB",
+        "storage_generation": "a5ea876d-2adc-4943-b625-08ae3dc33b6e",
+        "storage_locator": "a812ab67-c804-4e69-b8db-0dc8f6f943dc",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:57.944453Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "47820f53-0159-4424-8aae-4d1233c4de2d",
+        "kind": "BLOB",
+        "storage_generation": "60f813d6-2b1c-48eb-9d59-4795275da224",
+        "storage_locator": "47820f53-0159-4424-8aae-4d1233c4de2d",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:58.325879Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "8cf8299e-0ad4-4805-afbf-6f6235157c81",
+        "kind": "BLOB",
+        "storage_generation": "f132b903-5d40-4dc1-8228-d9a0267e8753",
+        "storage_locator": "8cf8299e-0ad4-4805-afbf-6f6235157c81",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:58.960819Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6806ee14-7009-45d0-95c4-9e7f390017ea",
+        "kind": "BLOB",
+        "storage_generation": "127ca7ad-ce55-488a-8fdb-57c16d0093a8",
+        "storage_locator": "6806ee14-7009-45d0-95c4-9e7f390017ea",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:34:59.448223Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6ca337ae-bb3f-418c-ae2b-32bf59bee4c0",
+        "kind": "BLOB",
+        "storage_generation": "f1e43c1b-2f72-4e90-bfc2-e0a7611192aa",
+        "storage_locator": "6ca337ae-bb3f-418c-ae2b-32bf59bee4c0",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:00.148705Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "d88ba2f7-cb09-4aff-b3f5-6814ee2d50ac",
+        "kind": "BLOB",
+        "storage_generation": "31676a94-f9d1-40b4-ac3f-69be3dc97f0e",
+        "storage_locator": "d88ba2f7-cb09-4aff-b3f5-6814ee2d50ac",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:00.725715Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "1da21809-8815-4508-8fc1-d7c18bb1fe21",
+        "kind": "BLOB",
+        "storage_generation": "c46dd829-5bae-4a54-9e1a-e6e8c78a7c7c",
+        "storage_locator": "1da21809-8815-4508-8fc1-d7c18bb1fe21",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:01.449364Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ae5f79c8-fffb-41f9-af8c-5e4c311ea6b3",
+        "kind": "BLOB",
+        "storage_generation": "0485423a-f603-404e-a2eb-d63bb8c67563",
+        "storage_locator": "ae5f79c8-fffb-41f9-af8c-5e4c311ea6b3",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:02.238207Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "2a995be1-5d86-4b8e-97f3-fd0bb5082be8",
+        "kind": "BLOB",
+        "storage_generation": "1cf29292-734a-4f18-8c96-d98121317612",
+        "storage_locator": "2a995be1-5d86-4b8e-97f3-fd0bb5082be8",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:02.756156Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "6d28236d-3083-43d4-942e-f5afa22ab332",
+        "kind": "BLOB",
+        "storage_generation": "26f17158-a356-4b9f-adf5-ae7555a6c4f0",
+        "storage_locator": "6d28236d-3083-43d4-942e-f5afa22ab332",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:29.452516Z",
+        "retain_until": null
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "resource_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+        "kind": "BLOB",
+        "storage_generation": "a45dd9b8-a70c-4c57-bb77-0372be649f83",
+        "storage_locator": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "byte_length": "2",
+        "state": "LIVE",
+        "deletion_fence": "0",
+        "verified_at": "2026-10-02T20:35:31.321839Z",
+        "retain_until": null
+      }
+    ],
+    "reservations": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "reservation_id": "675e6883-194e-44e0-b8e1-d50c181d3ee7",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "obligation_id": null,
+        "consumed_by_operation_id": null,
+        "scope_id": "2a974eeb-3376-477d-8802-5478e084152f",
+        "dimension": "send_ops",
+        "quantity": "1",
+        "state": "RELEASED"
+      }
+    ],
+    "pins": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "66d39b74-aa88-4291-b734-ebdd0e7efc6a",
+        "resource_id": "81241d8c-873a-4f4f-ae59-10d2642904ce",
+        "operation_id": "33c86932-5794-420f-bee8-2b6853c0cf77",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "bf240527-7ccd-450b-af40-6223bdf5c81d",
+        "resource_id": "da4c7f31-6587-4550-b8aa-83ebbf5ebf3f",
+        "operation_id": "901006e5-c645-4615-8c3a-00f53947da86",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ad7ee136-4070-42a0-b60d-e16d6c572521",
+        "resource_id": "072f2b79-93cc-41c4-abe0-e2d401a06928",
+        "operation_id": "bcc8f29b-80bf-4be3-9fcf-e01bfa3f8033",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "67499c5f-11db-4dfc-ba6c-49a9e0792049",
+        "resource_id": "755468d3-18c4-47bd-bec6-c1d7bd4c1771",
+        "operation_id": "4e576953-8e8d-402d-a1cf-a8848a6ea630",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "9c16e9ad-ca8d-483e-80cc-b0fc13c1b067",
+        "resource_id": "9e1e69e8-67be-4c8e-83fb-c9a5676fae77",
+        "operation_id": "a56fae70-603c-4398-8b92-3132bcc948ec",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "f5a9e025-c633-4e80-90a7-b67da31a7e32",
+        "resource_id": "f6277a8f-7e05-4a80-bd88-8ffc43af01a6",
+        "operation_id": "4721a6ec-d55c-49bb-8f7d-54993da6c69d",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "725542c7-7f83-4cb2-86cd-2b33e91660e6",
+        "resource_id": "4c3eaf7c-ab22-4863-b317-f8178e17acd9",
+        "operation_id": "2e7856ea-564d-425d-93a8-e93422ff1817",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "323d1ff7-8477-46e8-a50d-2feb705f0e73",
+        "resource_id": "31846603-016a-4103-acd7-855f840d558a",
+        "operation_id": "ca4c481f-b2d0-423c-8840-5a51105a1cb8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "6626afd4-7fc9-493e-8f10-2b1c06027588",
+        "resource_id": "0436f032-c95c-4dc6-9c77-836daf7366aa",
+        "operation_id": "e0547a1a-6289-417f-bb44-52f8a7963367",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "bdaa1e17-cc04-4184-9990-ed3a527001df",
+        "resource_id": "595f24b3-0ce1-4b1d-845c-180049bbc1b3",
+        "operation_id": "8348fc95-ccbf-466a-b38e-efc673051320",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "d9073fde-a6b8-4d33-b4fe-9c95fb19c498",
+        "resource_id": "0f475fa3-936a-4b02-bac8-a3057bae6246",
+        "operation_id": "05fb404f-62a3-4eef-bd96-690e51ef1531",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "c05a4286-9eed-4d0f-93bb-f80afc44d1fe",
+        "resource_id": "619a7341-6bff-41a6-909a-f8d269bca801",
+        "operation_id": "831ae344-2a4d-43b0-a1eb-4d1bf25963dd",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "b1de83c4-97fb-4f45-bda9-0fcab9a10877",
+        "resource_id": "db321224-0324-4770-ba16-fb5051882ef4",
+        "operation_id": "273bedc7-2540-4ea3-a273-68c6462000ed",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "c5078da6-d003-4216-a856-e1ee73cc3afc",
+        "resource_id": "d323b826-387a-4801-9340-23e0e7643ae8",
+        "operation_id": "26b68fcc-21ae-4a80-b187-d46d5c8aae1d",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ce2e39c2-be50-47fd-94a6-a25c0d02149c",
+        "resource_id": "bfc13fed-fed3-43c6-9620-f64608b329ad",
+        "operation_id": "d3eee141-0e65-46a9-9bf9-7feff5975ff8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "3301e06b-c2b4-4d19-aca5-07870317447c",
+        "resource_id": "2b58121f-2e53-4ad3-9336-0cff91696b1d",
+        "operation_id": "f8df960d-4e39-41d6-8875-f7d2da8a63af",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "10115ea6-13dc-4cea-ba52-7133ab4eb8e0",
+        "resource_id": "7d8255ee-b480-456c-b734-9e1a4b6f9873",
+        "operation_id": "2215c134-b8b0-446c-af9e-f867e72e56ff",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "a962023e-0f64-477e-a393-4dbc03dde2d4",
+        "resource_id": "ae5d8e27-64f3-4ae6-b700-8466f9b1aa23",
+        "operation_id": "d1a5529f-c3bc-4f26-bf9f-4c38472a1a3e",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ffae86e8-d9da-410f-b38e-effe7b65a656",
+        "resource_id": "0bfabe66-d481-4a9c-8694-b2a66fb8a90a",
+        "operation_id": "6045a1eb-6e68-4d64-9fba-d72aa78e6c22",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "7a601228-6e01-4c18-aad0-33e339440e19",
+        "resource_id": "6ff048b4-e7de-48e4-9337-46b4a329c5d2",
+        "operation_id": "d72ccee7-70f5-463b-a4e8-38f1d8217adc",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "a96bfd7a-25dd-420b-bf3c-280ca1f63ee0",
+        "resource_id": "41a3a7f7-f65a-4df8-a9ca-266107f8a908",
+        "operation_id": "abf0e6c7-f7b3-45ca-8197-1c96c7abb6a8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "590264a9-e49c-42c8-8478-767254eb4985",
+        "resource_id": "67d0dc6f-1def-4590-9a19-f7a012804175",
+        "operation_id": "ec7fbc55-faff-4d95-ac5e-6484d797d75d",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "4f5a5878-eaa1-4ec3-9af0-60e7857bfa49",
+        "resource_id": "414addad-beb2-4c55-96b5-a6717e158c93",
+        "operation_id": "29c1145c-ca22-4615-847f-b0ff851e77b2",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "09e8300f-0a8e-44f0-827b-39be051cfc08",
+        "resource_id": "94891c88-7cdc-474e-b127-5695f05ea389",
+        "operation_id": "92be626b-51e4-46f4-b94d-bd5e452bc599",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "dc8a7eaf-b7a3-47a5-a649-f24ef7bdce6a",
+        "resource_id": "88124ffa-f9a2-4563-a3ec-661888021bd6",
+        "operation_id": "5f51adec-be4c-4da1-8559-bc87f6eb82d2",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "0df6be99-0c45-4156-9a45-a778c8c7f030",
+        "resource_id": "31aafcfc-0ee8-421c-a49b-f36c65f409d2",
+        "operation_id": "e0e97f23-550b-45f4-b9fc-415dc056b315",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ea78c737-4ca3-429f-9f6b-c35670085c8d",
+        "resource_id": "03ce02e0-1d58-4710-8e48-1e4467a3c3b3",
+        "operation_id": "f6419284-0533-4594-b244-62a16a7b75c8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "cd58a8aa-2c49-4a0c-a7bb-c8267cb66655",
+        "resource_id": "78d86e62-9fbd-4909-8a34-da768221c61a",
+        "operation_id": "a00e7bde-3d6c-4d96-a0f7-36b8cd205dd6",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "f822f63d-39d9-4469-8b5b-875bd03e9e6c",
+        "resource_id": "20e22fec-2a46-4511-b6f5-28e38beff979",
+        "operation_id": "4adcbc73-6e4b-442d-9427-52ae7052212c",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ea57bbdf-afe1-487f-9acc-14e74dcd9226",
+        "resource_id": "530533d9-45ca-4e0c-ac68-e50180bbc27b",
+        "operation_id": "6726e379-ef43-468d-a83e-80de517af8b8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "4795192f-7860-44d7-a8dd-f6daef1facb4",
+        "resource_id": "bda7c08f-ddf4-49c6-9ae9-ff8f4323f495",
+        "operation_id": "a46b02be-465a-4de0-8f80-4d4621ed4541",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "39a325a0-2b13-453b-891b-eedcb04c2fbb",
+        "resource_id": "9ac5a3b3-55e5-4278-bcd5-895cd5ff4469",
+        "operation_id": "337a20cf-7796-4503-b7a6-ca8e33c29aaf",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "094eb152-1cb9-4350-8290-7db00ccb221b",
+        "resource_id": "d86e08d1-287e-4160-9cbd-a63c13598073",
+        "operation_id": "caba6f09-f725-4b39-9e4f-c0fe1da8d353",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "56dbbde5-0ab3-488b-99e4-1229c033e56c",
+        "resource_id": "46ca8146-ad60-476d-b59b-2fb80b6040a1",
+        "operation_id": "78eadb93-4c5b-4ec8-98d5-9581b0eaed9f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ffa10e3e-4519-45c8-856e-cd955506f9d0",
+        "resource_id": "7c57b642-00ea-4b3a-a643-3c3f55265b08",
+        "operation_id": "7dbfcd8e-5fbe-4201-bcf3-1001cebc65d3",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "e56518df-c2ab-45b8-ac4f-3c49e231f8ba",
+        "resource_id": "e8794496-b82c-492f-bf9a-e9b45657cc07",
+        "operation_id": "cc3a9a0f-1bbb-4e3b-aee7-5458fd87f90f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "246ac485-d6c5-433a-ae2d-a410cf1e37ff",
+        "resource_id": "1906e64c-ee95-420f-a8eb-17b3c5b8bf8a",
+        "operation_id": "95ec1876-512a-4333-b6fc-375f77a14684",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "69c03c47-d11b-44f4-b1dc-8303d3892bac",
+        "resource_id": "917c5109-5ee7-46ce-b749-81de7d77d2e6",
+        "operation_id": "16d8dd89-a374-40ae-adc7-4971ddf89802",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "6fb87158-1041-4afa-8e08-95512a651bed",
+        "resource_id": "e5299ec6-b531-4d48-bd6f-3a2a1e80afa7",
+        "operation_id": "1267c213-9d35-4fe5-9a5d-9b36b42631ab",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "36f3ec01-493e-499a-a196-4c33044b09ab",
+        "resource_id": "026bd93c-70be-4eda-a391-d1f50c5d7dfa",
+        "operation_id": "df60c93e-9f45-44a9-a19d-ceb21b50ef45",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "d6cb532c-bedd-457c-a1a4-bf048bf74dd6",
+        "resource_id": "b88b93d8-7e5e-475b-a0e8-101467e0b211",
+        "operation_id": "abdaaf02-d439-4954-85ee-b32d54d486c3",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "00a34575-724e-4774-bb28-cf2bf9745bc9",
+        "resource_id": "e67de88a-a762-4fa9-985d-ebaf23e27d19",
+        "operation_id": "06aeff65-dd94-4361-a17f-fe9d7feb8e23",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "41416cac-b5af-4e28-8b35-d12b2ac53676",
+        "resource_id": "91f12d3b-626c-44d9-a87f-c99c48df4492",
+        "operation_id": "7bcf635b-9d3f-43b1-a669-3decf52dbe9d",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "8001b507-3d3c-453c-8178-7656b24427ed",
+        "resource_id": "9a9ccba3-47af-4ff6-91f0-209139298505",
+        "operation_id": "8fd6712e-7a79-4038-9548-f7415b88ee1d",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "2f221d04-9fa2-48af-8404-b14f7d54fc9d",
+        "resource_id": "6571637a-15a5-4e32-894a-d6f0ccd38123",
+        "operation_id": "7bb17337-1b17-494e-8009-ad8085c1bdc7",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "7c31a6d3-1bed-4a6d-b388-1d079f588386",
+        "resource_id": "90186bf7-96d0-4cba-8ffd-d7a35f3fd9fd",
+        "operation_id": "15526188-bc81-4b8b-99d7-cf5b12af05c9",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "eeb65e2d-66dc-400b-bb24-6dd9b763b8a1",
+        "resource_id": "01213b60-446e-4d1e-9746-3a3dfb55d9bb",
+        "operation_id": "798bb79f-044f-45e0-b8b1-68a60e108361",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "2e6cac41-9e81-40f3-8e59-e758d798b5bd",
+        "resource_id": "95f5ae42-bc03-4d3b-bba5-1cb31edf2324",
+        "operation_id": "495e81a6-d26c-4341-92fd-4c40258e9ce3",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "7552c0b5-fd26-4f57-81fc-99e801cbda02",
+        "resource_id": "c6ac7260-c188-4340-a6d6-3ffc17d64a76",
+        "operation_id": "b5853cf6-42ea-43f6-876e-803e35e8e903",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "b11d257c-825f-42c8-980d-2c6f3545733a",
+        "resource_id": "a6f1b0cb-db82-4d3a-b6d4-f6704e3b9904",
+        "operation_id": "63a16431-50f4-417f-b872-df896480c136",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "47688335-d6d2-4894-abbc-991d9d5d1db8",
+        "resource_id": "22010a6a-1dfd-40f5-bc24-44d3fc2a81cd",
+        "operation_id": "cff64ae1-f472-4254-bc8a-54d49d358ed0",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "3ed73307-1c57-44cb-b18d-1f1bb18b4b28",
+        "resource_id": "ef3e5662-5cd1-4f8b-92ff-4865d460774a",
+        "operation_id": "f425d846-5bd5-443e-94a8-3dd7a57188f7",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "e4085503-aa5a-46ee-a956-97361d5f9b89",
+        "resource_id": "699eb390-ffd7-4280-96a2-1ad72a20f8dc",
+        "operation_id": "300d4329-31a3-4784-abde-f17f03c753bd",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "1ec580f6-8460-45a0-84ac-8806003789fb",
+        "resource_id": "cd4d026e-070b-4f49-81e6-798f3549d34e",
+        "operation_id": "83ccb212-3921-419d-b71c-92609c513c4e",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "a56eafb0-a1a9-4020-af16-74bf2c825f1d",
+        "resource_id": "1648ffa7-1349-408a-9c0a-c624c61dba3e",
+        "operation_id": "9b5ec47d-5f5a-4701-ba95-2a33b51a8276",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "4932235e-bba9-4c38-a834-590297d52d8f",
+        "resource_id": "d27da76a-e2f7-46e9-8a0a-dab427b5e99e",
+        "operation_id": "64c1da02-beac-4322-9189-3d57c192ec24",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "b89eec32-be17-4d37-a68e-b6fe5b7f6241",
+        "resource_id": "f5bde45e-cc55-4828-9355-839f2fdbe826",
+        "operation_id": "e0cd772a-d856-42dd-bb0e-4c93d9f7c1e1",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "0fd4e763-7914-4354-a380-5d665180279c",
+        "resource_id": "4a8666b4-31c2-4ef7-9492-540e7d110560",
+        "operation_id": "114227c9-ea0c-4692-93e1-e8ecbc714681",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "dc028473-7e2c-4b44-8680-4e89a7826db4",
+        "resource_id": "05cae740-eedb-438d-9610-45480eaf4a63",
+        "operation_id": "01f32075-226f-4862-94c5-a87ffcd5959f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "accaade1-07c0-43e3-9d32-eaa5425feebd",
+        "resource_id": "6bce4fc2-4cd1-4f0e-b660-50348f850a1a",
+        "operation_id": "da3e8c01-97c3-4654-8f71-13ae4da28e93",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "193c2c00-f6a2-40ae-99be-cb0dc4efc3c9",
+        "resource_id": "bc69c907-bc82-4681-9f22-c19657dcb1c8",
+        "operation_id": "e61e8096-186d-4020-9f98-e09f3e1b4513",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "0245b0d0-392b-414f-b91b-cb9c8b28adb9",
+        "resource_id": "e6828d2a-05c8-4c3d-95de-cc3817d3c8cb",
+        "operation_id": "f4ddbb24-0733-4028-a571-dd69c18cddf6",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "f5d8fac0-8c2a-4af4-afa7-fe53a8733e66",
+        "resource_id": "cb52a81b-af25-4ce5-a465-af3413f1b29f",
+        "operation_id": "70ea98bc-4b51-4b2c-8b5f-fad8b1152fa5",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "6ce4c722-4b4d-4a8b-b808-23e86b66a208",
+        "resource_id": "b65e47e2-9f02-4ac9-8f33-2450a4a80493",
+        "operation_id": "b4fb0d9b-c01e-43aa-9147-cdcc12faeda1",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "b7c93740-02e7-48ce-8910-94533c1550e2",
+        "resource_id": "45624198-7929-4804-9701-79c3219df87a",
+        "operation_id": "7913efe9-3f1c-4e0c-bb81-7123542185b5",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "9f08c1e5-af25-479f-8c3f-424c8f7d8210",
+        "resource_id": "d4c50c21-dcc9-4c3e-9654-f55424feff40",
+        "operation_id": "0767b6bc-53d8-46db-bc18-9078ee886074",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ab576b46-f290-4e77-bdd0-22c048cc2c78",
+        "resource_id": "0f1b4a76-207e-45b1-bf64-9f7209275d6a",
+        "operation_id": "12e35194-4966-4dc9-b1c5-d8591f202c54",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "23fe9296-3840-4455-b46c-fab0593f31e6",
+        "resource_id": "8db2b169-213a-4af0-a501-36195e020a5d",
+        "operation_id": "ab4a726e-fb9c-4af2-8a81-c7085623a791",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "9ea96559-ca8a-4451-b411-d008e396386d",
+        "resource_id": "1ab708b5-cc27-461b-9882-1aba2215fd78",
+        "operation_id": "f4faada5-cf66-4a3b-a515-b290aa5ed97f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "455457f9-fbcb-4640-a5b7-acad60ee3a8e",
+        "resource_id": "ddde9412-61df-4c52-93c8-ac560d7f8769",
+        "operation_id": "54760e8f-4262-45b4-9d35-f9037e3ada44",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "a74c58b2-a939-40d5-a6d9-e79fec6bea04",
+        "resource_id": "8cf5f43e-9e96-44a5-a808-33fc76020968",
+        "operation_id": "b8739611-821c-485f-b85d-1a0890ebafab",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "c17d8e43-8e0e-4c8a-a7be-883a8e17c074",
+        "resource_id": "246d2bbe-5a62-4a2d-9acf-17a43b0ec30f",
+        "operation_id": "92acaefc-cd8c-4991-9d67-793e2f310844",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "4b0b3f7a-8d5e-49e9-8546-0f93beb3b680",
+        "resource_id": "d142f751-4a05-4b64-a177-7e137275e103",
+        "operation_id": "de9fd341-1ed0-4dd2-b02d-58af893eac0e",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "9086621e-c19b-444f-a3c2-c6f04570fc40",
+        "resource_id": "ad32044e-b47d-427a-bd85-dc168f183a32",
+        "operation_id": "f760c432-e1d8-4362-88db-d69863978201",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "8473d827-4bcf-440d-80e6-06fa5825315c",
+        "resource_id": "085b06b4-f605-47ca-a4f7-15cc34e0f657",
+        "operation_id": "046c54e1-b882-463f-87e6-8a8d4db8687b",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ee47217f-5d2b-4517-923f-4bdb359efdb5",
+        "resource_id": "e793e7af-44ed-4069-8949-5ea910c3f103",
+        "operation_id": "0b3b409d-939a-4c26-b282-3409c1334952",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "5b597baf-3897-4ebb-9bd3-0df92915a22b",
+        "resource_id": "db9766c4-4583-4bd8-b7cf-adb388aa2f64",
+        "operation_id": "2f95a6c7-3aee-4567-84dc-5677d6166757",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ef04595c-c116-427c-a95e-f25ec1396ecd",
+        "resource_id": "bb05d741-52e4-4ac3-8f50-a35ffd04c576",
+        "operation_id": "bf443a12-6928-435c-9d10-309e9b310fa0",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "eefcff67-517c-46cf-9922-d2b18ad3dfc9",
+        "resource_id": "64bf8475-fd06-41fd-acb8-263b41ee701c",
+        "operation_id": "16a4a945-a107-40a1-97e9-bfbbde795ac1",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "5a6322f2-7bfb-4e16-88e4-6ff3f9cc7660",
+        "resource_id": "b7b7b8d4-dd6a-4cd4-949b-7f16ed427977",
+        "operation_id": "60fa6dc9-07d3-417d-aa4d-56f0fc825482",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "64dec44e-171b-4d4e-bd86-8e98d7c34712",
+        "resource_id": "0d82d20f-58c2-4a83-8d95-a8c686ab7076",
+        "operation_id": "5f38df15-7d09-46a2-b55c-8c1af76727e4",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "803cfa30-318e-45bb-be04-944c4692656d",
+        "resource_id": "abaf2597-96ab-4b26-8890-82c51eed37e5",
+        "operation_id": "1daa6540-c56f-4ab6-aea6-f4f7dfbca613",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "3f5c02d5-38e7-4f8f-9c3b-6a6aaacc725d",
+        "resource_id": "104e4b8e-460d-4860-84f4-0d8c71724d76",
+        "operation_id": "45370c41-17fd-4b8f-ab85-cdeb07f07ad8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "006d5c51-5659-4e22-9b6f-9041c71b37f3",
+        "resource_id": "9d283544-c21d-457a-af2e-6212e5a0d912",
+        "operation_id": "8fd1ebdd-bf55-4bb7-b545-cbaab1342daf",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "1c473649-4707-442c-82f9-757a9c6b73da",
+        "resource_id": "db483b63-a626-4fa0-9044-1625913899e8",
+        "operation_id": "cfc57d9f-546b-48a7-bbad-994a212e9f7b",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "38e09ad3-c277-4705-a214-437b60e78a71",
+        "resource_id": "3add8063-b2f6-49c2-800c-963ed52b51a7",
+        "operation_id": "56170c0f-aea2-480e-aa26-7c301869c235",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "8a6eb441-130f-4109-85a5-7e76e55f28bb",
+        "resource_id": "3addcb23-fbd5-4b8e-916c-633d64577475",
+        "operation_id": "92b310b1-8742-472a-b917-760d34294084",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "ca0eb4b7-4b42-45b1-a1ee-11d09e72b501",
+        "resource_id": "9bf78c2b-640f-42c1-99b9-3370fb24e53b",
+        "operation_id": "e62ff8d7-0c91-420e-bd35-dd0a9e470176",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "62d6a483-e379-4b73-8646-6b506abee8ee",
+        "resource_id": "7d5d4c43-a085-47bb-8c94-ff482fd27080",
+        "operation_id": "bd8bcc96-b4d5-40a5-8d8b-fe48b5fbb04e",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "6a6df1b1-9ea6-4a44-8f4b-aeb974835425",
+        "resource_id": "1fa1bb3f-f321-4fee-9c46-9cbd5b6fd5ea",
+        "operation_id": "e5f8ef91-748a-470e-a0ae-1f0d2a3790bb",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "edec27c5-62af-467c-a6fe-f66c41b7837f",
+        "resource_id": "e150a85b-01db-4f3d-affe-ade509036182",
+        "operation_id": "dc681b28-5162-4122-9b24-02881c390987",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "79444da0-b213-40c7-bffb-a181dc871a39",
+        "resource_id": "a812ab67-c804-4e69-b8db-0dc8f6f943dc",
+        "operation_id": "e6498514-9d0a-401a-8242-4bd2b4ff0ac9",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "daa4bd7b-a8e9-46ca-a075-611f76afb9e6",
+        "resource_id": "47820f53-0159-4424-8aae-4d1233c4de2d",
+        "operation_id": "fbe70f65-00bf-4e82-88d7-eebb8f8bd82b",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "9291c2f5-c1f1-431d-abb3-6dafc920c3c5",
+        "resource_id": "8cf8299e-0ad4-4805-afbf-6f6235157c81",
+        "operation_id": "91fea23b-b0c2-4a3a-b02d-fbcc799d01b9",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "325ab9ff-35cd-455b-8f31-9da747532d8b",
+        "resource_id": "6806ee14-7009-45d0-95c4-9e7f390017ea",
+        "operation_id": "80124983-f880-4437-bf47-4b3810b63cce",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "0fbea80b-5929-4081-8065-715b4fd1e276",
+        "resource_id": "6ca337ae-bb3f-418c-ae2b-32bf59bee4c0",
+        "operation_id": "879b74fc-b2c7-45ea-bf05-c4eb2576aa7c",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "4f8251c6-c968-4864-8969-0feb4ad4974c",
+        "resource_id": "d88ba2f7-cb09-4aff-b3f5-6814ee2d50ac",
+        "operation_id": "33557264-9bb0-4a80-84e5-0d9cfaa9bec8",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "b377bf12-a863-44dc-a9f3-24fbae9dd0dd",
+        "resource_id": "1da21809-8815-4508-8fc1-d7c18bb1fe21",
+        "operation_id": "57b18ac9-72fb-44ab-bdfe-168793db202f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "07a147fe-ecf7-45d4-9fce-e6bce7128e16",
+        "resource_id": "ae5f79c8-fffb-41f9-af8c-5e4c311ea6b3",
+        "operation_id": "4cc26f1f-29a1-407f-96aa-c9771d1d807f",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "5478265e-ac55-49d2-ae59-2e7316762d55",
+        "resource_id": "2a995be1-5d86-4b8e-97f3-fd0bb5082be8",
+        "operation_id": "5a3c9e80-d82d-4a86-bd25-07b5c8dd3782",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "73ea96d1-a830-4071-8e08-d5a29dd66b98",
+        "resource_id": "6d28236d-3083-43d4-942e-f5afa22ab332",
+        "operation_id": "e6240361-40e4-41de-bea9-3c4dd0054c02",
+        "obligation_id": null,
+        "active": true
+      },
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "pin_id": "0936b9fa-858e-41f7-98eb-c44bb3bff53e",
+        "resource_id": "ad5b9c86-622e-4012-a6fe-e3cc93dc2c83",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "obligation_id": null,
+        "active": true
+      }
+    ],
+    "clients": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+        "name": "Example Client A",
+        "catalog_revision": "1"
+      }
+    ],
+    "contacts": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+        "contact_id": "fecaaa69-3b60-509d-be80-1f9f73a080d3",
+        "mailbox": "billing-a@example.test",
+        "revision": "1"
+      }
+    ],
+    "invoices": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+        "invoice_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "version_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "body": {
+          "currency": "USD",
+          "client_name": "Example Client A",
+          "description": "Synthetic October consulting",
+          "amount_minor": "12500",
+          "invoice_number": "INV-A-001"
+        },
+        "source_revision": "fixture-v1",
+        "synced_at": "2026-10-02T20:34:01.623967Z",
+        "approved": true
+      }
+    ],
+    "invoice_pointers": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+        "version_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "catalog_revision": "1",
+        "completeness_scope": {
+          "source": "synthetic-v1",
+          "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+        },
+        "complete": true
+      }
+    ],
+    "receipts": [
+      {
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "receipt_id": "9189706c-4799-47a5-ba46-510f11f0039e",
+        "operation_id": "1240d369-9825-45b3-8012-2e045473f6af",
+        "attempt_number": "1",
+        "kind": "PROVEN_NO_EFFECT",
+        "provider_message_id": null,
+        "evidence": {
+          "fixture_receipt": "NO_EFFECT"
+        },
+        "evidence_digest": "008ae994d4a5ca775d27d480056dd634b1ad5db604804f83a6d98ab2193a4bb2"
+      }
+    ],
+    "evidence": [
+      {
+        "fact": {
+          "args": [
+            {
+              "id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+              "kind": "object",
+              "type": "invoice_version"
+            }
+          ],
+          "name": "fixture.rendered_invoice"
+        },
+        "truth": "TRUE",
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "writer_id": "fixture.renderer",
+        "expires_at": "2026-10-02T21:34:01.774196Z",
+        "evidence_id": "c57291fe-7612-52ec-8c7f-d2684ad80e3e",
+        "ingested_at": "2026-10-02T20:34:04.437702Z",
+        "observed_at": "2026-10-02T20:34:04.437575Z",
+        "dependencies": [],
+        "source_scope": "synthetic local invoice; d3e870258276e472322afbb7f6292c1cc5b92fdbe71fa754a46cec2dcd94a74a",
+        "schema_version": "steerarco.evidence/1",
+        "source_version": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "verifier_digest": "6dea360a257614715d94a31310be798f03fa33a602474338dedd11039966f7b7",
+        "integrity_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "invalidation_revision": "1"
+      },
+      {
+        "fact": {
+          "args": [
+            {
+              "id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+              "kind": "object",
+              "type": "invoice_version"
+            }
+          ],
+          "name": "fixture.rendered_invoice"
+        },
+        "truth": "TRUE",
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "writer_id": "fixture.renderer",
+        "expires_at": "2026-10-02T21:35:28.984129Z",
+        "evidence_id": "accdbea7-48f1-5dcc-8431-8f94161699f4",
+        "ingested_at": "2026-10-02T20:35:29.467242Z",
+        "observed_at": "2026-10-02T20:35:29.467200Z",
+        "dependencies": [],
+        "source_scope": "synthetic local invoice; d3e870258276e472322afbb7f6292c1cc5b92fdbe71fa754a46cec2dcd94a74a",
+        "schema_version": "steerarco.evidence/1",
+        "source_version": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "verifier_digest": "6dea360a257614715d94a31310be798f03fa33a602474338dedd11039966f7b7",
+        "integrity_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "invalidation_revision": "1"
+      },
+      {
+        "fact": {
+          "args": [
+            {
+              "id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+              "kind": "object",
+              "type": "invoice_version"
+            }
+          ],
+          "name": "fixture.rendered_invoice"
+        },
+        "truth": "TRUE",
+        "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+        "writer_id": "fixture.renderer",
+        "expires_at": "2026-10-02T21:35:30.727171Z",
+        "evidence_id": "d6563245-da5d-53ed-a2ee-78566e0c946d",
+        "ingested_at": "2026-10-02T20:35:31.362451Z",
+        "observed_at": "2026-10-02T20:35:31.362411Z",
+        "dependencies": [],
+        "source_scope": "synthetic local invoice; d3e870258276e472322afbb7f6292c1cc5b92fdbe71fa754a46cec2dcd94a74a",
+        "schema_version": "steerarco.evidence/1",
+        "source_version": "b42710d9-8f4a-54ec-a314-234658040bbb",
+        "verifier_digest": "6dea360a257614715d94a31310be798f03fa33a602474338dedd11039966f7b7",
+        "integrity_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "invalidation_revision": "1"
+      }
+    ],
+    "server_time": "2026-10-02T20:35:49.924183Z",
+    "as_of_seq": "8"
+  },
+  "ledger_audit": [
+    [
+      "2a974eeb-3376-477d-8802-5478e084152f",
+      "write_ops",
+      "0",
+      "0"
+    ],
+    [
+      "2a974eeb-3376-477d-8802-5478e084152f",
+      "attempt_calls",
+      "0",
+      "0"
+    ],
+    [
+      "2a974eeb-3376-477d-8802-5478e084152f",
+      "send_ops",
+      "0",
+      "0"
+    ],
+    [
+      "2a974eeb-3376-477d-8802-5478e084152f",
+      "read_calls",
+      "0",
+      "0"
+    ],
+    [
+      "2a974eeb-3376-477d-8802-5478e084152f",
+      "app_egress_bytes",
+      "0",
+      "0"
+    ]
+  ]
+}

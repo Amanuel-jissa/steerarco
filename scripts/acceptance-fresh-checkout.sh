@@ -6,13 +6,18 @@ checkout_root="$(mktemp -d "${TMPDIR:-/tmp}/steerarco-checkout.XXXXXXXX")"
 evidence_root="$(pwd)/docs/evidence/fresh-checkout"
 mkdir -p "$evidence_root"
 git rev-parse "$source_revision" > "$evidence_root/source-commit.txt"
+export STEERARCO_SOURCE_COMMIT="$(cat "$evidence_root/source-commit.txt")"
 # Only committed files enter the fresh startup. No local secrets, wheels, node_modules,
 # generated assets, or database volumes are copied from the developer checkout.
 git archive "$source_revision" | tar -x -C "$checkout_root"
 export COMPOSE_PROJECT_NAME="steerarco-fresh-$(date +%s)"
-export STEERARCO_PORT="${STEERARCO_FRESH_PORT:-18000}"
+export STEERARCO_PORT="${STEERARCO_FRESH_PORT:-18001}"
 cleanup() {
   test_exit=$?
+  case "$COMPOSE_PROJECT_NAME" in
+    steerarco-fresh-*) ;;
+    *) printf 'Refusing cleanup of unexpected Compose project\n' >&2; return 1 ;;
+  esac
   (cd "$checkout_root" && scripts/dev-compose.sh logs --no-color > "$evidence_root/stack.log" 2>&1) || true
   (cd "$checkout_root" && scripts/dev-compose.sh down --volumes > "$evidence_root/cleanup.log" 2>&1) || true
   if [ "$test_exit" -ne 0 ]; then
@@ -36,7 +41,17 @@ PY
 python3 scripts/acceptance-isolation.py > "$evidence_root/isolation.log" 2>&1
 # Browser dependencies are installed afresh from the lock file.
 npm ci --prefix client > "$evidence_root/npm-install.log" 2>&1
+npm run build --prefix client > "$evidence_root/client-build.log" 2>&1
+python3 scripts/acceptance-deployed-source.py > "$evidence_root/deployed-source.log" 2>&1
 export STEERARCO_BROWSER_URL="http://127.0.0.1:$STEERARCO_PORT"
+# A prior development login must not override this fresh stack's generated key.
+unset STEERARCO_OPERATOR_KEY STEERARCO_OPERATOR_KEY_FILE
 npm run test:browser --prefix client > "$evidence_root/browser.log" 2>&1
+python3 - <<'PY'
+import json
+from pathlib import Path
+report = json.loads(Path('reports/browser-results.json').read_text())
+assert report.get('stats',{}).get('skipped',0)==0, 'NOT_RUN: browser assertions were skipped'
+PY
 printf 'PASS fresh checkout at %s\n' "$(cat "$evidence_root/source-commit.txt")" > "$evidence_root/status.txt"
 printf 'Fresh-checkout evidence: %s\n' "$evidence_root"

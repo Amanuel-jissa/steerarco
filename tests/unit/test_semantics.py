@@ -138,3 +138,43 @@ def test_quantifier_instantiation_cap_and_effect_overflow():
     effects=[{'op':'increment','fluent':'count','value':scalar(9223372036854775807)}]
     with pytest.raises(ContractError,match='INTEGER_OVERFLOW'):model.predict_success(effects,state)
     with pytest.raises(ContractError,match='INTEGER_OVERFLOW'):NativeEvaluator(model).apply(effects,state)
+
+
+def test_layout_revision_cannot_change_execution_or_hide_semantic_mutation():
+    from steerarco.contracts import canonical,validate_record
+    domain,manifest,ir,action,kwargs=concrete_fixture()
+    report=validate_ir(ir,domain,manifest,[action],**kwargs);original=canonical(ir)
+    layout=json.loads((ROOT/'examples/layout.json').read_text())
+    layout['semantic_digest']=report.semantic_digest
+    layout['revision']='2';layout['nodes'][0].update(x=-500.5,y=1234,collapsed=True)
+    validate_record(layout,'Layout')
+    assert canonical(ir)==original
+    assert validate_ir(ir,domain,manifest,[action],**kwargs)==report
+    with pytest.raises(ContractError):validate_record({**ir,'layout':layout},'IR')
+    changed=deepcopy(ir);changed['nodes'][0]['guard']={'op':'not','arg':changed['nodes'][0]['guard']}
+    assert semantic_digest('ir',changed)!=layout['semantic_digest']
+    with pytest.raises(ContractError,match='PRECONDITION_NOT_TRUE'):
+        validate_ir(changed,domain,manifest,[action],**kwargs)
+
+
+def test_conditional_effects_read_prestate_in_both_orders():
+    model=simple_model();state=State(facts={('modeled.p',()):FALSE,('modeled.q',()):FALSE})
+    effects=[{'op':'add_fact','name':'modeled.p','args':[]},
+             {'op':'when','guard':atom(),'effects':[{'op':'add_fact','name':'modeled.q','args':[]}]}]
+    for ordered in (effects,list(reversed(effects))):
+        for apply in (model.predict_success,NativeEvaluator(model).apply):
+            result=apply(ordered,state)
+            assert result.facts=={('modeled.p',()):TRUE,('modeled.q',()):FALSE}
+    assert state.facts=={('modeled.p',()):FALSE,('modeled.q',()):FALSE}
+
+
+def test_conflicting_trusted_observations_retain_conflict_in_any_order():
+    base=simple_model();manifest=deepcopy(base.manifest)
+    eid=manifest['evidence_ids'][0];other='00000000-0000-4000-8000-000000000001'
+    manifest['evidence_ids'].append(other);model=Model(base.domain,manifest)
+    record={'schema_version':'steerarco.evidence/1','tenant_id':manifest['tenant_id'],'evidence_id':eid,'fact':{'name':'approved','args':[]},'truth':'TRUE','writer_id':'review_service','source_version':'1','source_scope':'fixture','observed_at':'2026-10-02T00:00:00.000000Z','ingested_at':'2026-10-02T00:00:01.000000Z','expires_at':'2026-10-03T00:00:00.000000Z','integrity_digest':'a'*64,'verifier_digest':'b'*64,'dependencies':[],'invalidation_revision':'0'}
+    opposing={**record,'evidence_id':other,'truth':'FALSE'}
+    for records in ([record,opposing],[opposing,record]):
+        state=verified_evidence_state(model,records,now='2026-10-02T01:00:00.000000Z',verifiers={'b'*64:lambda record:True})
+        assert state.facts[('approved',())]==CONFLICT
+        assert evaluate(atom('approved'),model,state)==UNKNOWN

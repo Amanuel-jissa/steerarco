@@ -1,0 +1,1262 @@
+FFFFFFFFFF.FFFFF                                                         [100%]
+=================================== FAILURES ===================================
+___ test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes ____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'f8462e95-a4a5-4f4e-96cc-3512c41a6628'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:06.934680Z', ...}, 'contract_digest': '1f9262fac7904e9bbabdaeb8a0814daaeaccf826311a9a55a6179c01830e820e', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd819b620>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'f8462e95-a4a5-4f4e-96cc-3512c41a6628', Jsonb({'root_id': 'c3529c3d-fa2d-44c2-99c ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes(env):
+>       root,scope,ob = active(env); ids=env['ids']; svc=env['service']
+                        ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'f8462e95-a4a5-4f4e-96cc-3512c41a6628'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:06.934680Z', ...}, 'contract_digest': '1f9262fac7904e9bbabdaeb8a0814daaeaccf826311a9a55a6179c01830e820e', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+_______________ test_t05_human_edit_after_preflight_is_preserved _______________
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'cf34425e-632e-44ef-9e3b-016fa0f624ca'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:07.344206Z', ...}, 'contract_digest': 'd04e94038299b16a16a8370c045d3dfc453161b3e174422538ed9f152e5d7b84', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd81a3320>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'cf34425e-632e-44ef-9e3b-016fa0f624ca', Jsonb({'root_id': '9c79caec-3a3e-48c8-a47 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t05_human_edit_after_preflight_is_preserved(env):
+>       root,scope,ob=active(env);ids=env['ids'];svc=env['service'];verified=threading.Event();resume=threading.Event()
+                      ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'cf34425e-632e-44ef-9e3b-016fa0f624ca'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:07.344206Z', ...}, 'contract_digest': 'd04e94038299b16a16a8370c045d3dfc453161b3e174422538ed9f152e5d7b84', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+__ test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore __
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'e36ec43b-ffec-4c6b-819e-6265c97b42ec'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:07.758086Z', ...}, 'contract_digest': '6d398ae9b92079b59e4794a39d81c24354a9ddcb7cb3e465debe0ffec75fe56d', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd8157860>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'e36ec43b-ffec-4c6b-819e-6265c97b42ec', Jsonb({'root_id': '80273094-a1c7-40b0-afb ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore(env):
+>       root,scope,ob=prepared(env); ids=env['ids']; svc=env['service']
+                      ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'e36ec43b-ffec-4c6b-819e-6265c97b42ec'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:07.758086Z', ...}, 'contract_digest': '6d398ae9b92079b59e4794a39d81c24354a9ddcb7cb3e465debe0ffec75fe56d', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+____ test_one_unresolved_per_target_and_insufficient_capacity_block_forward ____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'ef8bdacb-66ff-4aed-a0dd-80b497b9ac19'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.121494Z', ...}, 'contract_digest': '9528e97150ae9e42b4f030ac4ca4da14e29210f6212ab07d1b5787943883fbd8', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd81a20c0>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'ef8bdacb-66ff-4aed-a0dd-80b497b9ac19', Jsonb({'root_id': '2c410183-4efa-44bf-984 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_one_unresolved_per_target_and_insufficient_capacity_block_forward(env):
+>       root,scope,ob=prepared(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'ef8bdacb-66ff-4aed-a0dd-80b497b9ac19'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.121494Z', ...}, 'contract_digest': '9528e97150ae9e42b4f030ac4ca4da14e29210f6212ab07d1b5787943883fbd8', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+___ test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing ____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '4144035e-6e24-4092-8543-602f38610e26'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.665952Z', ...}, 'contract_digest': '25f166c8391539c186c6c8a47d73ca6960dac39c00160576455bebb423dcb549', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7544560>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '4144035e-6e24-4092-8543-602f38610e26', Jsonb({'root_id': 'e068c9d1-86c4-4463-8e2 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing(env):
+>       root,scope,ob=prepared(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '4144035e-6e24-4092-8543-602f38610e26'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.665952Z', ...}, 'contract_digest': '25f166c8391539c186c6c8a47d73ca6960dac39c00160576455bebb423dcb549', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+________ test_t39_expiry_retains_snapshot_capacity_and_renewal_is_exact ________
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '76ce786f-2b4b-4888-9d88-67e196488cad'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.987745Z', ...}, 'contract_digest': 'd00480f80b656c664fbe969e578bfbb4e394a212e67a9f95eab6a3b72cf12c73', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7545760>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '76ce786f-2b4b-4888-9d88-67e196488cad', Jsonb({'root_id': '8ebe990f-eb19-4ea8-bae ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t39_expiry_retains_snapshot_capacity_and_renewal_is_exact(env):
+>       root,scope,ob=active(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '76ce786f-2b4b-4888-9d88-67e196488cad'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:08.987745Z', ...}, 'contract_digest': 'd00480f80b656c664fbe969e578bfbb4e394a212e67a9f95eab6a3b72cf12c73', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+_____ test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold _____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '9878b6b4-b1ce-4653-9166-54610f06bf54'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:09.644963Z', ...}, 'contract_digest': '780e028fc765933cfcf5a0680b4a470a9ae2a7fcf9684dc07caaa575ec1378ca', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd81a11f0>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '9878b6b4-b1ce-4653-9166-54610f06bf54', Jsonb({'root_id': 'd6bc0054-90c2-4c16-a23 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold(env):
+>       root,scope,ob=active(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '9878b6b4-b1ce-4653-9166-54610f06bf54'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:09.644963Z', ...}, 'contract_digest': '780e028fc765933cfcf5a0680b4a470a9ae2a7fcf9684dc07caaa575ec1378ca', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+____ test_t06_all_pinned_dependency_kinds_reject_cleanup_and_key_retirement ____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '7015c3c5-b885-4e29-8983-28b3ee034614'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:09.872948Z', ...}, 'contract_digest': 'd4857b2b8213e21aa610f196ffb1670e61f592035dc22f253dac472de6b876f8', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7544aa0>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '7015c3c5-b885-4e29-8983-28b3ee034614', Jsonb({'root_id': 'e09eb7c5-2db1-4a57-a7b ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_t06_all_pinned_dependency_kinds_reject_cleanup_and_key_retirement(env):
+>       _,_,ob=prepared(env)
+               ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '7015c3c5-b885-4e29-8983-28b3ee034614'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:09.872948Z', ...}, 'contract_digest': 'd4857b2b8213e21aa610f196ffb1670e61f592035dc22f253dac472de6b876f8', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+____________________ test_e03_pin_cleanup_mutex_orders[pin] ____________________
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'dcc19c95-77c5-4f35-bfb0-02e5afe8af8a'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:10.332000Z', ...}, 'contract_digest': '76cfc8fa20b04bdd72a23efc06d31a18fee1c0cbdc5b95fa737b101d027ce869', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7547950>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'dcc19c95-77c5-4f35-bfb0-02e5afe8af8a', Jsonb({'root_id': 'cac2d0c5-55e7-4ef3-aec ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+winner = 'pin'
+
+    @pytest.mark.parametrize('winner',['pin','delete'])
+    def test_e03_pin_cleanup_mutex_orders(env,winner):
+>       _,_,ob=prepared(env);ids=env['ids'];blob=env['store'].register_bytes(ids['tenant'],b'unreferenced staging race')
+               ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'dcc19c95-77c5-4f35-bfb0-02e5afe8af8a'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:10.332000Z', ...}, 'contract_digest': '76cfc8fa20b04bdd72a23efc06d31a18fee1c0cbdc5b95fa737b101d027ce869', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+__________________ test_e03_pin_cleanup_mutex_orders[delete] ___________________
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '43d7f510-9601-435a-a45a-7c88ec99de76'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:10.923265Z', ...}, 'contract_digest': 'a36d1ba278e3dc2b5b9df415e4b033cbef58dc7d07dcebfa65e2bdb9534709e0', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7da4ad0>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '43d7f510-9601-435a-a45a-7c88ec99de76', Jsonb({'root_id': 'e52a157c-3465-4446-97d ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+winner = 'delete'
+
+    @pytest.mark.parametrize('winner',['pin','delete'])
+    def test_e03_pin_cleanup_mutex_orders(env,winner):
+>       _,_,ob=prepared(env);ids=env['ids'];blob=env['store'].register_bytes(ids['tenant'],b'unreferenced staging race')
+               ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '43d7f510-9601-435a-a45a-7c88ec99de76'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:10.923265Z', ...}, 'contract_digest': 'a36d1ba278e3dc2b5b9df415e4b033cbef58dc7d07dcebfa65e2bdb9534709e0', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+_____________ test_recovery_tenant_and_agent_authority_are_denied ______________
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '411a6b2e-586a-47f2-a695-0d95b6607f9b'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:13.631073Z', ...}, 'contract_digest': 'e40c95198e7e3b85878b50b73f46b7af2dcdb70382125c14faebc68a419a0bbb', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7547c20>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '411a6b2e-586a-47f2-a695-0d95b6607f9b', Jsonb({'root_id': 'a3d6b142-0c19-4ca6-a3a ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_recovery_tenant_and_agent_authority_are_denied(env):
+>       _,_,ob=prepared(env);ids=env['ids'];other=fixture_ids('b')
+               ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '411a6b2e-586a-47f2-a695-0d95b6607f9b'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:13.631073Z', ...}, 'contract_digest': 'e40c95198e7e3b85878b50b73f46b7af2dcdb70382125c14faebc68a419a0bbb', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+_____ test_restoration_depends_on_current_membership_policy_and_exact_head _____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'a7c11ee4-e843-42d2-9b3c-3b0e063d92b3'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:14.972818Z', ...}, 'contract_digest': 'f0b66c83160b7fa2bd2daa4de628f25a9fe9123929020e34eeebf727c4f3bf59', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7da6450>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'a7c11ee4-e843-42d2-9b3c-3b0e063d92b3', Jsonb({'root_id': '520bc590-da65-44bb-8a6 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_restoration_depends_on_current_membership_policy_and_exact_head(env):
+>       _,scope,ob=active(env);ids=env['ids'];svc=env['service']
+                   ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'a7c11ee4-e843-42d2-9b3c-3b0e063d92b3'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:14.972818Z', ...}, 'contract_digest': 'f0b66c83160b7fa2bd2daa4de628f25a9fe9123929020e34eeebf727c4f3bf59', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+__ test_close_success_requires_verified_goal_and_preserves_retained_versions ___
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'e8cd8e41-5e9e-43c3-b171-ca6de13ee51f'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:15.629387Z', ...}, 'contract_digest': '1fc2f31733c3e20d8d358cb9c20668d6ffdfb163185aca7b9cc22a51cb1063f6', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7da66f0>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'e8cd8e41-5e9e-43c3-b171-ca6de13ee51f', Jsonb({'root_id': '1efda22b-56c6-4c4d-924 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_close_success_requires_verified_goal_and_preserves_retained_versions(env):
+>       root,scope,ob=active(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'e8cd8e41-5e9e-43c3-b171-ca6de13ee51f'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:15.629387Z', ...}, 'contract_digest': '1fc2f31733c3e20d8d358cb9c20668d6ffdfb163185aca7b9cc22a51cb1063f6', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+____ test_corrupt_snapshot_after_write_blocks_restore_and_keeps_obligation _____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '7d462712-14c8-4aa5-802d-60bd57f70ec2'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:15.939442Z', ...}, 'contract_digest': 'bb0c70402a685efeb41a3f6017dc803d044cf6b05460d1b2cdbf8b88dcb9d621', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7db1490>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', '7d462712-14c8-4aa5-802d-60bd57f70ec2', Jsonb({'root_id': 'e36a748c-7770-4271-a9e ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_corrupt_snapshot_after_write_blocks_restore_and_keeps_obligation(env):
+>       _,scope,ob=active(env);ids=env['ids'];svc=env['service']
+                   ^^^^^^^^^^^
+
+tests/integration/test_recovery.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:97: in active
+    root, scope, ob = prepared(env)
+                      ^^^^^^^^^^^^^
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = '7d462712-14c8-4aa5-802d-60bd57f70ec2'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:15.939442Z', ...}, 'contract_digest': 'bb0c70402a685efeb41a3f6017dc803d044cf6b05460d1b2cdbf8b88dcb9d621', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+____ test_forward_approval_mutation_and_revoked_scope_do_not_erase_recovery ____
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'a19fad25-dcae-4a87-a486-5030a77ee77d'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:16.254347Z', ...}, 'contract_digest': 'b02145ea831ab87c3e5234b1d4c4064319a0ad5107fdf4d951be6b0f97597b2f', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+>               row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+
+backend/steerarco/database.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <psycopg.Connection [BAD] at 0x7fcfd7da4a40>
+query = 'SELECT steerarco.kernel_command(%s,%s,%s) AS result'
+params = ('draft', 'a19fad25-dcae-4a87-a486-5030a77ee77d', Jsonb({'root_id': '6ea4794e-7ecd-4b4e-8e8 ... (2865 chars)))
+
+    def execute(
+        self,
+        query: Query,
+        params: Params | None = None,
+        *,
+        prepare: bool | None = None,
+        binary: bool = False,
+    ) -> Cursor[Row]:
+        """Execute a query and return a cursor to read its results."""
+        try:
+            cur = self.cursor()
+            if binary:
+                cur.format = BINARY
+    
+            return cur.execute(query, params, prepare=prepare)
+        except e._NO_TRACEBACK as ex:
+>           raise ex.with_traceback(None)
+E           psycopg.errors.RaiseException: OPERATION_HASH_MISMATCH
+E           CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+E           SQL statement "SELECT fail('OPERATION_HASH_MISMATCH')"
+E           PL/pgSQL function kernel_command(text,text,jsonb) line 21 at PERFORM
+
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:269: RaiseException
+
+The above exception was the direct cause of the following exception:
+
+env = {'api': 'user=recovery_api_64071773db password=[REDACTED_TEST_CREDENTIAL] dbname=recovery_acceptance_64071773db ...66', 'connector': '565cb8b4-c4f2-5920-8a96-fa6bf1a61e47', 'contact': 'fecaaa69-3b60-509d-be80-1f9f73a080d3', ...}, ...}
+
+    def test_forward_approval_mutation_and_revoked_scope_do_not_erase_recovery(env):
+>       root,scope,ob=prepared(env);ids=env['ids'];svc=env['service']
+                      ^^^^^^^^^^^^^
+
+tests/integration/test_recovery.py:373: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/test_recovery.py:90: in prepared
+    root, scope = task(env, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_recovery.py:84: in task
+    env['db'].command(ids['tenant'],ids['human'],'draft',str(uuid4()),payload)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <steerarco.database.Database object at 0x7fcfd8154860>
+tenant_id = '99da97d6-dc99-5438-ab1c-6ca99eba6d69'
+principal_id = '57813f38-6fb2-5cb5-aa9a-feaddf0206c9', route = 'draft'
+command_key = 'a19fad25-dcae-4a87-a486-5030a77ee77d'
+payload = {'allowed_slots': ['invoice-send-primary'], 'budgets': {'app_egress_bytes': '20000', 'attempt_calls': '8', 'read_calls...02T21:20:16.254347Z', ...}, 'contract_digest': 'b02145ea831ab87c3e5234b1d4c4064319a0ad5107fdf4d951be6b0f97597b2f', ...}
+
+    def command(self, tenant_id: str, principal_id: str, route: str,
+                command_key: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            with self.connection(tenant_id, principal_id) as conn:
+                row = conn.execute('SELECT steerarco.kernel_command(%s,%s,%s) AS result',
+                                   (route, command_key, Jsonb(payload))).fetchone()
+                return wire(row['result'])
+        except psycopg.errors.RaiseException as exc:
+>           raise KernelError(exc.diag.message_primary) from exc
+E           steerarco.database.KernelError: OPERATION_HASH_MISMATCH
+
+backend/steerarco/database.py:96: KernelError
+--------------------------- Captured stdout teardown ---------------------------
+{"experiment": "E03", "database": "recovery_acceptance_64071773db", "server": "PostgreSQL 18", "seed": "17", "storage": "/tmp/pytest-of-agent/pytest-2/encrypted-objects0"}
+- generated xml file: /workspace/steerarco/docs/evidence/recovery-sequencing/results.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_recovery.py::test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes
+FAILED tests/integration/test_recovery.py::test_t05_human_edit_after_preflight_is_preserved
+FAILED tests/integration/test_recovery.py::test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore
+FAILED tests/integration/test_recovery.py::test_one_unresolved_per_target_and_insufficient_capacity_block_forward
+FAILED tests/integration/test_recovery.py::test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing
+FAILED tests/integration/test_recovery.py::test_t39_expiry_retains_snapshot_capacity_and_renewal_is_exact
+FAILED tests/integration/test_recovery.py::test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold
+FAILED tests/integration/test_recovery.py::test_t06_all_pinned_dependency_kinds_reject_cleanup_and_key_retirement
+FAILED tests/integration/test_recovery.py::test_e03_pin_cleanup_mutex_orders[pin]
+FAILED tests/integration/test_recovery.py::test_e03_pin_cleanup_mutex_orders[delete]
+FAILED tests/integration/test_recovery.py::test_recovery_tenant_and_agent_authority_are_denied
+FAILED tests/integration/test_recovery.py::test_restoration_depends_on_current_membership_policy_and_exact_head
+FAILED tests/integration/test_recovery.py::test_close_success_requires_verified_goal_and_preserves_retained_versions
+FAILED tests/integration/test_recovery.py::test_corrupt_snapshot_after_write_blocks_restore_and_keeps_obligation
+FAILED tests/integration/test_recovery.py::test_forward_approval_mutation_and_revoked_scope_do_not_erase_recovery
+15 failed, 1 passed in 15.18s
