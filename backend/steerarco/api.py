@@ -1,0 +1,274 @@
+"""M1 fixture API. Production startup is deliberately disabled until OIDC exists."""
+from __future__ import annotations
+import argparse
+import base64
+import copy
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import threading
+from datetime import datetime, timezone
+from http.cookies import SimpleCookie
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from uuid import UUID, uuid4, uuid5
+import jsonschema
+from . import fixtures
+from .broker import raw_digest, one_request
+from .contracts import ContractError, FORMATS, strict_loads, canonical, semantic_digest, validate_record, uint63
+from .native_validator import validate_ir
+from .execution_validation import request_commitment,referenced_blobs,validate_operation_execution
+
+OPENAPI=json.loads((fixtures.REPO/'contracts/openapi.json').read_text())
+
+def command_schema(name: str,payload: dict):
+    schema={'$ref':'#/components/schemas/'+name+'Request','components':OPENAPI['components']}
+    try:jsonschema.Draft202012Validator(schema,format_checker=FORMATS).validate(payload)
+    except jsonschema.ValidationError as exc:raise ContractError('INVALID_SCHEMA',exc.message)
+    uint63(payload['expected_revision'])
+
+class Application:
+    def __init__(self,db,store,operator_key: str,challenge_secret: str|None=None,recovery=None):
+        if not operator_key:raise ValueError('OPERATOR_BOOTSTRAP_KEY_REQUIRED')
+        self.db=db;self.store=store;self.operator_key=operator_key;self.secret=(challenge_secret or operator_key).encode();self.recovery=recovery
+        self.sessions={};self.session_lock=threading.Lock()
+    def nonce(self,kind,identity,digest):
+        return hmac.new(self.secret,f'{kind}:{identity}:{digest}'.encode(),hashlib.sha256).hexdigest()
+    def authenticate(self,headers):
+        bearer=headers.get('Authorization','')
+        if bearer:
+            for identity in fixtures.identities():
+                if identity['kind']=='AGENT' and hmac.compare_digest(bearer,'Bearer '+identity['token']):return identity
+            raise ContractError('UNAUTHENTICATED')
+        cookies=SimpleCookie();cookies.load(headers.get('Cookie',''))
+        session=cookies.get('steerarco_session')
+        with self.session_lock:record=self.sessions.get(session.value if session else '')
+        if record is None:raise ContractError('UNAUTHENTICATED')
+        if record['expires']<datetime.now(timezone.utc).timestamp():raise ContractError('UNAUTHENTICATED')
+        return record
+    def login(self,p):
+        if set(p)!= {'operator_key','tenant'} or p['tenant'] not in ('a','b') or not isinstance(p['operator_key'],str) or not hmac.compare_digest(p['operator_key'],self.operator_key):raise ContractError('UNAUTHENTICATED')
+        identity=next(i for i in fixtures.identities() if i['token']==f'local-human-{p["tenant"]}');identity.pop('token')
+        session=secrets.token_urlsafe(32);csrf=secrets.token_urlsafe(32)
+        with self.session_lock:self.sessions[session]={**identity,'csrf':csrf,'expires':datetime.now(timezone.utc).timestamp()+3600}
+        return {'identity':identity,'csrf':csrf},session
+    def snapshot(self,identity,root=None):return self.db.snapshot(identity['tenant_id'],identity['principal_id'],root)
+    def root(self,identity,root):
+        state=self.snapshot(identity,root)
+        item=next((r for r in state['roots'] if r['root_id']==root),None)
+        if item is None:raise ContractError('NOT_FOUND')
+        return item,state
+    def operation(self,identity,operation_id):
+        state=self.snapshot(identity)
+        op=next((o for o in state['operations'] if o['operation_id']==operation_id),None)
+        if op is None:raise ContractError('NOT_FOUND')
+        return op,state
+    def review_operation(self,identity,review_id):
+        state=self.snapshot(identity)
+        rv=next((r for r in state['reviews'] if r['review_id']==review_id),None)
+        if rv is None:raise ContractError('NOT_FOUND')
+        return next(o for o in state['operations'] if o['operation_id']==rv['operation_id']),rv,state
+    def invoke(self,identity,route,key,p):return self.db.command(identity['tenant_id'],identity['principal_id'],route,key,p)
+    def result(self,entity,status,path,revision='1'):
+        return {'schema_version':'steerarco.command_result/1','request_id':str(uuid4()),'entity_id':entity,'revision':str(revision),'status':status,'reason_code':None,'resource_path':path}
+    def details(self,identity,root):
+        r,s=self.root(identity,root);op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
+        c=r['contract'];cd=semantic_digest('task',c)
+        return {'root_id':root,'revision':r['current_revision'],'contract':c,'draft_digest':cd,'confirmation_challenge':self.nonce('confirm',root,cd),'plan_digest':semantic_digest('ir',op['plan']['ir']) if op else None,'review_id':next((v['review_id'] for v in s['reviews'] if op and v['operation_id']==op['operation_id']),None),'operations':s['operations'],'approvals':s['approvals'],'budgets':s['budgets'],'events':self.events(s),'recovery':self.recovery.inspect(identity['tenant_id'],identity['principal_id'],root_id=root)['obligations'] if self.recovery else s['obligations'],'documents':s['documents'],'attempts':s['attempts'],'lifecycle':r['lifecycle'],'outcome':r['outcome']}
+    def events(self,s):
+        result=[]
+        for event in s['events']:
+            data=event.get('payload',event.get('body',{}));safe={k:v for k,v in data.items() if isinstance(v,(str,bool)) or v is None}
+            result.append({'schema_version':'steerarco.event/1','tenant_id':event['tenant_id'],'root_id':event['root_id'],'event_id':event['event_id'],'sequence':str(event.get('sequence',event.get('seq','0'))),'kind':event['kind'],'occurred_at':event.get('occurred_at',event.get('recorded_at')),'actor_id':data.get('actor_id',fixtures.child_id(event['tenant_id'],'system')),'contract_revision':'1','plan_revision':None,'operation_id':data.get('operation_id'),'node_id':None,'obligation_id':data.get('obligation_id'),'reason_code':data.get('reason'),'safe_payload':safe})
+        return result
+    def run(self,identity,root):
+        r,s=self.root(identity,root);ops=s['operations'];obligations=s['obligations']
+        unknown=[o['operation_id'] for o in ops if o['state'] in ('ATTEMPT_STARTED','OUTCOME_UNKNOWN','CONSERVATIVE_SPENT')]
+        unresolved=[o['obligation_id'] for o in obligations if o['state'] not in ('RESTORED','CLOSED_NO_WRITE','CLOSED_SUCCESS','ABANDONED_BY_OWNER')]
+        flags=[]
+        if unknown:flags.append('UNCERTAIN_EFFECT')
+        if unresolved:flags.append('RECOVERY_PENDING')
+        if any(o['state']=='CONFLICT' for o in obligations):flags.append('RECOVERY_CONFLICT')
+        op=next((o for o in ops if o['slot_name']=='invoice-send-primary'),None)
+        return {'schema_version':'steerarco.run/1','tenant_id':identity['tenant_id'],'root_id':root,'run_id':fixtures.child_id(root,'run'),'semantic_digest':semantic_digest('ir',op['plan']['ir']) if op else '0'*64,'lifecycle':r['lifecycle'],'outcome':r['outcome'],'health_flags':flags,'as_of_sequence':str(int(r['next_event_seq'])-1),'ledger':[{k:b[k] for k in ('scope_id','dimension','approved','spent','held')} for b in s['budgets']],'unresolved_operation_ids':unknown,'unresolved_obligation_ids':unresolved}
+    def read(self,identity,path):
+        if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf')}
+        if path=='/local/catalog':return {'invoices':[fixtures.catalog(identity['tenant_id'])]}
+        if path in ('/tasks','/local/tasks'):return {'tasks':[self.details(identity,r['root_id']) for r in self.snapshot(identity)['roots']]}
+        m=re.fullmatch(r'/local/tasks/([0-9a-f-]+)',path)
+        if m:return self.details(identity,m[1])
+        m=re.fullmatch(r'/tasks/([0-9a-f-]+)(/(graph|events|recovery|nodes))?',path)
+        if m:
+            root=m[1]
+            if not m[3]:return self.run(identity,root)
+            r,s=self.root(identity,root)
+            if m[3]=='events':return self.events(s)
+            if m[3]=='recovery':return {'obligations':s['obligations'],'documents':s['documents']}
+            op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
+            if op is None:raise ContractError('PLAN_REQUIRED')
+            return op['plan']['ir'] if m[3]=='graph' else {'nodes':op['plan']['ir']['nodes']}
+        m=re.fullmatch(r'/(local/)?reviews/([0-9a-f-]+)(/content)?',path)
+        if m:
+            op,rv,s=self.review_operation(identity,m[2]);msg={k:v for k,v in op['manifest'].items() if not k.startswith('_')}
+            if m[3]:
+                self.invoke(identity,'read',str(uuid4()),{'root_id':op['root_id'],'expected_revision':str(op['contract_revision'])})
+                body=self.store.read(identity['tenant_id'],op['binding']['payload']['blob_id']);prepared=strict_loads(body)
+                attachment=msg['attachments'][0];a=attachment['artifact']
+                data=self.store.read(identity['tenant_id'],a['bytes']['blob_id'])
+                if raw_digest(data)!=a['bytes']['sha256'] or len(data)!=int(a['bytes']['byte_length']):raise ContractError('OPERATION_HASH_MISMATCH')
+                return {'sender':prepared['from'],'to':prepared['to'],'cc':prepared['cc'],'bcc':prepared['bcc'],'subject':prepared['subject'],'body':prepared['text'],'attachment':{'filename':attachment['filename'],'base64':base64.b64encode(data).decode(),'sha256':a['bytes']['sha256'],'byte_length':a['bytes']['byte_length'],'version_id':a['version_id']},'request_base64':base64.b64encode(body).decode(),'request_digest':raw_digest(body),'binding_request_digest':op['request_digest']}
+            return {'schema_version':'steerarco.review_view/1','review_id':rv['review_id'],'revision':'1','message':msg,'operation_binding':op['binding'],'binding_digest':op['binding_digest'],'challenge':self.nonce('review',rv['review_id'],op['binding_digest']),'challenge_expires_at':rv['expires_at'],'current_policy_epoch':str(op['policy_epoch']),'source_evidence_ids':msg['label']['provenance'],'approval_max_attempts':'3','approval_max_request_bytes':op['request_bytes'],'commit_before':rv['expires_at'],'retry_until':op['retry_until'],'eligible':identity['kind']=='HUMAN' and op['state']=='PROPOSED','blocking_reason_codes':[] if identity['kind']=='HUMAN' else ['HUMAN_APPROVAL_REQUIRED']}
+        raise ContractError('NOT_FOUND')
+    def validate_package(self,op,c,approved=False):
+        return fixtures.validate_execution(op,c,approved)
+    def mutate(self,identity,path,key,p):
+        if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
+        tenant=identity['tenant_id'];actor=identity['principal_id'];params=p.get('parameters',{})
+        if path=='/tasks/drafts':
+            command_schema('draft',p)
+            if p['expected_revision']!='0':raise ContractError('VERSION_CHANGED')
+            if params['template']!='invoice.send_current' or set(params['slots'])-{'fault','profile'}:raise ContractError('UNSUPPORTED_TASK')
+            if params['slots'].get('fault','accept') not in ('accept','drop_response','delay_response') or params['slots'].get('profile','qualified_fake') not in ('qualified_fake','conservative_fake'):raise ContractError('INVALID_SCHEMA')
+            root=str(uuid5(UUID(actor),'draft:'+key));c=fixtures.contract(tenant,actor,root)
+            existing=next((r for r in self.snapshot(identity)['roots'] if r['root_id']==root),None)
+            if existing:c=existing['contract']
+            # Local fixture fault/profile are stored as contract-independent draft metadata,
+            # immutable and included in the command digest and later connector binding.
+            cfg={'fault':params['slots'].get('fault','accept'),'profile':params['slots'].get('profile','qualified_fake')}
+            result=self.invoke(identity,'draft',key,{'root_id':root,'scope_id':fixtures.child_id(root,'scope'),'contract':c,'contract_digest':semantic_digest('task',c),'deadline':c['deadline'],'budgets':c['budgets'],'allowed_slots':['invoice-send-primary','document-overwrite'],'fixture_config':cfg,'source_command_digest':semantic_digest('command',p)})
+            return self.result(root,result.get('state','DRAFT'),'/v1/tasks/'+root)
+        m=re.fullmatch(r'/tasks/([0-9a-f-]+)/(confirm|plans|start|cancel|pause|resume)',path)
+        if m:
+            root,verb=m[1],m[2];command_schema({'plans':'plan'}.get(verb,verb),p);r,s=self.root(identity,root);c=r['contract']
+            if p['expected_revision']!=r['current_revision']:raise ContractError('VERSION_CHANGED')
+            cd=semantic_digest('task',c)
+            if verb=='confirm':
+                if identity['kind']!='HUMAN':raise ContractError('POLICY_DENIED')
+                if params['draft_digest']!=cd or p['challenge']!=self.nonce('confirm',root,cd):raise ContractError('APPROVAL_BINDING_MISMATCH')
+                result=self.invoke(identity,'confirm',key,{'root_id':root,'expected_revision':p['expected_revision'],'contract_digest':cd,'challenge_digest':raw_digest(p['challenge'].encode())})
+                return self.result(root,result.get('state','CONFIRMED'),'/v1/tasks/'+root)
+            if verb=='plans':
+                if params['route_preference']!='TEMPLATE':raise ContractError('UNSUPPORTED_MODEL')
+                if params['contract_revision']!=r['current_revision']:raise ContractError('VERSION_CHANGED')
+                existing=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
+                if existing:return self.result(root,existing['state'],'/v1/tasks/'+root)
+                self.invoke(identity,'read',key+':projection',{'root_id':root,'expected_revision':p['expected_revision']})
+                contents=fixtures.content(tenant);pdf=fixtures.invoice_pdf(tenant)
+                folder=os.environ.get('STEERARCO_FIXTURE_DIR')
+                if folder:
+                    rendered=(Path(folder)/(tenant+'.pdf')).read_bytes()
+                    if rendered!=pdf:raise ContractError('FIXTURE_RENDERER_MISMATCH')
+                    pdf=rendered
+                refs={name:self.store.register_bytes(tenant,data,media) for name,data,media in [('subject',contents['subject'].encode(),'text/plain'),('body',contents['body'].encode(),'text/plain'),('attachment',pdf,'application/pdf')]}
+                msg=fixtures.message(tenant,root,refs);validate_record(msg,'Message');body=fixtures.request_bytes(tenant);payload=self.store.register_bytes(tenant,body,'application/json')
+                config=r.get('fixture_config',{'profile':'qualified_fake','fault':'accept'});config_digest=raw_digest(canonical({'provider':'fixture-v1','profile':config['profile']}))
+                rd=request_commitment(body,config_digest,fixtures.registry()[1]['adapter'],msg['sender_identity_id'])
+                package=fixtures.execution_package(tenant,root,c,msg);opid=fixtures.child_id(root,'send');review=fixtures.child_id(root,'review')
+                binding={'mode':'FORWARD','reconciles_operation_id':None,'tenant_id':tenant,'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'effect_slot':'invoice-send-primary','generation':'1','node_id':fixtures.child_id(root,'send-node'),'action':package['action']['action'],'contract_revision':'1','plan_revision':'1','policy_epoch':'1','manifest_digest':semantic_digest('message',msg),'request_digest':rd,'payload':payload,'adapter_config_digest':config_digest,'provider_key':f'sa1-{tenant}-{opid}'}
+                bd=semantic_digest('operation-binding',binding);inv=fixtures.catalog(tenant)
+                op={'operation_id':opid,'tenant_id':tenant,'plan':package,'manifest':msg,'request_bytes':str(len(body))}
+                self.validate_package(op,c)
+                msg['_fixture_config']=config
+                result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
+                return self.result(root,result.get('state','PROPOSED'),'/v1/tasks/'+root)
+            if verb in ('cancel','pause'):
+                result=self.invoke(identity,verb,key,{'root_id':root,'expected_revision':p['expected_revision']});return self.result(root,result.get('state',verb.upper()),'/v1/tasks/'+root)
+            op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
+            if op is None:raise ContractError('PLAN_REQUIRED')
+            if params['plan_digest']!=semantic_digest('ir',op['plan']['ir']):raise ContractError('OPERATION_HASH_MISMATCH')
+            approved=any(a['operation_id']==op['operation_id'] and a['decision']=='APPROVE' and a['binding_digest']==op['binding_digest'] for a in s['approvals'])
+            if not approved:raise ContractError('APPROVAL_REQUIRED')
+            validate_operation_execution(op,c,s['approvals'],blob_bytes={blob:self.store.read(tenant,blob) for blob in referenced_blobs(op)},now=s['server_time'],evidence_records=s['evidence'])
+            reserve=self.invoke(identity,'reserve',key+':reserve',{'operation_id':op['operation_id'],'binding_digest':op['binding_digest']})
+            result=self.invoke(identity,'commit',key,{'operation_id':op['operation_id'],'binding_digest':op['binding_digest'],'ticket_id':reserve['ticket_id']})
+            return self.result(root,result['state'],'/v1/tasks/'+root)
+        m=re.fullmatch(r'/reviews/([0-9a-f-]+)/decide',path)
+        if m:
+            command_schema('decide',p)
+            if identity['kind']!='HUMAN':raise ContractError('POLICY_DENIED')
+            if p['expected_revision']!='1':raise ContractError('VERSION_CHANGED')
+            op,rv,s=self.review_operation(identity,m[1])
+            if p['binding_digest']!=op['binding_digest'] or p['challenge']!=self.nonce('review',m[1],op['binding_digest']):raise ContractError('APPROVAL_BINDING_MISMATCH')
+            # Re-read and verify frozen bytes at approval; a preview cannot grant an
+            # approval if any immutable bytes have become unavailable/corrupt.
+            preview=self.read(identity,f'/local/reviews/{m[1]}/content')
+            if preview['request_digest']!=op['binding']['payload']['sha256']:raise ContractError('OPERATION_HASH_MISMATCH')
+            result=self.invoke(identity,'approve',key,{'operation_id':op['operation_id'],'binding_digest':op['binding_digest'],'review_id':m[1],'nonce_digest':raw_digest(p['challenge'].encode()),'max_attempts':'3','max_request_bytes':op['request_bytes'],'commit_before':rv['expires_at'],'retry_until':op['retry_until'],'decision':params['decision']})
+            return self.result(op['root_id'],params['decision'],'/v1/tasks/'+op['root_id'])
+        m=re.fullmatch(r'/local/operations/([0-9a-f-]+)/replay',path)
+        if m:
+            command_schema('pause',p);op,s=self.operation(identity,m[1])
+            if p['expected_revision']!=str(op['contract_revision']):raise ContractError('VERSION_CHANGED')
+            if op['manifest'].get('_fixture_config',{}).get('profile')!='qualified_fake':raise ContractError('REPLAY_NOT_QUALIFIED')
+            if op['state']!='OUTCOME_UNKNOWN':raise ContractError('INVALID_TRANSITION')
+            result=self.invoke(identity,'replay',key,{'operation_id':op['operation_id'],'binding_digest':op['binding_digest']})
+            return self.result(op['root_id'],result['state'],'/v1/tasks/'+op['root_id'])
+        if self.recovery:
+            m=re.fullmatch(r'/local/tasks/([0-9a-f-]+)/snapshot',path)
+            if m:
+                command_schema('pause',p);self.root(identity,m[1]);self.recovery.prepare_fixture(tenant,actor,m[1],key);return self.result(m[1],'PREPARED','/v1/tasks/'+m[1])
+            m=re.fullmatch(r'/local/obligations/([0-9a-f-]+)/overwrite',path)
+            if m:
+                check=copy.deepcopy(p);check['parameters']={};command_schema('pause',check)
+                if set(params)!= {'approval_digest'} or not re.fullmatch('[a-f0-9]{64}',params['approval_digest']):raise ContractError('INVALID_SCHEMA')
+                result=self.recovery.overwrite_fixture(tenant,actor,m[1],key,params['approval_digest']);return self.result(m[1],result.get('state','ACTIVE'),'/v1/obligations/'+m[1])
+            m=re.fullmatch(r'/local/documents/([0-9a-f-]+)/human-edit',path)
+            if m:
+                command_schema('pause',p);result=self.recovery.human_edit_fixture(tenant,actor,m[1],key);return self.result(m[1],'HUMAN_EDITED','/v1/local/documents/'+m[1])
+            m=re.fullmatch(r'/obligations/([0-9a-f-]+)/restore',path)
+            if m:
+                command_schema('restore',p);result=self.recovery.restore(tenant,actor,m[1],p['expected_revision'],params['expected_head'],key);return self.result(m[1],result.get('state','RESTORED'),'/v1/obligations/'+m[1],result.get('revision','1'))
+        raise ContractError('UNSUPPORTED_COMMAND')
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,fmt,*args):pass
+    def respond(self,status,value,headers=None):
+        body=canonical(value);self.send_response(status)
+        self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
+        for k,v in (headers or {}).items():self.send_header(k,v)
+        self.end_headers();self.wfile.write(body)
+    def error(self,exc):
+        code=getattr(exc,'code',str(exc).split('\n')[0]);code=code if re.fullmatch('[A-Z_]{2,100}',code) else 'AUTHORITY_UNAVAILABLE'
+        status=401 if code=='UNAUTHENTICATED' else 403 if code in ('POLICY_DENIED','CSRF_REQUIRED') else 404 if code=='NOT_FOUND' else 422 if code in ('INVALID_SCHEMA','UNSUPPORTED_COMMAND','UNSUPPORTED_TASK') else 409
+        self.respond(status,{'schema_version':'steerarco.error/1','request_id':str(uuid4()),'code':code,'message':code.replace('_',' ').lower(),'retryable':False,'entity_id':None,'current_revision':None})
+    def do_GET(self):
+        try:
+            if self.path=='/health':return self.respond(200,{'status':'ok','mode':'local-fixture'})
+            if self.path=='/v1/local/identities':return self.respond(200,{'identities':[i for i in fixtures.identities() if i['kind']=='AGENT'],'tenants':['a','b']})
+            if not self.path.startswith('/v1/'):
+                root=fixtures.REPO/'client/dist';path=root/self.path.lstrip('/')
+                if self.path=='/' or not path.is_file():path=root/'index.html'
+                if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():raise ContractError('NOT_FOUND')
+                import mimetypes
+                body=path.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(path.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+            identity=self.server.app.authenticate(self.headers);self.respond(200,self.server.app.read(identity,self.path[3:]))
+        except Exception as exc:self.error(exc)
+    def do_POST(self):
+        try:
+            if self.headers.get('Content-Type','').split(';')[0]!='application/json':raise ContractError('INVALID_SCHEMA')
+            length=int(self.headers.get('Content-Length','0'))
+            if not 0<length<=1_000_000:raise ContractError('INVALID_SCHEMA')
+            p=strict_loads(self.rfile.read(length))
+            if self.path=='/v1/local/login':
+                result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
+            identity=self.server.app.authenticate(self.headers)
+            if identity['kind']=='HUMAN' and not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),identity['csrf']):raise ContractError('CSRF_REQUIRED')
+            if not self.path.startswith('/v1/'):raise ContractError('NOT_FOUND')
+            result=self.server.app.mutate(identity,self.path[3:],self.headers.get('Idempotency-Key',''),p);self.respond(202,result)
+        except Exception as exc:self.error(exc)
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--host',default=os.environ.get('BIND_HOST','127.0.0.1'));parser.add_argument('--port',type=int,default=8000);args=parser.parse_args()
+    if os.environ.get('STEERARCO_MODE')!='local-fixture':raise SystemExit('M1 API requires local-fixture mode; production authentication is not enabled')
+    from .database import Database
+    from .storage import HTTPStore
+    from .recovery import RecoveryService
+    key=os.environ.get('STEERARCO_OPERATOR_KEY')
+    if not key:key=Path(os.environ['STEERARCO_OPERATOR_KEY_FILE']).read_text().strip()
+    db=Database(os.environ['DATABASE_URL']);store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
+    server=ThreadingHTTPServer((args.host,args.port),Handler);server.app=Application(db,store,key,os.environ.get('STEERARCO_CHALLENGE_SECRET'),recovery);server.serve_forever()
+
+if __name__=='__main__':main()

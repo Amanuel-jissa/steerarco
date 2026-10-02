@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steerarco"
+version = "0.1.0"
+description = "SteerArco M1 transactional invoice kernel"
+requires-python = ">=3.12,<3.13"
+dependencies = ["cryptography==50.0.2", "jsonschema==4.26.0", "psycopg[binary]==3.2.13"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+namespaces = true

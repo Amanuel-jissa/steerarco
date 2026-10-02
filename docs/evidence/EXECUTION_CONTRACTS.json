@@ -1,0 +1,23 @@
+{
+  "phase": "1",
+  "scope": "Pure independent immutable-operation and fixture provenance validation; API/broker integration exercised separately.",
+  "recorded_at": "2026-10-02T19:53:41.239817+00:00",
+  "source_commit": "eb4e0d3a688b9413f97c6cefeb3c97f5ebc65c82",
+  "source_state": "uncommitted integration helper with exact file digests",
+  "command": [
+    "/workspace/steerarco-environment/venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit/test_execution_validation.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "stdout": ".............                                                            [100%]\n13 passed in 0.62s\n",
+  "stderr": "",
+  "files_sha256": {
+    "backend/steerarco/execution_validation.py": "6ba9f18628a11d5801cdd37bb3db53834b9fddf6ebc1c05d6ae90ce4f7435cf1",
+    "tests/unit/test_execution_validation.py": "c0f7cdd0311885ee9ede24bc3097e2515ed125ae4d48c9eaca49930cc65fc849",
+    "backend/steerarco/fixtures.py": "0d84965ab5c9ef157b94467d12cd5d2b3ba3a294b986f6574893a4c119d51880"
+  }
+}

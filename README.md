@@ -1,5 +1,20 @@
 # SteerArco engineering handoff — v1.1 candidate
 
+**Phase 1 implementation is in progress.** The repository now includes the
+Python/PostgreSQL kernel and minimal TypeScript invoice/recovery interface.
+See [setup](docs/SETUP.md), [build progress](docs/BUILD_PROGRESS.md),
+[contract decisions](docs/CONTRACT_GAPS.md) and
+[acceptance ownership](docs/ACCEPTANCE_MAP.md). M1 is accepted only when the
+phase handoff records passed integration, browser and fresh-checkout evidence.
+
+Local fixture startup is `scripts/dev-up.sh`; it uses pinned PostgreSQL 18 and
+isolated services. Human login requires the operator bootstrap file shown by
+setup. Live sending and production authentication are disabled in this phase.
+
+The original handoff below remains the source specification. Its original
+manifest was verified before implementation; baseline evidence is in
+`docs/evidence/baseline/`. New implementation evidence is recorded separately.
+
 Start with **SteerArco_Production_Specification.pdf** (56 pages). The linked contents and outline navigate all 48 numbered sections. Its final two pages give the ordered backlog and first transactional milestone.
 
 This is an implementation specification plus a small runnable design laboratory. It is not a deployed product or a production certification. All live connector, PostgreSQL concurrency, browser, recovery infrastructure and disaster-recovery gates remain open.

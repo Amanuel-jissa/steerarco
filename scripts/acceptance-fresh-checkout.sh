@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source_revision="${1:-HEAD}"
+checkout_root="$(mktemp -d "${TMPDIR:-/tmp}/steerarco-checkout.XXXXXXXX")"
+evidence_root="$(pwd)/docs/evidence/fresh-checkout"
+mkdir -p "$evidence_root"
+git rev-parse "$source_revision" > "$evidence_root/source-commit.txt"
+# Only committed files enter the fresh startup. No local secrets, wheels, node_modules,
+# generated assets, or database volumes are copied from the developer checkout.
+git archive "$source_revision" | tar -x -C "$checkout_root"
+export COMPOSE_PROJECT_NAME="steerarco-fresh-$(date +%s)"
+export STEERARCO_PORT="${STEERARCO_FRESH_PORT:-18000}"
+cleanup() {
+  test_exit=$?
+  (cd "$checkout_root" && scripts/dev-compose.sh logs --no-color > "$evidence_root/stack.log" 2>&1) || true
+  (cd "$checkout_root" && scripts/dev-compose.sh down --volumes > "$evidence_root/cleanup.log" 2>&1) || true
+  if [ "$test_exit" -ne 0 ]; then
+    printf 'FAIL fresh checkout; exit=%s. Inspect captured logs.\n' "$test_exit" > "$evidence_root/status.txt"
+  fi
+  if [ -d "$checkout_root/reports" ]; then cp -R "$checkout_root/reports" "$evidence_root/"; fi
+  rm -rf "$checkout_root"
+}
+trap cleanup EXIT
+cd "$checkout_root"
+scripts/dev-up.sh > "$evidence_root/startup.log" 2>&1
+python3 - "$STEERARCO_PORT" <<'PY' > "$evidence_root/http.log"
+import json,sys,urllib.request
+base='http://127.0.0.1:'+sys.argv[1]
+for path in ('/health','/'):
+    with urllib.request.urlopen(base+path,timeout=10) as response:
+        body=response.read()
+        assert response.status==200 and body
+        print(json.dumps({'path':path,'status':response.status,'bytes':len(body)}))
+PY
+python3 scripts/acceptance-isolation.py > "$evidence_root/isolation.log" 2>&1
+# Browser dependencies are installed afresh from the lock file.
+npm ci --prefix client > "$evidence_root/npm-install.log" 2>&1
+export STEERARCO_BROWSER_URL="http://127.0.0.1:$STEERARCO_PORT"
+npm run test:browser --prefix client > "$evidence_root/browser.log" 2>&1
+printf 'PASS fresh checkout at %s\n' "$(cat "$evidence_root/source-commit.txt")" > "$evidence_root/status.txt"
+printf 'Fresh-checkout evidence: %s\n' "$evidence_root"

@@ -1,0 +1,28 @@
+import { strictParse, validateRecord, type UInt } from './contracts';
+
+export interface Identity { name: string; token: string; tenant_id: string; principal_id: string; kind: string }
+export interface Invoice { client_id: string; client_name: string; contact_id: string; mailbox: string; invoice_number: string; currency: string; total_amount_minor: UInt; invoice_version_id: string; document_id: string }
+export interface LedgerRow { scope_id: string; dimension: string; approved: UInt; spent: UInt; held: UInt }
+export type { RunState, CommandResult } from './contracts';
+import type { CommandResult } from './contracts';
+export type { ReviewView as Review } from './contracts';
+export interface ReviewContent { sender: string; to: string[]; cc: string[]; bcc: string[]; subject: string; body: string; html?: string | null; attachment: { filename: string; base64: string; sha256: string; byte_length: UInt; version_id: string }; request_base64: string; request_digest: string }
+export interface Operation { operation_id: string; state: string; approval_id?: string | null; binding_digest?: string; [key: string]: unknown }
+export interface LocalTask { root_id: string; revision: UInt; contract: Record<string, unknown>; draft_digest: string; confirmation_challenge: string; plan_digest?: string | null; review_id?: string | null; operations: Operation[]; budgets: unknown; events: Record<string, unknown>[]; recovery: Record<string, unknown>[]; documents: Record<string, unknown>[]; [key: string]: unknown }
+
+
+let token = '';
+let csrf = '';
+export function setSession(value: string): void { csrf = value; token = ''; }
+export function setIdentity(value: string): void { token = value; }
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`/v1${path}`, { ...init, credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf, 'Accept': 'application/json', ...(token ? { 'Authorization': `Bearer ${token}` } : {}), ...init.headers }, cache: 'no-store' });
+  const raw = await response.text();
+  const value = strictParse(raw) as Record<string, unknown>;
+  if (!response.ok) throw new Error(String(value.reason_code ?? value.code ?? value.detail ?? `Request failed (${response.status})`));
+  if (typeof value.schema_version === 'string') validateRecord(value);
+  return value as T;
+}
+export function command(path: string, parameters: Record<string, unknown>, revision: UInt = '1' as UInt, binding: string | null = null, challenge: string | null = null): Promise<CommandResult> {
+  return api<CommandResult>(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ schema_version: 'steerarco.command/1', expected_revision: revision, binding_digest: binding, challenge, parameters }) });
+}

@@ -1,0 +1,352 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.97kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.6s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.0s
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 243.27kB 0.0s done
+#10 DONE 0.1s
+
+#11 [stage-1  3/11] COPY requirements.lock ./
+#11 CACHED
+
+#12 [stage-1  2/11] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 CACHED
+
+#14 [client 2/7] WORKDIR /app/client
+#14 CACHED
+
+#15 [client 3/7] COPY client/package.json client/package-lock.json ./
+#15 DONE 1.4s
+
+#16 [stage-1  5/11] COPY backend/ backend/
+#16 DONE 1.4s
+
+#17 [stage-1  6/11] COPY contracts/ contracts/
+#17 DONE 1.9s
+
+#18 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#18 ...
+
+#19 [stage-1  7/11] COPY examples/ examples/
+#19 DONE 2.1s
+
+#20 [stage-1  8/11] COPY db/ db/
+#20 DONE 2.7s
+
+#18 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#18 ...
+
+#21 [stage-1  9/11] COPY scripts/ scripts/
+#21 DONE 2.2s
+
+#18 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#18 14.33 
+#18 14.33 added 18 packages, and audited 19 packages in 11s
+#18 14.33 
+#18 14.33 5 packages are looking for funding
+#18 14.33   run `npm fund` for details
+#18 14.33 
+#18 14.33 found 0 vulnerabilities
+#18 14.34 npm notice
+#18 14.34 npm notice New minor version of npm available! 11.6.2 -> 11.21.0
+#18 14.34 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.0
+#18 14.34 npm notice To update run: npm install -g npm@11.21.0
+#18 14.34 npm notice
+#18 DONE 14.4s
+
+#22 [client 5/7] COPY client/ ./
+#22 DONE 3.1s
+
+#23 [client 6/7] COPY contracts/ /app/contracts/
+#23 DONE 2.6s
+
+#24 [client 7/7] RUN npm run build
+#24 3.660 
+#24 3.660 > steerarco-m1-client@0.1.0 build
+#24 3.660 > tsc --noEmit && vite build
+#24 3.660 
+#24 6.394 vite v7.3.6 building client environment for production...
+#24 6.485 transforming...
+#24 6.708 ✓ 7 modules transformed.
+#24 6.773 rendering chunks...
+#24 6.782 computing gzip size...
+#24 6.788 dist/index.html                  0.46 kB │ gzip:  0.30 kB
+#24 6.788 dist/assets/index-BewFSopL.css   5.02 kB │ gzip:  1.88 kB
+#24 6.789 dist/assets/index-Cdud4MX4.js   63.14 kB │ gzip: 16.90 kB
+#24 6.790 ✓ built in 361ms
+#24 DONE 6.8s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 1.2s
+
+#26 [stage-1 11/11] RUN mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 1.6s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 1.0s done
+#27 writing image sha256:99680a7c0c142acc71a7a26b0e3ca13cfb0769def18899ee11dcf7792dc85b5c done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 1.0s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.97kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.0s
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 77.75kB done
+#10 DONE 0.0s
+
+#11 [client 3/7] COPY client/package.json client/package-lock.json ./
+#11 CACHED
+
+#12 [client 2/7] WORKDIR /app/client
+#12 CACHED
+
+#13 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#13 CACHED
+
+#14 [stage-1  2/11] WORKDIR /app
+#14 CACHED
+
+#15 [stage-1  3/11] COPY requirements.lock ./
+#15 CACHED
+
+#16 [stage-1  6/11] COPY contracts/ contracts/
+#16 CACHED
+
+#17 [stage-1  5/11] COPY backend/ backend/
+#17 CACHED
+
+#18 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#18 CACHED
+
+#19 [stage-1  7/11] COPY examples/ examples/
+#19 CACHED
+
+#20 [stage-1  8/11] COPY db/ db/
+#20 DONE 1.2s
+
+#21 [client 5/7] COPY client/ ./
+#21 ...
+
+#22 [stage-1  9/11] COPY scripts/ scripts/
+#22 DONE 0.7s
+
+#21 [client 5/7] COPY client/ ./
+#21 DONE 2.4s
+
+#23 [client 6/7] COPY contracts/ /app/contracts/
+#23 DONE 1.5s
+
+#24 [client 7/7] RUN npm run build
+#24 1.026 
+#24 1.026 > steerarco-m1-client@0.1.0 build
+#24 1.026 > tsc --noEmit && vite build
+#24 1.026 
+#24 3.854 vite v7.3.6 building client environment for production...
+#24 4.027 transforming...
+#24 4.429 ✓ 7 modules transformed.
+#24 4.545 rendering chunks...
+#24 4.561 computing gzip size...
+#24 4.566 dist/index.html                  0.46 kB │ gzip:  0.30 kB
+#24 4.567 dist/assets/index-BewFSopL.css   5.02 kB │ gzip:  1.88 kB
+#24 4.568 dist/assets/index-D6dIYqpJ.js   63.17 kB │ gzip: 16.91 kB
+#24 4.568 ✓ built in 635ms
+#24 DONE 4.7s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 0.8s
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 0.7s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 1.0s done
+#27 writing image sha256:dc48ec57de0f57c1a49b0506b016217b49ab253423dbf2ecd25ef4d398e969e1 done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 1.0s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.97kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.1s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#8 DONE 0.0s
+
+#9 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 190.00kB 0.0s done
+#10 DONE 0.0s
+
+#11 [client 2/7] WORKDIR /app/client
+#11 CACHED
+
+#12 [client 3/7] COPY client/package.json client/package-lock.json ./
+#12 CACHED
+
+#13 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#13 CACHED
+
+#14 [stage-1  2/11] WORKDIR /app
+#14 CACHED
+
+#15 [stage-1  3/11] COPY requirements.lock ./
+#15 CACHED
+
+#16 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#16 CACHED
+
+#17 [stage-1  5/11] COPY backend/ backend/
+#17 DONE 2.6s
+
+#18 [client 5/7] COPY client/ ./
+#18 ...
+
+#19 [stage-1  6/11] COPY contracts/ contracts/
+#19 DONE 2.4s
+
+#20 [stage-1  7/11] COPY examples/ examples/
+#20 ...
+
+#18 [client 5/7] COPY client/ ./
+#18 DONE 5.5s
+
+#21 [client 6/7] COPY contracts/ /app/contracts/
+#21 ...
+
+#20 [stage-1  7/11] COPY examples/ examples/
+#20 DONE 2.4s
+
+#22 [stage-1  8/11] COPY db/ db/
+#22 ...
+
+#21 [client 6/7] COPY contracts/ /app/contracts/
+#21 DONE 2.5s
+
+#23 [client 7/7] RUN npm run build
+#23 ...
+
+#22 [stage-1  8/11] COPY db/ db/
+#22 DONE 1.5s
+
+#24 [stage-1  9/11] COPY scripts/ scripts/
+#24 DONE 1.9s
+
+#23 [client 7/7] RUN npm run build
+#23 2.882 
+#23 2.882 > steerarco-m1-client@0.1.0 build
+#23 2.882 > tsc --noEmit && vite build
+#23 2.882 
+#23 8.511 vite v7.3.6 building client environment for production...
+#23 8.906 transforming...
+#23 9.361 ✓ 7 modules transformed.
+#23 9.452 rendering chunks...
+#23 9.462 computing gzip size...
+#23 9.471 dist/index.html                  0.46 kB │ gzip:  0.29 kB
+#23 9.471 dist/assets/index-BewFSopL.css   5.02 kB │ gzip:  1.88 kB
+#23 9.471 dist/assets/index-FwxpLlLB.js   64.19 kB │ gzip: 17.17 kB
+#23 9.471 ✓ built in 849ms
+#23 DONE 9.5s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 1.2s
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 1.5s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 1.8s done
+#27 writing image sha256:5d077d3d581ae444321220f51861b0e761cd989f06cf89156f8d83e3f82c0344
+#27 writing image sha256:5d077d3d581ae444321220f51861b0e761cd989f06cf89156f8d83e3f82c0344 0.0s done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 1.9s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built

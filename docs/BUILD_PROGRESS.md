@@ -54,7 +54,50 @@ Current acceptance: **IN PROGRESS — M1 is not accepted**.
 - GitHub refs were fetched successfully with the managed network permission.
   GitHub currently has `origin/main` at `bf8decf`; the local implementation
   checkpoint has **not yet been published**.
+- Checkpoint `b467eaf` contains verified B01/B02 code, generated client contracts,
+  tests, evidence and the obligation map. `eb4e0d3` merges the current remote
+  prompt commit without discarding local work.
+- Publishing `HEAD` to `codex/phase-1-m1` was rejected by automatic approval
+  review because publication was not explicitly authorized. No remote branch
+  was created. This does not block local implementation or acceptance checks;
+  publishing requires the user's explicit approval after reviewable checkpoints.
 
 All production/live connector gates and Phase 2/3 work remain pending. The
 acceptance report will name failures and infrastructure NOT_RUN results rather
 than count mocks, skipped tests or M0 as implementation evidence.
+
+## Full implementation checkpoint after second interruption
+
+This checkpoint preserves **all current task source, migrations, setup, client,
+tests and recorded evidence**, including previously untracked files. It is an
+unfinished implementation snapshot, **not an accepted M1**. Local credentials,
+installed dependencies, container volumes and browser session traces remain
+preserved outside Git under the existing ignore rules.
+
+State inspected before checkpoint: branch `work`, parent `eb4e0d3`, two modified
+tracked documents and the untracked implementation files. No staged changes were
+lost, and no repository reset, cleanup, checkout replacement or generated-module
+rebuild was performed. The app has no attached terminal; saved evidence and
+command outputs were inspected instead.
+
+Last observed checks before the interruption:
+
+- 35 contract/semantic tests and 13 execution-binding tests passed.
+- Node conformance: 55 assertions / six published vectors passed.
+- UI type/build passed; the isolated browser canonicalization scenario passed.
+- Recovery agent observed 11 real PostgreSQL/encrypted-storage tests passing;
+  additional tests were subsequently added and must still be rerun/captured.
+- Pinned container image built. Full stack startup **failed**, with an initial
+  janitor sandbox/startup issue followed by a Docker network-namespace/exit-event
+  error. A janitor startup wrapper is present but is not yet verified.
+- Ledger and runtime integration tests exist; completed passing results are not
+  yet recorded. Full browser, isolation and fresh-checkout acceptance are NOT_RUN.
+
+Exact next action: inspect current container and database outcomes without
+replaying effects; verify the partially added janitor wrapper and ledger/runtime
+tests; resume the real PostgreSQL suites and a separate clean stack startup.
+Then close remaining review findings, run browser/isolation/fresh-checkout checks,
+and write the Phase 1 handoff and gate report. Stay within Prompt 1.
+
+GitHub remains unchanged: checkpoint publication requires explicit user approval
+after the earlier automatic approval rejection. All checkpoint commits are local.
