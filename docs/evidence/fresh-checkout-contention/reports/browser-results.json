@@ -1,0 +1,704 @@
+{
+  "config": {
+    "configFile": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/playwright.config.ts",
+    "rootDir": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/steerarco-checkout.bPyS1hjO/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "m1.spec.ts",
+      "file": "m1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4467,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:35:48.845Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-c50b202e8243dd1f78a0",
+          "file": "m1.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 60202,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mSUCCEED\u001b[27mED\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mRESERV\u001b[27mED\"\u001b[39m\n\nCall Log:\n- Test timeout of 60000ms exceeded",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mSUCCEED\u001b[27mED\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mRESERV\u001b[27mED\"\u001b[39m\n\nCall Log:\n- Test timeout of 60000ms exceeded\n    at dispatchAndWait (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:65:3)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:105:3",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 3,
+                      "line": 65
+                    },
+                    "snippet": "  63 |   await page.getByRole('tab', { name: 'Task & limits', exact: true }).click();\n  64 |   await page.getByRole('button', { name: 'Dispatch approved message', exact: true }).click();\n> 65 |   await expect.poll(async () => (await get(page, `/local/tasks/${root}`)).operations[0]?.state, {timeout: 25_000}).toBe(state);\n     |   ^\n  66 |   await page.getByRole('button', { name: 'Refresh state', exact: true }).click();\n  67 |   await expect(page.getByTestId('operation-state')).toHaveText(state);\n  68 |   return get(page, `/local/tasks/${root}`);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 3,
+                        "line": 65
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mSUCCEED\u001b[27mED\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mRESERV\u001b[27mED\"\u001b[39m\n\nCall Log:\n- Test timeout of 60000ms exceeded\n\n  63 |   await page.getByRole('tab', { name: 'Task & limits', exact: true }).click();\n  64 |   await page.getByRole('button', { name: 'Dispatch approved message', exact: true }).click();\n> 65 |   await expect.poll(async () => (await get(page, `/local/tasks/${root}`)).operations[0]?.state, {timeout: 25_000}).toBe(state);\n     |   ^\n  66 |   await page.getByRole('button', { name: 'Refresh state', exact: true }).click();\n  67 |   await expect(page.getByTestId('operation-state')).toHaveText(state);\n  68 |   return get(page, `/local/tasks/${root}`);\n    at dispatchAndWait (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:65:3)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:105:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:35:55.673Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 3,
+                    "line": 65
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-06b45c0bb0bd8c34f9e3",
+          "file": "m1.spec.ts",
+          "line": 151,
+          "column": 1
+        },
+        {
+          "title": "M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 27733,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:118:16",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 42,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 42,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:118:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:36:59.744Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 42,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-80420db74955d1728010",
+          "file": "m1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "M1 snapshot overwrite and restore consumes original hold once",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35347,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:145:52",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 52,
+                      "line": 145
+                    },
+                    "snippet": "  143 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();\n  144 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();\n> 145 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');\n      |                                                    ^\n  146 |   await expect(page.getByTestId('proposed-content')).not.toBeEmpty();\n  147 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();\n  148 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 52,
+                        "line": 145
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n\n\n  143 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();\n  144 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();\n> 145 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');\n      |                                                    ^\n  146 |   await expect(page.getByTestId('proposed-content')).not.toBeEmpty();\n  147 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();\n  148 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:145:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:37:32.338Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 52,
+                    "line": 145
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-b5336070e880b50da159",
+          "file": "m1.spec.ts",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "M1 newer human edit survives failed restore with protected pins and hold",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35353,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:162:52",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 52,
+                      "line": 162
+                    },
+                    "snippet": "  160 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();\n  161 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();\n> 162 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');\n      |                                                    ^\n  163 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();\n  164 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');\n  165 |   await page.getByRole('button', { name: 'Create newer human edit', exact: true }).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 52,
+                        "line": 162
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('recovery-state')\nExpected: \u001b[32m\"PREPARED\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('recovery-state')\u001b[22m\n\n\n  160 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();\n  161 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();\n> 162 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');\n      |                                                    ^\n  163 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();\n  164 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');\n  165 |   await page.getByRole('button', { name: 'Create newer human edit', exact: true }).click();\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:162:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:38:10.868Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 52,
+                    "line": 162
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-ae987d3d2c3aa4e0334a",
+          "file": "m1.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "M1 separate tenant browser session cannot read another tenant task or review",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 28284,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:182:16",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 42,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 42,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:182:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:38:49.920Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 42,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-9da8b4fb2c0313018cba",
+          "file": "m1.spec.ts",
+          "line": 333,
+          "column": 1
+        },
+        {
+          "title": "M1 narrow viewport retains readable destinations and exact approval control",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21387,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:196:3",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 42,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 42,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:196:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:39:21.778Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 42,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-4ee4c004abf713be6557",
+          "file": "m1.spec.ts",
+          "line": 356,
+          "column": 1
+        },
+        {
+          "title": "M1 agent token and missing CSRF cannot acquire human approval authority",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22507,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:207:16",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 42,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 42,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:207:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:39:47.075Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 42,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-d0a20336c53c6040e9e4",
+          "file": "m1.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "E04 material review transport mutations fail browser verification and cannot approve",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24927,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:225:16",
+                    "location": {
+                      "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                      "column": 42,
+                      "line": 47
+                    },
+                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                        "column": 42,
+                        "line": 47
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:47:42)\n    at /tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts:225:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-02T21:40:13.548Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/steerarco-checkout.bPyS1hjO/.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/steerarco-checkout.bPyS1hjO/tests/browser/m1.spec.ts",
+                    "column": 42,
+                    "line": 47
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-5c4170dcc092cf3b3e43",
+          "file": "m1.spec.ts",
+          "line": 456,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-02T21:35:46.576Z",
+    "duration": 294357.624,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

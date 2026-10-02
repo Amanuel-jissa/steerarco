@@ -1,0 +1,1138 @@
+[
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/identities",
+    "status": 200,
+    "time_ms": 100.613,
+    "started": "2026-10-02T21:38:52.464Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/session",
+    "status": 401,
+    "time_ms": 210.452,
+    "started": "2026-10-02T21:38:52.785Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/login",
+    "status": 200,
+    "time_ms": 366.651,
+    "started": "2026-10-02T21:38:53.367Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/catalog",
+    "status": 200,
+    "time_ms": 910.923,
+    "started": "2026-10-02T21:38:53.733Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 1224.085,
+    "started": "2026-10-02T21:38:53.734Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 1013.923,
+    "started": "2026-10-02T21:38:54.958Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 476.735,
+    "started": "2026-10-02T21:38:56.384Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/drafts",
+    "status": 202,
+    "time_ms": 5605.977999999999,
+    "started": "2026-10-02T21:38:57.522Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 481.37,
+    "started": "2026-10-02T21:39:03.121Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 483.193,
+    "started": "2026-10-02T21:39:03.567Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 700.6759999999999,
+    "started": "2026-10-02T21:39:03.569Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af/confirm",
+    "status": 202,
+    "time_ms": 1781.656,
+    "started": "2026-10-02T21:39:04.623Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 205.398,
+    "started": "2026-10-02T21:39:06.360Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 670.6539999999999,
+    "started": "2026-10-02T21:39:06.569Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 1113.6290000000001,
+    "started": "2026-10-02T21:39:06.569Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af/plans",
+    "status": 202,
+    "time_ms": 4621.397,
+    "started": "2026-10-02T21:39:08.651Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 93.98599999999999,
+    "started": "2026-10-02T21:39:13.267Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 992.908,
+    "started": "2026-10-02T21:39:13.366Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af",
+    "status": 200,
+    "time_ms": 1073.344,
+    "started": "2026-10-02T21:39:13.365Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af/graph",
+    "status": 200,
+    "time_ms": 316.791,
+    "started": "2026-10-02T21:39:14.442Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/8b94c0e6-03fe-507b-a8f3-4a25399c17ae",
+    "status": 200,
+    "time_ms": 1198.369,
+    "started": "2026-10-02T21:39:14.760Z"
+  },
+  {
+    "case": "m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/8b94c0e6-03fe-507b-a8f3-4a25399c17ae/content",
+    "status": 200,
+    "time_ms": 3522.472,
+    "started": "2026-10-02T21:39:14.760Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/identities",
+    "status": 200,
+    "time_ms": 37.156,
+    "started": "2026-10-02T21:38:13.851Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/session",
+    "status": 401,
+    "time_ms": 410.316,
+    "started": "2026-10-02T21:38:13.962Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/login",
+    "status": 200,
+    "time_ms": 202.204,
+    "started": "2026-10-02T21:38:14.666Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/catalog",
+    "status": 200,
+    "time_ms": 205.039,
+    "started": "2026-10-02T21:38:14.863Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 288.806,
+    "started": "2026-10-02T21:38:14.863Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 184.002,
+    "started": "2026-10-02T21:38:15.152Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 162.88500000000002,
+    "started": "2026-10-02T21:38:15.679Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/drafts",
+    "status": 202,
+    "time_ms": 1381.077,
+    "started": "2026-10-02T21:38:15.966Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 379.47800000000007,
+    "started": "2026-10-02T21:38:17.346Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 525.7270000000001,
+    "started": "2026-10-02T21:38:17.726Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 665.876,
+    "started": "2026-10-02T21:38:17.726Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4/confirm",
+    "status": 202,
+    "time_ms": 1908.999,
+    "started": "2026-10-02T21:38:19.134Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 176.555,
+    "started": "2026-10-02T21:38:20.966Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 691.413,
+    "started": "2026-10-02T21:38:21.144Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 911.8470000000001,
+    "started": "2026-10-02T21:38:21.144Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4/plans",
+    "status": 202,
+    "time_ms": 3935.641,
+    "started": "2026-10-02T21:38:22.246Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 258.207,
+    "started": "2026-10-02T21:38:26.178Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 451.076,
+    "started": "2026-10-02T21:38:26.442Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 654.972,
+    "started": "2026-10-02T21:38:26.441Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4/graph",
+    "status": 200,
+    "time_ms": 1765.758,
+    "started": "2026-10-02T21:38:27.139Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/b1a410bb-72dd-5a3c-b1b3-2cbdff7c0aef",
+    "status": 200,
+    "time_ms": 1603.774,
+    "started": "2026-10-02T21:38:28.874Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/b1a410bb-72dd-5a3c-b1b3-2cbdff7c0aef/content",
+    "status": 200,
+    "time_ms": 2471.299,
+    "started": "2026-10-02T21:38:28.874Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 3974.867,
+    "started": "2026-10-02T21:38:32.374Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4/snapshot",
+    "status": 409,
+    "time_ms": 5395.87,
+    "started": "2026-10-02T21:38:36.570Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 282.248,
+    "started": "2026-10-02T21:38:41.962Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 1082.915,
+    "started": "2026-10-02T21:38:42.245Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4",
+    "status": 200,
+    "time_ms": 1230.218,
+    "started": "2026-10-02T21:38:42.246Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4/graph",
+    "status": 200,
+    "time_ms": 1110.1470000000002,
+    "started": "2026-10-02T21:38:43.477Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/b1a410bb-72dd-5a3c-b1b3-2cbdff7c0aef",
+    "status": 200,
+    "time_ms": 1245.308,
+    "started": "2026-10-02T21:38:44.624Z"
+  },
+  {
+    "case": "m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/b1a410bb-72dd-5a3c-b1b3-2cbdff7c0aef/content",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:38:44.626Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/identities",
+    "status": 200,
+    "time_ms": 374.884,
+    "started": "2026-10-02T21:37:35.023Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/session",
+    "status": 401,
+    "time_ms": 1307.104,
+    "started": "2026-10-02T21:37:35.433Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/login",
+    "status": 200,
+    "time_ms": 97.24000000000001,
+    "started": "2026-10-02T21:37:37.160Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/catalog",
+    "status": 200,
+    "time_ms": 497.63,
+    "started": "2026-10-02T21:37:37.253Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 903.976,
+    "started": "2026-10-02T21:37:37.254Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 299.89899999999994,
+    "started": "2026-10-02T21:37:38.162Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 341.65200000000004,
+    "started": "2026-10-02T21:37:39.249Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/drafts",
+    "status": 202,
+    "time_ms": 784.116,
+    "started": "2026-10-02T21:37:39.766Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 29.916999999999998,
+    "started": "2026-10-02T21:37:40.547Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 355.621,
+    "started": "2026-10-02T21:37:40.581Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 869.676,
+    "started": "2026-10-02T21:37:40.580Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757/confirm",
+    "status": 202,
+    "time_ms": 1329.867,
+    "started": "2026-10-02T21:37:41.856Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 305.91499999999996,
+    "started": "2026-10-02T21:37:43.180Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 820.7560000000001,
+    "started": "2026-10-02T21:37:43.528Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 1339.539,
+    "started": "2026-10-02T21:37:43.528Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757/plans",
+    "status": 202,
+    "time_ms": 4619.905,
+    "started": "2026-10-02T21:37:45.952Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 59.421,
+    "started": "2026-10-02T21:37:50.562Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 130.72799999999998,
+    "started": "2026-10-02T21:37:50.624Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 161.551,
+    "started": "2026-10-02T21:37:50.624Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757/graph",
+    "status": 200,
+    "time_ms": 236.345,
+    "started": "2026-10-02T21:37:50.792Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/6fa5daad-ae3e-508a-ae24-df78864357c6",
+    "status": 200,
+    "time_ms": 1824.235,
+    "started": "2026-10-02T21:37:51.032Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/6fa5daad-ae3e-508a-ae24-df78864357c6/content",
+    "status": 200,
+    "time_ms": 4347.711,
+    "started": "2026-10-02T21:37:51.032Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 1704.085,
+    "started": "2026-10-02T21:37:56.038Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757/snapshot",
+    "status": 202,
+    "time_ms": 5502.678,
+    "started": "2026-10-02T21:37:58.054Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 281.473,
+    "started": "2026-10-02T21:38:03.551Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 818.728,
+    "started": "2026-10-02T21:38:03.836Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757",
+    "status": 200,
+    "time_ms": 1007.427,
+    "started": "2026-10-02T21:38:03.836Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/1ef99917-e2ba-5e67-9820-c9960b40a757/graph",
+    "status": 200,
+    "time_ms": 313.74,
+    "started": "2026-10-02T21:38:04.843Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/6fa5daad-ae3e-508a-ae24-df78864357c6",
+    "status": 200,
+    "time_ms": 570.7710000000001,
+    "started": "2026-10-02T21:38:05.175Z"
+  },
+  {
+    "case": "m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/6fa5daad-ae3e-508a-ae24-df78864357c6/content",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:38:05.175Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/identities",
+    "status": 200,
+    "time_ms": 81.74300000000001,
+    "started": "2026-10-02T21:37:03.166Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/session",
+    "status": 401,
+    "time_ms": 598.086,
+    "started": "2026-10-02T21:37:03.486Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/login",
+    "status": 200,
+    "time_ms": 309.173,
+    "started": "2026-10-02T21:37:04.660Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/catalog",
+    "status": 200,
+    "time_ms": 1062.9080000000001,
+    "started": "2026-10-02T21:37:04.963Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 1478.0339999999999,
+    "started": "2026-10-02T21:37:05.020Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 314.122,
+    "started": "2026-10-02T21:37:06.444Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 780.615,
+    "started": "2026-10-02T21:37:07.083Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/drafts",
+    "status": 202,
+    "time_ms": 2254.347,
+    "started": "2026-10-02T21:37:08.854Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 203.391,
+    "started": "2026-10-02T21:37:11.037Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": 200,
+    "time_ms": 711.285,
+    "started": "2026-10-02T21:37:11.240Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": 200,
+    "time_ms": 2205.09,
+    "started": "2026-10-02T21:37:11.239Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748/confirm",
+    "status": 202,
+    "time_ms": 2740.271,
+    "started": "2026-10-02T21:37:14.231Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 250.06699999999998,
+    "started": "2026-10-02T21:37:16.926Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": 200,
+    "time_ms": 606.4290000000001,
+    "started": "2026-10-02T21:37:17.177Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": 200,
+    "time_ms": 782.1439999999999,
+    "started": "2026-10-02T21:37:17.176Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748/plans",
+    "status": 202,
+    "time_ms": 8538.852,
+    "started": "2026-10-02T21:37:18.249Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 180.19299999999998,
+    "started": "2026-10-02T21:37:26.781Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:37:26.964Z"
+  },
+  {
+    "case": "m1-M1-accepted-effect-with-870df-play-settles-same-operation",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/27690cf1-0b89-54bc-9b88-3a70bd1a1748",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:37:26.965Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/identities",
+    "status": 200,
+    "time_ms": 67.917,
+    "started": "2026-10-02T21:35:58.822Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/session",
+    "status": 401,
+    "time_ms": 91.61800000000001,
+    "started": "2026-10-02T21:35:58.960Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/local/login",
+    "status": 200,
+    "time_ms": 46.616,
+    "started": "2026-10-02T21:35:59.328Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/catalog",
+    "status": 200,
+    "time_ms": 141.895,
+    "started": "2026-10-02T21:35:59.335Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 290.694,
+    "started": "2026-10-02T21:35:59.337Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 316.58500000000004,
+    "started": "2026-10-02T21:35:59.642Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 372.33900000000006,
+    "started": "2026-10-02T21:36:00.458Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/drafts",
+    "status": 202,
+    "time_ms": 1889.878,
+    "started": "2026-10-02T21:36:01.152Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 135.556,
+    "started": "2026-10-02T21:36:03.036Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 667.4280000000001,
+    "started": "2026-10-02T21:36:03.175Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1066.179,
+    "started": "2026-10-02T21:36:03.175Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/confirm",
+    "status": 202,
+    "time_ms": 1357.6899999999998,
+    "started": "2026-10-02T21:36:05.284Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 431.105,
+    "started": "2026-10-02T21:36:06.638Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1512.599,
+    "started": "2026-10-02T21:36:07.072Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1578.2640000000001,
+    "started": "2026-10-02T21:36:07.072Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/plans",
+    "status": 202,
+    "time_ms": 5255.863,
+    "started": "2026-10-02T21:36:09.425Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 126.533,
+    "started": "2026-10-02T21:36:14.638Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 672.75,
+    "started": "2026-10-02T21:36:14.767Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1060.521,
+    "started": "2026-10-02T21:36:14.767Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/graph",
+    "status": 200,
+    "time_ms": 449.31499999999994,
+    "started": "2026-10-02T21:36:15.832Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05",
+    "status": 200,
+    "time_ms": 577.338,
+    "started": "2026-10-02T21:36:16.284Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05/content",
+    "status": 200,
+    "time_ms": 2417.2340000000004,
+    "started": "2026-10-02T21:36:16.285Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1766.39,
+    "started": "2026-10-02T21:36:19.470Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/graph",
+    "status": 200,
+    "time_ms": 1662.331,
+    "started": "2026-10-02T21:36:21.664Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05/decide",
+    "status": 202,
+    "time_ms": 3523.561,
+    "started": "2026-10-02T21:36:24.067Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 481.816,
+    "started": "2026-10-02T21:36:27.622Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 1753.345,
+    "started": "2026-10-02T21:36:28.072Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 2482.217,
+    "started": "2026-10-02T21:36:28.071Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/graph",
+    "status": 200,
+    "time_ms": 535.395,
+    "started": "2026-10-02T21:36:30.626Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05",
+    "status": 200,
+    "time_ms": 873.14,
+    "started": "2026-10-02T21:36:31.166Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05/content",
+    "status": 200,
+    "time_ms": 1616.8359999999998,
+    "started": "2026-10-02T21:36:31.166Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 3060.909,
+    "started": "2026-10-02T21:36:33.371Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/reviews/f941f858-ec73-5933-aa31-9af8cffdbc05/content",
+    "status": 200,
+    "time_ms": 8085.049,
+    "started": "2026-10-02T21:36:36.538Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 2611.3540000000003,
+    "started": "2026-10-02T21:36:48.539Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 507.826,
+    "started": "2026-10-02T21:36:51.355Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 316.755,
+    "started": "2026-10-02T21:36:52.234Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "POST",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082/start",
+    "status": 202,
+    "time_ms": 5481.908,
+    "started": "2026-10-02T21:36:48.473Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks",
+    "status": 200,
+    "time_ms": 271.881,
+    "started": "2026-10-02T21:36:53.950Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": 200,
+    "time_ms": 2349.852,
+    "started": "2026-10-02T21:36:53.080Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/local/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:36:54.225Z"
+  },
+  {
+    "case": "m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once",
+    "method": "GET",
+    "url": "http://127.0.0.1:18001/v1/tasks/ed2d886b-a5f5-5ee7-bb51-a4311940a082",
+    "status": -1,
+    "time_ms": -1,
+    "started": "2026-10-02T21:36:54.225Z"
+  }
+]

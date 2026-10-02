@@ -1,0 +1,1 @@
+FAIL fresh checkout; exit=1. Inspect captured logs.

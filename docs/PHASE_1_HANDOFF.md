@@ -3,9 +3,14 @@
 **Active prompt:** Prompt 1 in the root `SteerArco_Three_Phase_Build_Prompts.md`.
 **Boundary:** B01–B06 and the minimal complete M1 invoice/recovery interface.
 **Accepted commit:** none yet. Do not start Prompt 2 from this provisional handoff.
-**Candidate under final acceptance:** `30a4e8b651c83c6a1d33271002a44b342230583b`
+**Candidate under final acceptance:** `86f4508ef6079e9adcd978b47c93f51f32aa0ad5`
 on local branch `work`. Checkpoint `4cf0704` preserves all resumed implementation
-and evidence before the final durable-health projection fix.
+and evidence before the final durable-health projection fix. Aggregate candidate
+`30a4e8b` passed 63 unit and 50 integration checks, source/isolation and eight
+browser cases; its ninth browser case found a narrow-screen selector overflow.
+The current candidate contains the scoped CSS correction and stronger negative
+test coverage. Backend, migrations, contracts and runtime configuration are
+unchanged. The earlier failed aggregate remains preserved as FAIL.
 
 The extracted v1.1 engineering handoff was verified against all 47 original
 manifest entries before edits. The original structural SQL, reference tests,
@@ -37,13 +42,13 @@ Observed verification and interruptions are recorded in `BUILD_PROGRESS.md` and
 passing test never relabels those executions. Component passes do not accept a
 newer source snapshot or substitute for full browser/fresh-checkout execution.
 
-Exact current next action: finish the running aggregate acceptance at
-`docs/evidence/phase1-final/` against the committed candidate and migration chain
-001–013, then run `scripts/acceptance-fresh-checkout.sh 30a4e8b` and record the
-source-bound gate decision. The aggregate uses the retained
+Exact current next action: finish the focused supplemental acceptance at
+`docs/evidence/phase1-supplement/`, then run
+`scripts/acceptance-fresh-checkout.sh 86f4508` and record the source-bound gate
+decision. All migrations through 013 are required. The aggregate used the retained
 `steerarco-m1-verify` stack at port 18000 and the separate PostgreSQL 18 acceptance
-instance at 55432. The two scoped browser smoke cases passed; the complete nine
-scenarios and fresh checkout are pending. Required NOT_RUN/FAIL evidence blocks
+instance at 55432. The corrected viewport, expanded mutations and complete nine
+scenarios in the fresh checkout are pending. Required NOT_RUN/FAIL evidence blocks
 M1. Existing containers, databases and task files must be inspected and preserved
 before resuming; do not reset them. A browser conflict case deliberately retains
 an unresolved obligation: inspect its outcome before retrying a workflow that

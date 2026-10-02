@@ -1,0 +1,255 @@
+renderer-1  | {"files": [{"byte_length": "669", "path": "99da97d6-dc99-5438-ab1c-6ca99eba6d69.pdf", "sha256": "6b7d09da63c8e04065c2b24e2b9208c7f7991dc5bad46ab598521cfc6f08605f", "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69"}, {"byte_length": "669", "path": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd.pdf", "sha256": "9da4fdf76965a7f629ad832c559ae0252b7550a0b57f70b855be1ec59b1cdce8", "tenant_id": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd"}], "renderer": "m1-fixed-fixture/1", "schema_version": "steerarco.fixture-render/1"}
+worker-1    | {"channel":"outbox","event_id":"eb2d00cf-fd9c-47f8-b7b2-7cab8bd87d40","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"580a7967-4805-4d41-9cb1-bb21af47e1e4","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"5da38337-7626-4eed-9fe1-e1bb2009ac12","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"d95eb729-aaea-4840-b4d7-5cc12dd18132","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"eacd7eab-ed3a-4f92-b000-1da5a2b2eaab","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"d34be39a-6d8b-4d45-84e9-12957fbd94ed","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"941e3013-bd5c-47c8-8597-d52c6faf1d2f","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"7","kind":"review.decided"}
+worker-1    | {"channel":"outbox","event_id":"25d1205a-aeef-4c39-a246-c76e16275090","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"dbe59f1a-af18-4fc9-b4de-13b252c6d793","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"03f22810-f42f-416a-84a3-7cad781104dd","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"10","kind":"reservation.held"}
+worker-1    | {"channel":"outbox","event_id":"0aa7965d-c6a4-4ea2-8982-60e9b2d58c23","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"11","kind":"dispatch.committed"}
+worker-1    | {"channel":"outbox","event_id":"9686d65e-519e-47cf-9e8b-8e228dbd6473","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"12","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"5a6c0ba8-5871-4839-8f5c-4da62ff706f2","root_id":"ed2d886b-a5f5-5ee7-bb51-a4311940a082","sequence":"13","kind":"operation.accepted"}
+worker-1    | {"channel":"outbox","event_id":"32749b86-3142-4ae9-9fe1-0d7bddae2b28","root_id":"27690cf1-0b89-54bc-9b88-3a70bd1a1748","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"75ab1a36-0f6a-4042-b695-f154685928ac","root_id":"27690cf1-0b89-54bc-9b88-3a70bd1a1748","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"a45c621b-86ef-4a6a-9a07-4e9ae731fade","root_id":"27690cf1-0b89-54bc-9b88-3a70bd1a1748","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"b173a7d9-d924-44d8-b02c-76560a2700e4","root_id":"27690cf1-0b89-54bc-9b88-3a70bd1a1748","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"f536a0ce-6c35-45fd-a0e7-478bc729eeb2","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"57835a2a-e58c-4a01-a215-720a2ec06ade","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"c350e88d-8945-449f-8dba-802bd1ca35e0","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"644a8c74-8191-445f-a67c-e2bc2c5974cf","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"73bc0da2-8b6e-4d48-a1bd-df2003a40390","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"5977ff80-9576-4eb7-99ae-d3f8182c2d08","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"5af11c53-213a-4015-bbc6-2b97fe2997cf","root_id":"1ef99917-e2ba-5e67-9820-c9960b40a757","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"fdb26a0c-c752-4681-8492-713f81181113","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"51eb2f73-fd56-4e51-94f5-096731e55635","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"5af76b7a-f2eb-46db-9c58-b9305745fb5b","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"7c804af7-7331-451a-861e-3f0bd746ca10","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"5a1a55db-afa2-4e55-a4ed-5a8337d42e0e","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"705d2359-794d-4aab-8699-d97120ab9e6b","root_id":"23bef452-f5fe-5b1b-93d5-47f5b4e5c5f4","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"e254f675-51b1-4fbc-9d81-444709c5029f","root_id":"0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"ee206209-6ab0-4b81-9fdc-60b9b0cb8495","root_id":"0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"2b473275-db4d-49a5-aa67-1f4225db16a0","root_id":"0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a9850a29-b764-4fbb-8d62-4d5633fec942","root_id":"0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"7e41795a-d8de-4c99-a370-709b8b393598","root_id":"0b0f87f0-cb9b-5b0e-b47a-6f9b4420e2af","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"8d7ef0d8-cd86-4c40-9806-3515d7f9b1ee","root_id":"3ef38db1-60f7-5437-a478-76a92b680cd5","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"9042862b-c539-47d1-9211-10cc32e39863","root_id":"3ef38db1-60f7-5437-a478-76a92b680cd5","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"ac200b18-48eb-4a8b-81d5-f7e82dd7473d","root_id":"3ef38db1-60f7-5437-a478-76a92b680cd5","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"23a3ae4a-1a58-4059-8509-263439899308","root_id":"3ef38db1-60f7-5437-a478-76a92b680cd5","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"1abe5881-5fe4-46b0-91c0-77cfe048e294","root_id":"3ef38db1-60f7-5437-a478-76a92b680cd5","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a807a98e-1ce1-467d-b2d3-d53b309701e2","root_id":"1908784a-da3d-5f40-8d00-c48ac1e5552b","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"19e9edbb-0eae-4ce5-b43c-2f73393d265f","root_id":"1908784a-da3d-5f40-8d00-c48ac1e5552b","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"e098ca4f-cc66-4ad6-92a1-424c230e1748","root_id":"1908784a-da3d-5f40-8d00-c48ac1e5552b","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f219e8cd-da63-415e-bd4a-3dddd44aaa7e","root_id":"1908784a-da3d-5f40-8d00-c48ac1e5552b","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"ac85da76-ff09-45bf-95ba-24c63e34de8c","root_id":"b4dab430-4143-5e8d-aede-76bd195ea1d1","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"0d26c323-792f-41b9-8d2d-73edb056e4c4","root_id":"b4dab430-4143-5e8d-aede-76bd195ea1d1","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"0913fb80-68ac-42a6-a79c-fb41ee1f6ec5","root_id":"b4dab430-4143-5e8d-aede-76bd195ea1d1","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"01156a43-b09e-41b2-9e26-f351d5564e12","root_id":"b4dab430-4143-5e8d-aede-76bd195ea1d1","sequence":"4","kind":"review.requested"}
+gateway-1   | ----------------------------------------
+gateway-1   | Exception occurred during processing of request from ('127.0.0.1', 60948)
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 39, in proxy
+gateway-1   |     self.wfile.write(data)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | 
+gateway-1   | During handling of the above exception, another exception occurred:
+gateway-1   | 
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+gateway-1   |     self.finish_request(request, client_address)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+gateway-1   |     self.RequestHandlerClass(request, client_address, self)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+gateway-1   |     self.handle()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+gateway-1   |     self.handle_one_request()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+gateway-1   |     method()
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 41, in proxy
+gateway-1   |     self.send_error(502)
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 488, in send_error
+gateway-1   |     self.end_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 538, in end_headers
+gateway-1   |     self.flush_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 542, in flush_headers
+gateway-1   |     self.wfile.write(b"".join(self._headers_buffer))
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | ----------------------------------------
+gateway-1   | ----------------------------------------
+gateway-1   | Exception occurred during processing of request from ('127.0.0.1', 53054)
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 39, in proxy
+gateway-1   |     self.wfile.write(data)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | 
+gateway-1   | During handling of the above exception, another exception occurred:
+gateway-1   | 
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+gateway-1   |     self.finish_request(request, client_address)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+gateway-1   |     self.RequestHandlerClass(request, client_address, self)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+gateway-1   |     self.handle()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+gateway-1   |     self.handle_one_request()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+gateway-1   |     method()
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 41, in proxy
+gateway-1   |     self.send_error(502)
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 488, in send_error
+gateway-1   |     self.end_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 538, in end_headers
+gateway-1   |     self.flush_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 542, in flush_headers
+gateway-1   |     self.wfile.write(b"".join(self._headers_buffer))
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | ----------------------------------------
+gateway-1   | ----------------------------------------
+gateway-1   | Exception occurred during processing of request from ('127.0.0.1', 51708)
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 39, in proxy
+gateway-1   |     self.wfile.write(data)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | 
+gateway-1   | During handling of the above exception, another exception occurred:
+gateway-1   | 
+gateway-1   | Traceback (most recent call last):
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+gateway-1   |     self.finish_request(request, client_address)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+gateway-1   |     self.RequestHandlerClass(request, client_address, self)
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... Etc/UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | syncing data to disk ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-10-02 21:33:51.459 UTC [58] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-02 21:33:51.460 UTC [58] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-02 21:33:51.468 UTC [64] LOG:  database system was shut down at 2026-10-02 21:33:50 UTC
+postgres-1  | 2026-10-02 21:33:51.476 UTC [58] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | 2026-10-02 21:33:52.470 UTC [76] FATAL:  database "steerarco" does not exist
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down...2026-10-02 21:33:54.082 UTC [58] LOG:  received fast shutdown request
+postgres-1  | 2026-10-02 21:33:54.084 UTC [58] LOG:  aborting any active transactions
+postgres-1  | .2026-10-02 21:33:54.147 UTC [58] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+postgres-1  | 2026-10-02 21:33:54.147 UTC [62] LOG:  shutting down
+postgres-1  | 2026-10-02 21:33:54.149 UTC [62] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-02 21:33:54.682 UTC [62] LOG:  checkpoint complete: wrote 941 buffers (5.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.093 s, sync=0.424 s, total=0.535 s; sync files=303, longest=0.036 s, average=0.002 s; distance=4335 kB, estimate=4335 kB; lsn=0/1B92F70, redo lsn=0/1B92F70
+postgres-1  | 2026-10-02 21:33:54.784 UTC [58] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-10-02 21:33:55.127 UTC [1] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-02 21:33:55.136 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-02 21:33:55.136 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-02 21:33:55.138 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-02 21:33:55.160 UTC [94] LOG:  database system was shut down at 2026-10-02 21:33:54 UTC
+postgres-1  | 2026-10-02 21:33:55.181 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-02 21:34:52.872 UTC [1] LOG:  untracked child process (PID 438) exited with exit code 0
+postgres-1  | 2026-10-02 21:37:59.633 UTC [1818] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-02 21:37:59.633 UTC [1818] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function recovery_inspect(uuid,uuid,uuid) line 8 at PERFORM
+postgres-1  | 2026-10-02 21:37:59.633 UTC [1818] STATEMENT:  select steerarco.recovery_inspect($1,$2,$3) as result
+postgres-1  | 2026-10-02 21:38:41.945 UTC [2195] ERROR:  UNRESOLVED_OBLIGATION
+postgres-1  | 2026-10-02 21:38:41.945 UTC [2195] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('UNRESOLVED_OBLIGATION')"
+postgres-1  | 	PL/pgSQL function recovery_command(text,text,jsonb) line 43 at PERFORM
+postgres-1  | 2026-10-02 21:38:41.945 UTC [2195] STATEMENT:  select steerarco.recovery_command($1,$2,$3) as result
+postgres-1  | 2026-10-02 21:38:55.341 UTC [92] LOG:  checkpoint starting: time
+postgres-1  | 2026-10-02 21:40:10.043 UTC [92] LOG:  checkpoint complete: wrote 650 buffers (4.0%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=74.116 s, sync=0.543 s, total=74.702 s; sync files=323, longest=0.086 s, average=0.002 s; distance=4514 kB, estimate=4514 kB; lsn=0/2068C10, redo lsn=0/1FFBA70
+gateway-1   |     self.handle()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+gateway-1   |     self.handle_one_request()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+gateway-1   |     method()
+gateway-1   |   File "/app/backend/steerarco/gateway.py", line 41, in proxy
+gateway-1   |     self.send_error(502)
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 488, in send_error
+gateway-1   |     self.end_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 538, in end_headers
+gateway-1   |     self.flush_headers()
+gateway-1   |   File "/usr/local/lib/python3.12/http/server.py", line 542, in flush_headers
+gateway-1   |     self.wfile.write(b"".join(self._headers_buffer))
+gateway-1   |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+gateway-1   |     self._sock.sendall(b)
+gateway-1   | BrokenPipeError: [Errno 32] Broken pipe
+gateway-1   | ----------------------------------------
+writer-1    | ----------------------------------------
+writer-1    | Exception occurred during processing of request from ('127.0.0.1', 56588)
+writer-1    | Traceback (most recent call last):
+writer-1    |   File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+writer-1    |     self.finish_request(request, client_address)
+writer-1    |   File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+writer-1    |     self.RequestHandlerClass(request, client_address, self)
+writer-1    |   File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+writer-1    |     self.handle()
+writer-1    |   File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+writer-1    |     self.handle_one_request()
+writer-1    |   File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+writer-1    |     method()
+writer-1    |   File "/app/backend/steerarco/storage.py", line 220, in do_GET
+writer-1    |     self.send_response(200); self.end_headers(); self.wfile.write(b'{"status":"ok"}')
+writer-1    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+writer-1    |   File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+writer-1    |     self._sock.sendall(b)
+writer-1    | BrokenPipeError: [Errno 32] Broken pipe
+writer-1    | ----------------------------------------
+init-db-1   | Applied 001_core.sql 37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4
+init-db-1   | Applied 002_kernel.sql 90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc
+init-db-1   | Applied 003_recovery.sql 2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39
+init-db-1   | Applied 004_kernel_hardening.sql 106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf
+init-db-1   | Applied 005_read_projections.sql 502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c
+init-db-1   | Applied 006_contract_digests.sql 80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394
+init-db-1   | Applied 007_binding_pins.sql 45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c
+init-db-1   | Applied 008_recovery_sequencing.sql 2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005
+init-db-1   | Applied 009_fixed_execution.sql 29fe646311f18dfe1a146048bd1345eddad8b661986e1a3c5706b87f2f8fce87
+init-db-1   | Applied 010_api_command_identity.sql add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8
+init-db-1   | Applied 011_cancel_recovery_choice.sql ff444d17bbbd47ba9b661f8cf05567cb4d9f35ed135aa72ace6a9a9702f97727
+init-db-1   | Applied 012_security_search_path.sql 810b919e89457689e1bd971bc6f82104452282be5b31bd680fe2522c7f3acc6c
+init-db-1   | Applied 013_validation_ready_guard.sql 46b8d870478eeb7f2eb01f262174f6b365e2628ead713dcaf9f74b446e0bf687
+init-db-1   | Two local fixture tenants initialized; no live provider enabled.

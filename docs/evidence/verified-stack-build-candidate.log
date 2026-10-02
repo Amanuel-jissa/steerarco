@@ -1,0 +1,186 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.31kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.31kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 DONE 1.2s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.0s
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 922.43kB 0.1s done
+#10 DONE 0.1s
+
+#11 [stage-1  2/11] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1  3/11] COPY requirements.lock ./
+#12 CACHED
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 CACHED
+
+#13 [client 2/7] WORKDIR /app/client
+#13 ...
+
+#14 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#14 ...
+
+#13 [client 2/7] WORKDIR /app/client
+#13 DONE 12.6s
+
+#15 [client 3/7] COPY client/package.json client/package-lock.json ./
+#15 DONE 11.2s
+
+#14 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#14 ...
+
+#16 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#16 ...
+
+#14 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#14 26.61 Collecting attrs==26.1.0 (from -r requirements.lock (line 2))
+#14 27.00   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#14 27.92 Collecting cffi==2.1.1 (from -r requirements.lock (line 3))
+#14 28.02   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#14 30.42 Collecting cryptography==50.0.2 (from -r requirements.lock (line 4))
+#14 30.51   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#14 31.14      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 8.9 MB/s eta 0:00:00
+#14 31.49 Collecting jsonschema-specifications==2025.9.1 (from -r requirements.lock (line 5))
+#14 31.58   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#14 31.98 Collecting jsonschema==4.26.0 (from -r requirements.lock (line 6))
+#14 32.02   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#14 33.79 Collecting psycopg-binary==3.2.13 (from -r requirements.lock (line 7))
+#14 33.83   Downloading psycopg_binary-3.2.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#14 34.04      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 27.7 MB/s eta 0:00:00
+#14 34.32 Collecting psycopg==3.2.13 (from -r requirements.lock (line 8))
+#14 34.40   Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#14 34.64 Collecting pycparser==3.0 (from -r requirements.lock (line 9))
+#14 34.71   Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+#14 35.00 Collecting referencing==0.37.0 (from -r requirements.lock (line 10))
+#14 35.03   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#14 37.39 Collecting rpds-py==2026.6.3 (from -r requirements.lock (line 11))
+#14 37.43   Downloading rpds_py-2026.6.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (366 kB)
+#14 37.50 Collecting typing-extensions==4.16.0 (from -r requirements.lock (line 12))
+#14 37.53   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#14 37.93 Installing collected packages: typing-extensions, rpds-py, pycparser, psycopg-binary, attrs, referencing, psycopg, cffi, jsonschema-specifications, cryptography, jsonschema
+#14 48.11 Successfully installed attrs-26.1.0 cffi-2.1.1 cryptography-50.0.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 psycopg-3.2.13 psycopg-binary-3.2.13 pycparser-3.0 referencing-0.37.0 rpds-py-2026.6.3 typing-extensions-4.16.0
+#14 48.11 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 48.62 
+#14 48.62 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#14 48.62 [notice] To update, run: pip install --upgrade pip
+#14 DONE 49.3s
+
+#16 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#16 ...
+
+#17 [stage-1  5/11] COPY backend/ backend/
+#17 ...
+
+#16 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#16 29.30 
+#16 29.30 added 18 packages, and audited 19 packages in 21s
+#16 29.30 
+#16 29.30 5 packages are looking for funding
+#16 29.30   run `npm fund` for details
+#16 29.31 
+#16 29.31 found 0 vulnerabilities
+#16 29.31 npm notice
+#16 29.31 npm notice New minor version of npm available! 11.6.2 -> 11.21.0
+#16 29.31 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.0
+#16 29.31 npm notice To update run: npm install -g npm@11.21.0
+#16 29.31 npm notice
+#16 DONE 29.7s
+
+#18 [client 5/7] COPY client/ ./
+#18 ...
+
+#17 [stage-1  5/11] COPY backend/ backend/
+#17 DONE 5.3s
+
+#19 [stage-1  6/11] COPY contracts/ contracts/
+#19 DONE 4.7s
+
+#18 [client 5/7] COPY client/ ./
+#18 ...
+
+#20 [stage-1  7/11] COPY examples/ examples/
+#20 ...
+
+#18 [client 5/7] COPY client/ ./
+#18 DONE 7.5s
+
+#21 [client 6/7] COPY contracts/ /app/contracts/
+#21 ...
+
+#20 [stage-1  7/11] COPY examples/ examples/
+#20 DONE 5.7s
+
+#22 [stage-1  8/11] COPY db/ db/
+#22 ...
+
+#21 [client 6/7] COPY contracts/ /app/contracts/
+#21 DONE 8.0s
+
+#23 [client 7/7] RUN npm run build
+#23 ...
+
+#22 [stage-1  8/11] COPY db/ db/
+#22 DONE 4.8s
+
+#24 [stage-1  9/11] COPY scripts/ scripts/
+#24 DONE 3.3s
+
+#23 [client 7/7] RUN npm run build
+#23 6.664 
+#23 6.664 > steerarco-m1-client@0.1.0 build
+#23 6.664 > tsc --noEmit && vite build
+#23 6.664 
+#23 12.97 vite v7.3.6 building client environment for production...
+#23 13.08 transforming...
+#23 13.70 ✓ 7 modules transformed.
+#23 14.19 rendering chunks...
+#23 14.27 computing gzip size...
+#23 14.27 dist/index.html                  0.46 kB │ gzip:  0.30 kB
+#23 14.27 dist/assets/index-CmDBR13q.css   5.07 kB │ gzip:  1.89 kB
+#23 14.27 dist/assets/index-DnxQLpSD.js   65.41 kB │ gzip: 17.59 kB
+#23 14.28 ✓ built in 1.26s
+#23 DONE 14.4s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 1.4s
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 1.2s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 3.0s done
+#27 writing image sha256:2931d0ea8201926924b210a89799afdf25eac735984060281d005bc785baa714 done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 3.0s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.1s
+ steerarco-m1:local  Built

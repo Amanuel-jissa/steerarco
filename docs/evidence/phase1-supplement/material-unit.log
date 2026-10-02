@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0
+rootdir: /workspace/steerarco
+configfile: pyproject.toml
+collected 41 items
+
+tests/unit/test_material_execution_mutations.py ........................ [ 58%]
+.................                                                        [100%]
+
+- generated xml file: /workspace/steerarco/docs/evidence/phase1-supplement/material-unit.xml -
+============================== 41 passed in 4.09s ==============================

@@ -1,0 +1,25 @@
+{
+  "source_commit": "86f4508ef6079e9adcd978b47c93f51f32aa0ad5",
+  "cpu_max": "200000 100000",
+  "load_average": [
+    10.68,
+    8.46,
+    6.83
+  ],
+  "memory_available_mib": 7158,
+  "disk_available_gib": 3.2,
+  "concurrent_fixture_projects": [
+    "steerarco-m1",
+    "steerarco-m1-verify",
+    "steerarco-fresh-1790976790"
+  ],
+  "retained_state_before_stop": {
+    "steerarco-m1-verify": {
+      "PROPOSED": 22,
+      "SUCCEEDED": 6
+    },
+    "steerarco-m1": {}
+  },
+  "remediation": "Stopped 12 idle task-owned containers after confirming no active dispatch. Containers, credentials, evidence, and volumes retained. No source or timeout changes.",
+  "fresh_actual_outcome_capture": "Automatic disposable cleanup completed before separate SQL diagnostic. stack.log preserves normal operation.accepted event; no separate provider-count claim."
+}

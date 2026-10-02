@@ -1,8 +1,8 @@
 # Independent Phase 1 acceptance review
 
-Review scope: Prompt 1 only, B01–B06 and the fixed M1 invoice/recovery workflow. Baseline source checkpoint: `7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d`; subsequent working-tree changes remain under integration. This is a source-and-evidence review, not an M1 acceptance declaration. `docs/PHASE_1_OBLIGATIONS.json` retains normative case assertions and their split-phase ownership. Passing a component suite does not imply every T/E family passed.
+Review scope: Prompt 1 only, B01–B06 and the fixed M1 invoice/recovery workflow. Baseline source checkpoint: `7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d`; the original findings below describe that historical checkpoint. The closure table at the end records verification against the final candidate; the gate report governs M1 acceptance. `docs/PHASE_1_OBLIGATIONS.json` retains normative case assertions and their split-phase ownership. Passing a component suite does not imply every T/E family passed.
 
-The review found substantial executable work: strict shared contracts, independent semantic traversal, a real PostgreSQL ledger, immutable operation state, fake-provider ambiguity, controlled encrypted bytes, expected-head restore, and browser workflow tests. Required assertions below still need explicit closure on the final source/configuration. Owners have received the findings. Status reflects inspected source; a claimed fix without a recorded executed check remains pending verification.
+The review found substantial executable work: strict shared contracts, independent semantic traversal, a real PostgreSQL ledger, immutable operation state, fake-provider ambiguity, controlled encrypted bytes, expected-head restore, and browser workflow tests. The original finding/status column is retained as review history. Its closure table distinguishes executed evidence from later-phase scope and the final fresh-checkout gate.
 
 | ID / priority | Obligation | Finding and concrete acceptance needed | Owner / current status |
 | --- | --- | --- | --- |
@@ -25,8 +25,40 @@ The review found substantial executable work: strict shared contracts, independe
 - `PYTHONPATH=backend /workspace/steerarco-environment/venv/bin/python -m pytest -q tests/unit/test_contracts.py tests/unit/test_semantics.py`: 35 passed. Exact source hashes and captured output: `docs/evidence/B01_B02.json`. This includes deterministic seed 104729 differential formula checks and bounded/authority/nominal-type mutations.
 - Shipped TypeScript conformance in Node: 55 assertions, including six published hash vectors; TypeScript compilation and generated-schema/type reproducibility passed. Captured in the same B01/B02 evidence file. These do not substitute for browser execution.
 - `tests/unit/test_execution_validation.py`: 13 passed, covering actual fixture-byte reconstruction, exact operation binding, trusted rendering receipt, actual disclosure fields, and request commitments including adapter/config/sender. `docs/evidence/EXECUTION_CONTRACTS.json` describes its pure-check scope. Runtime integration remains separately testable.
-- `PYTHONPATH=backend /workspace/steerarco-environment/venv/bin/python -m pytest -q tests/integration/test_sql_contracts.py`: 6 passed in the initial 6.45-second run and a recorded 9.20-second rerun against a fresh disposable real PostgreSQL 18 database through migrations 001–006. It compares six published vectors plus UTF-16 set order, control-string escaping, numeric-looking ASCII keys, normalized contract/message/operation-binding prefixes and rejection of semantic numbers/non-ASCII keys. The test creates and drops only its own database. Captured command/output/source digests: `docs/evidence/SQL_CONTRACTS.json`. It does not claim E01/E03 or full E04.
+- `PYTHONPATH=backend /workspace/steerarco-environment/venv/bin/python -m pytest -q tests/integration/test_sql_contracts.py`: 6 passed in the initial 6.45-second run and a recorded 9.20-second rerun against a fresh disposable real PostgreSQL 18 database through migrations 001–006. It compares six published vectors plus UTF-16 set order, control-string escaping, numeric-looking ASCII keys, normalized contract/message/operation-binding prefixes and rejection of semantic numbers/non-ASCII keys. That initial execution created and dropped only its own database; the final suite retains its newly created database and never resets another suite. Captured command/output/source digests: `docs/evidence/SQL_CONTRACTS.json`. It does not claim E01/E03 or full E04.
 
 ## Explicit Phase 2/3 boundaries
 
 This review does not ask Phase 1 to implement arbitrary route search, six complete views, OIDC, Resend qualification, webhook conformance, pilot operators, performance matrices, failover or PITR. Those remain with their assigned phases. Their absence cannot be reported as PASS, and local fake-provider success cannot qualify a live connector. Ambiguous free-text intent resolution and complete label/control-flow corpus remain pending where the phase map assigns them; the fixed M1 fixture must continue requiring explicit human confirmation of anchored client/contact scope.
+
+## Closure on candidate 86f4508
+
+The 50-case integration/63-case unit aggregate at `30a4e8b` passed. Source hashes
+prove the final candidate changes only CSS and test coverage; 41 additional unit
+checks and one six-fault broker case passed at `86f4508`. The original browser
+run's viewport failure remains recorded; the CSS correction and sixteen material
+browser negatives passed separately. The full fresh-checkout run is the last
+pending gate. Paths below are relative to `docs/evidence/`.
+
+| Finding | Closure evidence / boundary |
+| --- | --- |
+| F01 | Migration 008 and recovery/runtime tests block another forward overwrite during UNKNOWN while permitting protected restore; `phase1-final/recovery/durable-trace.json`, `runtime/runtime-workflow.json` |
+| F02 | Confirmed small scope/node bounds and future restore capacity enforced; cancellation preserves counted history. E01 uses 16 children with 100 independent connections; `phase1-final/integration.xml`, ledger/recovery traces |
+| F03 | Real persisted dependency expiry and invalidation reject derived evidence; `phase1-final/ledger/T26_derived_dependency_{expiry,invalidation}.json` |
+| F04 | Persisted native validation report, immutable executed IR and correct durable NodeExecution verified by runtime; layout/semantic separation verified by unit checks; additive migration 013 preserves approval/READY guards |
+| F05 | Exact two-agent one-send and mixed 100-connection reserve/amend/revoke/cancel/settle stage passed; all ancestor audits held; `phase1-final/ledger/E01_*.json`, `T01_two_agents_one_send.json` |
+| F06 | Actual browser content/binding mutations plus 35 material/approval-bound unit negatives and six broker projection faults with zero attempts/provider calls; `phase1-supplement/`. Unknown command-key parser rejection is not counted as that evidence |
+| F07 | Stale attempt/completion fences and unavailable real DB prevent new requests; `phase1-final/ledger/T31_stale_attempt_and_completion_fences.json`, runtime outage trace |
+| F08 | Expired DB replay cutoff retains UNKNOWN hold; conservative fake cannot replay; runtime evidence. Permanent-key fake remains explicitly stronger than a finite live window; E02 is pending |
+| F09 | Republished outbox events do not resend; receipt contradiction retains spent acceptance and durable uncertainty in the API; ledger/runtime traces and run-health regression |
+| F10 | SQL/Python/Node/browser use the same declared `operation-binding` prefix; published vectors and actual provider bytes passed. Old diagnostic records were preserved, not reinterpreted as new approvals |
+| F11 | Four reviewed blob references protect sixteen resources; both proposal/cleanup mutex orders and UNKNOWN pin survival passed in runtime integration |
+| F12 | Host/database skew is actually measured at startup against a two-second threshold; real database check with displaced host clock rejects startup; runtime evidence |
+| F13 | Aggregate kernel/source/isolation, corrected browser checks and source-bound supplement passed. Fresh archive startup/source/isolation passed; its full nine-browser outcome is pending in `fresh-checkout/` |
+
+No additional Phase 1 source defect remains identified beyond checks still
+running. T07 CURRENT import freshness, T11 delivery webhooks, T13 deployed
+injection/log review, T18 editing, T22 semantic/config replacement, T23 ambiguous
+intent and T32 general context/control-flow labels retain their explicit later
+ownership. `PHASE_1_OBLIGATIONS.json` and `PHASE_1_GATE_REPORT.md` state the final
+per-phase decision without relabeling those unfinished release assertions.

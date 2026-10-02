@@ -1,0 +1,26 @@
+PASS api: provider packet path denied
+PASS worker: provider packet path denied
+PASS writer: provider packet path denied
+PASS janitor: provider packet path denied
+PASS gateway: provider packet path denied
+PASS worker: operator credential absent
+PASS broker: operator credential absent
+PASS writer: operator credential absent
+PASS janitor: operator credential absent
+PASS fake-provider: operator credential absent
+PASS gateway: operator credential absent
+PASS api: controlled store absent
+PASS worker: controlled store absent
+PASS broker: controlled store absent
+PASS fake-provider: controlled store absent; own provider log only
+PASS gateway: ingress has no database/store credentials
+PASS writer: writer delete/chmod/truncate denied
+PASS janitor: janitor create/write/chmod denied; exact delete succeeds
+PASS renderer: network-free renderer; no database credentials
+PASS init-db: bootstrap receives SQL credentials only; no operator key
+PASS api: nonprivileged independent SQL identity
+PASS writer: nonprivileged independent SQL identity
+PASS janitor: nonprivileged independent SQL identity
+PASS worker: nonprivileged independent SQL identity
+PASS broker: nonprivileged independent SQL identity
+{"status": "PASS", "scope": "local Linux fixture stack boundaries; not production qualification"}

@@ -76,6 +76,14 @@ PYTHONPATH=backend .venv/bin/python scripts/acceptance.py --stack
 scripts/acceptance-fresh-checkout.sh HEAD
 ```
 
+Run acceptance with capacity for one active fixture stack. On a small Docker
+host, stop other idle task stacks with `scripts/dev-compose.sh stop`
+before starting the independent archive. Their containers, credentials and
+volumes must remain available for resumption; inspect any in-flight operation
+before stopping its services. During this build, three stacks' two-second Python
+health probes saturated a two-core host and caused browser timing failures.
+The recorded retry preserves the same source, assertions and timeout limits.
+
 Host acceptance checks also need Node 24 and Chromium; set `CHROMIUM_PATH` to its executable when it is not
 `/usr/bin/chromium`. The CI workflow installs the browser version paired with the
 locked Playwright dependency. `STEERARCO_BROWSER_URL` selects the test UI endpoint.

@@ -273,3 +273,25 @@ backend, SQL, contracts and runtime configuration remain unchanged. Next: commit
 rebuild, run the new focused checks including viewport/mutations, then run all
 nine browser workflows in an independent archived checkout. No retry of the
 retained verification stack's completed recovery-conflict workflow is planned.
+
+Candidate `86f4508` supplemental checks passed: 41 unit, one broker test with six
+zero-effect rejection scenarios, client build, deployed-source proof and both
+browser cases (corrected 390px layout and sixteen material mutations). The source
+comparison confirms unchanged backend/SQL/contracts/configuration relative to the
+passing 50-case integration run. The independent archived checkout at that exact
+commit is now running on its own project/volumes at port 18001. M1 acceptance
+still awaits its full nine browser cases and startup/isolation/source proofs.
+
+Read-only `git ls-remote --heads origin` found only `main` at `bf8decfe`; no local
+implementation checkpoint is on GitHub. Publication has not been retried.
+
+First fresh-checkout attempt at `86f4508`: startup, locked install/build,
+HTTP, isolation and source equality passed; browser **1 passed / 8 failed** under
+measured CPU saturation (three fixture stacks on a two-core quota, load about
+11). Timings show slow reads and a send accepted after its test timed out; a
+protected recovery obligation then correctly blocked later overwrites. Assertions
+and test timeouts are unchanged. Infrastructure is preserving the failed reports
+and recorded outcomes, stopping only idle older containers without removing
+volumes/data, and retrying the same committed archive in a new isolated project.
+This is an environment retry, not blind replay of the timed-out operation. M1
+remains unaccepted until a complete fresh workflow passes.

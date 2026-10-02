@@ -1,0 +1,12 @@
+steerarco-m1-api-1
+steerarco-m1-worker-1
+steerarco-m1-broker-1
+steerarco-m1-postgres-1
+steerarco-m1-verify-api-1
+steerarco-m1-verify-worker-1
+steerarco-m1-verify-broker-1
+steerarco-m1-verify-janitor-1
+steerarco-m1-verify-writer-1
+steerarco-m1-verify-fake-provider-1
+steerarco-m1-verify-gateway-1
+steerarco-m1-verify-postgres-1

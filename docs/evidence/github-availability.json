@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-10-02T21:31:21.844829+00:00",
+  "command": [
+    "git",
+    "ls-remote",
+    "--heads",
+    "origin"
+  ],
+  "remote": "https://github.com/Amanuel-jissa/steerarco.git",
+  "observed_heads": {
+    "main": "bf8decfe11829322e94f019938e90bf5c476fa7b"
+  },
+  "candidate": "86f4508ef6079e9adcd978b47c93f51f32aa0ad5",
+  "candidate_available_on_github": false,
+  "publication": "Earlier automatic approval review rejected pushing repository contents without explicit authorization of payload/destination. No retry or alternate publication route used."
+}

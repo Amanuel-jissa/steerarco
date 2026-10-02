@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0
+rootdir: /workspace/steerarco
+configfile: pyproject.toml
+collected 1 item
+
+tests/integration/test_workflow.py .                                     [100%]
+
+- generated xml file: /workspace/steerarco/docs/evidence/phase1-supplement/broker-negative.xml -
+============================== 1 passed in 49.97s ==============================
