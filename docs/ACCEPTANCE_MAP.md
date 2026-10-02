@@ -26,3 +26,11 @@ gate PASS when other required assertions remain unexecuted.
 
 The final `PHASE_1_HANDOFF.md` and gate report state acceptance explicitly.
 Production release remains outside this phase.
+
+Final local M1 decision: **ACCEPTED** at `86f4508`; see `PHASE_1_GATE_REPORT.md`.
+The derived JSON map now records every obligation's executed local scope, actual
+evidence/check locator and later-phase status. Full split families remain pending;
+G02 is passed only for the tested PostgreSQL kernel/configuration. Original
+authoring catalogs are unchanged. The failed aggregate browser/contended archive
+runs remain in their original evidence directories, with the resolving checks
+recorded separately.

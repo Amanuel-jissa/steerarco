@@ -37,8 +37,7 @@ The 50-case integration/63-case unit aggregate at `30a4e8b` passed. Source hashe
 prove the final candidate changes only CSS and test coverage; 41 additional unit
 checks and one six-fault broker case passed at `86f4508`. The original browser
 run's viewport failure remains recorded; the CSS correction and sixteen material
-browser negatives passed separately. The full fresh-checkout run is the last
-pending gate. Paths below are relative to `docs/evidence/`.
+browser negatives passed separately. The full fresh-checkout run passed all nine cases and closed the final gate. Paths below are relative to `docs/evidence/`.
 
 | Finding | Closure evidence / boundary |
 | --- | --- |
@@ -54,10 +53,9 @@ pending gate. Paths below are relative to `docs/evidence/`.
 | F10 | SQL/Python/Node/browser use the same declared `operation-binding` prefix; published vectors and actual provider bytes passed. Old diagnostic records were preserved, not reinterpreted as new approvals |
 | F11 | Four reviewed blob references protect sixteen resources; both proposal/cleanup mutex orders and UNKNOWN pin survival passed in runtime integration |
 | F12 | Host/database skew is actually measured at startup against a two-second threshold; real database check with displaced host clock rejects startup; runtime evidence |
-| F13 | Aggregate kernel/source/isolation, corrected browser checks and source-bound supplement passed. Fresh archive startup/source/isolation passed; its full nine-browser outcome is pending in `fresh-checkout/` |
+| F13 | Aggregate kernel/source/isolation, corrected browser checks and source-bound supplement passed. Fresh archive startup/source/isolation and all nine browser cases passed in `fresh-checkout/` |
 
-No additional Phase 1 source defect remains identified beyond checks still
-running. T07 CURRENT import freshness, T11 delivery webhooks, T13 deployed
+All thirteen findings are closed for the stated Phase 1 scope. T07 CURRENT import freshness, T11 delivery webhooks, T13 deployed
 injection/log review, T18 editing, T22 semantic/config replacement, T23 ambiguous
 intent and T32 general context/control-flow labels retain their explicit later
 ownership. `PHASE_1_OBLIGATIONS.json` and `PHASE_1_GATE_REPORT.md` state the final

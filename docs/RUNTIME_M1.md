@@ -44,3 +44,11 @@ The final isolated PostgreSQL 18 runtime run passed **17 of 17 tests** in **360.
 The run proved exact reviewed/provider SQLite bytes for both tenants, current policy boundary behavior, full request-envelope idempotency, actual SIGKILL/restart with held send and restore capacity, one qualified replay effect with two charged attempts, conservative/expired replay denial, unavailable database and measured host-clock fault rejection, explicit cancellation of restore authority without deleting holds or pins, outbox re-publication without provider replay, and both real PostgreSQL send-pin/cleanup lock orders. It also validated canonical run/node/event response shapes and persisted concrete validation reports.
 
 The per-test result list, source hashes, process logs and snapshots are evidence for this runtime slice. Full Phase 1 acceptance still depends on the repository-wide browser, startup/isolation, ledger and recovery reports and the final source commit recorded by the root handoff.
+
+Final accepted source `86f4508` retains the 17 passing aggregate runtime cases and
+adds one real broker boundary case with six malformed projections, all rejected
+with zero durable attempts/provider calls/effects. Supplemental unit tests cover
+approval bounds/deadlines and material binding changes. Durable root incidents,
+retained obligations and explicit abandonment remain visible in RunState. Final
+source equivalence, browser and fresh-checkout evidence is in the gate report;
+the earlier intermediate statuses above remain historical.

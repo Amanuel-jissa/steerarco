@@ -295,3 +295,29 @@ and recorded outcomes, stopping only idle older containers without removing
 volumes/data, and retrying the same committed archive in a new isolated project.
 This is an environment retry, not blind replay of the timed-out operation. M1
 remains unaccepted until a complete fresh workflow passes.
+
+## Phase 1 accepted — final handoff
+
+Accepted executable source: `86f4508ef6079e9adcd978b47c93f51f32aa0ad5`.
+The identical-source fresh retry passed all nine browser cases plus fresh startup,
+HTTP, locked install/build, source equality and all actual process-boundary probes.
+No code, assertion or timeout was changed for the retry. The original contention
+failures and outcomes remain in `docs/evidence/fresh-checkout-contention/`.
+
+Executed implementation evidence totals 104 distinct unit checks (63+41) and
+51 integration checks (50+1), across their recorded runs, with no skips. This
+is not a claimed single 104/51-case rerun. M0 remains separate. E01/E03 and M1 E04
+passed. All R01–R34/T01–T40/E01–E08/G01–G10 entries now have explicit phase scope
+and evidence; later-phase assertions and production qualification remain pending.
+
+The gate report, review closures, setup and `PHASE_1_HANDOFF.md` record commands,
+source/configuration identity, preserved state, remaining decisions and exact
+resumption instructions. No Phase 1 blocker remains. Stop at Prompt 1. The exact
+next action, when Prompt 2 is separately requested, is to verify this accepted
+foundation and begin B07 catalog completeness/freshness and deterministic rendering.
+No Phase 2 work was started.
+
+The final evidence/documentation commit on `work` preserves this accepted source
+without additional application edits. GitHub has only the observed `main` at
+`bf8decfe`; implementation checkpoints remain local because automatic approval
+review rejected the earlier publication without explicit authorization.

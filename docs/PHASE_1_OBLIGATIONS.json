@@ -21,7 +21,16 @@
       "experiments": [],
       "gates": [],
       "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
-      "phase_1_scope": "Finite confirmed root/node/continuation limits and persistent scope; bounded search acceptance belongs to Phase2."
+      "phase_1_scope": "Confirmed finite scope/depth/leaves/nodes, including capacity for promised restore; search is Phase 2.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-final/ledger/T26_expired_evidence.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R02",
@@ -40,7 +49,19 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Orthogonal acceptance, uncertainty and recovery health; delivery remains unconfirmed.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R03",
@@ -59,7 +80,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Reviewed fixed registry, pure planning/effects and real local process isolation.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/process-isolation.log",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R04",
@@ -80,7 +112,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Restricted SQL identities, tenant RLS, local operator/agent separation and isolated credentials.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/process-isolation.log"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R05",
@@ -99,7 +142,17 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "One shared generated wire model and frozen persisted IR/validation report.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R06",
@@ -118,7 +171,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Same immutable IR in API, UI and independent execution validation; layout remains separate.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R07",
@@ -136,7 +200,17 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Strict checked decimal strings and declared canonicalization across Python/SQL/Node/browser.",
+      "phase_1_status": "PASS",
+      "overall_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports."
     },
     {
       "id": "R08",
@@ -156,7 +230,20 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Current supported source/policy/revision/binding gates; historical operation immutable.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/ledger/T26_expired_evidence.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R09",
@@ -175,7 +262,19 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Explicit human confirmation of curated anchored identities and structured scope.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R10",
@@ -195,7 +294,20 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "UNKNOWN/CONFLICT semantics and persisted derived-evidence freshness gates.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/ledger/T26_expired_evidence.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_expiry.json",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_invalidation.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R11",
@@ -213,7 +325,15 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Bounded typed AST with pre-state semantics and independent evaluator.",
+      "phase_1_status": "PASS",
+      "overall_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports."
     },
     {
       "id": "R12",
@@ -231,7 +351,10 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "overall_status": "NOT_RUN",
+      "evidence": []
     },
     {
       "id": "R13",
@@ -250,7 +373,17 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Independent fixed-route validation and recomputed costs/disclosure footprint.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R14",
@@ -270,7 +403,19 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Exact human approval of immutable destinations/content/artifacts/operation and restrictive bounds.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R15",
@@ -290,7 +435,20 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Current membership, policy, scope and deadlines before sensitive reads/effects.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T08_revocation_wins.json",
+        "docs/evidence/phase1-final/ledger/T08_attempt_precedes_revocation.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/ledger/T31_stale_attempt_and_completion_fences.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R16",
@@ -311,7 +469,20 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Fixed verified invoice/client/source-field disclosure; general model context flow pending.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/process-isolation.log",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R17",
@@ -330,7 +501,21 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Persistent root/ancestor budgets and every durable attempt/byte charged.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T01_two_agents_one_send.json",
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_concurrent_commands.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R18",
@@ -350,7 +535,21 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Atomic restricted ledger reservations, amendments, settlement and restore transfer.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T01_two_agents_one_send.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_concurrent_commands.json",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R19",
@@ -369,7 +568,20 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Separate command, business slot, immutable operation and charged attempt identities.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R20",
@@ -390,7 +602,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Durable attempt before provider call, fences, real SIGKILL/outage and retained UNKNOWN holds.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/ledger/T31_stale_attempt_and_completion_fences.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R21",
@@ -409,7 +632,16 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Explicit permanent-key qualified fake and conservative fake profiles; no live qualification.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R22",
@@ -429,7 +661,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Known fake receipts, contradiction incidents and outbox reconciliation; no delivery assertion.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R23",
@@ -449,7 +692,17 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Verified encrypted original bytes, complete dependency pins and pre-reserved restore capacity.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R24",
@@ -469,7 +722,16 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Atomic expected-head restore preserving newer human edits.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R25",
@@ -488,7 +750,16 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Pinned bytes, keys, decoder and metadata protected across both GC mutex orders.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R26",
@@ -509,7 +780,24 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "PostgreSQL18 immutable relations, ranked locks, restricted procedures and RLS.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/process-isolation.log",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_concurrent_commands.json",
+        "docs/evidence/phase1-final/recovery/durable-trace.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R27",
@@ -528,7 +816,19 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Strict endpoint envelopes and durable original-command deduplication.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R28",
@@ -549,7 +849,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Atomic events/outbox, sanitized replay-safe publishing and durable API state.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R29",
@@ -567,7 +878,15 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Append-only migration receipts, preserved upgrade, actual broker restart and fresh install.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R30",
@@ -587,7 +906,18 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Minimal authoritative M1 task/route/review/history/budget/recovery interface.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R31",
@@ -604,7 +934,10 @@
         "E08"
       ],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "overall_status": "NOT_RUN",
+      "evidence": []
     },
     {
       "id": "R32",
@@ -629,7 +962,16 @@
         "E08"
       ],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Executed local E01/E03 and M1 E04; other experiment capabilities remain disabled/pending.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/results.json",
+        "docs/PHASE_1_GATE_REPORT.md"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R33",
@@ -686,7 +1028,33 @@
       ],
       "experiments": [],
       "gates": [],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Deterministic accept/drop/SIGKILL/barrier faults, permanent-key fake and DB-clock retry cutoff; full virtual-clock/finite-dedup profile and later E02/E06\u2013E08 remain pending.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T01_two_agents_one_send.json",
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-final/ledger/T26_expired_evidence.json",
+        "docs/evidence/phase1-final/ledger/T08_revocation_wins.json",
+        "docs/evidence/phase1-final/ledger/T08_attempt_precedes_revocation.json",
+        "docs/evidence/phase1-final/process-isolation.log",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_expiry.json",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_invalidation.json",
+        "docs/evidence/phase1-final/ledger/T31_stale_attempt_and_completion_fences.json",
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_concurrent_commands.json"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     },
     {
       "id": "R34",
@@ -713,7 +1081,16 @@
         "G09",
         "G10"
       ],
-      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Source-bound local M1 evidence, gate decision and resumable handoff; no production release claim.",
+      "phase_1_status": "PASS",
+      "overall_status": "PENDING_LATER_PHASE",
+      "evidence": [
+        "docs/evidence/phase1-final/results.json",
+        "docs/PHASE_1_GATE_REPORT.md"
+      ],
+      "environment": "Synthetic local PostgreSQL18 + controlled encrypted store + isolated fixture services; see linked source-bound reports.",
+      "pending_scope": "All corresponding Phase 2/3 assertions and deployment/live qualification remain pending; scoped case details and gate report govern."
     }
   ],
   "acceptance_cases": [
@@ -735,8 +1112,13 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T01_two_agents_one_send.json"
+      ],
+      "executed_check_locator": "ledger:test_one_send_two_competing_agents; E01 traces",
+      "phase_1_scope": "Two agents reserve distinct slots under one root send; exactly one wins.",
+      "overall_status": "PASS"
     },
     {
       "id": "T02",
@@ -757,8 +1139,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "ledger:test_unknown_cancel_replay_charge_and_receipt_conflict; runtime:test_lost_response_qualified_replay_charges_same_identity; browser lost-response case",
+      "phase_1_scope": "Exact numeric ledger oracle plus actual accepted/lost-response fake effect; same operation replay charges two attempts and one logical send.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Live Resend ambiguity and dedup timing qualification (E02)."
     },
     {
       "id": "T03",
@@ -779,8 +1169,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "runtime:test_actual_broker_kill_restart_retains_unknown_and_recovery_pins",
+      "phase_1_scope": "Actual broker SIGKILL after provider acceptance, durable send/restore holds and pins, restart to UNKNOWN and qualified replay.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Failover, older-backup/PITR containment (E06)."
     },
     {
       "id": "T04",
@@ -801,8 +1197,17 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "unit:test_execution_validation + supplemental material mutation suite; runtime binding rejection; browser transport mutations",
+      "phase_1_scope": "Immutable approved bindings; material byte, destination, action/configuration and approval-bound mutations rejected; no new attempt/provider call.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Full application semantic replacement/re-review and live adapter behavior."
     },
     {
       "id": "T05",
@@ -822,8 +1227,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "recovery:test_t05_human_edit_after_preflight_is_preserved; browser conflict case",
+      "phase_1_scope": "Expected-head restore conflict preserves the newer human version, pins and restore hold.",
+      "overall_status": "PASS"
     },
     {
       "id": "T06",
@@ -844,8 +1255,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "recovery pin/GC/key and stale-generation tests; runtime send_pin_cases; isolation janitor/writer probes",
+      "phase_1_scope": "Actual database/storage pin-cleanup mutex orders, protected key/metadata/decoder and stale deletion generation.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Deployed object storage/KMS failure survival."
     },
     {
       "id": "T07",
@@ -866,8 +1284,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/ledger/T26_expired_evidence.json"
+      ],
+      "executed_check_locator": "runtime:test_current_source_version_and_revocation_before_attempt; ledger:evidence expiry; unit rendering receipt checks",
+      "phase_1_scope": "Fixed SNAPSHOT fixture, current contact/version/policy/deadline and persisted evidence gates; no attempt on stale supported inputs.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Live CURRENT catalog completeness/freshness TTL and new source version import/review."
     },
     {
       "id": "T08",
@@ -887,8 +1313,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T08_revocation_wins.json",
+        "docs/evidence/phase1-final/ledger/T08_attempt_precedes_revocation.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "ledger:test_revocation_serializes_before_attempt_and_after_attempt_accepts; runtime current gate test",
+      "phase_1_scope": "Revocation serialized before attempt blocks it; revocation after durable attempt cannot refund uncertainty or acceptance.",
+      "overall_status": "PASS"
     },
     {
       "id": "T09",
@@ -909,7 +1342,9 @@
         "effect_log"
       ],
       "phase_1_status": "PENDING_LATER_PHASE",
-      "evidence": []
+      "evidence": [],
+      "executed_check_locator": "NOT_RUN in required later-phase environment",
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "T10",
@@ -930,7 +1365,9 @@
         "effect_log"
       ],
       "phase_1_status": "PENDING_LATER_PHASE",
-      "evidence": []
+      "evidence": [],
+      "executed_check_locator": "NOT_RUN in required later-phase environment",
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "T11",
@@ -951,8 +1388,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "runtime exact acceptance; UI history copy and RunState; ledger T02 settlement",
+      "phase_1_scope": "Accepted logical send is spent; M1 UI reports delivery separately as unconfirmed.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Delivery bounce/reorder and authenticated webhook correlation."
     },
     {
       "id": "T12",
@@ -973,8 +1417,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "recovery:test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold; supplemental four RunState projection cases",
+      "phase_1_scope": "Retain/abandon exact owner decisions preserve unrelated UNKNOWN hold; retained/abandoned health never becomes CLEAN or restored.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Full recovery workbench and owner/customer retention policy qualification."
     },
     {
       "id": "T13",
@@ -995,8 +1446,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/process-isolation.log",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "scripts/acceptance-isolation.py + recorded deployed source checks",
+      "phase_1_scope": "Actual local packet/credential/filesystem denials for renderer, broker, API, writer, janitor and gateway; worker publishes sanitized outbox metadata.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Adversarial prompt/adapter injection, deployed sensitive-telemetry/secret-log review."
     },
     {
       "id": "T14",
@@ -1016,8 +1474,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "unit:test_effect_prestate_atomicity_and_authority; test_unreachable_effects_are_still_typed_and_authority_checked; execution provenance mutants",
+      "phase_1_scope": "Pure effects cannot produce authority/observed facts; unreviewed writer/action rejected by independent validation.",
+      "overall_status": "PASS"
     },
     {
       "id": "T15",
@@ -1039,8 +1503,17 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-final/process-isolation.log"
+      ],
+      "executed_check_locator": "ledger roles/RLS/read entitlement/temp relation tests; runtime two tenants; recovery tenant test",
+      "phase_1_scope": "Restricted PostgreSQL identities, RLS, composite scope, revoked memberships and cross-tenant API/browser reads fail closed.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "OIDC and deployed tenant/reference security review."
     },
     {
       "id": "T16",
@@ -1061,8 +1534,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "runtime human bootstrap/CSRF/agent tests; ledger authority tests; recovery agent test; browser roles case",
+      "phase_1_scope": "Agent bearer/copied challenge cannot confirm/approve or acquire local human session; CSRF required.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Production OIDC roles and complete human decision views."
     },
     {
       "id": "T17",
@@ -1082,8 +1563,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "unit native semantic tests + broker execution helper + supplemental material_execution_mutations (41 PASS preliminary; final candidate run required)",
+      "phase_1_scope": "Native invalid action, nominal type, graph cycle, duplicate producer and missing required input rejection; fixed API start revalidates persisted IR.",
+      "overall_status": "PASS"
     },
     {
       "id": "T18",
@@ -1104,8 +1592,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml"
+      ],
+      "executed_check_locator": "unit:test_layout_revision_cannot_change_execution_or_hide_semantic_mutation; browser displayedIR==APIgraph; runtime persisted IR validation record",
+      "phase_1_scope": "Layout record changes leave executed IR/digest unchanged; semantic guard mutation invalidates concrete validation.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Interactive layout and semantic revision controls in the full Phase 2 UI."
     },
     {
       "id": "T19",
@@ -1126,8 +1620,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "browser exact-review/provider SQLite byte equality + transport mutations; runtime exact byte acceptance",
+      "phase_1_scope": "Python/Node/browser commitments and actual reviewed request versus persistent fake-provider body equality; transport mismatch blocks approval.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Full application and qualified live adapter byte correspondence."
     },
     {
       "id": "T20",
@@ -1147,8 +1649,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "Python contracts; Node client conformance; SQL conformance; browser vectors",
+      "phase_1_scope": "Decimal-string integer boundaries, checked overflow and cross-runtime/hash agreement.",
+      "overall_status": "PASS"
     },
     {
       "id": "T21",
@@ -1168,8 +1678,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "Python strict parsing; Node client conformance; SQL conformance; browser vectors",
+      "phase_1_scope": "Restricted canonical Unicode profile, UTF-16 set ordering, duplicate/unknown fields and invalid semantic JSON rejection across Python/SQL/Node/browser.",
+      "overall_status": "PASS"
     },
     {
       "id": "T22",
@@ -1190,8 +1708,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "ledger cancellation/immutable bindings/amendment/revocation; runtime stale expected revision/current source; supplemental binding revisions",
+      "phase_1_scope": "Fixed immutable historical IR, current version/policy/source gates, cancellation and persistent node/budget accounting; retry repeats current gates.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Editable semantic plan/configuration replacement and invalidation workflow."
     },
     {
       "id": "T23",
@@ -1212,8 +1738,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "runtime curated catalog + human confirmation; exact tenant/client/contact IDs in fixture contract",
+      "phase_1_scope": "Only curated anchored client/contact UUID selection exists; explicit human confirmation precedes planning and effects.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Ambiguous same-label intent resolver and NEEDS_INTENT_REVIEW state; absent from curated-only M1."
     },
     {
       "id": "T24",
@@ -1234,8 +1767,17 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "unit:test_material_task_mutations_are_never_normalized_equivalent",
+      "phase_1_scope": "Twelve material contract changes retain distinct digests; altered operation, content, limits and binding cannot reuse exact approval.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "General intent parser/planning corpus (E05)."
     },
     {
       "id": "T25",
@@ -1255,8 +1797,13 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml"
+      ],
+      "executed_check_locator": "unit Kleene/authority/conflicting trusted observations, seeded differential formulas",
+      "phase_1_scope": "UNKNOWN fails critical guards; conflicting trusted evidence remains CONFLICT regardless of order.",
+      "overall_status": "PASS"
     },
     {
       "id": "T26",
@@ -1277,8 +1824,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_expiry.json",
+        "docs/evidence/phase1-final/ledger/T26_derived_dependency_invalidation.json"
+      ],
+      "executed_check_locator": "ledger:test_confirmed_smaller_bounds_and_evidence_expiry; unit evidence dependency checks",
+      "phase_1_scope": "Actual persisted derived dependencies reject expiry and invalidation; no local reread TTL extension.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Live catalog completeness/freshness adapter evidence."
     },
     {
       "id": "T27",
@@ -1298,8 +1853,13 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml"
+      ],
+      "executed_check_locator": "unit:test_conditional_effects_read_prestate_in_both_orders",
+      "phase_1_scope": "Reference and independent evaluator read pre-state for conditional effects in both orders.",
+      "overall_status": "PASS"
     },
     {
       "id": "T28",
@@ -1319,8 +1879,13 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml"
+      ],
+      "executed_check_locator": "unit effect atomicity/conflict/overflow and bounded formulas",
+      "phase_1_scope": "Conflicting effects and overflow reject atomically with original state unchanged.",
+      "overall_status": "PASS"
     },
     {
       "id": "T29",
@@ -1341,7 +1906,9 @@
         "effect_log"
       ],
       "phase_1_status": "PENDING_LATER_PHASE",
-      "evidence": []
+      "evidence": [],
+      "executed_check_locator": "NOT_RUN in required later-phase environment",
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "T30",
@@ -1362,8 +1929,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "unit native recomputation/mutants; concrete persisted fixed IR validation; execution provenance helper",
+      "phase_1_scope": "Independent validator recomputes traversal, quantity, cost and actual fixed disclosure footprint; invalid planner-like records rejected.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Bounded-search oracle/planner corpus (E05)."
     },
     {
       "id": "T31",
@@ -1383,8 +1957,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T31_stale_attempt_and_completion_fences.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "ledger stale attempt/completion fence test; runtime outage + measured clock guard",
+      "phase_1_scope": "Stale attempt/completion fences reject; real unavailable database prevents any provider call.",
+      "overall_status": "PASS"
     },
     {
       "id": "T32",
@@ -1406,8 +1986,16 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "unit:test_disclosure_fields_recomputed_instead_of_copying_permission_scope; fixture nominal tenant/client checks",
+      "phase_1_scope": "Fixed tenant/client invoice and actual field disclosure footprint are independently recomputed; scope/tenant/provenance mutations rejected.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Multi-client model context and general control-flow label joins; deployment exfiltration review."
     },
     {
       "id": "T33",
@@ -1427,8 +2015,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_concurrent_commands.json"
+      ],
+      "executed_check_locator": "ledger E01 concurrent mixed reservations/amendments/settlements/revokes + UNKNOWN cap test",
+      "phase_1_scope": "100 independent connections, mixed reservations/amendments/cancellation/revocation/settlement, forced disconnects and ancestor audits.",
+      "overall_status": "PASS"
     },
     {
       "id": "T34",
@@ -1448,8 +2043,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "executed_check_locator": "recovery:test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes",
+      "phase_1_scope": "Restore consumes its existing reserved capacity exactly once without a replacement reservation.",
+      "overall_status": "PASS"
     },
     {
       "id": "T35",
@@ -1469,8 +2070,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "runtime API original-wire command identity; ledger slots/command tests",
+      "phase_1_scope": "Full original API-envelope command identity, distinct slot/operation/attempt identities and immutable duplicate results.",
+      "overall_status": "PASS"
     },
     {
       "id": "T36",
@@ -1491,8 +2098,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json"
+      ],
+      "executed_check_locator": "runtime:test_fake_replay_cutoff_expiry_preserves_unknown_hold; conservative replay test",
+      "phase_1_scope": "Qualified permanent-key fake replay bounded by actual database retry-window gates; expired cutoff/conservative profile retains UNKNOWN hold.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Live finite dedup window, latency/skew qualification (E02)."
     },
     {
       "id": "T37",
@@ -1513,7 +2126,9 @@
         "effect_log"
       ],
       "phase_1_status": "PENDING_LATER_PHASE",
-      "evidence": []
+      "evidence": [],
+      "executed_check_locator": "NOT_RUN in required later-phase environment",
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "T38",
@@ -1533,8 +2148,15 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/ledger/T02_T38_replay_charges.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-supplement/results.json"
+      ],
+      "executed_check_locator": "runtime outbox republication + contradictory receipt RunState assertion; ledger repeated finish",
+      "phase_1_scope": "Outbox republishing causes no provider replay; contradictory receipts preserve spent send and display durable incident.",
+      "overall_status": "PASS"
     },
     {
       "id": "T39",
@@ -1555,8 +2177,14 @@
         "ledger_rows",
         "effect_log"
       ],
-      "phase_1_status": "NOT_RUN",
-      "evidence": []
+      "phase_1_status": "PASS",
+      "evidence": [
+        "docs/evidence/phase1-final/recovery/durable-trace.json"
+      ],
+      "executed_check_locator": "recovery corrupt/missing key/dependency/expiry/renewal/current-authority tests",
+      "phase_1_scope": "Corrupt/missing snapshot/key/dependency verification blocks write/restore while existing obligations remain held and pinned.",
+      "overall_status": "PENDING_LATER_PHASE",
+      "pending_scope": "Deployed KMS/object-store/backup dependency survival."
     },
     {
       "id": "T40",
@@ -1577,7 +2205,9 @@
         "effect_log"
       ],
       "phase_1_status": "PENDING_LATER_PHASE",
-      "evidence": []
+      "evidence": [],
+      "executed_check_locator": "NOT_RUN in required later-phase environment",
+      "overall_status": "NOT_RUN"
     }
   ],
   "experiments": [
@@ -1588,7 +2218,7 @@
         1
       ],
       "environment": "PG18: 100 independent connections, seed17 randomized ancestors/amendment/settlement, forced disconnects, raw ledger/events",
-      "phase_1_status": "NOT_RUN",
+      "phase_1_status": "PASS",
       "required_report_fields": [
         "environment",
         "commit",
@@ -1598,7 +2228,13 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/ledger/E01_connections.json",
+        "docs/evidence/phase1-final/ledger/E01_mixed_commands.json"
+      ],
+      "overall_status": "PASS",
+      "capability_decision": "Enable only synthetic local M1 scope; no live-provider or production qualification."
     },
     {
       "id": "E02",
@@ -1617,7 +2253,8 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [],
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "E03",
@@ -1627,7 +2264,7 @@
         3
       ],
       "environment": "PG18 + controlled immutable storage/key/pin/GC races; deployed key survival in Phase3",
-      "phase_1_status": "NOT_RUN",
+      "phase_1_status": "PASS",
       "required_report_fields": [
         "environment",
         "commit",
@@ -1637,7 +2274,14 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/recovery/durable-trace.json",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-final/process-isolation.log"
+      ],
+      "overall_status": "PENDING_LATER_PHASE",
+      "capability_decision": "Enable only synthetic local M1 scope; no live-provider or production qualification."
     },
     {
       "id": "E04",
@@ -1647,7 +2291,7 @@
         2
       ],
       "environment": "Python/Node/Chromium same bytes; full material mutation corpus; Phase1 M1 then full UI",
-      "phase_1_status": "NOT_RUN",
+      "phase_1_status": "PASS",
       "required_report_fields": [
         "environment",
         "commit",
@@ -1657,7 +2301,16 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [
+        "docs/evidence/phase1-final/unit.xml",
+        "docs/evidence/phase1-final/integration.xml",
+        "docs/evidence/phase1-final/client-conformance.log",
+        "docs/evidence/phase1-final/runtime/runtime-workflow.json",
+        "docs/evidence/phase1-supplement/results.json",
+        "docs/evidence/fresh-checkout/reports/browser-results.json"
+      ],
+      "overall_status": "PENDING_LATER_PHASE",
+      "capability_decision": "Enable only synthetic local M1 scope; no live-provider or production qualification."
     },
     {
       "id": "E05",
@@ -1676,7 +2329,8 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [],
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "E06",
@@ -1695,7 +2349,8 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [],
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "E07",
@@ -1714,7 +2369,8 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [],
+      "overall_status": "NOT_RUN"
     },
     {
       "id": "E08",
@@ -1733,7 +2389,8 @@
         "conclusion",
         "capability_decision"
       ],
-      "evidence": []
+      "evidence": [],
+      "overall_status": "NOT_RUN"
     }
   ],
   "release_gates": [
@@ -1746,7 +2403,13 @@
       ],
       "environment_and_scope": "strict model + independent validator; search corpus Phase2",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G02",
@@ -1755,8 +2418,14 @@
         1
       ],
       "environment_and_scope": "PG18 adversarial concurrency and ancestors",
-      "release_status": "NOT_RUN",
-      "evidence": []
+      "release_status": "PASS",
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G03",
@@ -1767,7 +2436,13 @@
       ],
       "environment_and_scope": "durable fake attempts/unknown/replay Phase1; live capability Phase2",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G04",
@@ -1778,7 +2453,13 @@
       ],
       "environment_and_scope": "M1 browser bytes/role/CSRF Phase1; OIDC/full application Phase2",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G05",
@@ -1789,7 +2470,13 @@
       ],
       "environment_and_scope": "controlled bytes/CAS/pins Phase1; infrastructure key survival Phase3",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G06",
@@ -1801,7 +2488,13 @@
       ],
       "environment_and_scope": "local identity/process/tenant boundaries Phase1; OIDC Phase2; deployment review Phase3",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G07",
@@ -1812,7 +2505,13 @@
       ],
       "environment_and_scope": "local worker restart Phase1; failover/PITR Phase3",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G08",
@@ -1822,7 +2521,9 @@
       ],
       "environment_and_scope": "live Resend qualification; fake gives no live qualification",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G09",
@@ -1834,7 +2535,13 @@
       ],
       "environment_and_scope": "minimal M1 browser Phase1; six views/accessibility Phase2; operator comprehension Phase3",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [
+        "docs/PHASE_1_GATE_REPORT.md",
+        "docs/evidence/phase1-final/results.json",
+        "docs/evidence/fresh-checkout/status.txt"
+      ],
+      "phase_1_status": "PASS",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     },
     {
       "id": "G10",
@@ -1844,7 +2551,14 @@
       ],
       "environment_and_scope": "W1\u2013W6 plus authorized pilot and capacity decision",
       "release_status": "NOT_RUN",
-      "evidence": []
+      "evidence": [],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "release_scope": "G02 is limited to the tested PostgreSQL18 implementation/configuration. Other release gates retain later-phase assertions; M1 acceptance does not release production."
     }
-  ]
+  ],
+  "accepted_source_commit": "86f4508ef6079e9adcd978b47c93f51f32aa0ad5",
+  "aggregate_source_commit": "30a4e8b651c83c6a1d33271002a44b342230583b",
+  "phase_1_decision": "ACCEPTED_LOCAL_M1",
+  "production_release": "BLOCKED_PENDING_PHASE_2_3",
+  "source_equivalence_evidence": "docs/evidence/phase1-supplement/results.json"
 }

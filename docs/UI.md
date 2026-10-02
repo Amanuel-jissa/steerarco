@@ -24,4 +24,13 @@ The client consumes generated `RunState`, `ReviewView`, `CommandResult` and inte
 - Browser tests compare the reviewed request to the **actual fake-provider SQLite body**, inspected by the privileged test controller through `scripts/dev-compose.sh exec`. This evidence is not a capability exposed to the browser, API or production connector. The UNKNOWN test inspects the effect before replay, then verifies one effect and two calls afterwards.
 - Browser JSON output is `reports/browser-results.json`. Failure traces/screenshots are under ignored `.runtime/browser-artifacts` because traces can contain local test session credentials. Do not publish these raw traces without redaction.
 
-Current intermediate evidence: TypeScript/Vite production build passed; Chromium E04 profile test passed six supplied vectors plus duplicate-key, large-integer and overflow assertions; `npm audit` returned zero vulnerabilities after pinning patched Vite 7.3.6. Full runtime browser acceptance is pending stack integration; this intermediate result does not accept M1. The final phase report records the executed full-stack result.
+Final M1 evidence: production build and shared schema/type generation passed;
+all nine Chromium workflows passed in the independent committed fresh checkout,
+including actual reviewed/provider bytes, UNKNOWN/replay, restore/conflict, tenant
+and agent/CSRF boundaries, 390px viewport and sixteen material transport mutations.
+The canonical profile case covers all six published vectors, duplicate keys,
+large integers and overflow. The earlier mobile overflow was corrected by sizing
+the task selector within its field; the failed execution remains preserved.
+See `PHASE_1_GATE_REPORT.md` and `evidence/fresh-checkout/reports/browser-results.json`.
+This accepts the minimal M1 interface; full six-view accessibility/operator
+qualification remains with Phases 2/3. The confirmed fixture uses SNAPSHOT mode.

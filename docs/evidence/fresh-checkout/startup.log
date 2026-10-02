@@ -1,0 +1,193 @@
+Local fixture credentials prepared. Operator bootstrap file: .runtime/operator-bootstrap
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.44kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 1.31kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 DONE 0.9s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.0s
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 922.43kB 0.0s done
+#10 DONE 0.0s
+
+#11 [stage-1  7/11] COPY examples/ examples/
+#11 CACHED
+
+#12 [client 2/7] WORKDIR /app/client
+#12 CACHED
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 CACHED
+
+#14 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#14 CACHED
+
+#15 [stage-1  2/11] WORKDIR /app
+#15 CACHED
+
+#16 [stage-1  8/11] COPY db/ db/
+#16 CACHED
+
+#17 [client 6/7] COPY contracts/ /app/contracts/
+#17 CACHED
+
+#18 [stage-1  6/11] COPY contracts/ contracts/
+#18 CACHED
+
+#19 [client 7/7] RUN npm run build
+#19 CACHED
+
+#20 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#20 CACHED
+
+#21 [stage-1  5/11] COPY backend/ backend/
+#21 CACHED
+
+#22 [client 3/7] COPY client/package.json client/package-lock.json ./
+#22 CACHED
+
+#23 [stage-1  3/11] COPY requirements.lock ./
+#23 CACHED
+
+#24 [stage-1  9/11] COPY scripts/ scripts/
+#24 CACHED
+
+#25 [client 5/7] COPY client/ ./
+#25 CACHED
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 CACHED
+
+#27 exporting to image
+#27 exporting layers done
+#27 writing image sha256:e904ed6f4856eaa5b5ce07605d07f75a48a6dd9058fa49ae0ce47ebc57c0e746 done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 0.0s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built
+ Network steerarco-fresh-1790977329_ingress  Creating
+ Network steerarco-fresh-1790977329_ingress  Created
+ Network steerarco-fresh-1790977329_database  Creating
+ Network steerarco-fresh-1790977329_database  Created
+ Network steerarco-fresh-1790977329_store  Creating
+ Network steerarco-fresh-1790977329_store  Created
+ Network steerarco-fresh-1790977329_frontend  Creating
+ Network steerarco-fresh-1790977329_frontend  Created
+ Network steerarco-fresh-1790977329_broker  Creating
+ Network steerarco-fresh-1790977329_broker  Created
+ Network steerarco-fresh-1790977329_provider  Creating
+ Network steerarco-fresh-1790977329_provider  Created
+ Volume steerarco-fresh-1790977329_controlled-store  Creating
+ Volume steerarco-fresh-1790977329_controlled-store  Created
+ Volume steerarco-fresh-1790977329_provider-log  Creating
+ Volume steerarco-fresh-1790977329_provider-log  Created
+ Volume steerarco-fresh-1790977329_postgres-data  Creating
+ Volume steerarco-fresh-1790977329_postgres-data  Created
+ Volume steerarco-fresh-1790977329_rendered-fixtures  Creating
+ Volume steerarco-fresh-1790977329_rendered-fixtures  Created
+ Container steerarco-fresh-1790977329-fake-provider-1  Creating
+ Container steerarco-fresh-1790977329-postgres-1  Creating
+ Container steerarco-fresh-1790977329-renderer-1  Creating
+ Container steerarco-fresh-1790977329-renderer-1  Created
+ Container steerarco-fresh-1790977329-fake-provider-1  Created
+ Container steerarco-fresh-1790977329-postgres-1  Created
+ Container steerarco-fresh-1790977329-init-db-1  Creating
+ Container steerarco-fresh-1790977329-init-db-1  Created
+ Container steerarco-fresh-1790977329-janitor-1  Creating
+ Container steerarco-fresh-1790977329-writer-1  Creating
+ Container steerarco-fresh-1790977329-janitor-1  Created
+ Container steerarco-fresh-1790977329-writer-1  Created
+ Container steerarco-fresh-1790977329-api-1  Creating
+ Container steerarco-fresh-1790977329-broker-1  Creating
+ Container steerarco-fresh-1790977329-broker-1  Created
+ Container steerarco-fresh-1790977329-worker-1  Creating
+ Container steerarco-fresh-1790977329-api-1  Created
+ Container steerarco-fresh-1790977329-gateway-1  Creating
+ Container steerarco-fresh-1790977329-worker-1  Created
+ Container steerarco-fresh-1790977329-gateway-1  Created
+ Container steerarco-fresh-1790977329-fake-provider-1  Starting
+ Container steerarco-fresh-1790977329-postgres-1  Starting
+ Container steerarco-fresh-1790977329-renderer-1  Starting
+ Container steerarco-fresh-1790977329-renderer-1  Started
+ Container steerarco-fresh-1790977329-fake-provider-1  Started
+ Container steerarco-fresh-1790977329-postgres-1  Started
+ Container steerarco-fresh-1790977329-postgres-1  Waiting
+ Container steerarco-fresh-1790977329-postgres-1  Healthy
+ Container steerarco-fresh-1790977329-init-db-1  Starting
+ Container steerarco-fresh-1790977329-init-db-1  Started
+ Container steerarco-fresh-1790977329-init-db-1  Waiting
+ Container steerarco-fresh-1790977329-init-db-1  Waiting
+ Container steerarco-fresh-1790977329-init-db-1  Exited
+ Container steerarco-fresh-1790977329-writer-1  Starting
+ Container steerarco-fresh-1790977329-init-db-1  Exited
+ Container steerarco-fresh-1790977329-janitor-1  Starting
+ Container steerarco-fresh-1790977329-janitor-1  Started
+ Container steerarco-fresh-1790977329-writer-1  Started
+ Container steerarco-fresh-1790977329-renderer-1  Waiting
+ Container steerarco-fresh-1790977329-writer-1  Waiting
+ Container steerarco-fresh-1790977329-writer-1  Waiting
+ Container steerarco-fresh-1790977329-fake-provider-1  Waiting
+ Container steerarco-fresh-1790977329-renderer-1  Exited
+ Container steerarco-fresh-1790977329-fake-provider-1  Healthy
+ Container steerarco-fresh-1790977329-writer-1  Healthy
+ Container steerarco-fresh-1790977329-broker-1  Starting
+ Container steerarco-fresh-1790977329-writer-1  Healthy
+ Container steerarco-fresh-1790977329-api-1  Starting
+ Container steerarco-fresh-1790977329-api-1  Started
+ Container steerarco-fresh-1790977329-api-1  Waiting
+ Container steerarco-fresh-1790977329-broker-1  Started
+ Container steerarco-fresh-1790977329-broker-1  Waiting
+ Container steerarco-fresh-1790977329-api-1  Healthy
+ Container steerarco-fresh-1790977329-gateway-1  Starting
+ Container steerarco-fresh-1790977329-broker-1  Healthy
+ Container steerarco-fresh-1790977329-worker-1  Starting
+ Container steerarco-fresh-1790977329-worker-1  Started
+ Container steerarco-fresh-1790977329-gateway-1  Started
+ Container steerarco-fresh-1790977329-gateway-1  Waiting
+ Container steerarco-fresh-1790977329-init-db-1  Waiting
+ Container steerarco-fresh-1790977329-postgres-1  Waiting
+ Container steerarco-fresh-1790977329-renderer-1  Waiting
+ Container steerarco-fresh-1790977329-broker-1  Waiting
+ Container steerarco-fresh-1790977329-writer-1  Waiting
+ Container steerarco-fresh-1790977329-api-1  Waiting
+ Container steerarco-fresh-1790977329-janitor-1  Waiting
+ Container steerarco-fresh-1790977329-worker-1  Waiting
+ Container steerarco-fresh-1790977329-fake-provider-1  Waiting
+ Container steerarco-fresh-1790977329-fake-provider-1  Healthy
+ Container steerarco-fresh-1790977329-renderer-1  Exited
+ Container steerarco-fresh-1790977329-postgres-1  Healthy
+ Container steerarco-fresh-1790977329-init-db-1  Exited
+ Container steerarco-fresh-1790977329-api-1  Healthy
+ Container steerarco-fresh-1790977329-worker-1  Healthy
+ Container steerarco-fresh-1790977329-broker-1  Healthy
+ Container steerarco-fresh-1790977329-janitor-1  Healthy
+ Container steerarco-fresh-1790977329-writer-1  Healthy
+ Container steerarco-fresh-1790977329-gateway-1  Healthy
+SteerArco local fixture UI: http://127.0.0.1:18001
+Operator bootstrap file: .runtime/operator-bootstrap (human operator only)

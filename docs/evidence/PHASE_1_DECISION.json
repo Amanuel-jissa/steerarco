@@ -1,0 +1,38 @@
+{
+  "schema_version": "steerarco.phase-decision/1",
+  "decided_at": "2026-10-02T21:50:50.251374+00:00",
+  "phase": 1,
+  "scope": "B01-B06 plus complete minimal synthetic local M1; Prompt2 not started",
+  "status": "PASS",
+  "accepted_source_commit": "86f4508ef6079e9adcd978b47c93f51f32aa0ad5",
+  "evidence": {
+    "aggregate": "phase1-final/results.json",
+    "supplement": "phase1-supplement/results.json",
+    "fresh_checkout": "fresh-checkout/status.txt",
+    "gate_report": "../PHASE_1_GATE_REPORT.md",
+    "obligation_map": "../PHASE_1_OBLIGATIONS.json"
+  },
+  "observed_tests": {
+    "implementation_unit_runs": [
+      63,
+      41
+    ],
+    "implementation_integration_runs": [
+      50,
+      1
+    ],
+    "final_fresh_browser": 9,
+    "skipped": 0,
+    "reference_M0_separate": {
+      "python": 20,
+      "node_vectors": 6
+    }
+  },
+  "failed_runs_preserved": {
+    "phase1-final/results.json": "Mobile overflow corrected by scoped CSS; all original backend/configuration unchanged; final fresh browser9PASS",
+    "fresh-checkout-contention/status.txt": "Three concurrent stacks saturated2CPU; recorded outcomes preserved, idle stacks stopped withdataretained; same source/assertions/timeouts passed freshretry"
+  },
+  "phase1_blockers": [],
+  "production_release": "NOT_APPROVED; Phase2/3 qualification and decisions pending",
+  "github_publication": "NOT_PUBLISHED; earlier automatic approval review rejected unauthorized export"
+}

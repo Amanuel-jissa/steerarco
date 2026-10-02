@@ -1,0 +1,171 @@
+init-db-1  | Applied 001_core.sql 37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4
+init-db-1  | Applied 002_kernel.sql 90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc
+init-db-1  | Applied 003_recovery.sql 2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39
+init-db-1  | Applied 004_kernel_hardening.sql 106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf
+init-db-1  | Applied 005_read_projections.sql 502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c
+init-db-1  | Applied 006_contract_digests.sql 80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394
+init-db-1  | Applied 007_binding_pins.sql 45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c
+init-db-1  | Applied 008_recovery_sequencing.sql 2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005
+init-db-1  | Applied 009_fixed_execution.sql 29fe646311f18dfe1a146048bd1345eddad8b661986e1a3c5706b87f2f8fce87
+init-db-1  | Applied 010_api_command_identity.sql add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8
+init-db-1  | Applied 011_cancel_recovery_choice.sql ff444d17bbbd47ba9b661f8cf05567cb4d9f35ed135aa72ace6a9a9702f97727
+init-db-1  | Applied 012_security_search_path.sql 810b919e89457689e1bd971bc6f82104452282be5b31bd680fe2522c7f3acc6c
+init-db-1  | Applied 013_validation_ready_guard.sql 46b8d870478eeb7f2eb01f262174f6b365e2628ead713dcaf9f74b446e0bf687
+init-db-1  | Two local fixture tenants initialized; no live provider enabled.
+renderer-1  | {"files": [{"byte_length": "669", "path": "99da97d6-dc99-5438-ab1c-6ca99eba6d69.pdf", "sha256": "6b7d09da63c8e04065c2b24e2b9208c7f7991dc5bad46ab598521cfc6f08605f", "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69"}, {"byte_length": "669", "path": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd.pdf", "sha256": "9da4fdf76965a7f629ad832c559ae0252b7550a0b57f70b855be1ec59b1cdce8", "tenant_id": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd"}], "renderer": "m1-fixed-fixture/1", "schema_version": "steerarco.fixture-render/1"}
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... Etc/UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+worker-1    | {"channel":"outbox","event_id":"2d3721be-89b2-4cc8-b039-ab67b264bdbf","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"15b33091-f6ad-4ef9-84f7-0b9e84b5ad29","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"331756b0-dd77-4111-8240-02e7de458def","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"093b237c-2889-4bac-a943-e55692ac4fe7","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"14956b68-9246-41ab-958a-9c2ddb8f749b","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"ec036e18-f78b-4fbf-96a5-e305245b243f","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"0a85761c-aae0-46df-af17-c47072a0c0fb","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"7","kind":"review.decided"}
+worker-1    | {"channel":"outbox","event_id":"01a7e077-35ed-4f3a-a217-c23fd7876164","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"cd7f2192-a65e-4c7a-9f83-879f9cabd691","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"326deae8-01e0-4a53-990c-7d3c21675bf4","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"10","kind":"reservation.held"}
+worker-1    | {"channel":"outbox","event_id":"3e5c19bd-e685-4801-b84f-ac5c7c474225","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"11","kind":"dispatch.committed"}
+worker-1    | {"channel":"outbox","event_id":"2de98e06-d136-4ab4-9b23-0bff72e5059c","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"471c6b89-89bd-4d30-88dd-b76f373a45a8","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"13","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"6f9da456-cc1a-42ea-88fe-77cd56cc8f6f","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"14","kind":"operation.accepted"}
+worker-1    | {"channel":"outbox","event_id":"ffb5883c-ca15-47c7-95a2-bd0446ac48a9","root_id":"64dad65c-9276-5f12-8b8a-2005164d59c2","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"e381bfcc-8e62-4909-9811-930cebe5f37b","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"534af022-9974-470a-964e-e32470b5d0f6","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"ec798357-548f-44af-ba4a-f0dd198de4ff","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"63c2b3ae-f1d1-4f7e-85f5-de0e0d9f7ea4","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"6117e04f-6e08-4361-990b-cab816bb1921","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"26d69adf-e905-401b-8fd6-5a360b26082e","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"fdf8746f-4bc8-49d7-8de3-67fe1824dac4","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"7","kind":"review.decided"}
+worker-1    | {"channel":"outbox","event_id":"3f9928d5-f6b5-41cf-aca7-a07a2a213b2e","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f595fc2d-ccd7-4511-8dfa-e95d6521135a","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"75b29063-468e-4663-96ec-758bfc84ac4c","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"10","kind":"reservation.held"}
+worker-1    | {"channel":"outbox","event_id":"7f800c73-95c3-46a8-8b7a-61d337f1afae","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"11","kind":"dispatch.committed"}
+worker-1    | {"channel":"outbox","event_id":"3d662006-990b-4de7-a300-f7bd21d8b5f2","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"3334e420-2142-4366-943f-72ba30e2d035","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"13","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"df5ec35e-8944-4942-bd0e-313afed42000","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"14","kind":"operation.unknown"}
+worker-1    | {"channel":"outbox","event_id":"2ecb3e05-18b3-42b5-966e-8728d266850a","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"19ac0501-0a67-47f9-9010-eefccad1cbbd","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"16","kind":"operation.replay_requested"}
+worker-1    | {"channel":"outbox","event_id":"2bbbced3-4d97-4cbb-a16f-a3ecb8c344bc","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"17","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"7dc3fd9b-1f9a-4b64-8e40-f87c400625da","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"18","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"b4cd8f3f-8cea-4709-9238-c3a76299c7e1","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"19","kind":"operation.accepted"}
+worker-1    | {"channel":"outbox","event_id":"bcaeca10-d2e7-41e2-b1b3-ec2708103ca7","root_id":"0c0f2e62-fb59-5901-94e1-cda4cba5ea8d","sequence":"20","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"c4cb71a0-450a-4c63-aaf1-a16dcefd15ed","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"5628ac49-4bd4-4b0c-a38b-a0fe9ecf9975","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"0e90e05c-208c-46a3-a244-a65b1437b7e3","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"81032141-2763-4549-9cc8-24e790183258","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"989cd50c-ff1f-4023-acd4-1c90c480c62a","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"e7def99d-de9d-4ffe-83d5-e859632ff143","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"9acf1fdb-bfad-4080-aa29-61ec11d622f4","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"45fc587d-3341-473e-8f0e-86e0d0938d08","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"8","kind":"obligation.active"}
+worker-1    | {"channel":"outbox","event_id":"20597629-1f03-4f04-8dd7-f38ea072856a","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"069c6c58-6155-4e80-b8e6-3dd74b07f00c","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"10","kind":"obligation.restored"}
+worker-1    | {"channel":"outbox","event_id":"2d9a87d9-2370-444d-9487-f8c9b948f1dc","root_id":"326f804b-6937-55b8-af0e-43e2d60259cc","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"6e31b553-71f7-4ebb-b48b-22383f52b379","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"10234612-cfb9-45cd-a53b-07f944a5c167","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"53e0cdaa-e5a1-482a-be12-aa43e414c26f","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"b1de6afa-68e3-4440-9614-c5fb3157f6f5","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"a8245bc6-46b3-4330-acd9-76e319f23b23","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"69ec8336-a152-4887-8926-bbd848aa871d","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"ed47c55c-0958-45e6-9d3d-e1fdce5de0bc","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"5287f8a6-2114-4ab5-9182-20c6e94523b7","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"8","kind":"obligation.active"}
+worker-1    | {"channel":"outbox","event_id":"870e9c9d-02be-4a07-8272-8546301d01e3","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"6718f93b-99ea-4b9a-bd4f-f7d58547aa20","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"10","kind":"document.human_edited"}
+worker-1    | {"channel":"outbox","event_id":"171cf1f4-8af5-4234-9b45-64dadc91a350","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"23bf7f5f-040f-4bf6-a110-ab498e5793c2","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"12","kind":"obligation.conflicted"}
+worker-1    | {"channel":"outbox","event_id":"37de8c54-93c5-41d5-ba5b-b101c72224c2","root_id":"4da6ed2b-1d8a-54db-a4c7-fb70fa843ffb","sequence":"13","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"3eef3020-0ec4-4065-b5bd-ae2ecad23a4d","root_id":"b0270180-aa9c-5331-a53f-70058454db1a","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"e8a6b326-a757-477b-bc49-d205f118bd86","root_id":"b0270180-aa9c-5331-a53f-70058454db1a","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"a229891a-974c-45c1-bba4-8d2ff659562c","root_id":"b0270180-aa9c-5331-a53f-70058454db1a","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"be43a40c-7f27-4ad2-b69f-15b608ccb647","root_id":"b0270180-aa9c-5331-a53f-70058454db1a","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"89471c1b-f691-45dd-b772-eb8db0ae6c15","root_id":"b0270180-aa9c-5331-a53f-70058454db1a","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"bddd606f-8873-4cb8-92f2-fc157c5463cb","root_id":"eb7d83c6-fb59-54eb-8692-e752af4a7174","sequence":"1","kind":"task.drafted"}
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | waiting for server to start....2026-10-02 21:42:37.110 UTC [50] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-02 21:42:37.111 UTC [50] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-02 21:42:37.116 UTC [56] LOG:  database system was shut down at 2026-10-02 21:42:36 UTC
+postgres-1  | 2026-10-02 21:42:37.120 UTC [50] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | 2026-10-02 21:42:37.331 UTC [50] LOG:  received fast shutdown request
+postgres-1  | waiting for server to shut down....2026-10-02 21:42:37.332 UTC [50] LOG:  aborting any active transactions
+postgres-1  | 2026-10-02 21:42:37.337 UTC [50] LOG:  background worker "logical replication launcher" (PID 59) exited with exit code 1
+postgres-1  | 2026-10-02 21:42:37.337 UTC [54] LOG:  shutting down
+postgres-1  | 2026-10-02 21:42:37.338 UTC [54] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-02 21:42:37.438 UTC [54] LOG:  checkpoint complete: wrote 941 buffers (5.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.089 s, total=0.101 s; sync files=303, longest=0.002 s, average=0.001 s; distance=4335 kB, estimate=4335 kB; lsn=0/1B92F70, redo lsn=0/1B92F70
+postgres-1  | 2026-10-02 21:42:37.448 UTC [50] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-10-02 21:42:37.559 UTC [1] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-02 21:42:37.559 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-02 21:42:37.559 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-02 21:42:37.561 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-02 21:42:37.565 UTC [72] LOG:  database system was shut down at 2026-10-02 21:42:37 UTC
+postgres-1  | 2026-10-02 21:42:37.568 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-02 21:44:12.135 UTC [1686] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-02 21:44:12.135 UTC [1686] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function recovery_inspect(uuid,uuid,uuid) line 8 at PERFORM
+postgres-1  | 2026-10-02 21:44:12.135 UTC [1686] STATEMENT:  select steerarco.recovery_inspect($1,$2,$3) as result
+worker-1    | {"channel":"outbox","event_id":"24933c13-5031-4a48-9d6f-4d488ec64daf","root_id":"eb7d83c6-fb59-54eb-8692-e752af4a7174","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"d354ed98-cf8f-4d84-b200-1c95e870378e","root_id":"eb7d83c6-fb59-54eb-8692-e752af4a7174","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a0bf5896-f3e2-448a-bcef-1d84fd4a1755","root_id":"eb7d83c6-fb59-54eb-8692-e752af4a7174","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"7b839456-856a-4301-ae17-b36a4cde6303","root_id":"eb7d83c6-fb59-54eb-8692-e752af4a7174","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"902fb5c8-241b-4a37-9327-e6585f97c2dd","root_id":"5a2d2ad7-df14-5887-be60-9344eb3697e0","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"7bedae22-48d1-40f1-8c75-af655df6009c","root_id":"5a2d2ad7-df14-5887-be60-9344eb3697e0","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"3525dbd0-a495-425c-b836-b36411f6f8e6","root_id":"5a2d2ad7-df14-5887-be60-9344eb3697e0","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"2bbfd4f0-c5b0-4e44-becc-aee58274d473","root_id":"5a2d2ad7-df14-5887-be60-9344eb3697e0","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"736bad72-6714-4183-afdb-bc72f59720bb","root_id":"5a2d2ad7-df14-5887-be60-9344eb3697e0","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a157c307-519c-4490-bf71-ae4de5a61f73","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"910f106f-b9b3-42fa-921b-6ada7ad793dd","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"8d927129-c633-4837-997f-3b1f9b42d7d5","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"2deb2421-8c08-49ba-b26c-bc1529c14c32","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"9a7b8f36-d8af-469e-91b4-4e325caa5818","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"bdab312f-d325-4955-9070-f19c9f890761","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"74ae9dad-ade3-4b7f-b355-b769012deb5b","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"e86c8265-e3b5-4def-bb82-c477c33bef8c","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"01e59b6b-2951-4c24-a30e-81a93a2c8de0","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a61a7633-8300-4b07-9887-c7ae3a2a3920","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"10","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"1e6d87a7-db0e-434b-91ca-13da002ebc46","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"ffcd8235-06c4-43d3-9539-e738fcad4096","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"19282606-53e9-4c95-9e85-00f70fc1294f","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"13","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"487bcd4f-f535-46dc-9980-3b475e47083d","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"14","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"3828dff6-a39d-4762-9e02-503942773a88","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"336eee92-7ec0-4d74-8747-82a562794f9d","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"16","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"70bf4077-42bc-439e-b366-43350626e97a","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"17","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"d3241d0e-9587-47ff-9475-1600edd2765f","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"18","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"6cdb88a8-dcc0-42e7-81cc-a27e9d865f5d","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"19","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"87a6e2e4-069d-4eea-aff1-510981c4c784","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"20","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"dc6e78da-b713-4a44-9197-eb0a041c771d","root_id":"6411fcef-07dd-55ed-83cd-1a6b14f9f5a9","sequence":"21","kind":"task.read"}
