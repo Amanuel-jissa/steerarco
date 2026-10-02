@@ -92,10 +92,15 @@ class Application:
         r,s=self.root(identity,root);ops=s['operations'];obligations=s['obligations']
         unknown=[o['operation_id'] for o in ops if o['state'] in ('ATTEMPT_STARTED','OUTCOME_UNKNOWN','CONSERVATIVE_SPENT')]
         unresolved=[o['obligation_id'] for o in obligations if o['state'] not in ('RESTORED','CLOSED_NO_WRITE','CLOSED_SUCCESS','ABANDONED_BY_OWNER')]
-        flags=[]
+        # Durable incidents can outlive an operation's terminal state (for
+        # example contradictory receipts). Never hide them in a read projection.
+        flags=list(r['health_flags'])
         if unknown:flags.append('UNCERTAIN_EFFECT')
         if unresolved:flags.append('RECOVERY_PENDING')
         if any(o['state']=='CONFLICT' for o in obligations):flags.append('RECOVERY_CONFLICT')
+        if any(o['state']=='RETAINED' for o in obligations):flags.append('RETAINED_OBLIGATIONS')
+        if any(o['state']=='ABANDONED_BY_OWNER' for o in obligations):flags.append('ABANDONED_RECOVERY')
+        flags=list(dict.fromkeys(flags))
         op=next((o for o in ops if o['slot_name']=='invoice-send-primary'),None)
         return {'schema_version':'steerarco.run/1','tenant_id':identity['tenant_id'],'root_id':root,'run_id':fixtures.child_id(root,'run'),'semantic_digest':semantic_digest('ir',op['plan']['ir']) if op else '0'*64,'lifecycle':r['lifecycle'],'outcome':r['outcome'],'health_flags':flags,'as_of_sequence':str(int(r['next_event_seq'])-1),'ledger':[{k:b[k] for k in ('scope_id','dimension','approved','spent','held')} for b in s['budgets']],'unresolved_operation_ids':unknown,'unresolved_obligation_ids':unresolved}
     def read(self,identity,path):

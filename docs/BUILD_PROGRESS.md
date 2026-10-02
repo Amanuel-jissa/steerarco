@@ -230,3 +230,13 @@ contradictory receipt after an accepted effect. Then rebuild the exact candidate
 run complete aggregate and archived-checkout acceptance, and finalize the gate
 report and handoff. New ledger assertions and the full browser suite are still
 unverified at this checkpoint. All task files and prior evidence are preserved.
+
+Final candidate completion: the run projection now preserves durable incident
+flags and reports retained/abandoned recovery health. The real PostgreSQL/runtime
+regression passed (1 selected, 27.51 seconds): a contradictory terminal receipt
+remains visible as UNCERTAIN_EFFECT while the accepted send stays spent and the
+operation remains SUCCEEDED. The first attempt could not connect because the
+acceptance database had exited during the earlier disk-full incident. Its logs
+were inspected before restarting the same container; WAL recovery completed and
+existing databases remain intact. Both failure and recovery evidence are retained
+under `docs/evidence/run-health/`.

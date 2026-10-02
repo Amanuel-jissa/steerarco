@@ -1,0 +1,14 @@
+	SQL statement "SELECT fail('PINNED_DEPENDENCY')"
+	PL/pgSQL function protect_resource() line 6 at PERFORM
+	SQL statement "UPDATE dependency_resources SET state='DELETING',deletion_fence=deletion_fence+1 WHERE tenant_id=t AND resource_id=id RETURNING *"
+	PL/pgSQL function mark_for_delete(uuid) line 8 at SQL statement
+2026-10-02 20:46:19.924 UTC [8853] STATEMENT:  SELECT steerarco.mark_for_delete($1)
+2026-10-02 20:46:20.479 UTC [8860] ERROR:  ROOT_EFFECT_PENDING
+2026-10-02 20:46:20.479 UTC [8860] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+	SQL statement "SELECT fail('ROOT_EFFECT_PENDING')"
+	PL/pgSQL function recovery_authority(uuid,uuid,uuid,uuid,text,boolean) line 6 at PERFORM
+	SQL statement "SELECT recovery_authority(t,r,s,doc,'docs.overwrite')"
+	PL/pgSQL function recovery_command(text,text,jsonb) line 67 at PERFORM
+2026-10-02 20:46:20.479 UTC [8860] STATEMENT:  select steerarco.recovery_command($1,$2,$3) as result
+2026-10-02 20:46:45.444 UTC [30] LOG:  checkpoint complete: wrote 4495 buffers (27.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.891 s, sync=1.390 s, total=271.299 s; sync files=1543, longest=0.040 s, average=0.001 s; distance=29426 kB, estimate=33510 kB; lsn=0/F933348, redo lsn=0/F6C3F38
+2026-10-02 20:52:14.577 UTC [30] LOG:  checkpoint starting: time

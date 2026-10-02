@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0
+rootdir: /workspace/steerarco
+configfile: pyproject.toml
+collected 17 items / 16 deselected / 1 selected
+
+tests/integration/test_workflow.py E                                     [100%]
+
+==================================== ERRORS ====================================
+___ ERROR at setup of WorkflowTests.test_exact_review_and_normal_acceptance ____
+tests/integration/test_workflow.py:58: in setUpClass
+    with psycopg.connect(admin_dsn,autocommit=True) as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../steerarco-environment/venv/lib/python3.12/site-packages/psycopg/connection.py:120: in connect
+    raise last_ex.with_traceback(None)
+E   psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 55432 failed: Connection refused
+E   	Is the server running on that host and accepting TCP/IP connections?
+- generated xml file: /workspace/steerarco/docs/evidence/run-health/results.xml -
+=========================== short test summary info ============================
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_exact_review_and_normal_acceptance
+======================= 16 deselected, 1 error in 1.00s ========================

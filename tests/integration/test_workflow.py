@@ -146,6 +146,16 @@ class WorkflowTests(SendPinCases, unittest.TestCase):
         for event in self.app.read(self.human,f'/tasks/{root}/events'):validate_record(event,'Event')
         snapshot=self.app.snapshot(self.human,root);self.assertTrue(any(v['status']=='VALID' for v in snapshot['validation_reports']))
         self.assertEqual(after['plan_digest'],d['plan_digest']);self.traces.append({'test':'exact_review_acceptance','root_id':root,'operation_id':op['operation_id'],'request_sha256':preview['request_digest'],'bytes':str(len(row[0])),'state':'SUCCEEDED','snapshot':after})
+        attempt=snapshot['attempts'][0]
+        Database(self.dsns['broker']).command(op['tenant_id'],fixtures.fixture_id('a','service'),'finish',str(uuid4()),{
+            'operation_id':op['operation_id'],'attempt_number':attempt['number'],'fence':attempt['fence'],
+            'outcome':'NO_EFFECT','evidence':{'fixture_receipt':'contradictory terminal receipt'},'provider_message_id':None})
+        run=self.app.run(self.human,root);validate_record(run,'RunState')
+        self.assertEqual(run['outcome'],'SUCCEEDED');self.assertEqual(run['health_flags'],['UNCERTAIN_EFFECT'])
+        self.assertEqual(run['unresolved_operation_ids'],[])
+        self.assertEqual(self.ledger(root,'send_ops')['spent'],'1')
+        self.assertEqual(self.app.details(self.human,root)['operations'][0]['state'],'SUCCEEDED')
+        self.traces.append({'test':'contradictory_receipt_visible_in_run','root_id':root,'run':run})
     def test_lost_response_qualified_replay_charges_same_identity(self):
         root,d=self.draft('drop_response');op=self.approve_start(root,d);self.send(op)
         after=self.app.details(self.human,root);self.assertEqual(after['operations'][0]['state'],'OUTCOME_UNKNOWN');self.assertEqual(self.ledger(root,'send_ops')['held'],'1')
