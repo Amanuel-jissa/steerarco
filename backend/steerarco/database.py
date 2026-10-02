@@ -69,7 +69,7 @@ class Database:
         after = datetime.now(timezone.utc)
         if not 180000 <= int(info['version']) < 190000 or info['fsync'] != 'on' or info['synchronous_commit'] not in ('on', 'remote_apply'):
             raise KernelError('AUTHORITY_UNAVAILABLE')
-        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity'} <= installed:
+        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity','011_cancel_recovery_choice','012_security_search_path','013_validation_ready_guard'} <= installed:
             raise KernelError('SCHEMA_VERSION_MISMATCH')
         if not before.timestamp()-2 <= info['server_time'].timestamp() <= after.timestamp()+2:
             raise KernelError('CLOCK_SKEW')
@@ -127,6 +127,26 @@ class Database:
         with self.connection(tenant_id, principal_id) as conn:
             conn.execute('SELECT steerarco.acknowledge_outbox(%s)', (event_id,))
 
+    def read_index(self, tenant_id: str, principal_id: str, kind: str,
+                   entity_id: str | None = None) -> list[dict]:
+        """Small authenticated indexes; list/lookup never materializes tenant history."""
+        queries = {
+            'roots': 'SELECT root_id,lifecycle,outcome,current_revision FROM steerarco.roots ORDER BY root_id',
+            'clients': 'SELECT client_id FROM steerarco.clients',
+            'operation': 'SELECT root_id FROM steerarco.operations WHERE operation_id=%s',
+            'review': '''SELECT o.root_id FROM steerarco.review_challenges r
+                JOIN steerarco.operations o USING(tenant_id,operation_id) WHERE r.review_id=%s''',
+            'eligible_operations': '''SELECT operation_id,state,replay_requested FROM steerarco.operations
+                WHERE state IN ('ATTEMPT_STARTED','DISPATCH_COMMITTED')
+                OR (state='OUTCOME_UNKNOWN' AND replay_requested) ORDER BY root_id,operation_id''',
+        }
+        if kind not in queries:
+            raise ValueError('Unsupported read index')
+        with self.connection(tenant_id, principal_id) as conn:
+            if not conn.execute('SELECT steerarco.can_read() AS allowed').fetchone()['allowed']:
+                raise KernelError('POLICY_DENIED')
+            return wire(conn.execute(queries[kind], (entity_id,) if kind in ('operation','review') else ()).fetchall())
+
     def snapshot(self, tenant_id: str, principal_id: str, root_id: str | None = None) -> dict[str, Any]:
         """Single repeatable read snapshot; no UI inference from partial event streams."""
         with psycopg.connect(self.dsn, row_factory=dict_row) as conn:
@@ -144,8 +164,8 @@ class Database:
                 'approvals': 'SELECT * FROM steerarco.approvals',
                 'scopes': 'SELECT * FROM steerarco.scopes',
                 'nodes': 'SELECT * FROM steerarco.node_executions',
-                'validation_reports': 'SELECT * FROM steerarco.validation_reports',
                 'semantic_manifests': 'SELECT * FROM steerarco.semantic_manifests',
+                'validation_reports': 'SELECT * FROM steerarco.validation_reports',
                 'budgets': 'SELECT * FROM steerarco.budgets',
                 'tenant_quotas': 'SELECT * FROM steerarco.tenant_quotas',
                 'attempts': 'SELECT * FROM steerarco.attempts',
@@ -153,9 +173,9 @@ class Database:
                 'obligations': 'SELECT * FROM steerarco.obligations',
                 'documents': 'SELECT * FROM steerarco.documents',
                 'versions': 'SELECT * FROM steerarco.versions',
-                'resources': 'SELECT * FROM steerarco.dependency_resources',
                 'reservations': 'SELECT * FROM steerarco.reservations',
                 'pins': 'SELECT * FROM steerarco.dependency_pins',
+                'resources': 'SELECT * FROM steerarco.dependency_resources',
                 'clients': 'SELECT * FROM steerarco.clients',
                 'contacts': 'SELECT * FROM steerarco.contacts',
                 'invoices': 'SELECT * FROM steerarco.invoice_versions',
@@ -164,7 +184,44 @@ class Database:
                 'evidence': 'SELECT body FROM steerarco.evidence WHERE invalidated_at IS NULL AND expires_at>clock_timestamp()',
             }
             for key, query in queries.items():
-                result[key] = wire(conn.execute(query).fetchall())
+                parameters = ()
+                if root_id is not None:
+                    # Apply indexed scope predicates before RLS evaluates each row.
+                    # RLS still independently enforces current tenant/entitlement.
+                    column = None
+                    if key in ('roots','operations','scopes','events','obligations','semantic_manifests'):
+                        column, values = 'root_id', [str(root_id)]
+                    elif key in ('reviews','approvals','attempts','receipts','nodes'):
+                        column, values = 'operation_id', [o['operation_id'] for o in result['operations']]
+                    elif key in ('budgets','reservations'):
+                        column, values = 'scope_id', [s['scope_id'] for s in result['scopes']]
+                    elif key in ('documents','versions'):
+                        column, values = 'document_id', result['roots'][0]['contract']['scope']['document_ids']
+                    elif key == 'validation_reports':
+                        column, values = 'semantic_digest', [m['digest'] for m in result['semantic_manifests']]
+                    elif key == 'pins':
+                        opids=[o['operation_id'] for o in result['operations']]
+                        obids=[o['obligation_id'] for o in result['obligations']]
+                        query += ' WHERE operation_id=ANY(%s::uuid[]) OR obligation_id=ANY(%s::uuid[])'
+                        parameters=(opids,obids)
+                    elif key == 'resources':
+                        values={p['resource_id'] for p in result['pins']}
+                        values.update(v['blob_resource_id'] for v in result['versions'])
+                        values.update(o['payload_resource_id'] for o in result['operations'])
+                        for obligation in result['obligations']:
+                            values.update((obligation['snapshot_resource_id'],obligation['key_resource_id']))
+                        column, values = 'resource_id', sorted(v for v in values if v)
+                    elif key == 'evidence':
+                        ids=sorted({eid for o in result['operations'] for eid in o['manifest'].get('label',{}).get('provenance',[])})
+                        query += ' AND evidence_id=ANY(%s::uuid[])'
+                        parameters=(ids,)
+                    if column:
+                        cast='text[]' if column=='semantic_digest' else 'uuid[]'
+                        query=f'SELECT * FROM ({query}) AS scoped WHERE {column}=ANY(%s::{cast})'
+                        parameters=(values,)
+                result[key] = wire(conn.execute(query,parameters).fetchall())
+                if key=='roots' and root_id is not None and not result[key]:
+                    raise KernelError('NOT_FOUND')
             result['evidence'] = [row['body'] for row in result['evidence']]
             if root_id is not None:
                 result['roots'] = [r for r in result['roots'] if r['root_id'] == str(root_id)]

@@ -1,0 +1,27 @@
+{
+  "source_checkpoint": "19d36fa",
+  "scope": "Local managed Docker environment; synthetic fixtures only",
+  "incidents": [
+    {
+      "observed": "The original default project's janitor could not start because the container-level write-open seccomp restriction also denied Docker's exec FIFO. A subsequent Docker replacement attempt reported no exit event.",
+      "resolution": "Preserved that project's containers and volumes. Moved the janitor write-open restriction into an irreversible post-exec seccomp wrapper while retaining the outer Docker restrictions. Started the corrected stack as steerarco-m1-verify.",
+      "evidence": "verified-isolation.log"
+    },
+    {
+      "observed": "Docker internal-only networks did not publish the API loopback port; an actual host connection to port 18000 was refused.",
+      "resolution": "Added a credential-free ingress gateway that forwards to the fixed internal API address. API, worker, broker, writer and janitor remain on internal networks. Host health and UI returned HTTP 200; gateway provider reachability and credential denial probes passed.",
+      "evidence": "verified-isolation.log"
+    },
+    {
+      "observed": "The host client build failed with ENOSPC creating client/dist/assets. The workspace overlay was 32 GiB used of 32 GiB.",
+      "commands": [
+        "docker --host=unix:///var/run/docker.sock system df",
+        "docker --host=unix:///var/run/docker.sock builder prune --force",
+        "docker --host=unix:///var/run/docker.sock image prune --force",
+        "df -h /workspace"
+      ],
+      "resolution": "Reclaimed unused build cache and unreferenced dangling image metadata, retaining every task container, volume, referenced image, credential and evidence file. Moved downloaded dependency wheel cache to /tmp tmpfs without deleting it.",
+      "observed_after": "Workspace overlay 24 GiB used; 6.0 GiB available. Retried the same client/container build."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="44.289" timestamp="2026-10-02T20:48:49.966041+00:00" hostname="239d6ca4b38f"><testcase classname="tests.integration.test_workflow.WorkflowTests" name="test_exact_review_and_normal_acceptance" time="37.448"><failure message="AttributeError: 'TestCaseFunction' object has no attribute 'errors'">tests/integration/test_workflow.py:115: in tearDown
+    errors=[text for test,text in result.errors if test is self or getattr(test,'test_case',None) is self]
+                                  ^^^^^^^^^^^^^
+E   AttributeError: 'TestCaseFunction' object has no attribute 'errors'</failure></testcase><testcase classname="tests.integration.test_workflow.WorkflowTests" name="test_no_agent_human_authority_and_cross_tenant" time="5.569"><failure message="AttributeError: 'TestCaseFunction' object has no attribute 'errors'">tests/integration/test_workflow.py:115: in tearDown
+    errors=[text for test,text in result.errors if test is self or getattr(test,'test_case',None) is self]
+                                  ^^^^^^^^^^^^^
+E   AttributeError: 'TestCaseFunction' object has no attribute 'errors'</failure></testcase></testsuite></testsuites>

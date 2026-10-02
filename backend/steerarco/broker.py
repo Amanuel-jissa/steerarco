@@ -102,7 +102,9 @@ class Broker:
         name=next((n for n in ('a','b') if fixture_id(n,'tenant')==tenant),None)
         if name is None:raise ValueError('UNKNOWN_FIXTURE_TENANT')
         actor=fixture_id(name,'service')
-        snap=self.db.snapshot(tenant,actor)
+        roots=self.db.read_index(tenant,actor,'operation',operation_id)
+        if not roots:raise ValueError('NOT_FOUND')
+        snap=self.db.snapshot(tenant,actor,roots[0]['root_id'])
         op=next((o for o in snap['operations'] if o['operation_id']==operation_id),None)
         if op is None:raise ValueError('NOT_FOUND')
         from .execution_validation import referenced_blobs,validate_operation_execution
@@ -119,7 +121,7 @@ class Broker:
         if 'attempt' in attempt:
             number=attempt['attempt'].get('number',attempt['attempt'].get('attempt_number'));fence=attempt['attempt']['fence']
         if number is None:
-            state=self.db.snapshot(tenant,actor)
+            state=self.db.snapshot(tenant,actor,op['root_id'])
             current=next(o for o in state['operations'] if o['operation_id']==operation_id)
             number=current['attempt_count'];fence=current['fence']
         outcome='UNKNOWN';receipt={};provider_id=None

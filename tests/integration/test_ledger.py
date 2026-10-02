@@ -62,10 +62,11 @@ class LedgerAcceptance(unittest.TestCase):
     def cmd(self,route,p,*,actor=None,key=None,db=None):
         return (db or self.api).command(self.t,actor or self.h,route,key or str(uuid4()),p)
 
-    def root(self,send='1',slots=None,limits=None):
+    def root(self,send='1',slots=None,limits=None,budgets=None):
         root=str(uuid4());scope=str(uuid4());contract=fixtures.contract(self.t,self.h,root)
         if limits:contract['limits'].update(limits)
         contract['budgets'].update(send_ops=str(send),attempt_calls='1000',app_egress_bytes='10000000')
+        if budgets:contract['budgets'].update(budgets)
         self.cmd('draft',{'root_id':root,'scope_id':scope,'contract':contract,'contract_digest':semantic_digest('task',contract),'deadline':contract['deadline'],'budgets':contract['budgets'],'allowed_slots':slots or ['invoice-send-primary']})
         self.cmd('confirm',{'root_id':root,'expected_revision':'1','contract_digest':semantic_digest('task',contract),'challenge_digest':hashlib.sha256(root.encode()).hexdigest()})
         return root,scope,contract
@@ -75,11 +76,11 @@ class LedgerAcceptance(unittest.TestCase):
         self.cmd('resource',{'resource_id':rid,'kind':'BLOB','storage_generation':generation,'storage_locator':rid,'digest':digest,'byte_length':str(len(data))},actor=self.s,db=self.writer)
         return {'blob_id':rid,'storage_generation':generation,'sha256':digest,'byte_length':str(len(data)),'media_type':'application/json'}
 
-    def operation(self,root,scope,c,slot='invoice-send-primary',profile='qualified_fake',actor=None):
-        op=str(uuid4());review=str(uuid4());payload=self.resource();action=fixtures.registry()[1]['action']
+    def operation(self,root,scope,c,slot='invoice-send-primary',profile='qualified_fake',actor=None,payload_data=b'{}'):
+        op=str(uuid4());review=str(uuid4());payload=self.resource(payload_data);action=fixtures.registry()[1]['action']
         content=fixtures.content(self.t);refs={k:payload for k in ('subject','body','attachment')};msg=fixtures.message(self.t,root,refs)
         cfg=hashlib.sha256(json.dumps({'provider':'fixture-v1','profile':profile},sort_keys=True,separators=(',',':')).encode()).hexdigest()
-        request_digest=request_commitment(b'{}',cfg,fixtures.registry()[1]['adapter'],msg['sender_identity_id'])
+        request_digest=request_commitment(payload_data,cfg,fixtures.registry()[1]['adapter'],msg['sender_identity_id'])
         binding={'mode':'FORWARD','reconciles_operation_id':None,'tenant_id':self.t,'root_id':root,'scope_id':scope,'operation_id':op,'effect_slot':slot,'generation':'1','node_id':str(uuid4()),'action':action,'contract_revision':'1','plan_revision':'1','policy_epoch':'1','manifest_digest':semantic_digest('message',msg),'request_digest':request_digest,'payload':payload,'adapter_config_digest':cfg,'provider_key':'test-'+op}
         p={k:binding[k] for k in ('root_id','scope_id','operation_id','node_id','generation','contract_revision','plan_revision','policy_epoch','request_digest','adapter_config_digest','provider_key')}
         p.update(slot_name=slot,action_digest=action['digest'],binding_digest=semantic_digest('operation-binding',binding),payload_resource_id=payload['blob_id'],retry_until=c['deadline'],request_bytes=payload['byte_length'],binding=binding,manifest=msg,plan={'action':fixtures.registry()[1]},review_id=review,nonce_digest=hashlib.sha256(review.encode()).hexdigest(),source_versions={'client_id':self.ids['client'],'contact_id':self.ids['contact'],'contact_revision':'1','invoice_version_id':self.ids['invoice'],'catalog_revision':'1'})
@@ -110,14 +111,21 @@ class LedgerAcceptance(unittest.TestCase):
         return state
 
     def test_unknown_cancel_replay_charge_and_receipt_conflict(self):
-        root,scope,c=self.root();p=self.operation(root,scope,c);self.commit(p);a=self.attempt(p)
+        # Execute T02's exact numeric ledger oracle; the separate runtime suite
+        # supplies actual reviewed invoice/provider-byte/effect-count evidence.
+        root,scope,c=self.root(budgets={'attempt_calls':'3','app_egress_bytes':'3600'})
+        p=self.operation(root,scope,c,payload_data=b'x'*1200);self.commit(p);a=self.attempt(p)
         unknown=self.finish(p,a,'UNKNOWN');self.assertEqual('OUTCOME_UNKNOWN',unknown['state'])
+        self.assert_code('LEASE_FENCED',lambda:self.attempt(p,'0'))
         self.cmd('replay',{'operation_id':p['operation_id'],'binding_digest':p['binding_digest']});a2=self.attempt(p,a['fence'])
+        self.assert_code('LEASE_FENCED',lambda:self.finish(p,a,'UNKNOWN'))
+        self.audit(root,'T31_stale_attempt_and_completion_fences')
         self.finish(p,a2,'ACCEPTED');self.finish(p,a2,'ACCEPTED');self.finish(p,a2,'NO_EFFECT')
         state=self.audit(root,'T02_T38_replay_charges')
         budgets={b['dimension']:b for b in state['budgets']}
         self.assertEqual(('1','0'),(budgets['send_ops']['spent'],budgets['send_ops']['held']))
-        self.assertEqual('2',budgets['attempt_calls']['spent']);self.assertEqual('4',budgets['app_egress_bytes']['spent'])
+        self.assertEqual(('3','2','0'),tuple(budgets['attempt_calls'][k] for k in ('approved','spent','held')))
+        self.assertEqual(('3600','2400','0'),tuple(budgets['app_egress_bytes'][k] for k in ('approved','spent','held')))
         self.assertEqual('SUCCEEDED',state['operations'][0]['state']);self.assertEqual('SUCCEEDED',state['roots'][0]['outcome'])
         self.assertIn('UNCERTAIN_EFFECT',state['roots'][0]['health_flags'])
         root2,scope2,c2=self.root();p2=self.operation(root2,scope2,c2,profile='conservative_fake');self.commit(p2);a=self.attempt(p2);self.finish(p2,a,'UNKNOWN')
@@ -179,6 +187,16 @@ class LedgerAcceptance(unittest.TestCase):
         self.assert_code('POLICY_DENIED',lambda:self.api.snapshot(self.t,outsider))
         self.audit(root,'T15_revoked_and_client_scoped_reads')
 
+    def test_temporary_relation_cannot_forge_human_membership(self):
+        with self.api.connection(self.t,self.ids['agent']) as conn:
+            conn.execute('CREATE TEMPORARY TABLE memberships (tenant_id uuid,principal_id uuid,principal_kind text,role text,entitlement jsonb,revision bigint,revoked_at timestamptz)')
+            conn.execute("INSERT INTO pg_temp.memberships VALUES(%s,%s,'HUMAN','owner',%s,1,NULL)",(self.t,self.ids['agent'],Jsonb({'send':True,'docs':True,'client_ids':[self.ids['client']]})))
+            # Invoke a genuine human-only command with an otherwise valid fresh root.
+            root=str(uuid4());scope=str(uuid4());c=fixtures.contract(self.t,self.ids['agent'],root)
+            with self.assertRaises(psycopg.errors.RaiseException) as caught:
+                conn.execute('SELECT steerarco.kernel_command(%s,%s,%s)',('draft',str(uuid4()),Jsonb({'root_id':root,'scope_id':scope,'contract':c,'contract_digest':semantic_digest('task',c),'deadline':c['deadline'],'budgets':c['budgets'],'allowed_slots':['invoice-send-primary']})))
+            self.assertEqual('POLICY_DENIED',caught.exception.diag.message_primary)
+
     def test_one_send_two_competing_agents(self):
         root,scope,c=self.root('1',['send-a','send-b']);ops=[]
         second_agent=str(uuid4())
@@ -223,6 +241,10 @@ class LedgerAcceptance(unittest.TestCase):
             self.assertGreater(conn.execute('SELECT expires_at-clock_timestamp() FROM steerarco.evidence WHERE tenant_id=%s AND evidence_id=%s',(self.t,derived)).fetchone()[0].total_seconds(),0)
         self.assert_code('STALE_EVIDENCE',lambda:self.reserve(p3))
         self.audit(root3,'T26_derived_dependency_expiry')
+        with psycopg.connect(self.dsns['admin']) as conn:
+            conn.execute("UPDATE steerarco.evidence SET expires_at=clock_timestamp()+interval '1 hour',invalidated_at=clock_timestamp() WHERE tenant_id=%s AND evidence_id=%s",(self.t,evidence_id))
+        self.assert_code('STALE_EVIDENCE',lambda:self.reserve(p3))
+        self.audit(root3,'T26_derived_dependency_invalidation')
         state=self.audit(root2,'T26_expired_evidence');self.assertEqual('0',next(b for b in state['budgets'] if b['dimension']=='send_ops')['held'])
 
     def test_100_connection_ancestor_race_disconnects_and_amendments(self):

@@ -18,14 +18,14 @@ Snapshot preparation reads and verifies the current document version, pins its
 complete dependency set and reserves both forward-write and restoration
 capacity. Exact overwrite approval commits the proposed bytes and expected
 document head. The forward write creates a new immutable version and spends
-only its forward reservation. A restoration rechecks current policy and
+only its forward reservation. Snapshot preparation also protects capacity for the future restore node, so a later node limit cannot strand the promise. A restoration rechecks current policy and
 membership, authority expiry, verified original bytes and the exact forward
 result head. Its atomic compare-and-swap creates another version containing
 the original bytes and consumes the existing restoration reservation once.
 
 A newer human head yields CONFLICT without overwriting it or releasing the
 restoration hold/pins. Corruption, a missing key, revocation, cancellation or
-expired authority cannot erase a pending obligation. Exact owner review can
+expired authority cannot erase a pending obligation. Cancellation explicitly chooses continued valid restoration or revoked restoration authority; revocation retains the obligation, pins and holds until a new exact owner decision. Exact owner review can
 renew, retain, abandon or close a satisfied obligation; these resolutions do
 not settle unrelated uncertain sends. Restoring a document never undoes email.
 

@@ -180,3 +180,53 @@ then run the full stable-source acceptance and archived-checkout checks. Record
 the final requirement/gate decision and checkpoint it. M1 remains **IN PROGRESS**;
 GitHub still has no implementation checkpoint because publication was rejected
 by automatic approval review pending explicit authorization.
+
+## Post-checkpoint integration (`19d36fa`)
+
+- All 63 current implementation unit cases passed; new layout, pre-state,
+  conflict and material-contract mutation assertions are included.
+- All 17 runtime cases passed in 360.324 seconds. The recorded run includes real
+  provider byte comparison for both tenants, SIGKILL/restart, UNKNOWN/replay,
+  unavailable database, measured host/database skew, cancellation choices,
+  full-envelope command identity, outbox replay and send-resource pin races.
+- Three targeted recovery cases passed after adding explicit restore-authority
+  revocation. Their holds/pins remain until a separately valid owner resolution.
+- Browser testing on the retained 009 stack exposed a real read-path problem:
+  every task/list/review refresh materialized all tenant history before filtering.
+  SQL now scopes task snapshots before row-policy evaluation; small indexes serve
+  task lists, review/operation lookup and worker eligibility. Broker validation
+  reads only the relevant root. Two affected execution/tenant tests passed.
+- The runtime test reporter assumed unittest's result object. It now also works
+  under pytest, which the aggregate runner uses; its JUnit remains authoritative.
+- Browser wording now states the actual confirmed SNAPSHOT mode; no source-mode
+  policy was changed. The cancel command includes its required recovery choice.
+- The upgrade checker found applied migration 009 had changed during concurrent
+  work. The recorded original bytes are restored and migration 013 carries the
+  correction additively. See `DECISIONS.md`. Receipts and durable data were not
+  rewritten. Startup requires the complete migration chain.
+- An image rebuild exhausted the 32 GB filesystem. Infrastructure is reclaiming
+  only unused build cache/images, preserving containers, volumes, credentials,
+  repository files and evidence. The subsequent available space is being checked
+  before retrying the interrupted container creation.
+
+Current next action: finish the preserved stack upgrade/rebuild, verify deployed
+source and isolation, then run the nine browser scenarios. Once the candidate is
+stable, commit it and run full aggregate plus fresh-checkout acceptance. Earlier
+component passes remain scoped to their recorded source hashes. M1 is not yet
+accepted, and publication remains unapproved.
+
+## Fourth resumption — source and evidence preserved
+
+Confirmed `work` at `19d36fa`, tracked diffs, all new migration/evidence files,
+saved command results and the provisional handoff. No app terminal is attached.
+The isolated verification stack is healthy through 013; source and isolation
+checks passed. The two scoped browser scenarios passed in 1.9 minutes: exact
+review/provider bytes and thirteen material review mutations. They created no
+recovery conflict that would interfere with the final nine-scenario run.
+
+This checkpoint remains **unaccepted**. The last unfinished implementation step
+is preserving durable root health flags in the run API projection, including a
+contradictory receipt after an accepted effect. Then rebuild the exact candidate,
+run complete aggregate and archived-checkout acceptance, and finalize the gate
+report and handoff. New ledger assertions and the full browser suite are still
+unverified at this checkpoint. All task files and prior evidence are preserved.

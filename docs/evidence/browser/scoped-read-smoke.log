@@ -1,0 +1,15 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts --grep human confirms immutable route|material review transport mutations
+
+
+Running 2 tests using 1 worker
+
+(node:587760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:587760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (41.6s)
+  ✓  2 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (1.2m)
+
+  2 passed (1.9m)

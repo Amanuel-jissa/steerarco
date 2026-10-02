@@ -227,6 +227,26 @@ def test_confirmed_node_cap_reserves_capacity_for_promised_restore(env):
     assert len(rows(env,'select operation_id from steerarco.operations where root_id=%s',(root,)))==2
 
 
+def test_cancel_can_revoke_restore_authority_without_releasing_obligations(env):
+    root,scope,ob=active(env);ids=env['ids'];svc=env['service']
+    unknown=unknown_sibling(env,root,scope,ob['new_blob_resource_id'])
+    env['db'].command(ids['tenant'],ids['human'],'cancel',str(uuid4()),{
+        'root_id':root,'recovery_choice':'REVOKE_RESTORE','reason':'Pause restoration authority for owner review.'})
+    revoked=svc.inspect(ids['tenant'],ids['human'],obligation_id=ob['obligation_id'])
+    assert revoked['state']=='EXPIRED_NEEDS_REVIEW' and revoked['pins']=='4'
+    denied=svc.restore(ids['tenant'],ids['human'],ob['obligation_id'],revoked['revision'],ob['forward_result_version_id'],str(uuid4()))
+    assert denied['state']=='EXPIRED_NEEDS_REVIEW' and denied['reason_code']=='RECOVERY_AUTHORITY_EXPIRED'
+    assert denied['head_version_id']==ob['forward_result_version_id']
+    assert ledger(env,scope)=={'approved':2,'spent':1,'held':1}
+    assert ledger(env,scope,'send_ops')=={'approved':1,'spent':0,'held':1}
+    assert rows(env,'select state from steerarco.operations where operation_id=%s',(unknown,))[0]['state']=='OUTCOME_UNKNOWN'
+    assert rows(env,"select operation_id from steerarco.operations where root_id=%s and mode='RECOVERY'",(root,))==[]
+    review=svc.review(ids['tenant'],ids['human'],ob['obligation_id'],'renew','Explicitly renew the same protected restoration.',str(uuid4()))
+    renewed=svc.decide(ids['tenant'],ids['human'],ob['obligation_id'],'renew',review['review_id'],review['binding_digest'],str(uuid4()))
+    restored=svc.restore(ids['tenant'],ids['human'],ob['obligation_id'],renewed['revision'],ob['forward_result_version_id'],str(uuid4()))
+    assert restored['state']=='RESTORED' and ledger(env,scope,'send_ops')['held']==1
+
+
 def test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing(env):
     root,scope,ob=prepared(env);ids=env['ids'];svc=env['service']
     resources=rows(env,'select * from steerarco.dependency_resources where resource_id in(select resource_id from steerarco.dependency_pins where obligation_id=%s)',(ob['obligation_id'],))

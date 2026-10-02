@@ -15,8 +15,7 @@ def tick(db,broker_url,token):
         for event in db.pending_outbox(tenant,actor):
             print(json.dumps({'channel':'outbox','event_id':event['event_id'],'root_id':event['root_id'],'sequence':event['sequence'],'kind':event['kind']},separators=(',',':')),flush=True)
             db.acknowledge_outbox(tenant,actor,event['event_id'])
-        state=db.snapshot(tenant,actor)
-        for operation in state['operations']:
+        for operation in db.read_index(tenant,actor,'eligible_operations'):
             if operation['state']=='ATTEMPT_STARTED':
                 try:db.command(tenant,actor,'recover',str(uuid4()),{'operation_id':operation['operation_id']})
                 except Exception:pass  # live lease remains live; never resend on error

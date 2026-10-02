@@ -14,20 +14,18 @@ ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope='module')
 def sql_contract_dsn():
-    path=Path(os.environ.get('STEERARCO_TEST_DSNS','/tmp/steerarco-test-dsns.json'))
-    if not path.exists():raise RuntimeError('NOT_RUN: PostgreSQL18 admin DSN required')
-    admin=json.loads(path.read_text())['admin'];name='hashcheck_'+uuid4().hex[:16]
+    admin=os.environ.get('STEERARCO_TEST_ADMIN_DSN')
+    if not admin:raise RuntimeError('NOT_RUN: STEERARCO_TEST_ADMIN_DSN and real PostgreSQL18 are required')
+    name='hashcheck_'+uuid4().hex[:16]
     with psycopg.connect(admin,autocommit=True) as c:
         assert int(c.execute('SHOW server_version_num').fetchone()[0])//10000==18
         c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
     dsn=make_conninfo(admin,dbname=name)
-    try:
-        with psycopg.connect(dsn,autocommit=True) as c:
-            for migration in sorted((ROOT/'db').glob('[0-9]*.sql')):
-                if migration.name[:3]<='006':c.execute(migration.read_text(),prepare=False)
-        yield dsn
-    finally:
-        with psycopg.connect(admin,autocommit=True) as c:c.execute(sql.SQL('DROP DATABASE {} WITH (FORCE)').format(sql.Identifier(name)))
+    with psycopg.connect(dsn,autocommit=True) as c:
+        for migration in sorted((ROOT/'db').glob('[0-9]*.sql')):
+            if migration.name[:3]<='006':c.execute(migration.read_text(),prepare=False)
+    yield dsn
+    # Retain this independently named acceptance database, as the other suites do.
 
 
 def test_sql_python_node_published_hash_vectors(sql_contract_dsn):

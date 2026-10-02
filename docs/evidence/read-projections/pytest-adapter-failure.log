@@ -1,0 +1,17 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ WorkflowTests.test_exact_review_and_normal_acceptance _____________
+tests/integration/test_workflow.py:115: in tearDown
+    errors=[text for test,text in result.errors if test is self or getattr(test,'test_case',None) is self]
+                                  ^^^^^^^^^^^^^
+E   AttributeError: 'TestCaseFunction' object has no attribute 'errors'
+_________ WorkflowTests.test_no_agent_human_authority_and_cross_tenant _________
+tests/integration/test_workflow.py:115: in tearDown
+    errors=[text for test,text in result.errors if test is self or getattr(test,'test_case',None) is self]
+                                  ^^^^^^^^^^^^^
+E   AttributeError: 'TestCaseFunction' object has no attribute 'errors'
+- generated xml file: /workspace/steerarco/docs/evidence/read-projections/results.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_workflow.py::WorkflowTests::test_exact_review_and_normal_acceptance
+FAILED tests/integration/test_workflow.py::WorkflowTests::test_no_agent_human_authority_and_cross_tenant
+2 failed, 15 deselected in 44.29s

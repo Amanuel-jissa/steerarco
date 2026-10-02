@@ -1,0 +1,963 @@
+{
+  "database": "runtime_cc517769023f47fb",
+  "postgresql": "18",
+  "source_commit": "19d36faed121989031f0c8877566c097bfe6924c",
+  "source_sha256": {
+    "backend/steerarco/broker.py": "1d327762de092f3d244c82fd86c0d59e080aa86fcb70eecce1348e91bf786f53",
+    "backend/steerarco/database.py": "b69b31406876fa3d98f71abd4480088a3825b7790e5f452a55df9210c5c32cf7",
+    "backend/steerarco/recovery.py": "62150756509b5d9e48b178e2580fceb035d017e619761c22c3bfdae26bd89640",
+    "backend/steerarco/semantics.py": "9a64f8f63850b77f177e03dfdd2c6d030c4efd1bf72d98ac6f6853c526a568f0",
+    "backend/steerarco/native_validator.py": "fd2263864b964e00f4ad1d3d32627436f0596076833beccfb27877af2ca100ab",
+    "backend/steerarco/worker.py": "cdec19292447590b3c122f2bdfe63c21c202ec1fed892eb01796a45ad8c5fc5f",
+    "backend/steerarco/api.py": "82b61c06042bebe5d1311cc381f6350237534a6f4fc37d49639e718fcd69e649",
+    "backend/steerarco/gateway.py": "dd26a5b365fe82cd910aefa7e63f904079879b724f2fbf4284eef1826b3a2998",
+    "backend/steerarco/storage.py": "854dd4ed384e1c00f7d009e1981633e1d6e47a3c077690bc9f14a5032fe0fb0a",
+    "backend/steerarco/execution_validation.py": "6ba9f18628a11d5801cdd37bb3db53834b9fddf6ebc1c05d6ae90ce4f7435cf1",
+    "backend/steerarco/renderer.py": "e85e6d825874cf7a66d920db2f3e2f5dba50db171d30bbe0f1d75038a43eec62",
+    "backend/steerarco/contracts.py": "40505424e052efe4880a3d0b5dfb669446e01fa68d603967b6863b19a66993c1",
+    "backend/steerarco/janitor_sandbox.py": "8300435ade6e82188cf73e7e4263a6cc84b51d619deba4caf3df271aeb41a276",
+    "backend/steerarco/fixtures.py": "6dea360a257614715d94a31310be798f03fa33a602474338dedd11039966f7b7",
+    "db/001_core.sql": "37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4",
+    "db/009_fixed_execution.sql": "29fe646311f18dfe1a146048bd1345eddad8b661986e1a3c5706b87f2f8fce87",
+    "db/008_recovery_sequencing.sql": "2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005",
+    "db/012_security_search_path.sql": "810b919e89457689e1bd971bc6f82104452282be5b31bd680fe2522c7f3acc6c",
+    "db/007_binding_pins.sql": "45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c",
+    "db/003_recovery.sql": "2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39",
+    "db/006_contract_digests.sql": "80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394",
+    "db/013_validation_ready_guard.sql": "46b8d870478eeb7f2eb01f262174f6b365e2628ead713dcaf9f74b446e0bf687",
+    "db/005_read_projections.sql": "502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c",
+    "db/004_kernel_hardening.sql": "106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf",
+    "db/010_api_command_identity.sql": "add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8",
+    "db/002_kernel.sql": "90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc",
+    "db/011_cancel_recovery_choice.sql": "ff444d17bbbd47ba9b661f8cf05567cb4d9f35ed135aa72ace6a9a9702f97727",
+    "tests/integration/test_workflow.py": "40da19401ec9974563d3abcacae5f1b8c7b33d905dea3747c0d28e0d3de1861d",
+    "tests/integration/test_sql_contracts.py": "e2c300afd1b9274b8f62301671d2e689b37675cb5e42f2f966512ce4c2d3c279",
+    "tests/integration/test_recovery.py": "b62b4ec2a6a2485ee527fba9c751c621f0d8928238b0e0d4660b1dacd2bb8233",
+    "tests/integration/test_ledger.py": "16a74ff17ed14652ced6beadb19df2bd2af494570d3681667919c0cde0e777c2",
+    "tests/integration/send_pin_cases.py": "bf1b7e118c10c723477e787c84be29d6df6cb6be48f2bc73ea07bacb53a0df30"
+  },
+  "configuration": {
+    "mode": "local-fixture",
+    "provider": "persistent-sqlite",
+    "identities": "curated a/b",
+    "faults": "deterministic first-call drop or accepted-before-settle barrier"
+  },
+  "results": [
+    {
+      "test": "test_workflow.WorkflowTests.test_exact_review_and_normal_acceptance",
+      "status": "PASS",
+      "duration_ms": "17592"
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_no_agent_human_authority_and_cross_tenant",
+      "status": "PASS",
+      "duration_ms": "4689"
+    }
+  ],
+  "traces": [
+    {
+      "test": "exact_review_acceptance",
+      "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+      "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+      "request_sha256": "ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463",
+      "bytes": "1177",
+      "state": "SUCCEEDED",
+      "snapshot": {
+        "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+        "revision": "1",
+        "contract": {
+          "goal": {
+            "op": "atom",
+            "args": [
+              {
+                "id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+                "kind": "object",
+                "type": "operation"
+              }
+            ],
+            "name": "live.mail_accepted"
+          },
+          "scope": {
+            "cc": [],
+            "to": [
+              "billing-a@example.test"
+            ],
+            "bcc": [],
+            "client_ids": [
+              "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+            ],
+            "document_ids": [
+              "bb9e355a-8ff0-54a5-9465-8739d3a1ebac"
+            ],
+            "source_fields": [
+              "invoice_number",
+              "currency",
+              "total_amount_minor",
+              "client_name"
+            ],
+            "allowed_actions": [
+              {
+                "name": "mail.send",
+                "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                "version": "1"
+              },
+              {
+                "name": "catalog.read_invoice",
+                "digest": "f67075f23e6d5fa95e6478a2dc4d96a9b3227b748f5714b0f82b98c174ecdd8c",
+                "version": "1"
+              },
+              {
+                "name": "docs.select_artifact",
+                "digest": "6c95367cf1348906ac32b4875c00470841499b33c3bd9d5f948fa52dd3198c94",
+                "version": "1"
+              },
+              {
+                "name": "docs.render_invoice",
+                "digest": "a236989e07640b4e628c652802075c69d2113e49a9668dc39d9390f154be13e7",
+                "version": "1"
+              },
+              {
+                "name": "mail.prepare",
+                "digest": "e862ff7d20f07a4a8245b6c5182b82331313a1f9273062f42817e74ba13906b9",
+                "version": "1"
+              },
+              {
+                "name": "review.request",
+                "digest": "0c841c496c7a955a89a9d2fb34cbcb110a395e7f9d4ec73f57e83f33be54d4e7",
+                "version": "1"
+              },
+              {
+                "name": "docs.prepare_recovery",
+                "digest": "2cf01d7f9da84e7bd09d296ab05d57e4edaa9a4d7c5adbe9f4e167697209595b",
+                "version": "1"
+              },
+              {
+                "name": "docs.overwrite",
+                "digest": "a28d9aa1bb1633fc64a8510a086420ee863a039ed82448d2158ff74f1ad9bfd9",
+                "version": "1"
+              },
+              {
+                "name": "docs.restore",
+                "digest": "6464488b39d76879f185dfb7284779fb02064f86090c7d78af76a6c8d047a4a6",
+                "version": "1"
+              }
+            ]
+          },
+          "limits": {
+            "max_depth": "4",
+            "max_nodes": "128",
+            "max_leaves": "16",
+            "max_continuations": "8"
+          },
+          "budgets": {
+            "send_ops": "1",
+            "write_ops": "2",
+            "read_calls": "20",
+            "attempt_calls": "6",
+            "app_egress_bytes": "20000"
+          },
+          "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+          "deadline": "2026-10-02T21:50:37.947074Z",
+          "owner_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+          "recovery": {
+            "success_policy": "REQUIRE_OWNER_DECISION",
+            "automatic_restore": true,
+            "authority_ttl_seconds": "259200",
+            "ordinary_retention_seconds": "604800"
+          },
+          "revision": "1",
+          "template": "invoice.send_current",
+          "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+          "freshness": {
+            "mode": "SNAPSHOT",
+            "max_sync_age_seconds": "60",
+            "snapshot_invoice_version": "b42710d9-8f4a-54ec-a314-234658040bbb"
+          },
+          "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+          "contact_id": "fecaaa69-3b60-509d-be80-1f9f73a080d3",
+          "schema_version": "steerarco.task/1"
+        },
+        "draft_digest": "bf06364aad29263b753ef8e9e4ccfa7d4118f49d750a1ba7a99c1c97e8ab7261",
+        "confirmation_challenge": "50c845bc555d2e45c24a6b72d3e3f7121e45f4d862f4536a39d462812aa2f6c5",
+        "plan_digest": "0a06bef5d648f1e702bd9a0b767431392c65360a2b593f412602befadb34c980",
+        "review_id": "03b8a769-da76-5824-ae4d-69a69a5b8c8e",
+        "operations": [
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "mode": "FORWARD",
+            "reconciles_operation_id": null,
+            "slot_name": "invoice-send-primary",
+            "generation": "1",
+            "node_id": "0c96604d-3f35-5903-8576-6e5b75a5e189",
+            "action_digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+            "contract_revision": "1",
+            "plan_revision": "1",
+            "policy_epoch": "1",
+            "request_digest": "3f36eae9de5c3b524a00005f7f9a8e628b09b03dd1340e877786c2c35cdca762",
+            "binding_digest": "1ab141d77e03bace21c0cb411db735f90dc2369ebef7989f9bb87ef85f98e875",
+            "payload_resource_id": "1de3e789-9109-4c9d-a2e2-a26e70cd8ab9",
+            "adapter_config_digest": "2090676f0eabb900ec3db6c431e1a283d561570e7f6bed55531564fb14a48210",
+            "provider_key": "sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "state": "SUCCEEDED",
+            "fence": "1",
+            "attempt_count": "1",
+            "dispatch_committed_at": "2026-10-02T20:50:50.042194Z",
+            "first_attempt_at": "2026-10-02T20:50:52.873755Z",
+            "retry_until": "2026-10-02T21:50:37.947074Z",
+            "lease_owner": null,
+            "lease_expires_at": null,
+            "replay_requested": false,
+            "binding": {
+              "mode": "FORWARD",
+              "action": {
+                "name": "mail.send",
+                "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                "version": "1"
+              },
+              "node_id": "0c96604d-3f35-5903-8576-6e5b75a5e189",
+              "payload": {
+                "sha256": "ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463",
+                "blob_id": "1de3e789-9109-4c9d-a2e2-a26e70cd8ab9",
+                "media_type": "application/json",
+                "byte_length": "1177",
+                "storage_generation": "62e15bae-87aa-4b55-af5b-ef4446279463"
+              },
+              "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+              "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+              "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+              "generation": "1",
+              "effect_slot": "invoice-send-primary",
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+              "policy_epoch": "1",
+              "provider_key": "sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+              "plan_revision": "1",
+              "request_digest": "3f36eae9de5c3b524a00005f7f9a8e628b09b03dd1340e877786c2c35cdca762",
+              "manifest_digest": "3b166e5494bb45edfb9cee689e65e6e8d069fd037a6d39bb217e7f3cd67ff731",
+              "contract_revision": "1",
+              "adapter_config_digest": "2090676f0eabb900ec3db6c431e1a283d561570e7f6bed55531564fb14a48210",
+              "reconciles_operation_id": null
+            },
+            "manifest": {
+              "cc": [],
+              "to": [
+                "billing-a@example.test"
+              ],
+              "bcc": [],
+              "body": {
+                "sha256": "28fc1d35212c06822a23be43a229831856ee6e67836d86edfa48d7ea603dae8e",
+                "blob_id": "a71f734a-5546-446c-852e-c0b9a13dd6b9",
+                "media_type": "text/plain",
+                "byte_length": "103",
+                "storage_generation": "f0869eb6-725f-4a80-a8fd-e076fbcb583e"
+              },
+              "label": {
+                "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                "client_ids": [
+                  "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                ],
+                "provenance": [
+                  "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                ],
+                "sensitivity": "CONFIDENTIAL",
+                "restrictions": [
+                  "single_client",
+                  "review_required"
+                ]
+              },
+              "headers": {},
+              "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+              "subject": {
+                "sha256": "9103897e47fc7381a689e4533debabc35cc917d4439a2f01596e26044014d3a6",
+                "blob_id": "fc8483ae-943f-4781-8f6b-e0bdd6851cee",
+                "media_type": "text/plain",
+                "byte_length": "17",
+                "storage_generation": "660116b2-b523-4caf-ba56-1bc561a0db61"
+              },
+              "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+              "attachments": [
+                {
+                  "artifact": {
+                    "bytes": {
+                      "sha256": "6b7d09da63c8e04065c2b24e2b9208c7f7991dc5bad46ab598521cfc6f08605f",
+                      "blob_id": "8e56d921-950c-4c03-b875-f11b80dc2ece",
+                      "media_type": "application/pdf",
+                      "byte_length": "669",
+                      "storage_generation": "7f68437a-c999-46b8-9328-cfc116dbe1b1"
+                    },
+                    "label": {
+                      "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                      "client_ids": [
+                        "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                      ],
+                      "provenance": [
+                        "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                      ],
+                      "sensitivity": "CONFIDENTIAL",
+                      "restrictions": [
+                        "single_client",
+                        "review_required"
+                      ]
+                    },
+                    "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                    "version_id": "33879473-0247-584d-82e9-24603ad7f009",
+                    "document_id": "bb9e355a-8ff0-54a5-9465-8739d3a1ebac",
+                    "schema_version": "steerarco.artifact/1",
+                    "provenance_evidence_ids": [
+                      "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                    ]
+                  },
+                  "filename": "invoice.pdf"
+                }
+              ],
+              "schema_version": "steerarco.message/1",
+              "sender_mailbox": "accounts@example.test",
+              "_fixture_config": {
+                "fault": "accept",
+                "profile": "qualified_fake"
+              },
+              "catalog_revision": "1",
+              "invoice_version_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+              "sender_identity_id": "7e91f1dd-fac6-5250-974d-c165ebeaa299"
+            },
+            "plan": {
+              "ir": {
+                "edges": [],
+                "nodes": [
+                  {
+                    "guard": {
+                      "op": "atom",
+                      "args": [
+                        {
+                          "id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+                          "kind": "object",
+                          "type": "operation"
+                        }
+                      ],
+                      "name": "exact_approval_valid"
+                    },
+                    "action": {
+                      "name": "mail.send",
+                      "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                      "version": "1"
+                    },
+                    "inputs": [
+                      {
+                        "name": "message",
+                        "type": "message_manifest_ref",
+                        "required": true,
+                        "client_id": null,
+                        "schema_digest": "24990384819974b7b04287a6b34da5f244ca1bdca128a6153718e3efeb10f21a"
+                      }
+                    ],
+                    "barrier": "NONE",
+                    "node_id": "0c96604d-3f35-5903-8576-6e5b75a5e189",
+                    "outputs": [],
+                    "bindings": {
+                      "message": {
+                        "kind": "object",
+                        "type": "message_manifest_ref",
+                        "object_id": "b88b4c01-8f4f-5925-8f36-43adc15e8a11"
+                      },
+                      "operation": {
+                        "kind": "object",
+                        "type": "operation",
+                        "object_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+                      }
+                    },
+                    "call_path": [
+                      "invoice",
+                      "send"
+                    ],
+                    "conditional": false,
+                    "effect_slot": "invoice-send-primary"
+                  }
+                ],
+                "limits": {
+                  "max_depth": "32",
+                  "max_actions": "2000",
+                  "max_objects": "64",
+                  "max_time_ms": "2000",
+                  "max_expansions": "100000",
+                  "max_memory_bytes": "268435456"
+                },
+                "plan_id": "fbd5956c-9638-5df0-a608-29cc1455dc17",
+                "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+                "revision": "1",
+                "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                "policy_epoch": "1",
+                "segment_goal": {
+                  "op": "atom",
+                  "args": [
+                    {
+                      "id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+                      "kind": "object",
+                      "type": "operation"
+                    }
+                  ],
+                  "name": "modeled.mail_accepted"
+                },
+                "domain_digest": "f7b0db0c8f354502d7228b59271f07e35ccb2ae2eb12c444420def240e6d514c",
+                "schema_version": "steerarco.ir/1",
+                "contract_digest": "bf06364aad29263b753ef8e9e4ccfa7d4118f49d750a1ba7a99c1c97e8ab7261",
+                "evidence_digest": "5dc79c8d4cd869610aef8cc1ee19077f43c2496d2ab5aafd71aa84c985ba1bf5",
+                "compiler_version": "m1-fixed-fixture/1",
+                "contract_revision": "1"
+              },
+              "action": {
+                "action": {
+                  "name": "mail.send",
+                  "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                  "version": "1"
+                },
+                "inputs": [
+                  {
+                    "name": "message",
+                    "type": "message_manifest_ref",
+                    "required": true,
+                    "client_id": null,
+                    "schema_digest": "24990384819974b7b04287a6b34da5f244ca1bdca128a6153718e3efeb10f21a"
+                  }
+                ],
+                "adapter": {
+                  "name": "fixture.http",
+                  "digest": "3d48b39742b61c6144fa699fd3129d46ded47d65088273bd4b1d2e37e212d78a",
+                  "version": "1"
+                },
+                "barrier": "NONE",
+                "outputs": [],
+                "effect_class": "IRREVERSIBLE_SEND",
+                "precondition": {
+                  "op": "atom",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "name": "operation",
+                      "type": "operation"
+                    }
+                  ],
+                  "name": "exact_approval_valid"
+                },
+                "recovery_kind": "IRREVERSIBLE",
+                "retry_profile": "CONSERVATIVE_EXTERNAL",
+                "label_function": "labels.join_no_declassify",
+                "schema_version": "steerarco.action/1",
+                "modeled_effects": [
+                  {
+                    "op": "add_fact",
+                    "args": [
+                      {
+                        "kind": "var",
+                        "name": "operation",
+                        "type": "operation"
+                      }
+                    ],
+                    "name": "modeled.mail_accepted"
+                  }
+                ],
+                "parameter_types": {
+                  "operation": "operation"
+                },
+                "footprint_function": "mail.exact_footprint",
+                "quantities_function": "mail.logical_send_quantities",
+                "trusted_live_writes": [
+                  "live.mail_accepted"
+                ],
+                "observation_verifier": "mail.acceptance_verifier"
+              },
+              "domain": {
+                "name": "invoice.m1_fixed_fixture",
+                "types": [
+                  {
+                    "name": "client",
+                    "parent": null,
+                    "refinement_checker": null
+                  },
+                  {
+                    "name": "invoice_version",
+                    "parent": null,
+                    "refinement_checker": null
+                  },
+                  {
+                    "name": "operation",
+                    "parent": null,
+                    "refinement_checker": null
+                  },
+                  {
+                    "name": "message_manifest_ref",
+                    "parent": null,
+                    "refinement_checker": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "name": "mail.send",
+                    "digest": "f48cd12e3fd3d7d3da927c9caecdf35bdd68d37f8ad540d649de5698d4846dd4",
+                    "version": "1"
+                  }
+                ],
+                "fluents": [],
+                "version": "1",
+                "predicates": [
+                  {
+                    "name": "exact_approval_valid",
+                    "category": "AUTHORITY",
+                    "argument_types": [
+                      "operation"
+                    ],
+                    "trusted_writer_ids": [
+                      "review_service"
+                    ],
+                    "closed_world_eligible": false
+                  },
+                  {
+                    "name": "live.mail_accepted",
+                    "category": "OBSERVED",
+                    "argument_types": [
+                      "operation"
+                    ],
+                    "trusted_writer_ids": [
+                      "mail.acceptance_verifier"
+                    ],
+                    "closed_world_eligible": false
+                  },
+                  {
+                    "name": "modeled.mail_accepted",
+                    "category": "MODELED",
+                    "argument_types": [
+                      "operation"
+                    ],
+                    "trusted_writer_ids": [],
+                    "closed_world_eligible": false
+                  },
+                  {
+                    "name": "fixture.rendered_invoice",
+                    "category": "OBSERVED",
+                    "argument_types": [
+                      "invoice_version"
+                    ],
+                    "trusted_writer_ids": [
+                      "fixture.renderer"
+                    ],
+                    "closed_world_eligible": false
+                  }
+                ],
+                "schema_version": "steerarco.domain/1",
+                "hard_constraints": [],
+                "package_code_digest": "6dea360a257614715d94a31310be798f03fa33a602474338dedd11039966f7b7",
+                "review_evidence_ids": []
+              },
+              "evidence_manifest": {
+                "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+                "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                "captured_at": "2026-10-02T20:50:42.252745Z",
+                "evidence_ids": [
+                  "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                ],
+                "policy_epoch": "1",
+                "schema_version": "steerarco.evidence_manifest/1",
+                "object_universe": [
+                  {
+                    "type": "client",
+                    "label": {
+                      "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                      "client_ids": [
+                        "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                      ],
+                      "provenance": [
+                        "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                      ],
+                      "sensitivity": "CONFIDENTIAL",
+                      "restrictions": [
+                        "single_client",
+                        "review_required"
+                      ]
+                    },
+                    "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+                    "object_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+                    "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                    "binding_digest": "6c322081bc93f7119464179c07fe4ff410ccc72db33c1a58f567de7a1183ac29",
+                    "resource_version_id": null
+                  },
+                  {
+                    "type": "invoice_version",
+                    "label": {
+                      "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                      "client_ids": [
+                        "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                      ],
+                      "provenance": [
+                        "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                      ],
+                      "sensitivity": "CONFIDENTIAL",
+                      "restrictions": [
+                        "single_client",
+                        "review_required"
+                      ]
+                    },
+                    "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+                    "object_id": "b42710d9-8f4a-54ec-a314-234658040bbb",
+                    "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                    "binding_digest": "6c322081bc93f7119464179c07fe4ff410ccc72db33c1a58f567de7a1183ac29",
+                    "resource_version_id": null
+                  },
+                  {
+                    "type": "operation",
+                    "label": {
+                      "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                      "client_ids": [
+                        "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                      ],
+                      "provenance": [
+                        "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                      ],
+                      "sensitivity": "CONFIDENTIAL",
+                      "restrictions": [
+                        "single_client",
+                        "review_required"
+                      ]
+                    },
+                    "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+                    "object_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+                    "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                    "binding_digest": "365d37884177c7e68179fbd1e1136bfdbd59e6f840dbaa07671e6f6a3e92cc62",
+                    "resource_version_id": null
+                  },
+                  {
+                    "type": "message_manifest_ref",
+                    "label": {
+                      "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                      "client_ids": [
+                        "c86a583f-1c64-500a-b47b-d5dff2c9c866"
+                      ],
+                      "provenance": [
+                        "03c591b0-9096-5d48-ac51-ad96f3aa5a00"
+                      ],
+                      "sensitivity": "CONFIDENTIAL",
+                      "restrictions": [
+                        "single_client",
+                        "review_required"
+                      ]
+                    },
+                    "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+                    "object_id": "b88b4c01-8f4f-5925-8f36-43adc15e8a11",
+                    "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+                    "binding_digest": "3dbbf850eee12a137566110681f2fca06a02a072bb092472a60d4e1a242ed5b3",
+                    "resource_version_id": null
+                  }
+                ],
+                "contract_revision": "1",
+                "closed_world_scopes": []
+              }
+            },
+            "source_versions": {
+              "client_id": "c86a583f-1c64-500a-b47b-d5dff2c9c866",
+              "contact_id": "fecaaa69-3b60-509d-be80-1f9f73a080d3",
+              "catalog_revision": "1",
+              "contact_revision": "1",
+              "invoice_version_id": "b42710d9-8f4a-54ec-a314-234658040bbb"
+            },
+            "request_bytes": "1177",
+            "requested_by": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+          }
+        ],
+        "approvals": [
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "approval_id": "4a3c63db-1f84-4e5c-90fd-b622901da8e0",
+            "review_id": "03b8a769-da76-5824-ae4d-69a69a5b8c8e",
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+            "binding_digest": "1ab141d77e03bace21c0cb411db735f90dc2369ebef7989f9bb87ef85f98e875",
+            "decision": "APPROVE",
+            "policy_epoch": "1",
+            "entitlement_revision": "1",
+            "approved_at": "2026-10-02T20:50:47.556026Z",
+            "commit_before": "2026-10-02T21:05:42.751350Z",
+            "retry_until": "2026-10-02T21:50:37.947074Z",
+            "max_attempts": "3",
+            "max_request_bytes": "1177"
+          }
+        ],
+        "budgets": [
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "dimension": "app_egress_bytes",
+            "approved": "20000",
+            "spent": "1177",
+            "held": "0",
+            "revision": "1"
+          },
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "dimension": "attempt_calls",
+            "approved": "6",
+            "spent": "1",
+            "held": "0",
+            "revision": "1"
+          },
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "dimension": "read_calls",
+            "approved": "20",
+            "spent": "3",
+            "held": "0",
+            "revision": "1"
+          },
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "dimension": "send_ops",
+            "approved": "1",
+            "spent": "1",
+            "held": "0",
+            "revision": "1"
+          },
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "scope_id": "257f1b10-cfcf-5133-9072-b2e64d48baf3",
+            "dimension": "write_ops",
+            "approved": "2",
+            "spent": "0",
+            "held": "0",
+            "revision": "1"
+          }
+        ],
+        "events": [
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "c9396295-c32d-406c-8c3d-183efb581799",
+            "sequence": "1",
+            "kind": "task.drafted",
+            "occurred_at": "2026-10-02T20:50:38.524584Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": null,
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {}
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "c20ac48c-e4cc-4db5-a158-c495c8661f84",
+            "sequence": "2",
+            "kind": "task.confirm",
+            "occurred_at": "2026-10-02T20:50:39.644669Z",
+            "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": null,
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "407d4ca4-f233-4d1b-8f7b-4885c7cf95c5",
+            "sequence": "3",
+            "kind": "task.read",
+            "occurred_at": "2026-10-02T20:50:40.671874Z",
+            "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": null,
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "2e8bd5ef-c57b-45ce-844c-b6c3cf04462f",
+            "sequence": "4",
+            "kind": "review.requested",
+            "occurred_at": "2026-10-02T20:50:42.752411Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "6b5cc5c9-3b6f-4f1c-ad2f-1ac293469a11",
+            "sequence": "5",
+            "kind": "task.read",
+            "occurred_at": "2026-10-02T20:50:44.056564Z",
+            "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": null,
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "db64da7f-216d-4e4d-97b6-722175907e6e",
+            "sequence": "6",
+            "kind": "task.read",
+            "occurred_at": "2026-10-02T20:50:46.522332Z",
+            "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": null,
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "actor_id": "57813f38-6fb2-5cb5-aa9a-feaddf0206c9"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "1c069415-cb37-4156-af98-83bf085d6f53",
+            "sequence": "7",
+            "kind": "review.decided",
+            "occurred_at": "2026-10-02T20:50:47.566193Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "01b2f677-78b1-4fc8-80cb-fffcff62cbd6",
+            "sequence": "8",
+            "kind": "reservation.held",
+            "occurred_at": "2026-10-02T20:50:49.738582Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "4c543a26-df6d-45e6-b367-5ae45fc75858",
+            "sequence": "9",
+            "kind": "dispatch.committed",
+            "occurred_at": "2026-10-02T20:50:50.076897Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "7a48dd33-a839-4b6c-8a1e-0feedf519e17",
+            "sequence": "10",
+            "kind": "attempt.started",
+            "occurred_at": "2026-10-02T20:50:52.942782Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "number": "1",
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+              "charged_bytes": "1177"
+            }
+          },
+          {
+            "schema_version": "steerarco.event/1",
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "root_id": "0ec53f42-e190-51aa-b81c-741399ae5be1",
+            "event_id": "ca2eba6f-ac43-4551-8f60-de15a385255b",
+            "sequence": "11",
+            "kind": "operation.accepted",
+            "occurred_at": "2026-10-02T20:50:53.277934Z",
+            "actor_id": "831a4f9e-cdc8-5bbf-a3ea-c9a10eeabcec",
+            "contract_revision": "1",
+            "plan_revision": null,
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "node_id": null,
+            "obligation_id": null,
+            "reason_code": null,
+            "safe_payload": {
+              "number": "1",
+              "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7"
+            }
+          }
+        ],
+        "recovery": [],
+        "documents": [],
+        "attempts": [
+          {
+            "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69",
+            "operation_id": "3791fd5e-94a3-50fb-aacc-4d629b840ff7",
+            "number": "1",
+            "fence": "1",
+            "request_digest": "3f36eae9de5c3b524a00005f7f9a8e628b09b03dd1340e877786c2c35cdca762",
+            "started_at": "2026-10-02T20:50:52.872888Z",
+            "ended_at": "2026-10-02T20:50:53.230402Z",
+            "charged_bytes": "1177",
+            "outcome": "ACCEPTED"
+          }
+        ],
+        "lifecycle": "QUIESCENT",
+        "outcome": "SUCCEEDED"
+      }
+    }
+  ]
+}

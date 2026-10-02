@@ -112,21 +112,27 @@ class WorkflowTests(SendPinCases, unittest.TestCase):
     def setUp(self):self.started=time.monotonic()
     def tearDown(self):
         result=self._outcome.result
-        errors=[text for test,text in result.errors if test is self]
-        failures=[text for test,text in result.failures if test is self]
-        self.observed.append({'test':self.id(),'status':'ERROR' if errors else 'FAIL' if failures else 'PASS','duration_ms':str(round(1000*(time.monotonic()-self.started)))})
+        errors=[text for test,text in getattr(result,'errors',[]) if test is self or getattr(test,'test_case',None) is self]
+        failures=[text for test,text in getattr(result,'failures',[]) if test is self or getattr(test,'test_case',None) is self]
+        # pytest supplies a unittest adapter without TestResult.errors/failures.
+        # The unittest outcome still records whether the test body succeeded;
+        # pytest's JUnit report remains the authoritative aggregate result.
+        status='ERROR' if errors else 'FAIL' if failures or not self._outcome.success else 'PASS'
+        self.observed.append({'test':self.id(),'status':status,'duration_ms':str(round(1000*(time.monotonic()-self.started)))})
     def command(self,path,p=None,identity=None,key=None):return self.app.mutate(identity or self.human,path,key or str(uuid4()),p or envelope())
-    def draft(self,fault='accept',profile='qualified_fake'):
-        result=self.command('/tasks/drafts',envelope({'template':'invoice.send_current','request_text':'Send the curated current invoice','slots':{'fault':fault,'profile':profile}},'0'))
-        root=result['entity_id'];d=self.app.details(self.human,root)
-        self.command(f'/tasks/{root}/confirm',envelope({'draft_digest':d['draft_digest']},challenge=d['confirmation_challenge']))
-        self.command(f'/tasks/{root}/plans',envelope({'contract_revision':'1','route_preference':'TEMPLATE'}))
-        return root,self.app.details(self.human,root)
-    def approve_start(self,root,d):
-        rv=self.app.read(self.human,'/reviews/'+d['review_id'])
-        self.command('/reviews/'+d['review_id']+'/decide',envelope({'decision':'APPROVE'},binding=rv['binding_digest'],challenge=rv['challenge']))
-        self.command('/tasks/'+root+'/start',envelope({'plan_digest':d['plan_digest']}))
-        return next(o for o in self.app.details(self.human,root)['operations'] if o['slot_name']=='invoice-send-primary')
+    def draft(self,fault='accept',profile='qualified_fake',identity=None):
+        identity=identity or self.human
+        result=self.command('/tasks/drafts',envelope({'template':'invoice.send_current','request_text':'Send the curated current invoice','slots':{'fault':fault,'profile':profile}},'0'),identity)
+        root=result['entity_id'];d=self.app.details(identity,root)
+        self.command(f'/tasks/{root}/confirm',envelope({'draft_digest':d['draft_digest']},challenge=d['confirmation_challenge']),identity)
+        self.command(f'/tasks/{root}/plans',envelope({'contract_revision':'1','route_preference':'TEMPLATE'}),identity)
+        return root,self.app.details(identity,root)
+    def approve_start(self,root,d,identity=None):
+        identity=identity or self.human
+        rv=self.app.read(identity,'/reviews/'+d['review_id'])
+        self.command('/reviews/'+d['review_id']+'/decide',envelope({'decision':'APPROVE'},binding=rv['binding_digest'],challenge=rv['challenge']),identity)
+        self.command('/tasks/'+root+'/start',envelope({'plan_digest':d['plan_digest']}),identity)
+        return next(o for o in self.app.details(identity,root)['operations'] if o['slot_name']=='invoice-send-primary')
     def send(self,op):return Broker(Database(self.dsns['broker']),self.store,self.env['FAKE_PROVIDER_URL']).dispatch(op['tenant_id'],op['operation_id'])
     def ledger(self,root,dim):return next(b for b in self.app.details(self.human,root)['budgets'] if b['dimension']==dim)
     def test_exact_review_and_normal_acceptance(self):
@@ -188,6 +194,14 @@ class WorkflowTests(SendPinCases, unittest.TestCase):
         first=self.command('/tasks/drafts',p,key=key);second=self.command('/tasks/drafts',p,key=key);self.assertEqual(first['entity_id'],second['entity_id'])
         changed=copy.deepcopy(p);changed['parameters']['request_text']='different'
         with self.assertRaisesRegex(KernelError,'COMMAND_HASH_MISMATCH'):self.command('/tasks/drafts',changed,key=key)
+        unchanged=self.command('/tasks/drafts',p,key=key);self.assertEqual(first,unchanged)
+        changed=copy.deepcopy(p);changed['challenge']='different unused envelope field'
+        with self.assertRaisesRegex(KernelError,'COMMAND_HASH_MISMATCH'):self.command('/tasks/drafts',changed,key=key)
+        root,d=self.draft();plan_key=str(uuid4());plan=envelope({'contract_revision':'1','route_preference':'TEMPLATE'})
+        initial=self.command(f'/tasks/{root}/plans',plan,key=plan_key)
+        self.assertEqual(self.command(f'/tasks/{root}/plans',plan,key=plan_key),initial)
+        plan['binding_digest']='0'*64
+        with self.assertRaisesRegex(KernelError,'COMMAND_HASH_MISMATCH'):self.command(f'/tasks/{root}/plans',plan,key=plan_key)
     def test_outbox_republication_does_not_replay_provider(self):
         from steerarco.worker import tick
         root,d=self.draft();op=self.approve_start(root,d);self.send(op)
@@ -245,6 +259,25 @@ class WorkflowTests(SendPinCases, unittest.TestCase):
             with self.assertRaisesRegex(KernelError,'CLOCK_SKEW'):Broker(Database(self.dsns['broker']),self.store,self.env['FAKE_PROVIDER_URL'])
         with sqlite3.connect(self.env['FAKE_PROVIDER_DB']) as conn:self.assertEqual(conn.execute('SELECT count(*) FROM effects').fetchone()[0],before)
         self.traces.append({'test':'startup_clock_skew','fault':'host clock injected +10 seconds against real PostgreSQL clock','guard_limit_seconds':'2','provider_effect_delta':'0'})
+    def test_second_tenant_uses_its_own_actual_invoice_bytes(self):
+        root,d=self.draft(identity=self.other);op=self.approve_start(root,d,self.other);self.send(op)
+        preview=self.app.read(self.other,f'/local/reviews/{d["review_id"]}/content')
+        self.assertEqual(base64.b64decode(preview['attachment']['base64']),fixtures.invoice_pdf(self.other['tenant_id']))
+        self.assertNotEqual(base64.b64decode(preview['attachment']['base64']),fixtures.invoice_pdf(self.human['tenant_id']))
+        with self.assertRaisesRegex((ContractError,KernelError),'NOT_FOUND'):self.app.read(self.human,f'/local/reviews/{d["review_id"]}/content')
+        with sqlite3.connect(self.env['FAKE_PROVIDER_DB']) as conn:self.assertEqual(conn.execute('SELECT body FROM effects WHERE provider_key=?',(op['provider_key'],)).fetchone()[0],base64.b64decode(preview['request_base64']))
+        self.traces.append({'test':'second_tenant_actual_bytes','tenant_id':self.other['tenant_id'],'operation_id':op['operation_id'],'attachment_sha256':preview['attachment']['sha256'],'foreign_read':'NOT_FOUND'})
+    def test_api_cancel_revokes_restore_authority_but_preserves_hold(self):
+        root,d=self.draft(identity=self.other);tenant=self.other['tenant_id'];actor=self.other['principal_id']
+        prepared=self.app.recovery.prepare_fixture(tenant,actor,root,str(uuid4()));active=self.app.recovery.overwrite_fixture(tenant,actor,prepared['obligation_id'],str(uuid4()),prepared['forward_binding_digest'])
+        self.command(f'/tasks/{root}/cancel',envelope({'recovery_choice':'REVOKE_RESTORE','reason':'Explicit operator cancellation'}),self.other)
+        after=self.app.details(self.other,root);obligation=after['recovery'][0]
+        self.assertEqual(after['outcome'],'CANCELLED');self.assertEqual(obligation['state'],'EXPIRED_NEEDS_REVIEW');self.assertEqual(obligation['head_version_id'],active['head_version_id'])
+        self.assertEqual(next(b for b in after['budgets'] if b['dimension']=='write_ops')['held'],'1');self.assertEqual(obligation['pins'],'4')
+        result=self.command(f'/obligations/{obligation["obligation_id"]}/restore',envelope({'expected_head':obligation['forward_result_version_id']},obligation['revision']),self.other)
+        self.assertEqual(result['status'],'EXPIRED_NEEDS_REVIEW')
+        self.assertEqual(self.app.details(self.other,root)['recovery'][0]['head_version_id'],active['head_version_id'])
+        self.traces.append({'test':'API cancel REVOKE_RESTORE','root_id':root,'outcome':'CANCELLED','restore_hold':'1','pins':'4','state':'EXPIRED_NEEDS_REVIEW'})
     def test_http_strict_input_csrf_and_operator_login(self):
         def request(path,p,headers=None):
             c=http.client.HTTPConnection('127.0.0.1',self.http.server_port);c.request('POST',path,json.dumps(p).encode() if not isinstance(p,bytes) else p,{'Content-Type':'application/json',**(headers or {})});r=c.getresponse();result=(r.status,dict(r.getheaders()),json.loads(r.read()));c.close();return result

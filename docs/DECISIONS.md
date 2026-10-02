@@ -1,5 +1,23 @@
 # Phase 1 implementation decisions
 
+## Preserved migration history during local upgrade
+
+The first running verification stack applied `009_fixed_execution.sql` with SHA-256
+`29fe646311f18dfe1a146048bd1345eddad8b661986e1a3c5706b87f2f8fce87`.
+A concurrent guard correction changed the checkpoint copy to
+`326e57431e838dfb5ff2ec32c581ddb66795854fbabd0e707b0c740adb8651c5` before the
+next upgrade. The initializer's checksum comparison detected the mismatch before
+applying newer migrations. The repository's 009 was restored byte-for-byte from
+the deployed image; no database receipt or durable state was rewritten.
+
+`013_validation_ready_guard.sql` reapplies the corrected kernel function as an
+additive migration. Approval retains `WAITING_REVIEW`; only concrete native
+validation can advance a proposed operation through `READY` and `AUTHORIZING`.
+The replacement preserves the cancellation choices already added in 011 (which
+also contains the guard correction) and explicitly retains `pg_temp` last from
+012. Startup requires 013. Fresh installs and upgrades therefore reach the same
+function definition while preserving the recorded history of the running stack.
+
 These decisions apply only to the synthetic local M1 environment. Normative
 v1.1 behavior and the authority/connector/release invariants are unchanged.
 

@@ -18,7 +18,7 @@ from uuid import UUID, uuid4, uuid5
 import jsonschema
 from . import fixtures
 from .broker import raw_digest, one_request
-from .contracts import ContractError, FORMATS, strict_loads, canonical, semantic_digest, validate_record, uint63
+from .contracts import ContractError, FORMATS, strict_loads, canonical, digest, semantic_digest, validate_record, uint63
 from .native_validator import validate_ir
 from .execution_validation import request_commitment,referenced_blobs,validate_operation_execution
 
@@ -34,7 +34,7 @@ class Application:
     def __init__(self,db,store,operator_key: str,challenge_secret: str|None=None,recovery=None):
         if not operator_key:raise ValueError('OPERATOR_BOOTSTRAP_KEY_REQUIRED')
         self.db=db;self.store=store;self.operator_key=operator_key;self.secret=(challenge_secret or operator_key).encode();self.recovery=recovery
-        self.sessions={};self.session_lock=threading.Lock()
+        self.sessions={};self.session_lock=threading.Lock();self.command_locks=[threading.RLock() for _ in range(256)]
     def nonce(self,kind,identity,digest):
         return hmac.new(self.secret,f'{kind}:{identity}:{digest}'.encode(),hashlib.sha256).hexdigest()
     def authenticate(self,headers):
@@ -62,12 +62,16 @@ class Application:
         if item is None:raise ContractError('NOT_FOUND')
         return item,state
     def operation(self,identity,operation_id):
-        state=self.snapshot(identity)
+        rows=self.db.read_index(identity['tenant_id'],identity['principal_id'],'operation',operation_id)
+        if not rows:raise ContractError('NOT_FOUND')
+        state=self.snapshot(identity,rows[0]['root_id'])
         op=next((o for o in state['operations'] if o['operation_id']==operation_id),None)
         if op is None:raise ContractError('NOT_FOUND')
         return op,state
     def review_operation(self,identity,review_id):
-        state=self.snapshot(identity)
+        rows=self.db.read_index(identity['tenant_id'],identity['principal_id'],'review',review_id)
+        if not rows:raise ContractError('NOT_FOUND')
+        state=self.snapshot(identity,rows[0]['root_id'])
         rv=next((r for r in state['reviews'] if r['review_id']==review_id),None)
         if rv is None:raise ContractError('NOT_FOUND')
         return next(o for o in state['operations'] if o['operation_id']==rv['operation_id']),rv,state
@@ -97,10 +101,10 @@ class Application:
     def read(self,identity,path):
         if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf')}
         if path=='/local/catalog':
-            state=self.snapshot(identity);invoice=fixtures.catalog(identity['tenant_id'])
-            if not any(c['client_id']==invoice['client_id'] for c in state['clients']):raise ContractError('NOT_FOUND')
+            clients=self.db.read_index(identity['tenant_id'],identity['principal_id'],'clients');invoice=fixtures.catalog(identity['tenant_id'])
+            if not any(c['client_id']==invoice['client_id'] for c in clients):raise ContractError('NOT_FOUND')
             return {'invoices':[invoice]}
-        if path in ('/tasks','/local/tasks'):return {'tasks':[{k:r[k] for k in ('root_id','lifecycle','outcome','current_revision')} for r in self.snapshot(identity)['roots']]}
+        if path in ('/tasks','/local/tasks'):return {'tasks':self.db.read_index(identity['tenant_id'],identity['principal_id'],'roots')}
         m=re.fullmatch(r'/local/tasks/([0-9a-f-]+)',path)
         if m:return self.details(identity,m[1])
         m=re.fullmatch(r'/tasks/([0-9a-f-]+)(/(graph|events|recovery|nodes))?',path)
@@ -138,6 +142,18 @@ class Application:
     def validate_package(self,op,c,approved=False):
         return fixtures.validate_execution(op,c,approved)
     def mutate(self,identity,path,key,p):
+        if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
+        if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
+        wire_digest=digest('api-command',p)
+        # A bounded local lock avoids duplicate staging by concurrent HTTP threads;
+        # the durable original-wire identity survives crashes and process restarts.
+        stripe=int(raw_digest((identity['principal_id']+path+key).encode())[:4],16)%len(self.command_locks)
+        with self.command_locks[stripe]:
+            cached=self.db.check_api_command(identity['tenant_id'],identity['principal_id'],path,key,wire_digest)
+            if cached is not None:return cached
+            result=self._mutate(identity,path,key,p)
+            return self.db.check_api_command(identity['tenant_id'],identity['principal_id'],path,key,wire_digest,result)
+    def _mutate(self,identity,path,key,p):
         if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
         tenant=identity['tenant_id'];actor=identity['principal_id'];params=p.get('parameters',{})
         if path=='/tasks/drafts':
@@ -188,7 +204,7 @@ class Application:
                 result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'run_id':fixtures.child_id(root,'run'),'validation_report':validation,'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
                 return self.result(root,result.get('state','PROPOSED'),'/v1/tasks/'+root)
             if verb in ('cancel','pause'):
-                result=self.invoke(identity,verb,key,{'root_id':root,'expected_revision':p['expected_revision']});return self.result(root,result.get('state',verb.upper()),'/v1/tasks/'+root)
+                result=self.invoke(identity,verb,key,{'root_id':root,'expected_revision':p['expected_revision'],**(params if verb=='cancel' else {})});return self.result(root,result.get('state',verb.upper()),'/v1/tasks/'+root)
             op=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
             if op is None:raise ContractError('PLAN_REQUIRED')
             if params['plan_digest']!=semantic_digest('ir',op['plan']['ir']):raise ContractError('OPERATION_HASH_MISMATCH')

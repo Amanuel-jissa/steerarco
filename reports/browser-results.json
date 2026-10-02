@@ -22,7 +22,7 @@
       [
         "json",
         {
-          "outputFile": "../../reports/browser-results.json"
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
         }
       ]
     ],
@@ -64,13 +64,18 @@
       "line": 0,
       "specs": [
         {
-          "title": "E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode",
+          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
           "ok": true,
           "tags": [],
           "tests": [
             {
               "timeout": 60000,
-              "annotations": [],
+              "annotations": [
+                {
+                  "type": "actual-provider-evidence",
+                  "description": "{\"root_id\":\"45448274-f589-525c-8ccb-1244a61b6909\",\"operation_id\":\"8ad37e29-ab8f-50d5-800f-ecec11e4054d\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                }
+              ],
               "expectedStatus": "passed",
               "projectId": "",
               "projectName": "",
@@ -79,91 +84,22 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2663,
+                  "duration": 41607,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-02T20:17:21.627Z",
-                  "annotations": [],
+                  "startTime": "2026-10-02T20:58:54.234Z",
+                  "annotations": [
+                    {
+                      "type": "actual-provider-evidence",
+                      "description": "{\"root_id\":\"45448274-f589-525c-8ccb-1244a61b6909\",\"operation_id\":\"8ad37e29-ab8f-50d5-800f-ecec11e4054d\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                    }
+                  ],
                   "attachments": []
                 }
               ],
               "status": "expected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-c50b202e8243dd1f78a0",
-          "file": "m1.spec.ts",
-          "line": 118,
-          "column": 1
-        },
-        {
-          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 13671,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Human session established\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Human session established\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at login (/workspace/steerarco/tests/browser/m1.spec.ts:34:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:89:3",
-                    "location": {
-                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                      "column": 42,
-                      "line": 34
-                    },
-                    "snippet": "  32 |   await page.getByLabel('Operator bootstrap key', { exact: true }).fill(operatorKey);\n  33 |   await page.getByRole('button', { name: 'Sign in as human', exact: true }).click();\n> 34 |   await expect(page.getByRole('status')).toContainText('Human session established');\n     |                                          ^\n  35 |   // Empty notices are hidden by CSS and therefore absent from the accessible tree.\n  36 |   await expect(page.locator('#error')).toBeEmpty();\n  37 | }"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                        "column": 42,
-                        "line": 34
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Human session established\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  32 |   await page.getByLabel('Operator bootstrap key', { exact: true }).fill(operatorKey);\n  33 |   await page.getByRole('button', { name: 'Sign in as human', exact: true }).click();\n> 34 |   await expect(page.getByRole('status')).toContainText('Human session established');\n     |                                          ^\n  35 |   // Empty notices are hidden by CSS and therefore absent from the accessible tree.\n  36 |   await expect(page.locator('#error')).toBeEmpty();\n  37 | }\n    at login (/workspace/steerarco/tests/browser/m1.spec.ts:34:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:89:3"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:17:25.352Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                    "column": 42,
-                    "line": 34
-                  }
-                }
-              ],
-              "status": "unexpected"
             }
           ],
           "id": "1c39409c6e78644cb110-06b45c0bb0bd8c34f9e3",
@@ -172,359 +108,101 @@
           "column": 1
         },
         {
-          "title": "M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 22943,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:118:16",
-                    "location": {
-                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                      "column": 42,
-                      "line": 47
-                    },
-                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                        "column": 42,
-                        "line": 47
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:118:16"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:17:41.461Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                    "column": 42,
-                    "line": 47
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-80420db74955d1728010",
-          "file": "m1.spec.ts",
-          "line": 201,
-          "column": 1
-        },
-        {
-          "title": "M1 snapshot overwrite and restore consumes original hold once",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 2,
-                  "parallelIndex": 0,
-                  "status": "timedOut",
-                  "duration": 60460,
-                  "error": {
-                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
-                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                  },
-                  "errors": [
-                    {
-                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
-                    },
-                    {
-                      "location": {
-                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                        "column": 32,
-                        "line": 40
-                      },
-                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fault')\u001b[22m\n\n\n  38 | async function prepare(page: Page, fault = 'accept', profile = 'qualified_fake'): Promise<any> {\n  39 |   await page.locator('#task-select').selectOption('');\n> 40 |   await page.locator('#fault').selectOption(fault);\n     |                                ^\n  41 |   await page.locator('#profile').selectOption(profile);\n  42 |   await page.getByRole('button', { name: 'Create task draft', exact: true }).click();\n  43 |   await expect(page.getByTestId('lifecycle')).toHaveText('DRAFT');\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:40:32)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:142:16"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:18:07.947Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip"
-                    }
-                  ]
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-b5336070e880b50da159",
-          "file": "m1.spec.ts",
-          "line": 249,
-          "column": 1
-        },
-        {
-          "title": "M1 newer human edit survives failed restore with protected pins and hold",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 3,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 30017,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:159:16",
-                    "location": {
-                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                      "column": 42,
-                      "line": 47
-                    },
-                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                        "column": 42,
-                        "line": 47
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:159:16"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:19:13.757Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                    "column": 42,
-                    "line": 47
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-ae987d3d2c3aa4e0334a",
-          "file": "m1.spec.ts",
-          "line": 285,
-          "column": 1
-        },
-        {
-          "title": "M1 separate tenant browser session cannot read another tenant task or review",
+          "title": "E04 material review transport mutations fail browser verification and cannot approve",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 60000,
-              "annotations": [],
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "transport-negative-cases",
+                  "description": "recipient, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config"
+                }
+              ],
               "expectedStatus": "passed",
               "projectId": "",
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 4,
+                  "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 40745,
+                  "duration": 69181,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-10-02T20:19:48.679Z",
-                  "annotations": [],
+                  "steps": [
+                    {
+                      "title": "recipient",
+                      "duration": 3582
+                    },
+                    {
+                      "title": "sender",
+                      "duration": 3550
+                    },
+                    {
+                      "title": "subject",
+                      "duration": 4750
+                    },
+                    {
+                      "title": "body",
+                      "duration": 4523
+                    },
+                    {
+                      "title": "attachment_filename",
+                      "duration": 3517
+                    },
+                    {
+                      "title": "attachment_bytes",
+                      "duration": 4509
+                    },
+                    {
+                      "title": "attachment_version",
+                      "duration": 3413
+                    },
+                    {
+                      "title": "attachment_size",
+                      "duration": 4342
+                    },
+                    {
+                      "title": "html",
+                      "duration": 4548
+                    },
+                    {
+                      "title": "request_bytes",
+                      "duration": 3687
+                    },
+                    {
+                      "title": "binding_digest",
+                      "duration": 4620
+                    },
+                    {
+                      "title": "operation_identity",
+                      "duration": 4742
+                    },
+                    {
+                      "title": "adapter_config",
+                      "duration": 3345
+                    }
+                  ],
+                  "startTime": "2026-10-02T20:59:37.873Z",
+                  "annotations": [
+                    {
+                      "type": "transport-negative-cases",
+                      "description": "recipient, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config"
+                    }
+                  ],
                   "attachments": []
                 }
               ],
               "status": "expected"
             }
           ],
-          "id": "1c39409c6e78644cb110-9da8b4fb2c0313018cba",
+          "id": "1c39409c6e78644cb110-5c4170dcc092cf3b3e43",
           "file": "m1.spec.ts",
-          "line": 333,
-          "column": 1
-        },
-        {
-          "title": "M1 narrow viewport retains readable destinations and exact approval control",
-          "ok": false,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 4,
-                  "parallelIndex": 0,
-                  "status": "failed",
-                  "duration": 29535,
-                  "error": {
-                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n",
-                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:196:3",
-                    "location": {
-                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                      "column": 42,
-                      "line": 47
-                    },
-                    "snippet": "  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }"
-                  },
-                  "errors": [
-                    {
-                      "location": {
-                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                        "column": 42,
-                        "line": 47
-                      },
-                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"Fixed route prepared\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\n\n  45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n  46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();\n> 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');\n     |                                          ^\n  48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');\n  49 |   return get(page, `/local/tasks/${root}`);\n  50 | }\n    at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:196:3"
-                    }
-                  ],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:20:31.056Z",
-                  "annotations": [],
-                  "attachments": [
-                    {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/test-failed-1.png"
-                    },
-                    {
-                      "name": "error-context",
-                      "contentType": "text/markdown",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/error-context.md"
-                    },
-                    {
-                      "name": "trace",
-                      "contentType": "application/zip",
-                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip"
-                    }
-                  ],
-                  "errorLocation": {
-                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
-                    "column": 42,
-                    "line": 47
-                  }
-                }
-              ],
-              "status": "unexpected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-4ee4c004abf713be6557",
-          "file": "m1.spec.ts",
-          "line": 356,
-          "column": 1
-        },
-        {
-          "title": "M1 agent token and missing CSRF cannot acquire human approval authority",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 60000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 5,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 35456,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-10-02T20:21:07.663Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "1c39409c6e78644cb110-d0a20336c53c6040e9e4",
-          "file": "m1.spec.ts",
-          "line": 381,
+          "line": 456,
           "column": 1
         }
       ]
@@ -532,11 +210,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-10-02T20:17:17.946Z",
-    "duration": 266791.606,
-    "expected": 3,
+    "startTime": "2026-10-02T20:58:51.741Z",
+    "duration": 115848.696,
+    "expected": 2,
     "skipped": 0,
-    "unexpected": 5,
+    "unexpected": 0,
     "flaky": 0
   }
 }

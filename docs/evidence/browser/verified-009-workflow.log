@@ -1,0 +1,364 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 9 tests using 1 worker
+
+(node:444572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:444572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 ../tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (3.5s)
+  ✘  2 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (28.1s)
+(node:449129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:449129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (35.1s)
+(node:454164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:454164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (26.1s)
+(node:457891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:457891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (26.4s)
+(node:461685) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:461685) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  6 ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (28.7s)
+(node:466025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:466025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  7 ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (31.9s)
+(node:470526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:470526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  8 ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (37.1s)
+(node:475278) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:475278) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  9 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (34.7s)
+
+
+  1) ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:90:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Exact human approval recorded"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      55 |   await page.locator('#review-check').check();
+      56 |   await page.getByRole('button', { name: 'Approve exact message', exact: true }).click();
+    > 57 |   await expect(page.getByRole('status')).toContainText('Exact human approval recorded');
+         |                                          ^
+      58 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      59 |   const task = await get(page, `/local/tasks/${root}`);
+      60 |   return { task, content: await get(page, `/local/reviews/${task.review_id}/content`) };
+        at approve (/workspace/steerarco/tests/browser/m1.spec.ts:57:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:119:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:142:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:159:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:182:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-separate-tenant-brow-22838-other-tenant-task-or-review/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:196:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:207:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-agent-token-and-miss-ebb69-re-human-approval-authority/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Fixed route prepared"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      45 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+      46 |   await page.getByRole('button', { name: 'Prepare fixed route', exact: true }).click();
+    > 47 |   await expect(page.getByRole('status')).toContainText('Fixed route prepared');
+         |                                          ^
+      48 |   const root = (await page.getByTestId('root-id').textContent())!.replace('Root ', '');
+      49 |   return get(page, `/local/tasks/${root}`);
+      50 | }
+        at prepare (/workspace/steerarco/tests/browser/m1.spec.ts:47:42)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:225:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-E04-material-review-tra-1ec23-fication-and-cannot-approve/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8 failed
+    ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once 
+    ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation 
+    ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once 
+    ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold 
+    ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review 
+    ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control 
+    ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority 
+    ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve 
+  1 passed (4.9m)

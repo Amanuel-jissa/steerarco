@@ -218,14 +218,11 @@ BEGIN
    SELECT * INTO r FROM roots WHERE tenant_id=t AND root_id=o.root_id;
    IF ((p->>'commit_before')::timestamptz>r.deadline OR (p->>'commit_before')::timestamptz>rv.expires_at) OR (p->>'retry_until')::timestamptz<>o.retry_until OR quantity(p->>'max_request_bytes')<>o.request_bytes OR quantity(p->>'max_attempts')<>3 THEN PERFORM fail('APPROVAL_BINDING_MISMATCH'); END IF;
    INSERT INTO approvals VALUES(t,gen_random_uuid(),rv.review_id,opid,actor,o.binding_digest,coalesce(p->>'decision','APPROVE'),o.policy_epoch,m.revision,clock_timestamp(),(p->>'commit_before')::timestamptz,(p->>'retry_until')::timestamptz,quantity(p->>'max_attempts'),quantity(p->>'max_request_bytes'));
-   UPDATE node_executions SET state=CASE WHEN coalesce(p->>'decision','APPROVE')='APPROVE' THEN 'WAITING_REVIEW' ELSE 'BLOCKED' END,reason_code='VALIDATION_REQUIRED' WHERE tenant_id=t AND operation_id=opid;
+   UPDATE node_executions SET state=CASE WHEN coalesce(p->>'decision','APPROVE')='APPROVE' THEN 'READY' ELSE 'BLOCKED' END,reason_code=NULL WHERE tenant_id=t AND operation_id=opid;
    PERFORM append_event(t,o.root_id,'review.decided',jsonb_build_object('operation_id',opid));
   ELSIF route='reserve' THEN
    PERFORM live_gate(o);
-   IF o.plan ? 'ir' AND o.state='PROPOSED' THEN
-    PERFORM record_fixed_validation(t,o.operation_id,p->'validation_report',true);
-    UPDATE node_executions SET state='READY',reason_code=NULL WHERE tenant_id=t AND operation_id=opid;
-   END IF;
+   IF o.plan ? 'ir' THEN PERFORM record_fixed_validation(t,o.operation_id,p->'validation_report',true); END IF;
    IF o.state='PROPOSED' THEN
     UPDATE node_executions SET state='AUTHORIZING' WHERE tenant_id=t AND operation_id=opid;
     PERFORM ledger_hold(t,o.root_id,o.scope_id,opid,NULL,'send_ops',1);
