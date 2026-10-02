@@ -1,0 +1,40 @@
+{
+  "schema_version": "steerarco.operation/1",
+  "binding": {
+    "mode": "FORWARD",
+    "reconciles_operation_id": null,
+    "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+    "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+    "scope_id": "f90913d5-aa57-597b-b760-e309611343b4",
+    "operation_id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46",
+    "effect_slot": "invoice-send-primary",
+    "generation": "1",
+    "node_id": "64e5e895-5f75-540b-b9b8-7cacadac5af0",
+    "action": {
+      "name": "mail.send",
+      "version": "1",
+      "digest": "e3425579280ac04e01dd8aebfac1489578d521b5029323486600f07d2b45596a"
+    },
+    "contract_revision": "1",
+    "plan_revision": "1",
+    "policy_epoch": "5",
+    "manifest_digest": "e987aec8d8aaae1ea792cf8446f5b78a34e3c76bbca781bd540930ceaa879c4a",
+    "request_digest": "25682f057c9d64a6a06dfbc8647c612b692a10c84146c1309a6f9a9c363bdebb",
+    "payload": {
+      "blob_id": "76e5c363-ebb8-5083-8279-c80ff125fc05",
+      "storage_generation": "acf12501-bb7d-554f-80f4-1419ffec23e0",
+      "sha256": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+      "byte_length": "1200",
+      "media_type": "application/octet-stream"
+    },
+    "adapter_config_digest": "35627963cac93be5d6a7a5a4de9e3acda2acc0a07e58dffa0f9570f30fae9310",
+    "provider_key": "sa1-72ed9370-4098-54f3-9eca-3a020d173d17-2ae5d117-8fb2-528b-bf2d-31136d4e5b46"
+  },
+  "state": "OUTCOME_UNKNOWN",
+  "fence": "2",
+  "attempt_count": "1",
+  "dispatch_committed_at": "2026-10-02T00:01:00.000000Z",
+  "first_attempt_at": "2026-10-02T00:01:01.000000Z",
+  "retry_until": "2026-10-02T01:00:00.000000Z",
+  "receipt_id": null
+}

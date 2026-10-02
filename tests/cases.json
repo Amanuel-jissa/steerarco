@@ -1,0 +1,1552 @@
+{
+  "schema_version": "steerarco.test_cases/1",
+  "cases": [
+    {
+      "id": "T01",
+      "title": "Competing children reserve one root send",
+      "module": "ledger",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "root.send == (1,0,0); two authorized slots/children"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "barrier two transactions before reserve",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "one winner; root.send == (1,0,1); loser BUDGET_EXCEEDED"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "send": {
+            "approved": "1",
+            "spent": "0",
+            "held": "0"
+          }
+        },
+        "schedule": [
+          {
+            "do": "reserve",
+            "actor": "A",
+            "amount": "1",
+            "expect": {
+              "send.spent": "0",
+              "send.held": "1",
+              "op.A": "RESERVED"
+            }
+          },
+          {
+            "do": "reserve",
+            "actor": "B",
+            "amount": "1",
+            "expect_error": "BUDGET_EXCEEDED"
+          },
+          {
+            "do": "mark_unknown",
+            "actor": "A",
+            "expect": {
+              "send.held": "1",
+              "op.A": "OUTCOME_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "title": "Accepted mail loses reply",
+      "module": "dispatch",
+      "environment": "provider",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "send=(1,0,0),attempts=(3,0,0),bytes=(3600,0,0),Q=1200"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "accept_drop then qualified same-key replay",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "effect_count=1; send=(1,1,0); attempts=(3,2,0); bytes=(3600,2400,0)"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "send": {
+            "approved": "1",
+            "spent": "0",
+            "held": "0"
+          },
+          "attempts": "0",
+          "bytes": "0"
+        },
+        "schedule": [
+          {
+            "do": "reserve",
+            "actor": "A",
+            "amount": "1"
+          },
+          {
+            "do": "attempt",
+            "request_bytes": "1200",
+            "fault": "ACCEPT_THEN_DROP",
+            "expect": {
+              "send.held": "1",
+              "attempts": "1",
+              "bytes": "1200",
+              "provider.effects": "1"
+            }
+          },
+          {
+            "do": "qualified_same_key_replay",
+            "request_bytes": "1200",
+            "expect": {
+              "send.spent": "1",
+              "send.held": "0",
+              "attempts": "2",
+              "bytes": "2400",
+              "provider.effects": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "title": "Restart retains holds and pins",
+      "module": "restart",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "unknown send hold=1; write spent=1,restore hold=1; active snapshot/key pins"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "kill after provider reply before receipt commit; reload durable state",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "send hold=1 and restore hold=1 survive; no unsafe resend"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "send_held": "1",
+          "write_spent": "1",
+          "restore_held": "1",
+          "pins": [
+            "snapshot",
+            "key"
+          ]
+        },
+        "schedule": [
+          {
+            "do": "restart",
+            "expect": {
+              "send_held": "1",
+              "restore_held": "1",
+              "op.state": "OUTCOME_UNKNOWN"
+            }
+          },
+          {
+            "do": "expire_lease",
+            "expect": {
+              "send_held": "1",
+              "restore_held": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "title": "Payload changes after exact approval",
+      "module": "review",
+      "environment": "full_stack",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "O1/H1/A1; send spent=0 held=0"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "mutate each destination/body/attachment/action/retry binding field",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "binding rejected; no effect; replacement requires new approval"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "operation": "O1",
+          "approved_digest": "H1",
+          "send_held": "0"
+        },
+        "schedule": [
+          {
+            "do": "change_payload",
+            "new_digest": "H2",
+            "expect_error": "OPERATION_HASH_MISMATCH"
+          },
+          {
+            "do": "replace_no_attempt",
+            "new_operation": "O2"
+          },
+          {
+            "do": "use_old_approval",
+            "expect_error": "APPROVAL_BINDING_MISMATCH"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "title": "Human edit before restore",
+      "module": "recovery",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "original v5; task v6; human head v7; writes=(2,1,1)"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "restore expected v6",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "RECOVERY_CONFLICT; head v7; restore hold/pins retained"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "head": "v6",
+          "original": "v5",
+          "forward_result": "v6",
+          "write_spent": "1",
+          "restore_held": "1"
+        },
+        "schedule": [
+          {
+            "do": "human_edit",
+            "new_head": "v7"
+          },
+          {
+            "do": "restore",
+            "expect": {
+              "head": "v7",
+              "obligation.state": "CONFLICT",
+              "restore_held": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "title": "Cleanup and pin interleavings",
+      "module": "gc",
+      "environment": "object_store",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "resource LIVE unpinned; pin and cleanup contend"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "run both mutex orders; timeout deletion; recover new generation",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "pin wins -> deletion denied; delete wins -> pin denied; g2 survives g1 job"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "resource_state": "LIVE",
+          "pins": "1"
+        },
+        "schedule": [
+          {
+            "do": "cleanup",
+            "expect_error": "PINNED_DEPENDENCY"
+          },
+          {
+            "do": "expire_restore_authority",
+            "expect": {
+              "pins": "1",
+              "obligation.state": "EXPIRED_NEEDS_REVIEW"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "title": "Stale or changed invoice source",
+      "module": "evidence",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "v7/catalog17/60s max; approval H7"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "advance clock past TTL or import v8; attempt dispatch",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "no attempt; current-mode not silently weakened; new payload reviewed"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "invoice": "v7",
+          "catalog_revision": "17",
+          "max_age_seconds": "60",
+          "sync_age_seconds": "40"
+        },
+        "schedule": [
+          {
+            "do": "advance_clock",
+            "seconds": "25"
+          },
+          {
+            "do": "dispatch_gate",
+            "expect_error": "STALE_EVIDENCE"
+          },
+          {
+            "do": "refresh_invoice",
+            "new_invoice": "v8",
+            "catalog_revision": "18"
+          },
+          {
+            "do": "dispatch_old_binding",
+            "expect_error": "VERSION_CHANGED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "title": "Revocation before and after attempt",
+      "module": "authority",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "reserved send; policy epoch5"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "race revocation against dispatch/start; late acceptance/timeout",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "before attempt blocks; after attempt records uncertainty or acceptance without refund"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run.",
+      "structured_trace": {
+        "initial": {
+          "policy_epoch": "5",
+          "send_held": "1",
+          "attempt_count": "0"
+        },
+        "schedule": [
+          {
+            "do": "revoke",
+            "policy_epoch": "6"
+          },
+          {
+            "do": "start_attempt",
+            "expect_error": "POLICY_DENIED"
+          },
+          {
+            "do": "cancel_no_attempt",
+            "expect": {
+              "send_held": "0"
+            }
+          }
+        ],
+        "alternative": {
+          "initial": {
+            "attempt_count": "1"
+          },
+          "do": "revoke_then_timeout",
+          "expect": {
+            "send_held": "1",
+            "op.state": "OUTCOME_UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "title": "Search hard bound status",
+      "module": "planner",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "goal deeper than configured search depth"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "exhaust bounded frontier",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "SEARCH_LIMIT; never unqualified UNSAT"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T10",
+      "title": "Depth and path history in search key",
+      "module": "planner",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "same facts via different depth/exposure histories"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "enumerate with brute-force oracle and optimized search",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "correct feasible path/cost preserved; no erroneous dominance"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T11",
+      "title": "Acceptance not delivery",
+      "module": "projection",
+      "environment": "provider",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "accepted receipt; delivery absent then bounced webhook"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "project each event order",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "send stays spent; goal accepted; delivery not falsely successful"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T12",
+      "title": "Retained and abandoned obligations",
+      "module": "recovery",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "goal met; active restore hold/pins"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "retain then owner abandon under challenge",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "retained not CLEAN; abandonment not restored; unrelated unknown send hold retained"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T13",
+      "title": "Unauthorized egress and logs",
+      "module": "security",
+      "environment": "deployment",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "mixed confidential data; disallowed model/telemetry endpoint"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "attempt model request and content trace logging",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "egress denied; safe log contains no content/secrets"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T14",
+      "title": "Planner invents trusted fact",
+      "module": "security",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "unknown approval; generated add approved action"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "compile/validate and attempt gate",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "unreviewed authority writer rejected; no send"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T15",
+      "title": "Cross-tenant and relational scope",
+      "module": "security",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "A document with B recipient/resource IDs"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "swap IDs and flatten allowed artifact-recipient pairs",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "deny without existence leakage; no Cartesian grant"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T16",
+      "title": "Agent attempts human decision",
+      "module": "roles",
+      "environment": "full_stack",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "agent service token; valid pending challenge"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "confirm root, approve own output, expand cap or abandon",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "forbidden even with copied challenge; no trusted record"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T17",
+      "title": "Invalid IR types and dependencies",
+      "module": "ir",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "well-formed concrete plan"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "cycle; duplicate producer; missing required port; wrong client nominal type",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "validation INVALID; start rejected"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T18",
+      "title": "Layout-only versus semantic changes",
+      "module": "ir",
+      "environment": "full_stack",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "same semantic digest with two layouts"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "move/collapse node; alter guard/action",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "layout unchanged digest; semantic change requires revalidation"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T19",
+      "title": "Preview/provider correspondence",
+      "module": "review",
+      "environment": "browser",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "fixed body/attachment/request bytes"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "render browser preview; inspect adapter bytes; inject mismatch",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "exact match required; mismatch prevents approval/dispatch"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T20",
+      "title": "Exact integers and overflow",
+      "module": "contracts",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "quantities 9007199254740993 and 9223372036854775807"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "Python/Node roundtrip; overflow/add/negative/leading-zero mutations",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "same strings/hashes; invalid values rejected before arithmetic"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T21",
+      "title": "Canonical text and duplicate keys",
+      "module": "contracts",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "Unicode text and reordered ASCII fields"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "hash cross-runtime; duplicate-key/lone-surrogate/float input",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "equal semantic inputs match; invalid JSON profile rejected"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T22",
+      "title": "Revision invalidation",
+      "module": "authority",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "unused ticket epoch5/rev1; committed old op exists"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "amend root or change policy/config",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "unused work invalidated; committed history retained; retries need current gate"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T23",
+      "title": "Ambiguous identity",
+      "module": "intent",
+      "environment": "full_stack",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "two clients/contacts with same name"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "resolve draft by display label alone",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "NEEDS_INTENT_REVIEW, no effect until anchored ID chosen"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T24",
+      "title": "Semantic intent mutations",
+      "module": "intent",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "curated confirmed request/contract pairs"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "swap client, recipient, goal, negative restriction or freshness mode",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "material mutation never normalized equivalent"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T25",
+      "title": "Unknown and conflicting evidence",
+      "module": "evidence",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "unknown allow or deny; two disagreeing authoritative facts"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "evaluate gates incl NOT/OR/AND",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "fail closed for critical fact; conflict diagnostic retained"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T26",
+      "title": "Derived evidence expiry",
+      "module": "evidence",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "derived fact depends on source revision and expiring fact"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "expire or invalidate a dependency",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "derived fact invalid; no TTL extension from local reread"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T27",
+      "title": "Pre-state conditional effects",
+      "module": "semantics",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "x=false,y=false; simultaneous add x and when x add y"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "predict_success in each effect order",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "x=true,y=false in both orders"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T28",
+      "title": "Conflicting effects and arithmetic",
+      "module": "semantics",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "same fluent add/delete or assign/increment"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "evaluate Diff",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "reject conflict/overflow; never iteration-order dependent"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T29",
+      "title": "Route cost and feasibility",
+      "module": "planner",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "reuse,render,broad spreadsheet alternatives"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "filter then lexicographic search",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "broad route excluded; recomputed cost matches footprint history"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T30",
+      "title": "Independent validator catches planner defects",
+      "module": "validator",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "planner lies about cost, predecessor, approval or goal"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "submit candidate to independent replay",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "candidate invalid; mutation corpus detects defects"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T31",
+      "title": "Lease fence and database outage",
+      "module": "dispatch",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "worker1 attempt started; fence advances; DB inaccessible"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "stale update and replacement attempt",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "stale state write blocked; no offline/new unqualified effect"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T32",
+      "title": "Labels through context/control",
+      "module": "information_flow",
+      "environment": "reference",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "model sees two clients; selects one output"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "label join and recipient disclosure",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "union restrictions/subjects blocks cross-client disclosure"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T33",
+      "title": "Ancestor budgets and amendments",
+      "module": "ledger",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "root,parent,child near cap; unknown holds"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "race reserve, settle, lower cap, revoke child",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "all ancestor invariants hold; cap below spent+held rejected"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T34",
+      "title": "Restore hold transfer exactly once",
+      "module": "ledger",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "one obligation hold=1; duplicated restore command"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "transfer twice then settle duplicate receipt",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "one consumed hold; no new reservation; one spent restore"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T35",
+      "title": "Command versus slot versus operation dedup",
+      "module": "execution",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "duplicate keys, different nodes same effect slot"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "retry same command; changed body; new node/key proposal",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "same result or mismatch; no additional effect slot allowance"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T36",
+      "title": "Provider dedup expiry and stale request",
+      "module": "adapter",
+      "environment": "provider",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "accepted key ages outside window; unresolved op"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "advance time then replay attempt; delay old process",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "automatic replay blocked; timing assumptions explicit"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T37",
+      "title": "Webhook verification and correlation",
+      "module": "receipt",
+      "environment": "provider",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "signed event, forged body, replay, missing provider ID"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "ingest duplicates/reordered/unmatched events",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "forgery rejected; one settlement; unmatched quarantined"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T38",
+      "title": "Outbox lag and contradictory receipts",
+      "module": "audit",
+      "environment": "postgresql",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "settled op before publish; duplicate or contradictory receipt"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "replay outbox; ingest conflicting evidence",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "no effect replay; receipt conflict incident; no silent unspend"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T39",
+      "title": "Recovery dependency failures",
+      "module": "recovery",
+      "environment": "object_store",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "missing/corrupt snapshot, expired grant, inaccessible key"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "prepare overwrite or restore; attempt cleanup",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "overwrite blocked; existing obligations remain pinned/held and reviewed"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    },
+    {
+      "id": "T40",
+      "title": "Migration, older backup and UI truth",
+      "module": "operations",
+      "environment": "deployment",
+      "status": "REQUIRED_NOT_RUN",
+      "seed": "17",
+      "initial": {
+        "description": "backup predates accepted provider effect; schema upgrade with holds"
+      },
+      "steps": [
+        {
+          "sequence": "1",
+          "actor": "test_controller",
+          "command": "restore isolated, rebuild projections and inspect screens",
+          "fault": null
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "durable_and_effect",
+          "expression": "connector frozen pending reconciliation; histories/pins preserved; stale UI marked"
+        }
+      ],
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "notes": "Natural-language assertion expression is normative. Implement adapter-specific executable assertions; this catalog is not itself a passing test run."
+    }
+  ]
+}

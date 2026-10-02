@@ -1,0 +1,21 @@
+{
+  "schema_version": "steerarco.pdf_qa/1",
+  "file_sha256": "335f2fa179e17de766d2372420d1fb8c51920d3b41fc6730bc78edbfda18fe44",
+  "page_count": 56,
+  "outline_entries": 56,
+  "toc_links": 48,
+  "external_links": 17,
+  "bounds_violations": [],
+  "static_result": "PASS",
+  "visual_review": {
+    "status": "PASS_AUTHORING_REVIEW",
+    "method": "Rendered all 56 pages with Poppler. Reviewed contact sheets for all pages, dense API/code/trace pages and selected layouts at readable resolution; rechecked changed pages and all six layout panels.",
+    "corrections": [
+      "Eliminated orphaned table/page overflow",
+      "Widened marker columns",
+      "Removed graph legend/edge overlap",
+      "Rendered M1 acceptance as numbered items"
+    ],
+    "limitations": "This checks the specification artifact, not a functioning web interface or accessible tagged-PDF certification."
+  }
+}

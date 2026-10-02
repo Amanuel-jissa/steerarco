@@ -1,0 +1,78 @@
+{
+  "schema_version": "steerarco.message/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+  "sender_identity_id": "d3c3b407-895e-5d7a-86df-89b04b1c05cb",
+  "sender_mailbox": "accounts@example.com",
+  "to": [
+    "billing@example.com"
+  ],
+  "cc": [],
+  "bcc": [],
+  "subject": {
+    "blob_id": "a1365048-f78a-56b4-b11b-0243dac2638e",
+    "storage_generation": "2b98f927-8f5e-543a-9877-c6fb3873b305",
+    "sha256": "a9491f4c1bf7b0cffbadcba2db8f028e4b3f2867cb59e1f3a0bc1968f3c51242",
+    "byte_length": "10",
+    "media_type": "text/plain"
+  },
+  "body": {
+    "blob_id": "18904b24-e87f-5f12-8363-2d3e184b9bb5",
+    "storage_generation": "822323b6-11d0-5836-a8d2-2d25a049fb89",
+    "sha256": "230d8358dc8e8890b4c58deeb62912ee2f20357ae92a5cc861b98e68fe31acb5",
+    "byte_length": "80",
+    "media_type": "text/plain"
+  },
+  "attachments": [
+    {
+      "artifact": {
+        "schema_version": "steerarco.artifact/1",
+        "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+        "document_id": "72ee29ee-6e1b-57f7-be60-203df55f4ffe",
+        "version_id": "bc4ba5fe-e892-53e0-9d9c-a12b7fe583ff",
+        "bytes": {
+          "blob_id": "dbcabc6b-e354-54a1-8c33-c70b973a2713",
+          "storage_generation": "a743798c-7def-5d1a-9d2e-b6edb11e5be1",
+          "sha256": "c35b21d6ca39aa7cc3b79a705d989f1a6e88b99ab43988d74048799e3db926a3",
+          "byte_length": "800",
+          "media_type": "application/pdf"
+        },
+        "label": {
+          "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+          "sensitivity": "CONFIDENTIAL",
+          "client_ids": [
+            "965d7229-e4c2-5776-8116-78d44c35a0b3"
+          ],
+          "restrictions": [
+            "single_client",
+            "review_required"
+          ],
+          "provenance": [
+            "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+          ]
+        },
+        "provenance_evidence_ids": [
+          "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+        ]
+      },
+      "filename": "invoice.pdf"
+    }
+  ],
+  "headers": {},
+  "invoice_version_id": "6792166e-5a08-54a7-a35a-f876e7172138",
+  "catalog_revision": "17",
+  "label": {
+    "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+    "sensitivity": "CONFIDENTIAL",
+    "client_ids": [
+      "965d7229-e4c2-5776-8116-78d44c35a0b3"
+    ],
+    "restrictions": [
+      "single_client",
+      "review_required"
+    ],
+    "provenance": [
+      "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+    ]
+  }
+}

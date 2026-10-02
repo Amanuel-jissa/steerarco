@@ -1,0 +1,111 @@
+{
+  "schema_version": "steerarco.task/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+  "revision": "1",
+  "owner_id": "6cf1f502-74e3-5a15-adc8-98a301f58b5c",
+  "template": "invoice.send_current",
+  "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+  "contact_id": "39f55dd3-1a43-5e4d-86f4-b6e7fd6f3fe8",
+  "goal": {
+    "op": "atom",
+    "name": "live.mail_accepted",
+    "args": [
+      {
+        "kind": "object",
+        "type": "operation",
+        "id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46"
+      }
+    ]
+  },
+  "scope": {
+    "client_ids": [
+      "965d7229-e4c2-5776-8116-78d44c35a0b3"
+    ],
+    "document_ids": [
+      "259f8cf7-0cb6-53a9-9a85-4efb5c74c9ca"
+    ],
+    "source_fields": [
+      "invoice_number",
+      "currency",
+      "total_amount_minor"
+    ],
+    "allowed_actions": [
+      {
+        "name": "catalog.read_invoice",
+        "version": "1",
+        "digest": "f67075f23e6d5fa95e6478a2dc4d96a9b3227b748f5714b0f82b98c174ecdd8c"
+      },
+      {
+        "name": "docs.select_artifact",
+        "version": "1",
+        "digest": "6c95367cf1348906ac32b4875c00470841499b33c3bd9d5f948fa52dd3198c94"
+      },
+      {
+        "name": "docs.render_invoice",
+        "version": "1",
+        "digest": "a236989e07640b4e628c652802075c69d2113e49a9668dc39d9390f154be13e7"
+      },
+      {
+        "name": "mail.prepare",
+        "version": "1",
+        "digest": "e862ff7d20f07a4a8245b6c5182b82331313a1f9273062f42817e74ba13906b9"
+      },
+      {
+        "name": "review.request",
+        "version": "1",
+        "digest": "0c841c496c7a955a89a9d2fb34cbcb110a395e7f9d4ec73f57e83f33be54d4e7"
+      },
+      {
+        "name": "mail.send",
+        "version": "1",
+        "digest": "e3425579280ac04e01dd8aebfac1489578d521b5029323486600f07d2b45596a"
+      },
+      {
+        "name": "docs.prepare_recovery",
+        "version": "1",
+        "digest": "2cf01d7f9da84e7bd09d296ab05d57e4edaa9a4d7c5adbe9f4e167697209595b"
+      },
+      {
+        "name": "docs.overwrite",
+        "version": "1",
+        "digest": "a28d9aa1bb1633fc64a8510a086420ee863a039ed82448d2158ff74f1ad9bfd9"
+      },
+      {
+        "name": "docs.restore",
+        "version": "1",
+        "digest": "6464488b39d76879f185dfb7284779fb02064f86090c7d78af76a6c8d047a4a6"
+      }
+    ],
+    "to": [
+      "billing@example.com"
+    ],
+    "cc": [],
+    "bcc": []
+  },
+  "budgets": {
+    "read_calls": "20",
+    "write_ops": "2",
+    "send_ops": "1",
+    "attempt_calls": "3",
+    "app_egress_bytes": "3600"
+  },
+  "freshness": {
+    "mode": "LOCAL_CURRENT_AT_COMMIT",
+    "max_sync_age_seconds": "60",
+    "snapshot_invoice_version": null
+  },
+  "recovery": {
+    "automatic_restore": true,
+    "authority_ttl_seconds": "259200",
+    "ordinary_retention_seconds": "604800",
+    "success_policy": "REQUIRE_OWNER_DECISION"
+  },
+  "limits": {
+    "max_nodes": "128",
+    "max_continuations": "8",
+    "max_leaves": "16",
+    "max_depth": "4"
+  },
+  "deadline": "2026-10-02T01:00:00.000000Z"
+}

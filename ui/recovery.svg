@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="509.27559055118115" height="230" preserveAspectRatio="xMinYMin meet" viewBox="0 0 509 230" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="509.27559055118115" height="230"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-230)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="509.27559055118115" height="230" rx="5" ry="5" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="0" y="207" width="509.27559055118115" height="23" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,17%,23%); fill-rule: evenodd;"/>
+			<text x="12" y="215" style="font-family: Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,430) scale(1,-1)">STEERARCO  /  RECOVERY</text>
+			<text x="359.27559055118115" y="215" style="font-family: Body; font-size: 6.8px;fill: rgb(74%,86%,88%); stroke:none;" transform="translate(0,430) scale(1,-1)">ILLUSTRATIVE STATE</text>
+			<rect x="14" y="138" width="480" height="58" rx="3" ry="3" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,94%,84%); fill-rule: evenodd;"/>
+			<text x="24" y="180" style="font-family: Bold; font-size: 8.2px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,360) scale(1,-1)">Document D  /  automatic restore blocked</text>
+			<text x="24" y="165" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,330) scale(1,-1)">Original v5   →   task write v6   →   human edit v7 (current)</text>
+			<text x="24" y="152" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,304) scale(1,-1)">Current head differs from expected v6. Human edit is preserved.</text>
+			<circle cx="20" cy="197" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="17.3" y="194.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,388) scale(1,-1)">A</text>
+			<rect x="14" y="68" width="226" height="55" rx="3" ry="3" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="24" y="107" style="font-family: Bold; font-size: 8.2px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,214) scale(1,-1)">Protected dependencies</text>
+			<text x="24" y="92" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,184) scale(1,-1)">Snapshot verified  ·  key generation 3</text>
+			<text x="24" y="79" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,158) scale(1,-1)">Active pins: original bytes + key + decoder</text>
+			<circle cx="20" cy="124" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="17.3" y="121.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">B</text>
+			<rect x="255" y="68" width="239" height="55" rx="3" ry="3" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="265" y="107" style="font-family: Bold; font-size: 8.2px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,214) scale(1,-1)">Restore hold: 1 write</text>
+			<text x="265" y="92" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,184) scale(1,-1)">Authority expires 05 Oct, 00:00Z</text>
+			<text x="265" y="79" style="font-family: Body; font-size: 7.7px;fill: rgb(8%,17%,23%); stroke:none;" transform="translate(0,158) scale(1,-1)">Ordinary retention cannot remove active pins</text>
+			<circle cx="261" cy="124" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="258.3" y="121.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,242) scale(1,-1)">C</text>
+			<rect x="14" y="22" width="96" height="23" rx="3" ry="3" style="stroke: rgb(80%,85%,87%); stroke-linecap: butt; stroke-width: 1; fill: rgb(92%,95%,96%); fill-rule: evenodd;"/>
+			<text x="23" y="30" style="font-family: Bold; font-size: 7.5px;fill: rgb(32%,41%,47%); stroke:none;" transform="translate(0,60) scale(1,-1)">Restore</text>
+			<circle cx="16" cy="49" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="13.3" y="46.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,92) scale(1,-1)">D</text>
+			<rect x="120" y="22" width="121" height="23" rx="3" ry="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="129" y="30" style="font-family: Bold; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,60) scale(1,-1)">Keep protected</text>
+			<circle cx="122" cy="49" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="119.3" y="46.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,92) scale(1,-1)">E</text>
+			<rect x="252" y="22" width="88" height="23" rx="3" ry="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="261" y="30" style="font-family: Bold; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,60) scale(1,-1)">Abandon</text>
+			<rect x="351" y="22" width="117" height="23" rx="3" ry="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="360" y="30" style="font-family: Bold; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,60) scale(1,-1)">Review merge</text>
+			<circle cx="353" cy="49" r="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,48%,51%); fill-rule: evenodd;"/>
+			<text x="350.3" y="46.1" style="font-family: Bold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,92) scale(1,-1)">F</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "schema_version": "steerarco.approval/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "approval_id": "9fb20799-ff6e-5f3e-9868-bca5f48d33c1",
+  "review_id": "820af553-644d-534c-85d2-37bbd4f7cdeb",
+  "operation_id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46",
+  "binding_digest": "66eac18034c2170296dce075e18944e9032fae24c3326bdfb2563d71cebf02c8",
+  "challenge_digest": "2dd00bd77e0222ced882665481a9c1d9f907309d16e05ed007a1ea63928477a9",
+  "actor_id": "6cf1f502-74e3-5a15-adc8-98a301f58b5c",
+  "entitlement_revision": "2",
+  "decision": "APPROVE",
+  "policy_epoch": "5",
+  "contract_revision": "1",
+  "approved_at": "2026-10-02T00:00:00.000000Z",
+  "commit_before": "2026-10-02T00:15:00.000000Z",
+  "retry_until": "2026-10-02T01:00:00.000000Z",
+  "max_attempts": "3",
+  "max_request_bytes": "1200"
+}

@@ -1,0 +1,3085 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:steerarco:kernel:1",
+  "title": "SteerArco kernel contracts v1.1 candidate",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "UInt": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "format": "uint63",
+      "description": "Decimal string; semantic validator enforces <= 9223372036854775807."
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{6}Z$"
+    },
+    "Name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,127}$"
+    },
+    "Mailbox": {
+      "type": "string",
+      "maxLength": 254,
+      "pattern": "^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+$",
+      "description": "V1 ASCII addr-spec; reviewed parser must also validate domain and header safety; no display name."
+    },
+    "ActionRef": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "version": {
+          "$ref": "#/$defs/UInt"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "Label": {
+      "type": "object",
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        },
+        "client_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 64
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 128
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "tenant_id",
+        "sensitivity",
+        "client_ids",
+        "restrictions",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "ByteRef": {
+      "type": "object",
+      "properties": {
+        "blob_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "storage_generation": {
+          "$ref": "#/$defs/Id"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Digest"
+        },
+        "byte_length": {
+          "$ref": "#/$defs/UInt"
+        },
+        "media_type": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "blob_id",
+        "storage_generation",
+        "sha256",
+        "byte_length",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "ArtifactRef": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.artifact/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "document_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "bytes": {
+          "$ref": "#/$defs/ByteRef"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "provenance_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "document_id",
+        "version_id",
+        "bytes",
+        "label",
+        "provenance_evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Term": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "type": {
+              "$ref": "#/$defs/Name"
+            },
+            "id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "var"
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            },
+            "type": {
+              "$ref": "#/$defs/Name"
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "scalar"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "uint63",
+                "string",
+                "boolean",
+                "int64"
+              ]
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "kind",
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "fluent"
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Term"
+              },
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "args"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Formula": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "atom"
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Term"
+              },
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "op",
+            "name",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "and",
+                "or"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Formula"
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/Formula"
+            }
+          },
+          "required": [
+            "op",
+            "arg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "equal",
+                "lt",
+                "le",
+                "gt",
+                "ge"
+              ]
+            },
+            "left": {
+              "$ref": "#/$defs/Term"
+            },
+            "right": {
+              "$ref": "#/$defs/Term"
+            }
+          },
+          "required": [
+            "op",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "member"
+            },
+            "item": {
+              "$ref": "#/$defs/Term"
+            },
+            "set": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Term"
+              },
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "op",
+            "item",
+            "set"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "forall",
+                "exists"
+              ]
+            },
+            "variable": {
+              "$ref": "#/$defs/Name"
+            },
+            "type": {
+              "$ref": "#/$defs/Name"
+            },
+            "body": {
+              "$ref": "#/$defs/Formula"
+            }
+          },
+          "required": [
+            "op",
+            "variable",
+            "type",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "add_fact",
+                "remove_fact"
+              ]
+            },
+            "name": {
+              "$ref": "#/$defs/Name"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Term"
+              },
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "op",
+            "name",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "assign",
+                "increment"
+              ]
+            },
+            "fluent": {
+              "$ref": "#/$defs/Name"
+            },
+            "value": {
+              "$ref": "#/$defs/Term"
+            }
+          },
+          "required": [
+            "op",
+            "fluent",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "when"
+            },
+            "guard": {
+              "$ref": "#/$defs/Formula"
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Effect"
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [
+            "op",
+            "guard",
+            "effects"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.evidence/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "fact": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/Name"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Term"
+              },
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "name",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        "truth": {
+          "type": "string",
+          "enum": [
+            "TRUE",
+            "FALSE",
+            "UNKNOWN",
+            "CONFLICT"
+          ]
+        },
+        "writer_id": {
+          "$ref": "#/$defs/Name"
+        },
+        "source_version": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "source_scope": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "ingested_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "integrity_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "verifier_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "invalidation_revision": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "evidence_id",
+        "fact",
+        "truth",
+        "writer_id",
+        "source_version",
+        "source_scope",
+        "observed_at",
+        "ingested_at",
+        "expires_at",
+        "integrity_digest",
+        "verifier_digest",
+        "dependencies",
+        "invalidation_revision"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetVector": {
+      "type": "object",
+      "properties": {
+        "read_calls": {
+          "$ref": "#/$defs/UInt"
+        },
+        "write_ops": {
+          "$ref": "#/$defs/UInt"
+        },
+        "send_ops": {
+          "$ref": "#/$defs/UInt"
+        },
+        "attempt_calls": {
+          "$ref": "#/$defs/UInt"
+        },
+        "app_egress_bytes": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "read_calls",
+        "write_ops",
+        "send_ops",
+        "attempt_calls",
+        "app_egress_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "client_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 64
+        },
+        "document_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 64
+        },
+        "source_fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 64
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionRef"
+          },
+          "maxItems": 64
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 1
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 0
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "client_ids",
+        "document_ids",
+        "source_fields",
+        "allowed_actions",
+        "to",
+        "cc",
+        "bcc"
+      ],
+      "additionalProperties": false
+    },
+    "Contract": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.task/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "owner_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "template": {
+          "$ref": "#/$defs/Name"
+        },
+        "client_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "contact_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "goal": {
+          "$ref": "#/$defs/Formula"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "budgets": {
+          "$ref": "#/$defs/BudgetVector"
+        },
+        "freshness": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "SNAPSHOT",
+                "LOCAL_CURRENT_AT_COMMIT"
+              ]
+            },
+            "max_sync_age_seconds": {
+              "$ref": "#/$defs/UInt"
+            },
+            "snapshot_invoice_version": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "max_sync_age_seconds",
+            "snapshot_invoice_version"
+          ],
+          "additionalProperties": false
+        },
+        "recovery": {
+          "type": "object",
+          "properties": {
+            "automatic_restore": {
+              "type": "boolean"
+            },
+            "authority_ttl_seconds": {
+              "$ref": "#/$defs/UInt"
+            },
+            "ordinary_retention_seconds": {
+              "$ref": "#/$defs/UInt"
+            },
+            "success_policy": {
+              "type": "string",
+              "enum": [
+                "CLOSE_ON_VERIFIED_SUCCESS",
+                "REQUIRE_OWNER_DECISION"
+              ]
+            }
+          },
+          "required": [
+            "automatic_restore",
+            "authority_ttl_seconds",
+            "ordinary_retention_seconds",
+            "success_policy"
+          ],
+          "additionalProperties": false
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "max_nodes": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_continuations": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_leaves": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_depth": {
+              "$ref": "#/$defs/UInt"
+            }
+          },
+          "required": [
+            "max_nodes",
+            "max_continuations",
+            "max_leaves",
+            "max_depth"
+          ],
+          "additionalProperties": false
+        },
+        "deadline": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "revision",
+        "owner_id",
+        "template",
+        "client_id",
+        "contact_id",
+        "goal",
+        "scope",
+        "budgets",
+        "freshness",
+        "recovery",
+        "limits",
+        "deadline"
+      ],
+      "additionalProperties": false
+    },
+    "Binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "literal"
+            },
+            "type": {
+              "$ref": "#/$defs/Name"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean",
+                "null"
+              ],
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "kind",
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "type": {
+              "$ref": "#/$defs/Name"
+            },
+            "object_id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "type",
+            "object_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "output"
+            },
+            "node_id": {
+              "$ref": "#/$defs/Id"
+            },
+            "port": {
+              "$ref": "#/$defs/Name"
+            }
+          },
+          "required": [
+            "kind",
+            "node_id",
+            "port"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "evidence"
+            },
+            "evidence_id": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "evidence_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Port": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "type": {
+          "$ref": "#/$defs/Name"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "schema_digest",
+        "required",
+        "client_id"
+      ],
+      "additionalProperties": false
+    },
+    "Node": {
+      "type": "object",
+      "properties": {
+        "node_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "call_path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 4
+        },
+        "action": {
+          "$ref": "#/$defs/ActionRef"
+        },
+        "effect_slot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "maxItems": 32
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "maxItems": 32
+        },
+        "bindings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Binding"
+          }
+        },
+        "guard": {
+          "$ref": "#/$defs/Formula"
+        },
+        "barrier": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "OBSERVATION",
+            "HUMAN_REVIEW"
+          ]
+        },
+        "conditional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "node_id",
+        "call_path",
+        "action",
+        "effect_slot",
+        "inputs",
+        "outputs",
+        "bindings",
+        "guard",
+        "barrier",
+        "conditional"
+      ],
+      "additionalProperties": false
+    },
+    "Edge": {
+      "type": "object",
+      "properties": {
+        "from_node": {
+          "$ref": "#/$defs/Id"
+        },
+        "from_port": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to_node": {
+          "$ref": "#/$defs/Id"
+        },
+        "to_port": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "DATA",
+            "CONTROL",
+            "AUTHORITY",
+            "RECOVERY"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "SUCCEEDED",
+            "TERMINAL",
+            "EVIDENCE_TRUE",
+            "OBLIGATION_ACTIVE"
+          ]
+        }
+      },
+      "required": [
+        "from_node",
+        "from_port",
+        "to_node",
+        "to_port",
+        "kind",
+        "condition"
+      ],
+      "additionalProperties": false
+    },
+    "ObjectRecord": {
+      "type": "object",
+      "properties": {
+        "object_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "type": {
+          "$ref": "#/$defs/Name"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "client_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "binding_digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      },
+      "required": [
+        "object_id",
+        "type",
+        "tenant_id",
+        "client_id",
+        "resource_version_id",
+        "label",
+        "binding_digest"
+      ],
+      "additionalProperties": false
+    },
+    "EvidenceManifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.evidence_manifest/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "object_universe": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectRecord"
+          },
+          "maxItems": 64
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 4096
+        },
+        "closed_world_scopes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "predicate": {
+                "$ref": "#/$defs/Name"
+              },
+              "source_scope": {
+                "type": "string",
+                "maxLength": 2048
+              },
+              "completeness_evidence_id": {
+                "$ref": "#/$defs/Id"
+              }
+            },
+            "required": [
+              "predicate",
+              "source_scope",
+              "completeness_evidence_id"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64
+        },
+        "captured_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "contract_revision": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "object_universe",
+        "evidence_ids",
+        "closed_world_scopes",
+        "captured_at",
+        "policy_epoch",
+        "contract_revision"
+      ],
+      "additionalProperties": false
+    },
+    "IR": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.ir/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "plan_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "contract_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "contract_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "domain_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "evidence_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "compiler_version": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "maxItems": 128
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "maxItems": 512
+        },
+        "segment_goal": {
+          "$ref": "#/$defs/Formula"
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "max_objects": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_actions": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_expansions": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_depth": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_time_ms": {
+              "$ref": "#/$defs/UInt"
+            },
+            "max_memory_bytes": {
+              "$ref": "#/$defs/UInt"
+            }
+          },
+          "required": [
+            "max_objects",
+            "max_actions",
+            "max_expansions",
+            "max_depth",
+            "max_time_ms",
+            "max_memory_bytes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "plan_id",
+        "revision",
+        "contract_revision",
+        "contract_digest",
+        "policy_epoch",
+        "domain_digest",
+        "evidence_digest",
+        "compiler_version",
+        "nodes",
+        "edges",
+        "segment_goal",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "Layout": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.layout/1"
+        },
+        "semantic_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "collapsed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "node_id",
+              "x",
+              "y",
+              "collapsed"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "semantic_digest",
+        "revision",
+        "nodes"
+      ],
+      "additionalProperties": false
+    },
+    "Attachment": {
+      "type": "object",
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "filename": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9_.-]+\\.pdf$"
+        }
+      },
+      "required": [
+        "artifact",
+        "filename"
+      ],
+      "additionalProperties": false
+    },
+    "Message": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.message/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "sender_identity_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "sender_mailbox": {
+          "$ref": "#/$defs/Mailbox"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 1
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 0
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Mailbox"
+          },
+          "maxItems": 0
+        },
+        "subject": {
+          "$ref": "#/$defs/ByteRef"
+        },
+        "body": {
+          "$ref": "#/$defs/ByteRef"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Attachment"
+          },
+          "maxItems": 4
+        },
+        "headers": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "invoice_version_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "catalog_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "sender_identity_id",
+        "sender_mailbox",
+        "to",
+        "cc",
+        "bcc",
+        "subject",
+        "body",
+        "attachments",
+        "headers",
+        "invoice_version_id",
+        "catalog_revision",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "OperationBinding": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "FORWARD",
+            "RECOVERY",
+            "OBSERVATION"
+          ]
+        },
+        "reconciles_operation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "effect_slot": {
+          "$ref": "#/$defs/Name"
+        },
+        "generation": {
+          "$ref": "#/$defs/UInt"
+        },
+        "node_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "action": {
+          "$ref": "#/$defs/ActionRef"
+        },
+        "contract_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "plan_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "request_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "payload": {
+          "$ref": "#/$defs/ByteRef"
+        },
+        "adapter_config_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "provider_key": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "mode",
+        "reconciles_operation_id",
+        "tenant_id",
+        "root_id",
+        "scope_id",
+        "operation_id",
+        "effect_slot",
+        "generation",
+        "node_id",
+        "action",
+        "contract_revision",
+        "plan_revision",
+        "policy_epoch",
+        "manifest_digest",
+        "request_digest",
+        "payload",
+        "adapter_config_digest",
+        "provider_key"
+      ],
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.operation/1"
+        },
+        "binding": {
+          "$ref": "#/$defs/OperationBinding"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "PROPOSED",
+            "RESERVED",
+            "DISPATCH_COMMITTED",
+            "ATTEMPT_STARTED",
+            "SUCCEEDED",
+            "FAILED_NO_EFFECT",
+            "OUTCOME_UNKNOWN",
+            "CANCELLED_NO_ATTEMPT",
+            "CONSERVATIVE_SPENT"
+          ]
+        },
+        "fence": {
+          "$ref": "#/$defs/UInt"
+        },
+        "attempt_count": {
+          "$ref": "#/$defs/UInt"
+        },
+        "dispatch_committed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_attempt_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retry_until": {
+          "$ref": "#/$defs/Time"
+        },
+        "receipt_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "binding",
+        "state",
+        "fence",
+        "attempt_count",
+        "dispatch_committed_at",
+        "first_attempt_at",
+        "retry_until",
+        "receipt_id"
+      ],
+      "additionalProperties": false
+    },
+    "Approval": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.approval/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "approval_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "review_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "binding_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "challenge_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "entitlement_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVE",
+            "DENY"
+          ]
+        },
+        "policy_epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "contract_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "commit_before": {
+          "$ref": "#/$defs/Time"
+        },
+        "retry_until": {
+          "$ref": "#/$defs/Time"
+        },
+        "max_attempts": {
+          "$ref": "#/$defs/UInt"
+        },
+        "max_request_bytes": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "approval_id",
+        "review_id",
+        "operation_id",
+        "binding_digest",
+        "challenge_digest",
+        "actor_id",
+        "entitlement_revision",
+        "decision",
+        "policy_epoch",
+        "contract_revision",
+        "approved_at",
+        "commit_before",
+        "retry_until",
+        "max_attempts",
+        "max_request_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "Obligation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.obligation/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "obligation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "target_document_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "original_version_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "original_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/ByteRef"
+        },
+        "key_version_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "forward_operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "forward_result_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "restore_action": {
+          "$ref": "#/$defs/ActionRef"
+        },
+        "reservation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "dependency_resource_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "depends_on_obligation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "authority_expires_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "ordinary_retention_until": {
+          "$ref": "#/$defs/Time"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "PREPARED",
+            "ACTIVE",
+            "RESTORING",
+            "CONFLICT",
+            "EXPIRED_NEEDS_REVIEW",
+            "RETAINED",
+            "RESTORED",
+            "CLOSED_NO_WRITE",
+            "CLOSED_SUCCESS",
+            "ABANDONED_BY_OWNER"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "scope_id",
+        "obligation_id",
+        "revision",
+        "target_document_id",
+        "original_version_id",
+        "original_digest",
+        "snapshot",
+        "key_version_id",
+        "forward_operation_id",
+        "forward_result_version_id",
+        "restore_action",
+        "reservation_ids",
+        "dependency_resource_ids",
+        "depends_on_obligation_ids",
+        "authority_expires_at",
+        "ordinary_retention_until",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "Receipt": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.receipt/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "receipt_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "attempt_number": {
+          "$ref": "#/$defs/UInt"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "PROVEN_NO_EFFECT",
+            "UNKNOWN",
+            "OBSERVATION_ONLY"
+          ]
+        },
+        "provider_account_id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "provider_message_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "correlation_kind": {
+          "type": "string",
+          "enum": [
+            "BROKER_REQUEST_BINDING",
+            "PROVIDER_ATTESTED",
+            "VERIFIED_METADATA",
+            "MANUAL_EVIDENCE"
+          ]
+        },
+        "adapter_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "raw_evidence_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "NOT_OBSERVED",
+            "DELIVERED_TO_SERVER",
+            "BOUNCED",
+            "SUPPRESSED",
+            "CONFLICT"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "receipt_id",
+        "operation_id",
+        "attempt_number",
+        "kind",
+        "provider_account_id",
+        "provider_message_id",
+        "request_digest",
+        "correlation_kind",
+        "adapter_digest",
+        "observed_at",
+        "raw_evidence_digest",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.event/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "event_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "sequence": {
+          "$ref": "#/$defs/UInt"
+        },
+        "kind": {
+          "$ref": "#/$defs/Name"
+        },
+        "occurred_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "contract_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "plan_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "node_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "obligation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "safe_payload": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 512
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "event_id",
+        "sequence",
+        "kind",
+        "occurred_at",
+        "actor_id",
+        "contract_revision",
+        "plan_revision",
+        "operation_id",
+        "node_id",
+        "obligation_id",
+        "reason_code",
+        "safe_payload"
+      ],
+      "additionalProperties": false
+    },
+    "Policy": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.policy/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "allow_all": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Formula"
+          },
+          "maxItems": 128
+        },
+        "deny_any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Formula"
+          },
+          "maxItems": 128
+        },
+        "reviewed_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionRef"
+          },
+          "maxItems": 128
+        },
+        "reviewer_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 128
+        },
+        "enabled_connector_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "effective_at": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "epoch",
+        "allow_all",
+        "deny_any",
+        "reviewed_actions",
+        "reviewer_roles",
+        "enabled_connector_ids",
+        "effective_at"
+      ],
+      "additionalProperties": false
+    },
+    "AdapterCapabilities": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.adapter/1"
+        },
+        "adapter": {
+          "$ref": "#/$defs/ActionRef"
+        },
+        "dedup": {
+          "type": "boolean"
+        },
+        "window_seconds": {
+          "$ref": "#/$defs/UInt"
+        },
+        "query_by_id": {
+          "type": "boolean"
+        },
+        "query_by_key": {
+          "type": "boolean"
+        },
+        "conditional_write": {
+          "type": "boolean"
+        },
+        "webhook_verification": {
+          "type": "boolean"
+        },
+        "safe_ambiguity_replay": {
+          "type": "boolean"
+        },
+        "late_request_assumption": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "no_effect_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 128
+        },
+        "credential_permissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 128
+        },
+        "max_request_bytes": {
+          "$ref": "#/$defs/UInt"
+        },
+        "conformance_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "adapter",
+        "dedup",
+        "window_seconds",
+        "query_by_id",
+        "query_by_key",
+        "conditional_write",
+        "webhook_verification",
+        "safe_ambiguity_replay",
+        "late_request_assumption",
+        "no_effect_classes",
+        "credential_permissions",
+        "max_request_bytes",
+        "conformance_digest",
+        "verified_at"
+      ],
+      "additionalProperties": false
+    },
+    "RunState": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.run/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "semantic_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "CONFIRMED",
+            "RUNNING",
+            "PAUSED_REVIEW",
+            "PAUSED_EVIDENCE",
+            "STOP_REQUESTED",
+            "QUIESCENT"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "UNDECIDED",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "health_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "UNCERTAIN_EFFECT",
+              "RECOVERY_PENDING",
+              "RECOVERY_CONFLICT",
+              "RETAINED_OBLIGATIONS",
+              "ABANDONED_RECOVERY"
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 5
+        },
+        "as_of_sequence": {
+          "$ref": "#/$defs/UInt"
+        },
+        "ledger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scope_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "dimension": {
+                "$ref": "#/$defs/Name"
+              },
+              "approved": {
+                "$ref": "#/$defs/UInt"
+              },
+              "spent": {
+                "$ref": "#/$defs/UInt"
+              },
+              "held": {
+                "$ref": "#/$defs/UInt"
+              }
+            },
+            "required": [
+              "scope_id",
+              "dimension",
+              "approved",
+              "spent",
+              "held"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 128
+        },
+        "unresolved_operation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "unresolved_obligation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "run_id",
+        "semantic_digest",
+        "lifecycle",
+        "outcome",
+        "health_flags",
+        "as_of_sequence",
+        "ledger",
+        "unresolved_operation_ids",
+        "unresolved_obligation_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.error/1"
+        },
+        "request_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UInt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "code",
+        "message",
+        "retryable",
+        "entity_id",
+        "current_revision"
+      ],
+      "additionalProperties": false
+    },
+    "Command": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.command/1"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "binding_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "challenge": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 4096
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "expected_revision",
+        "binding_digest",
+        "challenge",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "CommandResult": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.command_result/1"
+        },
+        "request_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "entity_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_path": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "entity_id",
+        "revision",
+        "status",
+        "reason_code",
+        "resource_path"
+      ],
+      "additionalProperties": false
+    },
+    "ActionManifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.action/1"
+        },
+        "action": {
+          "$ref": "#/$defs/ActionRef"
+        },
+        "parameter_types": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Name"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "maxItems": 32
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Port"
+          },
+          "maxItems": 32
+        },
+        "precondition": {
+          "$ref": "#/$defs/Formula"
+        },
+        "modeled_effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Effect"
+          },
+          "maxItems": 128
+        },
+        "footprint_function": {
+          "$ref": "#/$defs/Name"
+        },
+        "quantities_function": {
+          "$ref": "#/$defs/Name"
+        },
+        "observation_verifier": {
+          "$ref": "#/$defs/Name"
+        },
+        "trusted_live_writes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 128
+        },
+        "label_function": {
+          "$ref": "#/$defs/Name"
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effect_class": {
+          "type": "string",
+          "enum": [
+            "PURE",
+            "SENSITIVE_READ",
+            "CONTROLLED_WRITE",
+            "IRREVERSIBLE_SEND",
+            "REVIEW_BARRIER",
+            "RECOVERY"
+          ]
+        },
+        "retry_profile": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "LOCAL_ATOMIC",
+            "CONSERVATIVE_EXTERNAL",
+            "QUALIFIED_DEDUP"
+          ]
+        },
+        "recovery_kind": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "CONTROLLED_RESTORE",
+            "IRREVERSIBLE"
+          ]
+        },
+        "barrier": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "OBSERVATION",
+            "HUMAN_REVIEW"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "parameter_types",
+        "inputs",
+        "outputs",
+        "precondition",
+        "modeled_effects",
+        "footprint_function",
+        "quantities_function",
+        "observation_verifier",
+        "trusted_live_writes",
+        "label_function",
+        "adapter",
+        "effect_class",
+        "retry_profile",
+        "recovery_kind",
+        "barrier"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewView": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.review_view/1"
+        },
+        "review_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "message": {
+          "$ref": "#/$defs/Message"
+        },
+        "operation_binding": {
+          "$ref": "#/$defs/OperationBinding"
+        },
+        "binding_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "challenge": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "challenge_expires_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "current_policy_epoch": {
+          "$ref": "#/$defs/UInt"
+        },
+        "source_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "approval_max_attempts": {
+          "$ref": "#/$defs/UInt"
+        },
+        "approval_max_request_bytes": {
+          "$ref": "#/$defs/UInt"
+        },
+        "commit_before": {
+          "$ref": "#/$defs/Time"
+        },
+        "retry_until": {
+          "$ref": "#/$defs/Time"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "blocking_reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "review_id",
+        "revision",
+        "message",
+        "operation_binding",
+        "binding_digest",
+        "challenge",
+        "challenge_expires_at",
+        "current_policy_epoch",
+        "source_evidence_ids",
+        "approval_max_attempts",
+        "approval_max_request_bytes",
+        "commit_before",
+        "retry_until",
+        "eligible",
+        "blocking_reason_codes"
+      ],
+      "additionalProperties": false
+    },
+    "NodeExecution": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.node_execution/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "plan_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "node_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "WAITING_INPUT",
+            "CONDITIONAL",
+            "READY",
+            "WAITING_REVIEW",
+            "AUTHORIZING",
+            "RESERVED",
+            "COMMITTED",
+            "IN_FLIGHT",
+            "SUCCEEDED",
+            "FAILED_NO_EFFECT",
+            "UNKNOWN",
+            "BLOCKED",
+            "SKIPPED",
+            "CANCELLED"
+          ]
+        },
+        "output_bindings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Binding"
+          }
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "obligation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 128
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "as_of_sequence": {
+          "$ref": "#/$defs/UInt"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "plan_id",
+        "node_id",
+        "revision",
+        "state",
+        "output_bindings",
+        "operation_id",
+        "obligation_ids",
+        "reason_code",
+        "as_of_sequence"
+      ],
+      "additionalProperties": false
+    },
+    "ProbeView": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.probe_view/1"
+        },
+        "execution": {
+          "$ref": "#/$defs/NodeExecution"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "maxItems": 128
+        },
+        "payload_access": {
+          "type": "string",
+          "enum": [
+            "METADATA_ONLY",
+            "AUTHORIZED_BYTES",
+            "DENIED"
+          ]
+        },
+        "blob_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ByteRef"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "execution",
+        "evidence",
+        "payload_access",
+        "blob_refs"
+      ],
+      "additionalProperties": false
+    },
+    "Int64": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]{0,18})$",
+      "format": "int64",
+      "description": "Canonical signed integer string, -2^63 through 2^63-1; checked by semantic validation."
+    },
+    "TypeDeclaration": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refinement_checker": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "parent",
+        "refinement_checker"
+      ],
+      "additionalProperties": false
+    },
+    "PredicateDeclaration": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "argument_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 16
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "MODELED",
+            "OBSERVED",
+            "AUTHORITY"
+          ]
+        },
+        "trusted_writer_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 32
+        },
+        "closed_world_eligible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "argument_types",
+        "category",
+        "trusted_writer_ids",
+        "closed_world_eligible"
+      ],
+      "additionalProperties": false
+    },
+    "FluentDeclaration": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "argument_types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "maxItems": 16
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "uint63",
+            "int64"
+          ]
+        },
+        "minimum": {
+          "$ref": "#/$defs/Int64"
+        },
+        "maximum": {
+          "$ref": "#/$defs/Int64"
+        },
+        "commutative_increments": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "argument_types",
+        "type",
+        "minimum",
+        "maximum",
+        "commutative_increments"
+      ],
+      "additionalProperties": false
+    },
+    "DomainManifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.domain/1"
+        },
+        "name": {
+          "$ref": "#/$defs/Name"
+        },
+        "version": {
+          "$ref": "#/$defs/UInt"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypeDeclaration"
+          },
+          "maxItems": 128
+        },
+        "predicates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PredicateDeclaration"
+          },
+          "maxItems": 512
+        },
+        "fluents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FluentDeclaration"
+          },
+          "maxItems": 64
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionRef"
+          },
+          "maxItems": 128
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Formula"
+          },
+          "maxItems": 128
+        },
+        "package_code_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "review_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "schema_version",
+        "name",
+        "version",
+        "types",
+        "predicates",
+        "fluents",
+        "actions",
+        "hard_constraints",
+        "package_code_digest",
+        "review_evidence_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ArtifactRef"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    },
+    {
+      "$ref": "#/$defs/Contract"
+    },
+    {
+      "$ref": "#/$defs/IR"
+    },
+    {
+      "$ref": "#/$defs/Layout"
+    },
+    {
+      "$ref": "#/$defs/Message"
+    },
+    {
+      "$ref": "#/$defs/Operation"
+    },
+    {
+      "$ref": "#/$defs/Approval"
+    },
+    {
+      "$ref": "#/$defs/Obligation"
+    },
+    {
+      "$ref": "#/$defs/Receipt"
+    },
+    {
+      "$ref": "#/$defs/Event"
+    },
+    {
+      "$ref": "#/$defs/Policy"
+    },
+    {
+      "$ref": "#/$defs/AdapterCapabilities"
+    },
+    {
+      "$ref": "#/$defs/RunState"
+    },
+    {
+      "$ref": "#/$defs/Error"
+    },
+    {
+      "$ref": "#/$defs/Command"
+    },
+    {
+      "$ref": "#/$defs/CommandResult"
+    },
+    {
+      "$ref": "#/$defs/ActionManifest"
+    },
+    {
+      "$ref": "#/$defs/EvidenceManifest"
+    },
+    {
+      "$ref": "#/$defs/ReviewView"
+    },
+    {
+      "$ref": "#/$defs/NodeExecution"
+    },
+    {
+      "$ref": "#/$defs/ProbeView"
+    },
+    {
+      "$ref": "#/$defs/DomainManifest"
+    }
+  ]
+}

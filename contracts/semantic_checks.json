@@ -1,0 +1,27 @@
+{
+  "version": "1",
+  "checks": [
+    "all references same tenant",
+    "numeric string <= 2^63-1",
+    "strict duplicate-key parser",
+    "typed scalar value agrees with type",
+    "no unbound variables",
+    "AST depth/node and quantifier limits",
+    "DAG and exactly one producer",
+    "action digest reviewed",
+    "no planner authority writer",
+    "binding is immutable and exact",
+    "approval digest and op identity match",
+    "scope ancestors same root",
+    "dependency resources LIVE and pins active",
+    "source and deadline current at gate",
+    "initial invoice recipient To exactly one, CC/BCC empty",
+    "artifact/provenance match invoice version",
+    "all hash refs backed by verified bytes before real dispatch",
+    "predicate writer category enforced independently of planner effects",
+    "domain type inheritance acyclic and all references declared",
+    "fluent reads use pre-state; finite bounds and signed deltas checked without overflow",
+    "Int64 string is within signed PostgreSQL bigint range; negative zero rejected"
+  ],
+  "fixture_note": "Examples are schema/identity fixtures. Byte refs/digests are synthetic and do not authorize execution or attest an actual invoice."
+}

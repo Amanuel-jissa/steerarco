@@ -1,0 +1,71 @@
+{
+  "schema_version": "steerarco.domain/1",
+  "name": "invoice.concrete_send_fixture",
+  "version": "1",
+  "types": [
+    {
+      "name": "client",
+      "parent": null,
+      "refinement_checker": null
+    },
+    {
+      "name": "invoice_version",
+      "parent": null,
+      "refinement_checker": null
+    },
+    {
+      "name": "operation",
+      "parent": null,
+      "refinement_checker": null
+    },
+    {
+      "name": "message_manifest_ref",
+      "parent": null,
+      "refinement_checker": null
+    }
+  ],
+  "predicates": [
+    {
+      "name": "exact_approval_valid",
+      "argument_types": [
+        "operation"
+      ],
+      "category": "AUTHORITY",
+      "trusted_writer_ids": [
+        "review_service"
+      ],
+      "closed_world_eligible": false
+    },
+    {
+      "name": "live.mail_accepted",
+      "argument_types": [
+        "operation"
+      ],
+      "category": "OBSERVED",
+      "trusted_writer_ids": [
+        "mail.acceptance_verifier"
+      ],
+      "closed_world_eligible": false
+    },
+    {
+      "name": "modeled.mail_accepted",
+      "argument_types": [
+        "operation"
+      ],
+      "category": "MODELED",
+      "trusted_writer_ids": [],
+      "closed_world_eligible": false
+    }
+  ],
+  "fluents": [],
+  "actions": [
+    {
+      "name": "mail.send",
+      "version": "1",
+      "digest": "e3425579280ac04e01dd8aebfac1489578d521b5029323486600f07d2b45596a"
+    }
+  ],
+  "hard_constraints": [],
+  "package_code_digest": "d81accb0c52ef7e5c0b9c69299aa794d3941df515308b6596253a91f132b1843",
+  "review_evidence_ids": []
+}

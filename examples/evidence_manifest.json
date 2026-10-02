@@ -1,0 +1,102 @@
+{
+  "schema_version": "steerarco.evidence_manifest/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+  "object_universe": [
+    {
+      "object_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+      "type": "client",
+      "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+      "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+      "resource_version_id": null,
+      "label": {
+        "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+        "sensitivity": "CONFIDENTIAL",
+        "client_ids": [
+          "965d7229-e4c2-5776-8116-78d44c35a0b3"
+        ],
+        "restrictions": [
+          "single_client",
+          "review_required"
+        ],
+        "provenance": [
+          "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+        ]
+      },
+      "binding_digest": "3817336993387aa89954c404e9e8351e128fbf4366ddce7d3bc30f2873c6eba8"
+    },
+    {
+      "object_id": "6792166e-5a08-54a7-a35a-f876e7172138",
+      "type": "invoice_version",
+      "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+      "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+      "resource_version_id": null,
+      "label": {
+        "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+        "sensitivity": "CONFIDENTIAL",
+        "client_ids": [
+          "965d7229-e4c2-5776-8116-78d44c35a0b3"
+        ],
+        "restrictions": [
+          "single_client",
+          "review_required"
+        ],
+        "provenance": [
+          "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+        ]
+      },
+      "binding_digest": "b7bbca831d9194c4a39b482930e13693a687179b8e52a0166f61bfe7d158a8a6"
+    },
+    {
+      "object_id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46",
+      "type": "operation",
+      "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+      "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+      "resource_version_id": null,
+      "label": {
+        "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+        "sensitivity": "CONFIDENTIAL",
+        "client_ids": [
+          "965d7229-e4c2-5776-8116-78d44c35a0b3"
+        ],
+        "restrictions": [
+          "single_client",
+          "review_required"
+        ],
+        "provenance": [
+          "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+        ]
+      },
+      "binding_digest": "a12930076ae78f32dc7352460f28498bc40e50960b8411bd259ad3c03585c5ff"
+    },
+    {
+      "object_id": "8ab7bb1f-46d0-51bb-a29c-828ea6eef243",
+      "type": "message_manifest_ref",
+      "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+      "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3",
+      "resource_version_id": null,
+      "label": {
+        "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+        "sensitivity": "CONFIDENTIAL",
+        "client_ids": [
+          "965d7229-e4c2-5776-8116-78d44c35a0b3"
+        ],
+        "restrictions": [
+          "single_client",
+          "review_required"
+        ],
+        "provenance": [
+          "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+        ]
+      },
+      "binding_digest": "13f2b804a5e1b53ab8b60875eed9cf52f31459c228ffe3077c54c9e2a4d65a24"
+    }
+  ],
+  "evidence_ids": [
+    "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+  ],
+  "closed_world_scopes": [],
+  "captured_at": "2026-10-02T00:00:00.000000Z",
+  "policy_epoch": "5",
+  "contract_revision": "1"
+}

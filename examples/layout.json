@@ -1,0 +1,13 @@
+{
+  "schema_version": "steerarco.layout/1",
+  "semantic_digest": "23a6ea5d2e51afec5ed7b3a3d2ab2dac35a686f1520a6b679f52dfb9fd934f0d",
+  "revision": "1",
+  "nodes": [
+    {
+      "node_id": "64e5e895-5f75-540b-b9b8-7cacadac5af0",
+      "x": 100,
+      "y": 80,
+      "collapsed": false
+    }
+  ]
+}

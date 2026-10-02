@@ -1,0 +1,23 @@
+{
+  "schema_version": "steerarco.adapter/1",
+  "adapter": {
+    "name": "resend.http",
+    "version": "1",
+    "digest": "395526e640d2c6f4bd6ceb2cbcfca44d3cca4a8afaead5f8552aab5801eaf9b9"
+  },
+  "dedup": true,
+  "window_seconds": "86400",
+  "query_by_id": true,
+  "query_by_key": false,
+  "conditional_write": false,
+  "webhook_verification": true,
+  "safe_ambiguity_replay": false,
+  "late_request_assumption": "Unbounded late requests are not externally fenced; replay remains disabled pending E02.",
+  "no_effect_classes": [],
+  "credential_permissions": [
+    "sending_access"
+  ],
+  "max_request_bytes": "2097152",
+  "conformance_digest": null,
+  "verified_at": null
+}

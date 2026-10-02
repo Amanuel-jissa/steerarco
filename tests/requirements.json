@@ -1,0 +1,544 @@
+{
+  "schema_version": "steerarco.requirements/1",
+  "requirements": [
+    {
+      "id": "R01",
+      "title": "Finite root and segment scope",
+      "level": "P0",
+      "modules": [
+        "contracts",
+        "scheduler"
+      ],
+      "acceptance_tests": [
+        "T09",
+        "T10"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R02",
+      "title": "Separate goal delivery and recovery",
+      "level": "P0",
+      "modules": [
+        "projector"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T11",
+        "T12"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R03",
+      "title": "Reviewed modules and pure planning",
+      "level": "P0",
+      "modules": [
+        "registry",
+        "deployment"
+      ],
+      "acceptance_tests": [
+        "T13",
+        "T14"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R04",
+      "title": "Tenant and credential isolation",
+      "level": "P0",
+      "modules": [
+        "api",
+        "db",
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T15",
+        "T16"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R05",
+      "title": "Versioned shared IR",
+      "level": "P0",
+      "modules": [
+        "contracts",
+        "compiler"
+      ],
+      "acceptance_tests": [
+        "T17",
+        "T18"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R06",
+      "title": "One execution engine and layout separation",
+      "level": "P0",
+      "modules": [
+        "web",
+        "compiler"
+      ],
+      "acceptance_tests": [
+        "T18",
+        "T19"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R07",
+      "title": "Exact integer transport and hashes",
+      "level": "P0",
+      "modules": [
+        "contracts",
+        "web"
+      ],
+      "acceptance_tests": [
+        "T20",
+        "T21"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R08",
+      "title": "Revision and binding invalidation",
+      "level": "P0",
+      "modules": [
+        "compiler",
+        "scheduler"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T07",
+        "T22"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R09",
+      "title": "Confirmed intent and anchored identities",
+      "level": "P0",
+      "modules": [
+        "intent",
+        "reviews"
+      ],
+      "acceptance_tests": [
+        "T23",
+        "T24"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R10",
+      "title": "Unknown and conflict evidence",
+      "level": "P0",
+      "modules": [
+        "evidence",
+        "policy"
+      ],
+      "acceptance_tests": [
+        "T07",
+        "T25",
+        "T26"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R11",
+      "title": "Bounded native semantics",
+      "level": "P0",
+      "modules": [
+        "semantics"
+      ],
+      "acceptance_tests": [
+        "T14",
+        "T27",
+        "T28"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R12",
+      "title": "Bounded search and qualified cost claims",
+      "level": "P0",
+      "modules": [
+        "planner"
+      ],
+      "acceptance_tests": [
+        "T09",
+        "T10",
+        "T29"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R13",
+      "title": "Independent validator",
+      "level": "P0",
+      "modules": [
+        "validator"
+      ],
+      "acceptance_tests": [
+        "T17",
+        "T27",
+        "T30"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R14",
+      "title": "Exact human operation approval",
+      "level": "P0",
+      "modules": [
+        "reviews",
+        "authority"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T16",
+        "T19"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R15",
+      "title": "Current policy and revocation",
+      "level": "P0",
+      "modules": [
+        "authority",
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T08",
+        "T22",
+        "T31"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R16",
+      "title": "Conservative information flow",
+      "level": "P0",
+      "modules": [
+        "policy",
+        "adapters"
+      ],
+      "acceptance_tests": [
+        "T13",
+        "T15",
+        "T32"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R17",
+      "title": "Root ancestor ledger accounting",
+      "level": "P0",
+      "modules": [
+        "ledger"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T02",
+        "T33"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R18",
+      "title": "Atomic reserve settle and transfer",
+      "level": "P0",
+      "modules": [
+        "ledger"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T03",
+        "T33",
+        "T34"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R19",
+      "title": "Stable effect slot and operation identity",
+      "level": "P0",
+      "modules": [
+        "execution"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T04",
+        "T35"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R20",
+      "title": "Durable attempts and fences",
+      "level": "P0",
+      "modules": [
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T03",
+        "T31",
+        "T36"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R21",
+      "title": "Qualified connector capabilities",
+      "level": "P0",
+      "modules": [
+        "adapters"
+      ],
+      "acceptance_tests": [
+        "T11",
+        "T36",
+        "T37"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R22",
+      "title": "Verified receipt and reconciliation",
+      "level": "P0",
+      "modules": [
+        "receipts"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T11",
+        "T37",
+        "T38"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R23",
+      "title": "Pre-write snapshot and restoration capacity",
+      "level": "P0",
+      "modules": [
+        "recovery",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T05",
+        "T39"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R24",
+      "title": "Conflict-safe restore",
+      "level": "P0",
+      "modules": [
+        "recovery",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T05",
+        "T34",
+        "T39"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R25",
+      "title": "Protected dependency cleanup",
+      "level": "P0",
+      "modules": [
+        "janitor",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T06",
+        "T39"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R26",
+      "title": "Database constraints and immutability",
+      "level": "P0",
+      "modules": [
+        "db"
+      ],
+      "acceptance_tests": [
+        "T15",
+        "T20",
+        "T33",
+        "T34"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R27",
+      "title": "Idempotent API commands",
+      "level": "P0",
+      "modules": [
+        "api"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T16",
+        "T35"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R28",
+      "title": "Atomic events and projections",
+      "level": "P0",
+      "modules": [
+        "audit",
+        "projector"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T11",
+        "T38"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R29",
+      "title": "Restart migrations and disaster containment",
+      "level": "P0",
+      "modules": [
+        "operations"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T40"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R30",
+      "title": "Authoritative accessible UI",
+      "level": "P0",
+      "modules": [
+        "web"
+      ],
+      "acceptance_tests": [
+        "T18",
+        "T19",
+        "T40"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R31",
+      "title": "Measured workloads and baseline",
+      "level": "P0_AND_PILOT",
+      "modules": [
+        "benchmarks"
+      ],
+      "acceptance_tests": [],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED",
+      "experiments": [
+        "E07",
+        "E08"
+      ]
+    },
+    {
+      "id": "R32",
+      "title": "High-risk experiments",
+      "level": "P0",
+      "modules": [
+        "engineering"
+      ],
+      "acceptance_tests": [],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED",
+      "experiments": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ]
+    },
+    {
+      "id": "R33",
+      "title": "Deterministic fault/concurrency suite",
+      "level": "P0",
+      "modules": [
+        "tests"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40"
+      ],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED"
+    },
+    {
+      "id": "R34",
+      "title": "Production release evidence",
+      "level": "P0",
+      "modules": [
+        "release"
+      ],
+      "acceptance_tests": [],
+      "status": "SPECIFIED_NOT_PRODUCTION_VERIFIED",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ]
+    }
+  ]
+}

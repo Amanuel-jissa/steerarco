@@ -1,0 +1,134 @@
+{
+  "schema_version": "steerarco.source_links/1",
+  "sources": [
+    {
+      "id": "W1",
+      "urls": [
+        "https://resend.com/docs/dashboard/emails/idempotency-keys"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W2",
+      "urls": [
+        "https://resend.com/docs/api-reference/emails/retrieve-email"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W3",
+      "urls": [
+        "https://resend.com/docs/webhooks/event-types"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W4",
+      "urls": [
+        "https://resend.com/docs/webhooks/verify-webhooks-requests"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W5",
+      "urls": [
+        "https://www.postgresql.org/docs/current/explicit-locking.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W6",
+      "urls": [
+        "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W7",
+      "urls": [
+        "https://www.rfc-editor.org/rfc/rfc8785"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W8",
+      "urls": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W9",
+      "urls": [
+        "https://github.com/KCL-Planning/VAL",
+        "https://juliaplanners.github.io/PDDL.jl/stable/"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W10",
+      "urls": [
+        "https://www.postgresql.org/docs/current/transaction-iso.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W11",
+      "urls": [
+        "https://resend.com/docs/api-reference/emails/send-email",
+        "https://resend.com/docs/api-reference/rate-limit"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W12",
+      "urls": [
+        "https://resend.com/docs/api-reference/api-keys/create-api-key"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W13",
+      "urls": [
+        "https://www.postgresql.org/docs/current/continuous-archiving.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    },
+    {
+      "id": "W14",
+      "urls": [
+        "https://json-schema.org/draft/2020-12",
+        "https://spec.openapis.org/oas/v3.1.1.html"
+      ],
+      "checked_on": "2026-10-01",
+      "authority": "primary_official",
+      "claim_boundary": "See source-specific claims in specification section 46; no live behavior certified."
+    }
+  ]
+}

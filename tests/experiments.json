@@ -1,0 +1,147 @@
+{
+  "schema_version": "steerarco.experiments/1",
+  "experiments": [
+    {
+      "id": "E01",
+      "title": "Real PostgreSQL ledger races",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Provider ambiguity/idempotency qualification",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Snapshot/CAS/GC/key races",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Cross-runtime review/hash equality",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Planning/intent oracle corpus",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "Crash/failover/PITR containment",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production",
+        "capability_enablement"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Operator pilot and fixed baseline",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production_evaluation"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Performance load matrix",
+      "status": "NOT_RUN",
+      "blocks": [
+        "production_evaluation"
+      ],
+      "report_required": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ]
+    }
+  ]
+}

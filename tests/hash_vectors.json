@@ -1,0 +1,62 @@
+[
+  {
+    "name": "large_integer",
+    "kind": "test",
+    "input": {
+      "quantity": "9007199254740993",
+      "maximum": "9223372036854775807"
+    },
+    "expected": "e3c86154c64a562e7fce4be698f9ace8d6e34cc74e3f3353def2a1adf9bc8058"
+  },
+  {
+    "name": "unicode",
+    "kind": "test",
+    "input": {
+      "body": "አማኑኤል / café / 😀\nsecond line",
+      "enabled": true
+    },
+    "expected": "54d87414b9a4862e501733f3b46153165073a188c87298acb37f62098129c6d0"
+  },
+  {
+    "name": "sets_already_normalized",
+    "kind": "test",
+    "input": {
+      "to": [
+        "a@example.com",
+        "b@example.com"
+      ],
+      "cc": [],
+      "value": null
+    },
+    "expected": "6ce00fd3b514780901323c567db34181902518e20b83d56bce54e61d535f6abe"
+  },
+  {
+    "name": "key_order",
+    "kind": "test",
+    "input": {
+      "z": "last",
+      "a": "first"
+    },
+    "expected": "758425cfb0e5c46bae3316eedef51c2b0a3b57fab5c4c7ab2661dc5674fae616"
+  },
+  {
+    "name": "numeric_property_names",
+    "kind": "test",
+    "input": {
+      "10": "ten",
+      "2": "two",
+      "a": "letter"
+    },
+    "expected": "6145185041a99086cd3adad216b55c543fd05ede8c9f2abf9906c8e8f0916bee"
+  },
+  {
+    "name": "uint63_max",
+    "kind": "test",
+    "input": {
+      "value": "9223372036854775807",
+      "enabled": true,
+      "other": null
+    },
+    "expected": "ce275fb3af0bf7e3b5c1f8e59d8bc3d5c5265ec5c57cdbc541921f5dbb338d7e"
+  }
+]

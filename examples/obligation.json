@@ -1,0 +1,37 @@
+{
+  "schema_version": "steerarco.obligation/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+  "scope_id": "f90913d5-aa57-597b-b760-e309611343b4",
+  "obligation_id": "922c9d9f-ed01-5998-b243-c341720c32b4",
+  "revision": "2",
+  "target_document_id": "259f8cf7-0cb6-53a9-9a85-4efb5c74c9ca",
+  "original_version_id": "3396359b-e5ac-5296-a9b2-99a8760e5baa",
+  "original_digest": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+  "snapshot": {
+    "blob_id": "9348bcbe-71c8-52df-9489-32918a2d6fd2",
+    "storage_generation": "27731148-1daf-51b6-b225-c751569146f3",
+    "sha256": "0682c5f2076f099c34cfdd15a9e063849ed437a49677e6fcc5b4198c76575be5",
+    "byte_length": "1200",
+    "media_type": "application/octet-stream"
+  },
+  "key_version_id": "e2f8a183-6f9b-54c0-827d-21b6300ede8a",
+  "forward_operation_id": "d9d030d2-b155-50ff-b3eb-800aca4c3dee",
+  "forward_result_version_id": "909467d3-eac3-50f6-9b82-fdb6357b97b1",
+  "restore_action": {
+    "name": "docs.restore",
+    "version": "1",
+    "digest": "6464488b39d76879f185dfb7284779fb02064f86090c7d78af76a6c8d047a4a6"
+  },
+  "reservation_ids": [
+    "8ac3ca30-78d1-5fdb-be43-cc5e3bd5ec16"
+  ],
+  "dependency_resource_ids": [
+    "9348bcbe-71c8-52df-9489-32918a2d6fd2",
+    "e2f8a183-6f9b-54c0-827d-21b6300ede8a"
+  ],
+  "depends_on_obligation_ids": [],
+  "authority_expires_at": "2026-10-05T00:00:00.000000Z",
+  "ordinary_retention_until": "2026-10-09T00:00:00.000000Z",
+  "state": "CONFLICT"
+}

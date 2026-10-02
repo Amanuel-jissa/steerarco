@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "steerarco.test_cases/1"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "module",
+          "environment",
+          "status",
+          "seed",
+          "initial",
+          "steps",
+          "assertions",
+          "required_evidence",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^T[0-9]{2}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "module": {
+            "type": "string"
+          },
+          "environment": {
+            "enum": [
+              "reference",
+              "postgresql",
+              "provider",
+              "object_store",
+              "full_stack",
+              "browser",
+              "deployment"
+            ]
+          },
+          "status": {
+            "const": "REQUIRED_NOT_RUN"
+          },
+          "seed": {
+            "type": "string"
+          },
+          "initial": {
+            "type": "object"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sequence",
+                "actor",
+                "command",
+                "fault"
+              ]
+            }
+          },
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "expression"
+              ]
+            }
+          },
+          "required_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "structured_trace": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

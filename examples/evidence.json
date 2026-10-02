@@ -1,0 +1,26 @@
+{
+  "schema_version": "steerarco.evidence/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "evidence_id": "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9",
+  "fact": {
+    "name": "invoice_current",
+    "args": [
+      {
+        "kind": "object",
+        "type": "invoice_version",
+        "id": "6792166e-5a08-54a7-a35a-f876e7172138"
+      }
+    ]
+  },
+  "truth": "TRUE",
+  "writer_id": "catalog_ingester",
+  "source_version": "17",
+  "source_scope": "client-a-complete-local-catalog",
+  "observed_at": "2026-10-02T00:00:00.000000Z",
+  "ingested_at": "2026-10-02T00:00:00.000000Z",
+  "expires_at": "2026-10-02T00:01:00.000000Z",
+  "integrity_digest": "2ed22823165d6c00347c1e461d2c435a6661b827d0ca56316d3e0f397101543e",
+  "verifier_digest": "22898f860a16ce129c03661b3d49a6fdd48fb456a6454e1febd2ed4bd293dec0",
+  "dependencies": [],
+  "invalidation_revision": "0"
+}

@@ -1,0 +1,6788 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "SteerArco command API",
+    "version": "1.1-candidate",
+    "description": "Contract for implementation, not a running service. Server semantics in specification are mandatory."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    },
+    {
+      "agentBearer": []
+    }
+  ],
+  "paths": {
+    "/tasks/drafts": {
+      "post": {
+        "operationId": "draft",
+        "summary": "draft",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draftRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/confirm": {
+      "post": {
+        "operationId": "confirm",
+        "summary": "confirm",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/confirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/plans": {
+      "post": {
+        "operationId": "plan",
+        "summary": "plan",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/planRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/start": {
+      "post": {
+        "operationId": "start",
+        "summary": "start",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/startRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/pause": {
+      "post": {
+        "operationId": "pause",
+        "summary": "pause",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/pauseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/resume": {
+      "post": {
+        "operationId": "resume",
+        "summary": "resume",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/resumeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/amendments": {
+      "post": {
+        "operationId": "amend",
+        "summary": "amend",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/amendRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/amendments/{id}/confirm": {
+      "post": {
+        "operationId": "confirm_amendment",
+        "summary": "confirm amendment",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/confirm_amendmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/delegations": {
+      "post": {
+        "operationId": "delegate",
+        "summary": "delegate",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/delegateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews/{id}/decide": {
+      "post": {
+        "operationId": "decide",
+        "summary": "decide",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/decideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "summary": "cancel",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cancelRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{id}/reconcile": {
+      "post": {
+        "operationId": "reconcile",
+        "summary": "reconcile",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/reconcileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{id}/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "summary": "resolve",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/resolveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/obligations/{id}/restore": {
+      "post": {
+        "operationId": "restore",
+        "summary": "restore",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/restoreRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/obligations/{id}/retain": {
+      "post": {
+        "operationId": "retain",
+        "summary": "retain",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/retainRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/obligations/{id}/abandon": {
+      "post": {
+        "operationId": "abandon",
+        "summary": "abandon",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/abandonRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/policies": {
+      "post": {
+        "operationId": "publish_policy",
+        "summary": "publish policy",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publish_policyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/connectors": {
+      "post": {
+        "operationId": "configure_connector",
+        "summary": "configure connector",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/configure_connectorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/emergency-stop": {
+      "post": {
+        "operationId": "emergency_stop",
+        "summary": "emergency stop",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/emergency_stopRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/packages/quarantine": {
+      "post": {
+        "operationId": "quarantine",
+        "summary": "quarantine",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/quarantineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/memberships/revoke": {
+      "post": {
+        "operationId": "revoke_member",
+        "summary": "revoke member",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/revoke_memberRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/layout": {
+      "post": {
+        "operationId": "save_layout",
+        "summary": "save layout",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/save_layoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/diagnostics/step": {
+      "post": {
+        "operationId": "step",
+        "summary": "step",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/stepRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/exports": {
+      "post": {
+        "operationId": "export_audit",
+        "summary": "export audit",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/export_auditRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/obligations/{id}/authority-renewals": {
+      "post": {
+        "operationId": "renew_restore_authority",
+        "summary": "renew restore authority",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/renew_restore_authorityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/obligations/{id}/compensation-drafts": {
+      "post": {
+        "operationId": "propose_compensation",
+        "summary": "propose compensation",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/propose_compensationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/packages": {
+      "post": {
+        "operationId": "install_package",
+        "summary": "install package",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/install_packageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/role-grants": {
+      "post": {
+        "operationId": "grant_role",
+        "summary": "grant role",
+        "description": "Authoritative server command; human-only actions require entitled human session and exact challenge. Null challenge/binding is permitted only for non-review commands. Semantic service checks apply.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/grant_roleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Durably accepted for processing, not external success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent existing result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}": {
+      "get": {
+        "operationId": "get_tasks_root",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunState"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/graph": {
+      "get": {
+        "operationId": "get_tasks_root_graph",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IR"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/events": {
+      "get": {
+        "operationId": "get_tasks_root_events",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/UInt"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Event"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/recovery": {
+      "get": {
+        "operationId": "get_tasks_root_recovery",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Obligation"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews/{id}": {
+      "get": {
+        "operationId": "get_reviews_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/nodes/{id}/probe": {
+      "get": {
+        "operationId": "get_nodes_id_probe",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProbeView"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{root}/nodes": {
+      "get": {
+        "operationId": "get_tasks_root_nodes",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized view, with current permission checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NodeExecution"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "steerarco_session"
+      },
+      "agentBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "UInt": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})$",
+        "format": "uint63",
+        "description": "Decimal string; semantic validator enforces <= 9223372036854775807."
+      },
+      "Digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Time": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{6}Z$"
+      },
+      "Name": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.-]{0,127}$"
+      },
+      "Mailbox": {
+        "type": "string",
+        "maxLength": 254,
+        "pattern": "^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+$",
+        "description": "V1 ASCII addr-spec; reviewed parser must also validate domain and header safety; no display name."
+      },
+      "ActionRef": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "version": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "Label": {
+        "type": "object",
+        "properties": {
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "CONFIDENTIAL",
+              "RESTRICTED"
+            ]
+          },
+          "client_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 128
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "tenant_id",
+          "sensitivity",
+          "client_ids",
+          "restrictions",
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "ByteRef": {
+        "type": "object",
+        "properties": {
+          "blob_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "storage_generation": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "byte_length": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "media_type": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "blob_id",
+          "storage_generation",
+          "sha256",
+          "byte_length",
+          "media_type"
+        ],
+        "additionalProperties": false
+      },
+      "ArtifactRef": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.artifact/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "document_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "version_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "bytes": {
+            "$ref": "#/components/schemas/ByteRef"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          },
+          "provenance_evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "document_id",
+          "version_id",
+          "bytes",
+          "label",
+          "provenance_evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "Term": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "object"
+              },
+              "type": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "id": {
+                "$ref": "#/components/schemas/Id"
+              }
+            },
+            "required": [
+              "kind",
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "var"
+              },
+              "name": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "type": {
+                "$ref": "#/components/schemas/Name"
+              }
+            },
+            "required": [
+              "kind",
+              "name",
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "scalar"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "uint63",
+                  "string",
+                  "boolean",
+                  "int64"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "boolean"
+                ],
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "kind",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "fluent"
+              },
+              "name": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Term"
+                },
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "kind",
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Formula": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "atom"
+              },
+              "name": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Term"
+                },
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "op",
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "and",
+                  "or"
+                ]
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Formula"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "op",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "not"
+              },
+              "arg": {
+                "$ref": "#/components/schemas/Formula"
+              }
+            },
+            "required": [
+              "op",
+              "arg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "equal",
+                  "lt",
+                  "le",
+                  "gt",
+                  "ge"
+                ]
+              },
+              "left": {
+                "$ref": "#/components/schemas/Term"
+              },
+              "right": {
+                "$ref": "#/components/schemas/Term"
+              }
+            },
+            "required": [
+              "op",
+              "left",
+              "right"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "member"
+              },
+              "item": {
+                "$ref": "#/components/schemas/Term"
+              },
+              "set": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Term"
+                },
+                "maxItems": 64
+              }
+            },
+            "required": [
+              "op",
+              "item",
+              "set"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "forall",
+                  "exists"
+                ]
+              },
+              "variable": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "type": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "body": {
+                "$ref": "#/components/schemas/Formula"
+              }
+            },
+            "required": [
+              "op",
+              "variable",
+              "type",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Effect": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add_fact",
+                  "remove_fact"
+                ]
+              },
+              "name": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Term"
+                },
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "op",
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "assign",
+                  "increment"
+                ]
+              },
+              "fluent": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "value": {
+                "$ref": "#/components/schemas/Term"
+              }
+            },
+            "required": [
+              "op",
+              "fluent",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "when"
+              },
+              "guard": {
+                "$ref": "#/components/schemas/Formula"
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Effect"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "op",
+              "guard",
+              "effects"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.evidence/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "evidence_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "fact": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Term"
+                },
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          "truth": {
+            "type": "string",
+            "enum": [
+              "TRUE",
+              "FALSE",
+              "UNKNOWN",
+              "CONFLICT"
+            ]
+          },
+          "writer_id": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "source_version": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "source_scope": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "observed_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "ingested_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "integrity_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "verifier_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "invalidation_revision": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "evidence_id",
+          "fact",
+          "truth",
+          "writer_id",
+          "source_version",
+          "source_scope",
+          "observed_at",
+          "ingested_at",
+          "expires_at",
+          "integrity_digest",
+          "verifier_digest",
+          "dependencies",
+          "invalidation_revision"
+        ],
+        "additionalProperties": false
+      },
+      "BudgetVector": {
+        "type": "object",
+        "properties": {
+          "read_calls": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "write_ops": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "send_ops": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "attempt_calls": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "app_egress_bytes": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "required": [
+          "read_calls",
+          "write_ops",
+          "send_ops",
+          "attempt_calls",
+          "app_egress_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "Scope": {
+        "type": "object",
+        "properties": {
+          "client_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64
+          },
+          "document_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64
+          },
+          "source_fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 64
+          },
+          "allowed_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionRef"
+            },
+            "maxItems": 64
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 1
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 0
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "client_ids",
+          "document_ids",
+          "source_fields",
+          "allowed_actions",
+          "to",
+          "cc",
+          "bcc"
+        ],
+        "additionalProperties": false
+      },
+      "Contract": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.task/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "owner_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "template": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "client_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "contact_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "goal": {
+            "$ref": "#/components/schemas/Formula"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "budgets": {
+            "$ref": "#/components/schemas/BudgetVector"
+          },
+          "freshness": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "SNAPSHOT",
+                  "LOCAL_CURRENT_AT_COMMIT"
+                ]
+              },
+              "max_sync_age_seconds": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "snapshot_invoice_version": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "max_sync_age_seconds",
+              "snapshot_invoice_version"
+            ],
+            "additionalProperties": false
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "automatic_restore": {
+                "type": "boolean"
+              },
+              "authority_ttl_seconds": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "ordinary_retention_seconds": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "success_policy": {
+                "type": "string",
+                "enum": [
+                  "CLOSE_ON_VERIFIED_SUCCESS",
+                  "REQUIRE_OWNER_DECISION"
+                ]
+              }
+            },
+            "required": [
+              "automatic_restore",
+              "authority_ttl_seconds",
+              "ordinary_retention_seconds",
+              "success_policy"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "max_nodes": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_continuations": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_leaves": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_depth": {
+                "$ref": "#/components/schemas/UInt"
+              }
+            },
+            "required": [
+              "max_nodes",
+              "max_continuations",
+              "max_leaves",
+              "max_depth"
+            ],
+            "additionalProperties": false
+          },
+          "deadline": {
+            "$ref": "#/components/schemas/Time"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "revision",
+          "owner_id",
+          "template",
+          "client_id",
+          "contact_id",
+          "goal",
+          "scope",
+          "budgets",
+          "freshness",
+          "recovery",
+          "limits",
+          "deadline"
+        ],
+        "additionalProperties": false
+      },
+      "Binding": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "literal"
+              },
+              "type": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "null"
+                ],
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "kind",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "object"
+              },
+              "type": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "object_id": {
+                "$ref": "#/components/schemas/Id"
+              }
+            },
+            "required": [
+              "kind",
+              "type",
+              "object_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "output"
+              },
+              "node_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "port": {
+                "$ref": "#/components/schemas/Name"
+              }
+            },
+            "required": [
+              "kind",
+              "node_id",
+              "port"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "evidence"
+              },
+              "evidence_id": {
+                "$ref": "#/components/schemas/Id"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Port": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "schema_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "client_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "schema_digest",
+          "required",
+          "client_id"
+        ],
+        "additionalProperties": false
+      },
+      "Node": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "call_path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 4
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActionRef"
+          },
+          "effect_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "maxItems": 32
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "maxItems": 32
+          },
+          "bindings": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Binding"
+            }
+          },
+          "guard": {
+            "$ref": "#/components/schemas/Formula"
+          },
+          "barrier": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "OBSERVATION",
+              "HUMAN_REVIEW"
+            ]
+          },
+          "conditional": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "node_id",
+          "call_path",
+          "action",
+          "effect_slot",
+          "inputs",
+          "outputs",
+          "bindings",
+          "guard",
+          "barrier",
+          "conditional"
+        ],
+        "additionalProperties": false
+      },
+      "Edge": {
+        "type": "object",
+        "properties": {
+          "from_node": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "from_port": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "to_node": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "to_port": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "DATA",
+              "CONTROL",
+              "AUTHORITY",
+              "RECOVERY"
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "SUCCEEDED",
+              "TERMINAL",
+              "EVIDENCE_TRUE",
+              "OBLIGATION_ACTIVE"
+            ]
+          }
+        },
+        "required": [
+          "from_node",
+          "from_port",
+          "to_node",
+          "to_port",
+          "kind",
+          "condition"
+        ],
+        "additionalProperties": false
+      },
+      "ObjectRecord": {
+        "type": "object",
+        "properties": {
+          "object_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "client_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resource_version_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          },
+          "binding_digest": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "required": [
+          "object_id",
+          "type",
+          "tenant_id",
+          "client_id",
+          "resource_version_id",
+          "label",
+          "binding_digest"
+        ],
+        "additionalProperties": false
+      },
+      "EvidenceManifest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.evidence_manifest/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "object_universe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjectRecord"
+            },
+            "maxItems": 64
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 4096
+          },
+          "closed_world_scopes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "predicate": {
+                  "$ref": "#/components/schemas/Name"
+                },
+                "source_scope": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "completeness_evidence_id": {
+                  "$ref": "#/components/schemas/Id"
+                }
+              },
+              "required": [
+                "predicate",
+                "source_scope",
+                "completeness_evidence_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 64
+          },
+          "captured_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "contract_revision": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "object_universe",
+          "evidence_ids",
+          "closed_world_scopes",
+          "captured_at",
+          "policy_epoch",
+          "contract_revision"
+        ],
+        "additionalProperties": false
+      },
+      "IR": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.ir/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "plan_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "contract_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "contract_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "domain_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "evidence_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "compiler_version": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "maxItems": 128
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "maxItems": 512
+          },
+          "segment_goal": {
+            "$ref": "#/components/schemas/Formula"
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "max_objects": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_actions": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_expansions": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_depth": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_time_ms": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "max_memory_bytes": {
+                "$ref": "#/components/schemas/UInt"
+              }
+            },
+            "required": [
+              "max_objects",
+              "max_actions",
+              "max_expansions",
+              "max_depth",
+              "max_time_ms",
+              "max_memory_bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "plan_id",
+          "revision",
+          "contract_revision",
+          "contract_digest",
+          "policy_epoch",
+          "domain_digest",
+          "evidence_digest",
+          "compiler_version",
+          "nodes",
+          "edges",
+          "segment_goal",
+          "limits"
+        ],
+        "additionalProperties": false
+      },
+      "Layout": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.layout/1"
+          },
+          "semantic_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "collapsed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "node_id",
+                "x",
+                "y",
+                "collapsed"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "schema_version",
+          "semantic_digest",
+          "revision",
+          "nodes"
+        ],
+        "additionalProperties": false
+      },
+      "Attachment": {
+        "type": "object",
+        "properties": {
+          "artifact": {
+            "$ref": "#/components/schemas/ArtifactRef"
+          },
+          "filename": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9_.-]+\\.pdf$"
+          }
+        },
+        "required": [
+          "artifact",
+          "filename"
+        ],
+        "additionalProperties": false
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.message/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sender_identity_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sender_mailbox": {
+            "$ref": "#/components/schemas/Mailbox"
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 1
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 0
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mailbox"
+            },
+            "maxItems": 0
+          },
+          "subject": {
+            "$ref": "#/components/schemas/ByteRef"
+          },
+          "body": {
+            "$ref": "#/components/schemas/ByteRef"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Attachment"
+            },
+            "maxItems": 4
+          },
+          "headers": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "invoice_version_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "catalog_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "sender_identity_id",
+          "sender_mailbox",
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "attachments",
+          "headers",
+          "invoice_version_id",
+          "catalog_revision",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "OperationBinding": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "FORWARD",
+              "RECOVERY",
+              "OBSERVATION"
+            ]
+          },
+          "reconciles_operation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "scope_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "operation_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "effect_slot": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "node_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActionRef"
+          },
+          "contract_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "plan_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "manifest_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ByteRef"
+          },
+          "adapter_config_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "provider_key": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "mode",
+          "reconciles_operation_id",
+          "tenant_id",
+          "root_id",
+          "scope_id",
+          "operation_id",
+          "effect_slot",
+          "generation",
+          "node_id",
+          "action",
+          "contract_revision",
+          "plan_revision",
+          "policy_epoch",
+          "manifest_digest",
+          "request_digest",
+          "payload",
+          "adapter_config_digest",
+          "provider_key"
+        ],
+        "additionalProperties": false
+      },
+      "Operation": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.operation/1"
+          },
+          "binding": {
+            "$ref": "#/components/schemas/OperationBinding"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PROPOSED",
+              "RESERVED",
+              "DISPATCH_COMMITTED",
+              "ATTEMPT_STARTED",
+              "SUCCEEDED",
+              "FAILED_NO_EFFECT",
+              "OUTCOME_UNKNOWN",
+              "CANCELLED_NO_ATTEMPT",
+              "CONSERVATIVE_SPENT"
+            ]
+          },
+          "fence": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "attempt_count": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "dispatch_committed_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_attempt_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retry_until": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "receipt_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "binding",
+          "state",
+          "fence",
+          "attempt_count",
+          "dispatch_committed_at",
+          "first_attempt_at",
+          "retry_until",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "Approval": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.approval/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "approval_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "review_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "operation_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "binding_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "challenge_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "actor_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "entitlement_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "DENY"
+            ]
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "contract_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "approved_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "commit_before": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "retry_until": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "max_attempts": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "max_request_bytes": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "approval_id",
+          "review_id",
+          "operation_id",
+          "binding_digest",
+          "challenge_digest",
+          "actor_id",
+          "entitlement_revision",
+          "decision",
+          "policy_epoch",
+          "contract_revision",
+          "approved_at",
+          "commit_before",
+          "retry_until",
+          "max_attempts",
+          "max_request_bytes"
+        ],
+        "additionalProperties": false
+      },
+      "Obligation": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.obligation/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "scope_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "obligation_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "target_document_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "original_version_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "original_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/ByteRef"
+          },
+          "key_version_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "forward_operation_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "forward_result_version_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "restore_action": {
+            "$ref": "#/components/schemas/ActionRef"
+          },
+          "reservation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "dependency_resource_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "depends_on_obligation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "authority_expires_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "ordinary_retention_until": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PREPARED",
+              "ACTIVE",
+              "RESTORING",
+              "CONFLICT",
+              "EXPIRED_NEEDS_REVIEW",
+              "RETAINED",
+              "RESTORED",
+              "CLOSED_NO_WRITE",
+              "CLOSED_SUCCESS",
+              "ABANDONED_BY_OWNER"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "scope_id",
+          "obligation_id",
+          "revision",
+          "target_document_id",
+          "original_version_id",
+          "original_digest",
+          "snapshot",
+          "key_version_id",
+          "forward_operation_id",
+          "forward_result_version_id",
+          "restore_action",
+          "reservation_ids",
+          "dependency_resource_ids",
+          "depends_on_obligation_ids",
+          "authority_expires_at",
+          "ordinary_retention_until",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.receipt/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "receipt_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "operation_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "attempt_number": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "PROVEN_NO_EFFECT",
+              "UNKNOWN",
+              "OBSERVATION_ONLY"
+            ]
+          },
+          "provider_account_id": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "provider_message_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "correlation_kind": {
+            "type": "string",
+            "enum": [
+              "BROKER_REQUEST_BINDING",
+              "PROVIDER_ATTESTED",
+              "VERIFIED_METADATA",
+              "MANUAL_EVIDENCE"
+            ]
+          },
+          "adapter_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "observed_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "raw_evidence_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "NOT_OBSERVED",
+              "DELIVERED_TO_SERVER",
+              "BOUNCED",
+              "SUPPRESSED",
+              "CONFLICT"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "receipt_id",
+          "operation_id",
+          "attempt_number",
+          "kind",
+          "provider_account_id",
+          "provider_message_id",
+          "request_digest",
+          "correlation_kind",
+          "adapter_digest",
+          "observed_at",
+          "raw_evidence_digest",
+          "delivery"
+        ],
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.event/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "event_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "sequence": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "occurred_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "actor_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "contract_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "plan_revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UInt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "obligation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "safe_payload": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "boolean",
+                "null"
+              ],
+              "maxLength": 512
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "event_id",
+          "sequence",
+          "kind",
+          "occurred_at",
+          "actor_id",
+          "contract_revision",
+          "plan_revision",
+          "operation_id",
+          "node_id",
+          "obligation_id",
+          "reason_code",
+          "safe_payload"
+        ],
+        "additionalProperties": false
+      },
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.policy/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "allow_all": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Formula"
+            },
+            "maxItems": 128
+          },
+          "deny_any": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Formula"
+            },
+            "maxItems": 128
+          },
+          "reviewed_actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionRef"
+            },
+            "maxItems": 128
+          },
+          "reviewer_roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 128
+          },
+          "enabled_connector_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "effective_at": {
+            "$ref": "#/components/schemas/Time"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "epoch",
+          "allow_all",
+          "deny_any",
+          "reviewed_actions",
+          "reviewer_roles",
+          "enabled_connector_ids",
+          "effective_at"
+        ],
+        "additionalProperties": false
+      },
+      "AdapterCapabilities": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.adapter/1"
+          },
+          "adapter": {
+            "$ref": "#/components/schemas/ActionRef"
+          },
+          "dedup": {
+            "type": "boolean"
+          },
+          "window_seconds": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "query_by_id": {
+            "type": "boolean"
+          },
+          "query_by_key": {
+            "type": "boolean"
+          },
+          "conditional_write": {
+            "type": "boolean"
+          },
+          "webhook_verification": {
+            "type": "boolean"
+          },
+          "safe_ambiguity_replay": {
+            "type": "boolean"
+          },
+          "late_request_assumption": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "no_effect_classes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "maxItems": 128
+          },
+          "credential_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "maxItems": 128
+          },
+          "max_request_bytes": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "conformance_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "adapter",
+          "dedup",
+          "window_seconds",
+          "query_by_id",
+          "query_by_key",
+          "conditional_write",
+          "webhook_verification",
+          "safe_ambiguity_replay",
+          "late_request_assumption",
+          "no_effect_classes",
+          "credential_permissions",
+          "max_request_bytes",
+          "conformance_digest",
+          "verified_at"
+        ],
+        "additionalProperties": false
+      },
+      "RunState": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.run/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "run_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "semantic_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "CONFIRMED",
+              "RUNNING",
+              "PAUSED_REVIEW",
+              "PAUSED_EVIDENCE",
+              "STOP_REQUESTED",
+              "QUIESCENT"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "UNDECIDED",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "health_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "UNCERTAIN_EFFECT",
+                "RECOVERY_PENDING",
+                "RECOVERY_CONFLICT",
+                "RETAINED_OBLIGATIONS",
+                "ABANDONED_RECOVERY"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 5
+          },
+          "as_of_sequence": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "ledger": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scope_id": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "dimension": {
+                  "$ref": "#/components/schemas/Name"
+                },
+                "approved": {
+                  "$ref": "#/components/schemas/UInt"
+                },
+                "spent": {
+                  "$ref": "#/components/schemas/UInt"
+                },
+                "held": {
+                  "$ref": "#/components/schemas/UInt"
+                }
+              },
+              "required": [
+                "scope_id",
+                "dimension",
+                "approved",
+                "spent",
+                "held"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          },
+          "unresolved_operation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "unresolved_obligation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "run_id",
+          "semantic_digest",
+          "lifecycle",
+          "outcome",
+          "health_flags",
+          "as_of_sequence",
+          "ledger",
+          "unresolved_operation_ids",
+          "unresolved_obligation_ids"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.error/1"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UInt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "code",
+          "message",
+          "retryable",
+          "entity_id",
+          "current_revision"
+        ],
+        "additionalProperties": false
+      },
+      "Command": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "boolean",
+                "null"
+              ],
+              "maxLength": 4096
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "CommandResult": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command_result/1"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "entity_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resource_path": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "entity_id",
+          "revision",
+          "status",
+          "reason_code",
+          "resource_path"
+        ],
+        "additionalProperties": false
+      },
+      "ActionManifest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.action/1"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActionRef"
+          },
+          "parameter_types": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Name"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "maxItems": 32
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Port"
+            },
+            "maxItems": 32
+          },
+          "precondition": {
+            "$ref": "#/components/schemas/Formula"
+          },
+          "modeled_effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Effect"
+            },
+            "maxItems": 128
+          },
+          "footprint_function": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "quantities_function": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "observation_verifier": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "trusted_live_writes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 128
+          },
+          "label_function": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "adapter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActionRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effect_class": {
+            "type": "string",
+            "enum": [
+              "PURE",
+              "SENSITIVE_READ",
+              "CONTROLLED_WRITE",
+              "IRREVERSIBLE_SEND",
+              "REVIEW_BARRIER",
+              "RECOVERY"
+            ]
+          },
+          "retry_profile": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "LOCAL_ATOMIC",
+              "CONSERVATIVE_EXTERNAL",
+              "QUALIFIED_DEDUP"
+            ]
+          },
+          "recovery_kind": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "CONTROLLED_RESTORE",
+              "IRREVERSIBLE"
+            ]
+          },
+          "barrier": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "OBSERVATION",
+              "HUMAN_REVIEW"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "action",
+          "parameter_types",
+          "inputs",
+          "outputs",
+          "precondition",
+          "modeled_effects",
+          "footprint_function",
+          "quantities_function",
+          "observation_verifier",
+          "trusted_live_writes",
+          "label_function",
+          "adapter",
+          "effect_class",
+          "retry_profile",
+          "recovery_kind",
+          "barrier"
+        ],
+        "additionalProperties": false
+      },
+      "ReviewView": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.review_view/1"
+          },
+          "review_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "message": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "operation_binding": {
+            "$ref": "#/components/schemas/OperationBinding"
+          },
+          "binding_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "challenge": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "challenge_expires_at": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "current_policy_epoch": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "source_evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "approval_max_attempts": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "approval_max_request_bytes": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "commit_before": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "retry_until": {
+            "$ref": "#/components/schemas/Time"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "blocking_reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "schema_version",
+          "review_id",
+          "revision",
+          "message",
+          "operation_binding",
+          "binding_digest",
+          "challenge",
+          "challenge_expires_at",
+          "current_policy_epoch",
+          "source_evidence_ids",
+          "approval_max_attempts",
+          "approval_max_request_bytes",
+          "commit_before",
+          "retry_until",
+          "eligible",
+          "blocking_reason_codes"
+        ],
+        "additionalProperties": false
+      },
+      "NodeExecution": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.node_execution/1"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "plan_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "node_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "WAITING_INPUT",
+              "CONDITIONAL",
+              "READY",
+              "WAITING_REVIEW",
+              "AUTHORIZING",
+              "RESERVED",
+              "COMMITTED",
+              "IN_FLIGHT",
+              "SUCCEEDED",
+              "FAILED_NO_EFFECT",
+              "UNKNOWN",
+              "BLOCKED",
+              "SKIPPED",
+              "CANCELLED"
+            ]
+          },
+          "output_bindings": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Binding"
+            }
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "obligation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 128
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "as_of_sequence": {
+            "$ref": "#/components/schemas/UInt"
+          }
+        },
+        "required": [
+          "schema_version",
+          "tenant_id",
+          "root_id",
+          "plan_id",
+          "node_id",
+          "revision",
+          "state",
+          "output_bindings",
+          "operation_id",
+          "obligation_ids",
+          "reason_code",
+          "as_of_sequence"
+        ],
+        "additionalProperties": false
+      },
+      "ProbeView": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.probe_view/1"
+          },
+          "execution": {
+            "$ref": "#/components/schemas/NodeExecution"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "maxItems": 128
+          },
+          "payload_access": {
+            "type": "string",
+            "enum": [
+              "METADATA_ONLY",
+              "AUTHORIZED_BYTES",
+              "DENIED"
+            ]
+          },
+          "blob_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ByteRef"
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "schema_version",
+          "execution",
+          "evidence",
+          "payload_access",
+          "blob_refs"
+        ],
+        "additionalProperties": false
+      },
+      "draftRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "template": {
+                "$ref": "#/components/schemas/Name"
+              },
+              "request_text": {
+                "type": "string",
+                "maxLength": 8192
+              },
+              "slots": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/components/schemas/Name"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 256
+                }
+              }
+            },
+            "required": [
+              "template",
+              "request_text",
+              "slots"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "confirmRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "draft_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "draft_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "planRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "contract_revision": {
+                "$ref": "#/components/schemas/UInt"
+              },
+              "route_preference": {
+                "type": "string",
+                "enum": [
+                  "TEMPLATE",
+                  "BOUNDED_SEARCH"
+                ]
+              }
+            },
+            "required": [
+              "contract_revision",
+              "route_preference"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "startRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "plan_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "plan_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "pauseRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "resumeRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "plan_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "plan_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "amendRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "proposed_contract": {
+                "$ref": "#/components/schemas/Contract"
+              }
+            },
+            "required": [
+              "proposed_contract"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "confirm_amendmentRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "diff_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "diff_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "delegateRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "parent_scope_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "agent_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "scope": {
+                "$ref": "#/components/schemas/Scope"
+              },
+              "budgets": {
+                "$ref": "#/components/schemas/BudgetVector"
+              }
+            },
+            "required": [
+              "parent_scope_id",
+              "agent_id",
+              "scope",
+              "budgets"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "decideRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "APPROVE",
+                  "DENY"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "cancelRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "recovery_choice": {
+                "type": "string",
+                "enum": [
+                  "CONTINUE_VALID_RESTORE",
+                  "REVOKE_RESTORE"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "recovery_choice",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "reconcileRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "QUERY",
+                  "INGEST_EVIDENCE"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "mode",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "resolveRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "SUCCESS",
+                  "NO_EFFECT",
+                  "CONSERVATIVE_SPENT"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "decision",
+              "evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "restoreRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "expected_head": {
+                "$ref": "#/components/schemas/Id"
+              }
+            },
+            "required": [
+              "expected_head"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "retainRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "review_at": {
+                "$ref": "#/components/schemas/Time"
+              }
+            },
+            "required": [
+              "review_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "abandonRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "publish_policyRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "policy": {
+                "$ref": "#/components/schemas/Policy"
+              }
+            },
+            "required": [
+              "policy"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "configure_connectorRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "connector_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "capabilities": {
+                "$ref": "#/components/schemas/AdapterCapabilities"
+              },
+              "secret_ref": {
+                "type": "string",
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "connector_id",
+              "capabilities",
+              "secret_ref"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "emergency_stopRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "enabled",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "quarantineRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "domain_digest": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "domain_digest",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "revoke_memberRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "user_id",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "save_layoutRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "layout": {
+                "$ref": "#/components/schemas/Layout"
+              }
+            },
+            "required": [
+              "layout"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "stepRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "plan_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "node_id",
+              "plan_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "export_auditRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "include_payload": {
+                "type": "boolean"
+              },
+              "destination": {
+                "type": "string",
+                "enum": [
+                  "AUTHENTICATED_DOWNLOAD"
+                ]
+              }
+            },
+            "required": [
+              "include_payload",
+              "destination"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "renew_restore_authorityRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "target_document_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "original_digest": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "expected_forward_head": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "expires_at": {
+                "$ref": "#/components/schemas/Time"
+              }
+            },
+            "required": [
+              "target_document_id",
+              "original_digest",
+              "expected_forward_head",
+              "expires_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "propose_compensationRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "proposed_artifact": {
+                "$ref": "#/components/schemas/ArtifactRef"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "proposed_artifact",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "install_packageRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "package_digest": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "review_evidence_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Id"
+                },
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "package_digest",
+              "review_evidence_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "grant_roleRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command/1"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "binding_digest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "challenge": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "$ref": "#/components/schemas/Id"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "TASK_OWNER",
+                  "REVIEWER",
+                  "OPERATOR",
+                  "AUDITOR",
+                  "TENANT_ADMIN"
+                ]
+              },
+              "scope_digest": {
+                "$ref": "#/components/schemas/Digest"
+              }
+            },
+            "required": [
+              "user_id",
+              "role",
+              "scope_digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "expected_revision",
+          "binding_digest",
+          "challenge",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "Int64": {
+        "type": "string",
+        "pattern": "^(0|-?[1-9][0-9]{0,18})$",
+        "format": "int64",
+        "description": "Canonical signed integer string, -2^63 through 2^63-1; checked by semantic validation."
+      },
+      "TypeDeclaration": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "refinement_checker": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "parent",
+          "refinement_checker"
+        ],
+        "additionalProperties": false
+      },
+      "PredicateDeclaration": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "argument_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 16
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "MODELED",
+              "OBSERVED",
+              "AUTHORITY"
+            ]
+          },
+          "trusted_writer_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 32
+          },
+          "closed_world_eligible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "argument_types",
+          "category",
+          "trusted_writer_ids",
+          "closed_world_eligible"
+        ],
+        "additionalProperties": false
+      },
+      "FluentDeclaration": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "argument_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Name"
+            },
+            "maxItems": 16
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "uint63",
+              "int64"
+            ]
+          },
+          "minimum": {
+            "$ref": "#/components/schemas/Int64"
+          },
+          "maximum": {
+            "$ref": "#/components/schemas/Int64"
+          },
+          "commutative_increments": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "argument_types",
+          "type",
+          "minimum",
+          "maximum",
+          "commutative_increments"
+        ],
+        "additionalProperties": false
+      },
+      "DomainManifest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.domain/1"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Name"
+          },
+          "version": {
+            "$ref": "#/components/schemas/UInt"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypeDeclaration"
+            },
+            "maxItems": 128
+          },
+          "predicates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PredicateDeclaration"
+            },
+            "maxItems": 512
+          },
+          "fluents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FluentDeclaration"
+            },
+            "maxItems": 64
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActionRef"
+            },
+            "maxItems": 128
+          },
+          "hard_constraints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Formula"
+            },
+            "maxItems": 128
+          },
+          "package_code_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "review_evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "schema_version",
+          "name",
+          "version",
+          "types",
+          "predicates",
+          "fluents",
+          "actions",
+          "hard_constraints",
+          "package_code_digest",
+          "review_evidence_ids"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

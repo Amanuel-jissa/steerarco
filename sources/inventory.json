@@ -1,0 +1,45 @@
+{
+  "checked_local_date": "2026-10-02",
+  "files": [
+    {
+      "id": "D1",
+      "filename": "SteerArco_Engineering_Specification(2).pdf",
+      "pages": 58,
+      "sha256": "8912b1445640fa01479030b3f90ded4beff25f887021ba47a2445e55964c2849",
+      "reading_scope": "Full architecture audited",
+      "accessible": true
+    },
+    {
+      "id": "D2",
+      "filename": "LabVIEWm-2(1).pdf",
+      "pages": 349,
+      "sha256": "f3dd6cc03854248aa45c224194c00e4609b87a28cb37d8805486bacf9bce18f1",
+      "reading_scope": "Deep relevant sections: physical pp.28-31,73-76,86-88,93-99,101-107,111-113,117-124,140-148,174-175,179-180,243",
+      "accessible": true
+    },
+    {
+      "id": "D3",
+      "filename": "pp1(1).pdf",
+      "pages": 9,
+      "sha256": "8f46a8dc002c25837d562e901d5ae229675a3e23a5eeb0a3addc7dd822503f3e",
+      "reading_scope": "All supplied pages; referenced appendices absent",
+      "accessible": true
+    },
+    {
+      "id": "D4",
+      "filename": "Tan-xuan-SM-EECS-2022-thesis(1).pdf",
+      "pages": 102,
+      "sha256": "ad42602e60494dca0c1a047c4c81eeb8f6b6d21b190be6ccb6c63fee00f586ad",
+      "reading_scope": "Detailed ch.2-5; relevant ch.6, physical pp.19-92",
+      "accessible": true
+    }
+  ],
+  "not_supplied": [
+    "earlier six-page concept",
+    "Planetarium appendices beyond physical page 9",
+    "implementation repository",
+    "provider credentials",
+    "live customer traces"
+  ],
+  "research_limit": "Uploaded documents inform design; no production/security/performance guarantee is inferred."
+}

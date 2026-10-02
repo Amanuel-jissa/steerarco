@@ -1,0 +1,30 @@
+{
+  "schema_version": "steerarco.artifact/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "document_id": "72ee29ee-6e1b-57f7-be60-203df55f4ffe",
+  "version_id": "bc4ba5fe-e892-53e0-9d9c-a12b7fe583ff",
+  "bytes": {
+    "blob_id": "dbcabc6b-e354-54a1-8c33-c70b973a2713",
+    "storage_generation": "a743798c-7def-5d1a-9d2e-b6edb11e5be1",
+    "sha256": "c35b21d6ca39aa7cc3b79a705d989f1a6e88b99ab43988d74048799e3db926a3",
+    "byte_length": "800",
+    "media_type": "application/pdf"
+  },
+  "label": {
+    "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+    "sensitivity": "CONFIDENTIAL",
+    "client_ids": [
+      "965d7229-e4c2-5776-8116-78d44c35a0b3"
+    ],
+    "restrictions": [
+      "single_client",
+      "review_required"
+    ],
+    "provenance": [
+      "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+    ]
+  },
+  "provenance_evidence_ids": [
+    "c8ef1a2a-56e9-5bf4-928f-edc053ac8aa9"
+  ]
+}
