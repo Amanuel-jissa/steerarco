@@ -1,0 +1,11 @@
+.git
+.local
+.runtime
+.venv
+**/__pycache__
+**/node_modules
+client/dist
+test-results
+docs/evidence
+.DS_Store
+*.pdf

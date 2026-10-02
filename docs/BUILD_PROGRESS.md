@@ -29,6 +29,32 @@ Current acceptance: **IN PROGRESS — M1 is not accepted**.
 5. Minimal TypeScript confirmation, route, exact review, history/budgets and recovery.
 6. Pinned setup, real integration/browser checks, evidence and phase handoff.
 
+## Resumption checkpoint — 2026-10-02
+
+- Inspected branch `work`, HEAD `70b4ba9`, staged/unstaged/untracked files and
+  process/container output. No reset or regeneration was performed.
+- `docs/SteerArco_Three_Phase_Build_Prompts.md` is absent; the authoritative
+  file is at the repository root. Its bytes now match GitHub blob
+  `354caa352480f0808c8f9ab606ac177d6887c85b` exactly (removed one import newline).
+- Last verified implementation milestone: **35 Python contract/semantic tests
+  pass**; preceding Node run passed **55 assertions**, and TypeScript type
+  checking passed. Nine authoring consistency checks pass in a disposable copy.
+- All 11 current backend modules parse successfully. This is only a syntax
+  check, not acceptance of their partly integrated behavior.
+- Existing PostgreSQL 18 container is healthy. Its recorded migration is
+  `002_kernel`; there are **zero operations, attempts and obligations**. No
+  provider/worker/API process was active at inspection. No uncertain send was
+  retried. Revised migrations will be tested in a new isolated database,
+  preserving this recorded state.
+- Partial files retained: database procedures/wrapper, storage/recovery,
+  API/broker/worker, client/browser checks, pinned Compose/setup/seccomp.
+- **Next unfinished dependency:** finish B03/B04 guards and execute the real
+  ledger suite; complete B05/B06 API integration, then run full M1 browser,
+  crash/recovery/isolation and fresh-checkout acceptance.
+- GitHub refs were fetched successfully with the managed network permission.
+  GitHub currently has `origin/main` at `bf8decf`; the local implementation
+  checkpoint has **not yet been published**.
+
 All production/live connector gates and Phase 2/3 work remain pending. The
 acceptance report will name failures and infrastructure NOT_RUN results rather
 than count mocks, skipped tests or M0 as implementation evidence.

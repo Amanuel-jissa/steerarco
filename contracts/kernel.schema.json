@@ -654,7 +654,8 @@
           "items": {
             "$ref": "#/$defs/Mailbox"
           },
-          "maxItems": 1
+          "maxItems": 1,
+          "minItems": 1
         },
         "cc": {
           "type": "array",
@@ -1400,7 +1401,8 @@
           "items": {
             "$ref": "#/$defs/Mailbox"
           },
-          "maxItems": 1
+          "maxItems": 1,
+          "minItems": 1
         },
         "cc": {
           "type": "array",
@@ -3009,6 +3011,168 @@
         "review_evidence_ids"
       ],
       "additionalProperties": false
+    },
+    "Attempt": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.attempt/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "number": {
+          "$ref": "#/$defs/UInt"
+        },
+        "fence": {
+          "$ref": "#/$defs/UInt"
+        },
+        "request_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "charged_bytes": {
+          "$ref": "#/$defs/UInt"
+        },
+        "outcome": {
+          "enum": [
+            "STARTED",
+            "ACCEPTED",
+            "NO_EFFECT",
+            "UNKNOWN",
+            "OBSERVATION"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "operation_id",
+        "number",
+        "fence",
+        "request_digest",
+        "started_at",
+        "ended_at",
+        "charged_bytes",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetScope": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.budget_scope/1"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "root_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "parent_scope_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/UInt"
+        },
+        "approved": {
+          "$ref": "#/$defs/BudgetVector"
+        },
+        "spent": {
+          "$ref": "#/$defs/BudgetVector"
+        },
+        "held": {
+          "$ref": "#/$defs/BudgetVector"
+        }
+      },
+      "required": [
+        "schema_version",
+        "tenant_id",
+        "root_id",
+        "scope_id",
+        "parent_scope_id",
+        "revision",
+        "approved",
+        "spent",
+        "held"
+      ],
+      "additionalProperties": false
+    },
+    "TransitionDeclaration": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.transition/1"
+        },
+        "entity": {
+          "enum": [
+            "OPERATION",
+            "NODE",
+            "RUN"
+          ]
+        },
+        "from_state": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "to_state": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "required_guards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Name"
+          },
+          "uniqueItems": true,
+          "maxItems": 32
+        },
+        "accounting": {
+          "enum": [
+            "NONE",
+            "RESERVE",
+            "RELEASE",
+            "CHARGE_ATTEMPT",
+            "SETTLE_SPENT",
+            "RETAIN_HOLD"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "entity",
+        "from_state",
+        "to_state",
+        "required_guards",
+        "accounting"
+      ],
+      "additionalProperties": false
     }
   },
   "oneOf": [
@@ -3080,6 +3244,15 @@
     },
     {
       "$ref": "#/$defs/DomainManifest"
+    },
+    {
+      "$ref": "#/$defs/Attempt"
+    },
+    {
+      "$ref": "#/$defs/BudgetScope"
+    },
+    {
+      "$ref": "#/$defs/TransitionDeclaration"
     }
   ]
 }

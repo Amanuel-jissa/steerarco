@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 client/dist/
 .runtime/
+.local/
 playwright-report/
 test-results/
 .pytest_cache/

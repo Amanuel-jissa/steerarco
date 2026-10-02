@@ -1,0 +1,80 @@
+{
+  "phase": "1",
+  "backlog": [
+    "B01",
+    "B02"
+  ],
+  "status": "PASS",
+  "recorded_at": "2026-10-02T19:46:03.315312+00:00",
+  "source_commit": "70b4ba9df96af37b5a7181a7f1f3a85f176a579f",
+  "source_state": "uncommitted implementation; exact file hashes below; final acceptance requires integration commit checks",
+  "environment": {
+    "python": "3.12.14",
+    "node": "v24.19.0",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.41"
+  },
+  "seed": "104729",
+  "scope": "Pure semantics and shared wire conformance only. This is not PostgreSQL, browser, broker isolation, live connector or M1 acceptance evidence.",
+  "files_sha256": {
+    "contracts/kernel.schema.json": "aef9e8c24c08f200d2605cbe63c23f190d373cea05ed871af7380189432ed2d7",
+    "backend/steerarco/contracts.py": "40505424e052efe4880a3d0b5dfb669446e01fa68d603967b6863b19a66993c1",
+    "backend/steerarco/semantics.py": "9a64f8f63850b77f177e03dfdd2c6d030c4efd1bf72d98ac6f6853c526a568f0",
+    "backend/steerarco/native_validator.py": "fd2263864b964e00f4ad1d3d32627436f0596076833beccfb27877af2ca100ab",
+    "client/src/contracts.ts": "9a70f127ac8f32c883e4156b52cbe5290093daa54727b53c018c5f609639e085",
+    "client/src/kernel-schema.ts": "fe2cac37fbf591e63ef254e5ec9f68e560e8630072c93e714258dfb26cd63bcb",
+    "client/src/kernel-types.ts": "d78fb75e38affd2a0bf56a7d5cc365fab4732ba3314eae1ede025eb4430dff80",
+    "scripts/generate_contracts.py": "d74f28d80f7eb4affe068ebf3a7b284e28d7fc95e2379b021f49bcf8870a6d48",
+    "scripts/check_client_contracts.mjs": "33579497c44ae6c52038df2a45465de6fc5f31fe3b6d3afa54df3f7019a621e2",
+    "tests/unit/test_contracts.py": "9818e294e8495ac61bee811c3ecccf289b5d2dce980fe9a29d2cb47f87838acc",
+    "tests/unit/test_semantics.py": "95998d77c01ab25a03c5cce4417b77d46bc74404cc08f99b4f2a62df8acc1751"
+  },
+  "results": [
+    {
+      "command": [
+        "/workspace/steerarco-environment/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_contracts.py",
+        "tests/unit/test_semantics.py"
+      ],
+      "exit_code": 0,
+      "stdout": "...................................                                      [100%]\n35 passed in 0.33s\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check_client_contracts.mjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"runtime\":\"v24.19.0\",\"vectors\":6,\"assertions\":55,\"implementation\":\"client/src/contracts.ts\"}\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "client/node_modules/.bin/tsc",
+        "--noEmit",
+        "--project",
+        "client/tsconfig.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/generate_contracts.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "Generated contracts agree\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ]
+}

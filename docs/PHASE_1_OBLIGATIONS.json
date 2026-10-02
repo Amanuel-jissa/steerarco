@@ -1,0 +1,1850 @@
+{
+  "schema_version": "steerarco.phase-map/1",
+  "scope": "Prompt1 B01\u2013B06 + minimal M1; original catalogs retained unchanged",
+  "status_rule": "NOT_RUN is not PASS. M0 is reference-only. Split-phase entries retain all later obligations.",
+  "requirements": [
+    {
+      "id": "R01",
+      "title": "Finite root and segment scope",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "contracts",
+        "scheduler"
+      ],
+      "acceptance_tests": [
+        "T09",
+        "T10"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family.",
+      "phase_1_scope": "Finite confirmed root/node/continuation limits and persistent scope; bounded search acceptance belongs to Phase2."
+    },
+    {
+      "id": "R02",
+      "title": "Separate goal delivery and recovery",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "projector"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T11",
+        "T12"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R03",
+      "title": "Reviewed modules and pure planning",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "registry",
+        "deployment"
+      ],
+      "acceptance_tests": [
+        "T13",
+        "T14"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R04",
+      "title": "Tenant and credential isolation",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "api",
+        "db",
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T15",
+        "T16"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R05",
+      "title": "Versioned shared IR",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "contracts",
+        "compiler"
+      ],
+      "acceptance_tests": [
+        "T17",
+        "T18"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R06",
+      "title": "One execution engine and layout separation",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "web",
+        "compiler"
+      ],
+      "acceptance_tests": [
+        "T18",
+        "T19"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R07",
+      "title": "Exact integer transport and hashes",
+      "responsible_phases": [
+        1
+      ],
+      "modules": [
+        "contracts",
+        "web"
+      ],
+      "acceptance_tests": [
+        "T20",
+        "T21"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R08",
+      "title": "Revision and binding invalidation",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "compiler",
+        "scheduler"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T07",
+        "T22"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R09",
+      "title": "Confirmed intent and anchored identities",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "intent",
+        "reviews"
+      ],
+      "acceptance_tests": [
+        "T23",
+        "T24"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R10",
+      "title": "Unknown and conflict evidence",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "evidence",
+        "policy"
+      ],
+      "acceptance_tests": [
+        "T07",
+        "T25",
+        "T26"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R11",
+      "title": "Bounded native semantics",
+      "responsible_phases": [
+        1
+      ],
+      "modules": [
+        "semantics"
+      ],
+      "acceptance_tests": [
+        "T14",
+        "T27",
+        "T28"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R12",
+      "title": "Bounded search and qualified cost claims",
+      "responsible_phases": [
+        2
+      ],
+      "modules": [
+        "planner"
+      ],
+      "acceptance_tests": [
+        "T09",
+        "T10",
+        "T29"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R13",
+      "title": "Independent validator",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "validator"
+      ],
+      "acceptance_tests": [
+        "T17",
+        "T27",
+        "T30"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R14",
+      "title": "Exact human operation approval",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "reviews",
+        "authority"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T16",
+        "T19"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R15",
+      "title": "Current policy and revocation",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "authority",
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T08",
+        "T22",
+        "T31"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R16",
+      "title": "Conservative information flow",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "policy",
+        "adapters"
+      ],
+      "acceptance_tests": [
+        "T13",
+        "T15",
+        "T32"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R17",
+      "title": "Root ancestor ledger accounting",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "ledger"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T02",
+        "T33"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R18",
+      "title": "Atomic reserve settle and transfer",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "ledger"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T03",
+        "T33",
+        "T34"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R19",
+      "title": "Stable effect slot and operation identity",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "execution"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T04",
+        "T35"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R20",
+      "title": "Durable attempts and fences",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "broker"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T03",
+        "T31",
+        "T36"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R21",
+      "title": "Qualified connector capabilities",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "adapters"
+      ],
+      "acceptance_tests": [
+        "T11",
+        "T36",
+        "T37"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R22",
+      "title": "Verified receipt and reconciliation",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "receipts"
+      ],
+      "acceptance_tests": [
+        "T02",
+        "T11",
+        "T37",
+        "T38"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R23",
+      "title": "Pre-write snapshot and restoration capacity",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "recovery",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T05",
+        "T39"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R24",
+      "title": "Conflict-safe restore",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "recovery",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T05",
+        "T34",
+        "T39"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R25",
+      "title": "Protected dependency cleanup",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "janitor",
+        "store"
+      ],
+      "acceptance_tests": [
+        "T06",
+        "T39"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R26",
+      "title": "Database constraints and immutability",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "db"
+      ],
+      "acceptance_tests": [
+        "T15",
+        "T20",
+        "T33",
+        "T34"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R27",
+      "title": "Idempotent API commands",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "modules": [
+        "api"
+      ],
+      "acceptance_tests": [
+        "T04",
+        "T16",
+        "T35"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R28",
+      "title": "Atomic events and projections",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "audit",
+        "projector"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T11",
+        "T38"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R29",
+      "title": "Restart migrations and disaster containment",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "modules": [
+        "operations"
+      ],
+      "acceptance_tests": [
+        "T03",
+        "T40"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R30",
+      "title": "Authoritative accessible UI",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "web"
+      ],
+      "acceptance_tests": [
+        "T18",
+        "T19",
+        "T40"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R31",
+      "title": "Measured workloads and baseline",
+      "responsible_phases": [
+        3
+      ],
+      "modules": [
+        "benchmarks"
+      ],
+      "acceptance_tests": [],
+      "experiments": [
+        "E07",
+        "E08"
+      ],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R32",
+      "title": "High-risk experiments",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "engineering"
+      ],
+      "acceptance_tests": [],
+      "experiments": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R33",
+      "title": "Deterministic fault/concurrency suite",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "tests"
+      ],
+      "acceptance_tests": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40"
+      ],
+      "experiments": [],
+      "gates": [],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    },
+    {
+      "id": "R34",
+      "title": "Production release evidence",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "modules": [
+        "release"
+      ],
+      "acceptance_tests": [],
+      "experiments": [],
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "evidence_rule": "All mapped assertions require their stated environment; a passing subset does not accept this family."
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "T01",
+      "title": "Competing children reserve one root send",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "one winner; root.send == (1,0,1); loser BUDGET_EXCEEDED"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T02",
+      "title": "Accepted mail loses reply",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Phase 1 deterministic isolated fake; Phase 2 authorized Resend test account",
+      "normative_assertions": [
+        "effect_count=1; send=(1,1,0); attempts=(3,2,0); bytes=(3600,2400,0)"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T03",
+      "title": "Restart retains holds and pins",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "send hold=1 and restore hold=1 survive; no unsafe resend"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T04",
+      "title": "Payload changes after exact approval",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "real PostgreSQL + API + worker + TypeScript client",
+      "normative_assertions": [
+        "binding rejected; no effect; replacement requires new approval"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T05",
+      "title": "Human edit before restore",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "RECOVERY_CONFLICT; head v7; restore hold/pins retained"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T06",
+      "title": "Cleanup and pin interleavings",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment": "real PostgreSQL + immutable controlled bytes/keys + separate cleanup process",
+      "normative_assertions": [
+        "pin wins -> deletion denied; delete wins -> pin denied; g2 survives g1 job"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T07",
+      "title": "Stale or changed invoice source",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "no attempt; current-mode not silently weakened; new payload reviewed"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T08",
+      "title": "Revocation before and after attempt",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "before attempt blocks; after attempt records uncertainty or acceptance without refund"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T09",
+      "title": "Search hard bound status",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "SEARCH_LIMIT; never unqualified UNSAT"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "evidence": []
+    },
+    {
+      "id": "T10",
+      "title": "Depth and path history in search key",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "correct feasible path/cost preserved; no erroneous dominance"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "evidence": []
+    },
+    {
+      "id": "T11",
+      "title": "Acceptance not delivery",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Phase 1 deterministic isolated fake; Phase 2 authorized Resend test account",
+      "normative_assertions": [
+        "send stays spent; goal accepted; delivery not falsely successful"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T12",
+      "title": "Retained and abandoned obligations",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "retained not CLEAN; abandonment not restored; unrelated unknown send hold retained"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T13",
+      "title": "Unauthorized egress and logs",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment": "process/credential/network isolation; Phase 3 deployed recovery infrastructure",
+      "normative_assertions": [
+        "egress denied; safe log contains no content/secrets"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T14",
+      "title": "Planner invents trusted fact",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "unreviewed authority writer rejected; no send"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T15",
+      "title": "Cross-tenant and relational scope",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "deny without existence leakage; no Cartesian grant"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T16",
+      "title": "Agent attempts human decision",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "real PostgreSQL + API + worker + TypeScript client",
+      "normative_assertions": [
+        "forbidden even with copied challenge; no trusted record"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T17",
+      "title": "Invalid IR types and dependencies",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "validation INVALID; start rejected"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T18",
+      "title": "Layout-only versus semantic changes",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "real PostgreSQL + API + worker + TypeScript client",
+      "normative_assertions": [
+        "layout unchanged digest; semantic change requires revalidation"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T19",
+      "title": "Preview/provider correspondence",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Chromium against real API, worker and PostgreSQL",
+      "normative_assertions": [
+        "exact match required; mismatch prevents approval/dispatch"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T20",
+      "title": "Exact integers and overflow",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "same strings/hashes; invalid values rejected before arithmetic"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T21",
+      "title": "Canonical text and duplicate keys",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "equal semantic inputs match; invalid JSON profile rejected"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T22",
+      "title": "Revision invalidation",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "unused work invalidated; committed history retained; retries need current gate"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T23",
+      "title": "Ambiguous identity",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "real PostgreSQL + API + worker + TypeScript client",
+      "normative_assertions": [
+        "NEEDS_INTENT_REVIEW, no effect until anchored ID chosen"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T24",
+      "title": "Semantic intent mutations",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "material mutation never normalized equivalent"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T25",
+      "title": "Unknown and conflicting evidence",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "fail closed for critical fact; conflict diagnostic retained"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T26",
+      "title": "Derived evidence expiry",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "derived fact invalid; no TTL extension from local reread"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T27",
+      "title": "Pre-state conditional effects",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "x=true,y=false in both orders"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T28",
+      "title": "Conflicting effects and arithmetic",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "reject conflict/overflow; never iteration-order dependent"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T29",
+      "title": "Route cost and feasibility",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "broad route excluded; recomputed cost matches footprint history"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "evidence": []
+    },
+    {
+      "id": "T30",
+      "title": "Independent validator catches planner defects",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "candidate invalid; mutation corpus detects defects"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T31",
+      "title": "Lease fence and database outage",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "stale state write blocked; no offline/new unqualified effect"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T32",
+      "title": "Labels through context/control",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "environment": "Python + Node contract/semantic implementation (M0 separately)",
+      "normative_assertions": [
+        "union restrictions/subjects blocks cross-client disclosure"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T33",
+      "title": "Ancestor budgets and amendments",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "all ancestor invariants hold; cap below spent+held rejected"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T34",
+      "title": "Restore hold transfer exactly once",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "one consumed hold; no new reservation; one spent restore"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T35",
+      "title": "Command versus slot versus operation dedup",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "same result or mismatch; no additional effect slot allowance"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T36",
+      "title": "Provider dedup expiry and stale request",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Phase 1 deterministic isolated fake; Phase 2 authorized Resend test account",
+      "normative_assertions": [
+        "automatic replay blocked; timing assumptions explicit"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T37",
+      "title": "Webhook verification and correlation",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "Phase 1 deterministic isolated fake; Phase 2 authorized Resend test account",
+      "normative_assertions": [
+        "forgery rejected; one settlement; unmatched quarantined"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "evidence": []
+    },
+    {
+      "id": "T38",
+      "title": "Outbox lag and contradictory receipts",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PostgreSQL 18 independent connections and controlled barriers",
+      "normative_assertions": [
+        "no effect replay; receipt conflict incident; no silent unspend"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T39",
+      "title": "Recovery dependency failures",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment": "real PostgreSQL + immutable controlled bytes/keys + separate cleanup process",
+      "normative_assertions": [
+        "overwrite blocked; existing obligations remain pinned/held and reviewed"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "T40",
+      "title": "Migration, older backup and UI truth",
+      "responsible_phases": [
+        3
+      ],
+      "environment": "process/credential/network isolation; Phase 3 deployed recovery infrastructure",
+      "normative_assertions": [
+        "connector frozen pending reconciliation; histories/pins preserved; stale UI marked"
+      ],
+      "seed": "17",
+      "required_evidence": [
+        "pre_state",
+        "command_trace",
+        "post_state",
+        "ledger_rows",
+        "effect_log"
+      ],
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "evidence": []
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E01",
+      "title": "Real PostgreSQL ledger races",
+      "responsible_phases": [
+        1
+      ],
+      "environment": "PG18: 100 independent connections, seed17 randomized ancestors/amendment/settlement, forced disconnects, raw ledger/events",
+      "phase_1_status": "NOT_RUN",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E02",
+      "title": "Provider ambiguity/idempotency qualification",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "Authorized live Resend account and owned recipients; current documentation and conformance",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E03",
+      "title": "Snapshot/CAS/GC/key races",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment": "PG18 + controlled immutable storage/key/pin/GC races; deployed key survival in Phase3",
+      "phase_1_status": "NOT_RUN",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E04",
+      "title": "Cross-runtime review/hash equality",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment": "Python/Node/Chromium same bytes; full material mutation corpus; Phase1 M1 then full UI",
+      "phase_1_status": "NOT_RUN",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E05",
+      "title": "Planning/intent oracle corpus",
+      "responsible_phases": [
+        2
+      ],
+      "environment": "100 intent fixtures and independent small-domain search oracle",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E06",
+      "title": "Crash/failover/PITR containment",
+      "responsible_phases": [
+        3
+      ],
+      "environment": "deployed crash/failover/PITR and older backup with external effect",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E07",
+      "title": "Operator pilot and fixed baseline",
+      "responsible_phases": [
+        3
+      ],
+      "environment": "authorized operators and real pilot tasks",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "E08",
+      "title": "Performance load matrix",
+      "responsible_phases": [
+        3
+      ],
+      "environment": "W1\u2013W6 measured cold/warm/load matrix and fixed-template baseline",
+      "phase_1_status": "PENDING_LATER_PHASE",
+      "required_report_fields": [
+        "environment",
+        "commit",
+        "config_digest",
+        "seed",
+        "raw_traces",
+        "conclusion",
+        "capability_decision"
+      ],
+      "evidence": []
+    }
+  ],
+  "release_gates": [
+    {
+      "id": "G01",
+      "title": "contracts/semantics",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment_and_scope": "strict model + independent validator; search corpus Phase2",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "title": "ledger",
+      "responsible_phases": [
+        1
+      ],
+      "environment_and_scope": "PG18 adversarial concurrency and ancestors",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "title": "dispatch",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment_and_scope": "durable fake attempts/unknown/replay Phase1; live capability Phase2",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "title": "exact review",
+      "responsible_phases": [
+        1,
+        2
+      ],
+      "environment_and_scope": "M1 browser bytes/role/CSRF Phase1; OIDC/full application Phase2",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "title": "recovery",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment_and_scope": "controlled bytes/CAS/pins Phase1; infrastructure key survival Phase3",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "title": "security",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "environment_and_scope": "local identity/process/tenant boundaries Phase1; OIDC Phase2; deployment review Phase3",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "title": "operation",
+      "responsible_phases": [
+        1,
+        3
+      ],
+      "environment_and_scope": "local worker restart Phase1; failover/PITR Phase3",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "title": "connector",
+      "responsible_phases": [
+        2
+      ],
+      "environment_and_scope": "live Resend qualification; fake gives no live qualification",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "title": "usability",
+      "responsible_phases": [
+        1,
+        2,
+        3
+      ],
+      "environment_and_scope": "minimal M1 browser Phase1; six views/accessibility Phase2; operator comprehension Phase3",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "title": "performance/value",
+      "responsible_phases": [
+        3
+      ],
+      "environment_and_scope": "W1\u2013W6 plus authorized pilot and capacity decision",
+      "release_status": "NOT_RUN",
+      "evidence": []
+    }
+  ]
+}
