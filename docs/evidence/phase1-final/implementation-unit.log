@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0
+rootdir: /workspace/steerarco
+configfile: pyproject.toml
+collected 63 items
+
+tests/unit/test_contracts.py .....................................       [ 58%]
+tests/unit/test_execution_validation.py .............                    [ 79%]
+tests/unit/test_semantics.py .............                               [100%]
+
+- generated xml file: /workspace/steerarco/docs/evidence/phase1-final/unit.xml -
+============================== 63 passed in 2.29s ==============================

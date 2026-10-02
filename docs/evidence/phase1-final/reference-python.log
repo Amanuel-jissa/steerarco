@@ -1,0 +1,25 @@
+test_T01_both_serialized_reservation_orders (test_kernel_model.ContractLab.test_T01_both_serialized_reservation_orders) ... ok
+test_T02_lost_response_and_same_key_replay (test_kernel_model.ContractLab.test_T02_lost_response_and_same_key_replay) ... ok
+test_T03_reference_restart_snapshot_keeps_unknown_hold (test_kernel_model.ContractLab.test_T03_reference_restart_snapshot_keeps_unknown_hold) ... ok
+test_T04_payload_immutable (test_kernel_model.ContractLab.test_T04_payload_immutable) ... ok
+test_T05_newer_human_edit_preserved (test_kernel_model.ContractLab.test_T05_newer_human_edit_preserved) ... ok
+test_T05_restore_creates_new_version (test_kernel_model.ContractLab.test_T05_restore_creates_new_version) ... ok
+test_T06_cleanup_rejects_pin (test_kernel_model.ContractLab.test_T06_cleanup_rejects_pin) ... ok
+test_T08_revocation_blocks_attempt (test_kernel_model.ContractLab.test_T08_revocation_blocks_attempt) ... ok
+test_T09_depth_limit_is_not_unsat (test_kernel_model.ContractLab.test_T09_depth_limit_is_not_unsat) ... ok
+test_T20_integer_boundaries (test_kernel_model.ContractLab.test_T20_integer_boundaries) ... ok
+test_T21_canonical_and_duplicate_keys (test_kernel_model.ContractLab.test_T21_canonical_and_duplicate_keys) ... ok
+test_T25_not_unknown_cannot_create_permission (test_kernel_model.ContractLab.test_T25_not_unknown_cannot_create_permission) ... ok
+test_T27_all_effect_guards_read_prestate (test_kernel_model.ContractLab.test_T27_all_effect_guards_read_prestate) ... ok
+test_T28_conflicting_effects_rejected (test_kernel_model.ContractLab.test_T28_conflicting_effects_rejected) ... ok
+test_T33_amendment_cannot_refund_hold (test_kernel_model.ContractLab.test_T33_amendment_cannot_refund_hold) ... ok
+test_T34_duplicate_settlement_once (test_kernel_model.ContractLab.test_T34_duplicate_settlement_once) ... ok
+test_T36_cutoff_blocks_replay (test_kernel_model.ContractLab.test_T36_cutoff_blocks_replay) ... ok
+test_T36_provider_alone_does_not_protect_after_expiry (test_kernel_model.ContractLab.test_T36_provider_alone_does_not_protect_after_expiry) ... ok
+test_T38_contradictory_receipt_rejected (test_kernel_model.ContractLab.test_T38_contradictory_receipt_rejected) ... ok
+test_no_effect_still_charges_attempt_bytes (test_kernel_model.ContractLab.test_no_effect_still_charges_attempt_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.006s
+
+OK

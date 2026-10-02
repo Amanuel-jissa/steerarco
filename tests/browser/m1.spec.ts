@@ -220,15 +220,17 @@ test('M1 agent token and missing CSRF cannot acquire human approval authority', 
 });
 
 test('E04 material review transport mutations fail browser verification and cannot approve', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await login(page);
   const task = await prepare(page);
-  const mutations = ['recipient', 'sender', 'subject', 'body', 'attachment_filename', 'attachment_bytes', 'attachment_version', 'attachment_size', 'html', 'request_bytes', 'binding_digest', 'operation_identity', 'adapter_config'];
+  const mutations = ['recipient', 'cc', 'bcc', 'sender', 'subject', 'body', 'attachment_filename', 'attachment_bytes', 'attachment_version', 'attachment_size', 'html', 'request_bytes', 'binding_digest', 'operation_identity', 'adapter_config', 'action_version'];
   let mutation = '';
   await page.route(`**/v1/local/reviews/${task.review_id}/content`, async route => {
     const response = await route.fetch();
     const body = await response.json();
     if(mutation==='recipient')body.to=['other@example.test'];
+    if(mutation==='cc')body.cc=['other@example.test'];
+    if(mutation==='bcc')body.bcc=['other@example.test'];
     if(mutation==='sender')body.sender='other-sender@example.test';
     if(mutation==='subject')body.subject+=' changed';
     if(mutation==='body')body.body+='\nUnapproved content';
@@ -245,6 +247,7 @@ test('E04 material review transport mutations fail browser verification and cann
     if(mutation==='binding_digest')body.binding_digest='0'.repeat(64);
     if(mutation==='operation_identity')body.operation_binding.operation_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     if(mutation==='adapter_config')body.operation_binding.adapter_config_digest='0'.repeat(64);
+    if(mutation==='action_version')body.operation_binding.action.version='2';
     await route.fulfill({response,json:body});
   });
   for (mutation of mutations) {

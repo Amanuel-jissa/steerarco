@@ -40,6 +40,7 @@ from steerarco.recovery import RecoveryService
 from steerarco.storage import HTTPStore
 from http.server import ThreadingHTTPServer
 from tests.integration.send_pin_cases import SendPinCases
+from tests.integration.review_mutation_cases import ReviewMutationCases
 
 REPO=Path(__file__).resolve().parents[2]
 
@@ -49,7 +50,7 @@ def port():
 def envelope(params=None,revision='1',binding=None,challenge=None):
     return {'schema_version':'steerarco.command/1','expected_revision':revision,'binding_digest':binding,'challenge':challenge,'parameters':params or {}}
 
-class WorkflowTests(SendPinCases, unittest.TestCase):
+class WorkflowTests(SendPinCases, ReviewMutationCases, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         admin_dsn=os.environ.get('STEERARCO_TEST_ADMIN_DSN')

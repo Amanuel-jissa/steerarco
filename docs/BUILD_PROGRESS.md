@@ -240,3 +240,36 @@ acceptance database had exited during the earlier disk-full incident. Its logs
 were inspected before restarting the same container; WAL recovery completed and
 existing databases remain intact. Both failure and recovery evidence are retained
 under `docs/evidence/run-health/`.
+
+The aggregate at source `30a4e8b` passed all 63 implementation unit tests and all
+50 integration tests (299.88 seconds): 9 ledger, 18 recovery, 6 SQL conformance and
+17 runtime. M0 remains separately recorded (20 Python / 6 Node); generated
+contracts, 55 Node conformance assertions, client build and deployed-source proof
+also passed. Full browser/isolation and fresh-checkout completion are still
+pending, so this is not yet an acceptance decision.
+
+A final read-only evidence audit requested additional negative assertions for
+CC/BCC, action versions, approval bounds/deadlines and run recovery flags. These
+are test-only additions prepared outside the frozen candidate while its aggregate
+runs. They will receive a separate committed test candidate and supplemental
+execution; unchanged application/configuration hashes will bind the aggregate
+results to that candidate. No verified application module is being regenerated.
+
+The full aggregate completed: process isolation passed; browser **8 passed,
+1 failed**. The actual remaining defect was horizontal overflow at 390px:
+`#task-select` and its grid label expanded to 498px because long UUID options set
+an intrinsic minimum. Read-only DOM inspection of the already-created task
+identified those two elements; no provider action was repeated. A scoped
+field/select min/max-width correction preserves readable controls without
+clipping the page. The failed aggregate and its browser JSON remain unchanged
+under `docs/evidence/phase1-final/`.
+
+Final supplemental coverage adds 41 unit checks (35 material/approval mutations,
+4 recovery-health projections, 2 native missing-input/duplicate-producer cases),
+one broker case with six independent zero-attempt/provider-call faults, and three
+more browser mutations (CC, BCC, action version; sixteen total). The final
+candidate differs from `30a4e8b` only in this CSS and test/evidence/documentation;
+backend, SQL, contracts and runtime configuration remain unchanged. Next: commit,
+rebuild, run the new focused checks including viewport/mutations, then run all
+nine browser workflows in an independent archived checkout. No retry of the
+retained verification stack's completed recovery-conflict workflow is planned.

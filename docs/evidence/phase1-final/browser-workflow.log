@@ -1,0 +1,59 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 9 tests using 1 worker
+
+(node:674362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:674362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 ../tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (2.9s)
+  ✓  2 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (40.2s)
+  ✓  3 ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (38.1s)
+  ✓  4 ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (22.9s)
+  ✓  5 ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (30.8s)
+  ✓  6 ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (18.3s)
+  ✘  7 ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (13.5s)
+(node:687247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:687247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (16.3s)
+  ✓  9 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (1.2m)
+
+
+  1) ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m390[39m
+    Received:    [31m510[39m
+
+      200 |   await expect(page.getByRole('button', {name:'Approve exact message',exact:true})).toBeVisible();
+      201 |   const size = await page.evaluate(()=>({view:innerWidth,scroll:document.documentElement.scrollWidth}));
+    > 202 |   expect(size.scroll).toBeLessThanOrEqual(size.view);
+          |                       ^
+      203 | });
+      204 |
+      205 | test('M1 agent token and missing CSRF cannot acquire human approval authority', async ({ page }) => {
+        at /workspace/steerarco/tests/browser/m1.spec.ts:202:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-narrow-viewport-reta-77d16--and-exact-approval-control/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control 
+  8 passed (4.4m)

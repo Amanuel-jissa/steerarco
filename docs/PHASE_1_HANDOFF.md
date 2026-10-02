@@ -3,8 +3,9 @@
 **Active prompt:** Prompt 1 in the root `SteerArco_Three_Phase_Build_Prompts.md`.
 **Boundary:** B01–B06 and the minimal complete M1 invoice/recovery interface.
 **Accepted commit:** none yet. Do not start Prompt 2 from this provisional handoff.
-**Preserved implementation checkpoint:** `7162b94e1dc1fb3b6312fe55e3e6836a0ac6161d`
-on local branch `work`; later integration fixes are being tested in the same tree.
+**Candidate under final acceptance:** `30a4e8b651c83c6a1d33271002a44b342230583b`
+on local branch `work`. Checkpoint `4cf0704` preserves all resumed implementation
+and evidence before the final durable-health projection fix.
 
 The extracted v1.1 engineering handoff was verified against all 47 original
 manifest entries before edits. The original structural SQL, reference tests,
@@ -36,14 +37,17 @@ Observed verification and interruptions are recorded in `BUILD_PROGRESS.md` and
 passing test never relabels those executions. Component passes do not accept a
 newer source snapshot or substitute for full browser/fresh-checkout execution.
 
-Exact current next action: finish the real runtime/send-pin race, ledger and
-bounded-recovery suites against migrations through 009; rebuild the complete
-isolated stack with the same source; run all browser workflows and material
-review-mutation checks; commit the stable candidate; execute the aggregate and
-archived-checkout acceptance; then replace this provisional status with the
-source-bound gate decision and exact results. Required NOT_RUN/FAIL evidence
-blocks M1. Existing containers, databases and untracked task files must be
-inspected and preserved before resuming; do not reset them.
+Exact current next action: finish the running aggregate acceptance at
+`docs/evidence/phase1-final/` against the committed candidate and migration chain
+001–013, then run `scripts/acceptance-fresh-checkout.sh 30a4e8b` and record the
+source-bound gate decision. The aggregate uses the retained
+`steerarco-m1-verify` stack at port 18000 and the separate PostgreSQL 18 acceptance
+instance at 55432. The two scoped browser smoke cases passed; the complete nine
+scenarios and fresh checkout are pending. Required NOT_RUN/FAIL evidence blocks
+M1. Existing containers, databases and task files must be inspected and preserved
+before resuming; do not reset them. A browser conflict case deliberately retains
+an unresolved obligation: inspect its outcome before retrying a workflow that
+uses the same controlled document.
 
 The exact Phase 2 starting action, once an accepted M1 commit is recorded, is to
 read Prompt 2 and this handoff, verify the inherited source and Phase 1 regression
