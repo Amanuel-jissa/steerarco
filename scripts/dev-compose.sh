@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# The caller's Docker authentication config is preserved. Use the intended local daemon.
-export STEERARCO_CA_BUNDLE="${STEERARCO_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}"
-exec env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH \
-  docker --host=unix:///var/run/docker.sock compose "$@"
+STEERARCO_PLATFORM="$(scripts/dev-platform.sh)"
+export STEERARCO_PLATFORM
+if [ -z "${STEERARCO_CA_BUNDLE:-}" ]; then
+  case "$(uname -s)" in
+    Darwin) export STEERARCO_CA_BUNDLE=/etc/ssl/cert.pem ;;
+    *) export STEERARCO_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt ;;
+  esac
+fi
+if [ ! -r "$STEERARCO_CA_BUNDLE" ]; then
+  printf 'Cannot read the build CA bundle: %s\nSet STEERARCO_CA_BUNDLE to a PEM certificate bundle. TLS verification is required.\n' "$STEERARCO_CA_BUNDLE" >&2
+  exit 1
+fi
+exec scripts/dev-docker.sh compose "$@"

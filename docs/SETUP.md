@@ -4,10 +4,21 @@ This is an isolated synthetic M1 fixture environment. It does not enable live em
 production identities, or qualify a live connector. Python services refuse startup
 unless `STEERARCO_MODE=local-fixture`. Fixture agents have no human approval key.
 
-Prerequisites: Docker Engine with Compose v2 and BuildKit, Python 3.12, and access to
-the pinned image/package registries. The locked application images and Python wheels
-target Linux amd64, including the janitor syscall filter. Use an amd64 Docker host;
-ARM emulation has not been qualified.
+Prerequisites for running the app: Git, Docker Engine with Compose v2 and BuildKit,
+and access to the pinned image/package registries. On an Apple Silicon Mac, use
+Docker Desktop for Apple silicon and follow [the Mac guide](MAC_SETUP.md).
+No host Python, Node, PostgreSQL, Homebrew or Ubuntu installation is needed to run
+the app: the startup script generates local credentials with the pinned Python
+container, without network access. Development/acceptance tools need the host
+dependencies described below.
+
+The launcher selects native Linux amd64 or arm64 from the Docker server. ARM
+containers run inside Docker Desktop's Linux VM on Apple Silicon; Rosetta/Intel
+emulation is unnecessary and unsupported. Both ABIs use the same pinned package
+versions, contracts, migrations, workflows and security boundaries. The janitor
+selects the corresponding Linux syscall table and refuses unsupported ABIs.
+See [compatibility evidence and remaining qualification](APPLE_SILICON_HANDOFF.md)
+before interpreting implementation support as a completed Mac hardware test.
 PostgreSQL 18.0, Python 3.12.12, and Node 24.11.1 base images are digest-pinned.
 
 From a fresh checkout:
@@ -105,9 +116,14 @@ first: uncommitted working-tree files intentionally do not enter this check.
 ## Managed cloud runtime
 
 Use the managed local Docker daemon and preserve its registry/proxy configuration.
-`scripts/dev-compose.sh` clears unrelated Docker endpoint selectors and targets
-`unix:///var/run/docker.sock`. Builds mount the combined CA bundle as a BuildKit
-secret; set `STEERARCO_CA_BUNDLE` if the system bundle is elsewhere. TLS verification
+`scripts/dev-docker.sh` clears unrelated Docker endpoint selectors on Linux and
+targets `unix:///var/run/docker.sock`, preserving the original managed setup.
+On macOS it respects Docker Desktop's selected context and per-user socket.
+Neither path changes global context or registry authentication. All acceptance
+Docker inspections use this same wrapper.
+Builds mount the combined CA bundle as a BuildKit secret: Linux defaults to
+`/etc/ssl/certs/ca-certificates.crt`, macOS to `/etc/ssl/cert.pem`.
+Set `STEERARCO_CA_BUNDLE` if the system bundle is elsewhere. TLS verification
 stays enabled. Runtime fixture services intentionally receive no external proxy.
 The CA bundle and local credentials are never copied into image layers.
 

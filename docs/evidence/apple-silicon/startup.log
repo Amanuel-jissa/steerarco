@@ -1,0 +1,224 @@
+Starting SteerArco using native linux/amd64 containers.
+Local fixture credentials prepared. Operator bootstrap file: .runtime/operator-bootstrap
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.32kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.31kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 DONE 0.9s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.0s
+
+#9 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 22.53kB 0.0s done
+#10 DONE 0.0s
+
+#11 [stage-1  2/11] WORKDIR /app
+#11 CACHED
+
+#12 [client 5/7] COPY client/ ./
+#12 CACHED
+
+#13 [client 6/7] COPY contracts/ /app/contracts/
+#13 CACHED
+
+#14 [client 3/7] COPY client/package.json client/package-lock.json ./
+#14 CACHED
+
+#15 [client 2/7] WORKDIR /app/client
+#15 CACHED
+
+#16 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#16 CACHED
+
+#17 [client 7/7] RUN npm run build
+#17 CACHED
+
+#18 [stage-1  3/11] COPY requirements.lock ./
+#18 DONE 4.2s
+
+#19 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#19 5.356 Collecting attrs==26.1.0 (from -r requirements.lock (line 2))
+#19 5.481   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#19 5.610 Collecting cffi==2.1.1 (from -r requirements.lock (line 3))
+#19 5.671   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#19 6.026 Collecting cryptography==50.0.2 (from -r requirements.lock (line 4))
+#19 6.045   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#19 6.121      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 69.9 MB/s eta 0:00:00
+#19 6.189 Collecting jsonschema-specifications==2025.9.1 (from -r requirements.lock (line 5))
+#19 6.245   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#19 6.280 Collecting jsonschema==4.26.0 (from -r requirements.lock (line 6))
+#19 6.340   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#19 6.526 Collecting psycopg-binary==3.2.13 (from -r requirements.lock (line 7))
+#19 6.550   Downloading psycopg_binary-3.2.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#19 6.610      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 81.1 MB/s eta 0:00:00
+#19 6.648 Collecting psycopg==3.2.13 (from -r requirements.lock (line 8))
+#19 6.676   Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#19 6.714 Collecting pycparser==3.0 (from -r requirements.lock (line 9))
+#19 6.729   Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+#19 6.769 Collecting referencing==0.37.0 (from -r requirements.lock (line 10))
+#19 6.789   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#19 7.132 Collecting rpds-py==2026.6.3 (from -r requirements.lock (line 11))
+#19 7.154   Downloading rpds_py-2026.6.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (366 kB)
+#19 7.194 Collecting typing-extensions==4.16.0 (from -r requirements.lock (line 12))
+#19 7.211   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#19 7.277 Installing collected packages: typing-extensions, rpds-py, pycparser, psycopg-binary, attrs, referencing, psycopg, cffi, jsonschema-specifications, cryptography, jsonschema
+#19 8.421 Successfully installed attrs-26.1.0 cffi-2.1.1 cryptography-50.0.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 psycopg-3.2.13 psycopg-binary-3.2.13 pycparser-3.0 referencing-0.37.0 rpds-py-2026.6.3 typing-extensions-4.16.0
+#19 8.421 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#19 8.638 
+#19 8.638 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#19 8.638 [notice] To update, run: pip install --upgrade pip
+#19 DONE 8.8s
+
+#20 [stage-1  5/11] COPY backend/ backend/
+#20 DONE 1.3s
+
+#21 [stage-1  6/11] COPY contracts/ contracts/
+#21 DONE 1.5s
+
+#22 [stage-1  7/11] COPY examples/ examples/
+#22 DONE 1.6s
+
+#23 [stage-1  8/11] COPY db/ db/
+#23 DONE 1.6s
+
+#24 [stage-1  9/11] COPY scripts/ scripts/
+#24 DONE 1.6s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 1.5s
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 1.3s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 1.3s done
+#27 writing image sha256:662335453b4c01f52da3aa70ebab1f07be50e397ff20601d3da46e02d1396414 done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 1.3s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built
+ Network steerarco-mac-compat_database  Creating
+ Network steerarco-mac-compat_database  Created
+ Network steerarco-mac-compat_store  Creating
+ Network steerarco-mac-compat_store  Created
+ Network steerarco-mac-compat_ingress  Creating
+ Network steerarco-mac-compat_ingress  Created
+ Network steerarco-mac-compat_frontend  Creating
+ Network steerarco-mac-compat_frontend  Created
+ Network steerarco-mac-compat_broker  Creating
+ Network steerarco-mac-compat_broker  Created
+ Network steerarco-mac-compat_provider  Creating
+ Network steerarco-mac-compat_provider  Created
+ Volume steerarco-mac-compat_provider-log  Creating
+ Volume steerarco-mac-compat_provider-log  Created
+ Volume steerarco-mac-compat_rendered-fixtures  Creating
+ Volume steerarco-mac-compat_rendered-fixtures  Created
+ Volume steerarco-mac-compat_controlled-store  Creating
+ Volume steerarco-mac-compat_controlled-store  Created
+ Volume steerarco-mac-compat_postgres-data  Creating
+ Volume steerarco-mac-compat_postgres-data  Created
+ Container steerarco-mac-compat-fake-provider-1  Creating
+ Container steerarco-mac-compat-postgres-1  Creating
+ Container steerarco-mac-compat-renderer-1  Creating
+ Container steerarco-mac-compat-fake-provider-1  Created
+ Container steerarco-mac-compat-renderer-1  Created
+ Container steerarco-mac-compat-postgres-1  Created
+ Container steerarco-mac-compat-init-db-1  Creating
+ Container steerarco-mac-compat-init-db-1  Created
+ Container steerarco-mac-compat-janitor-1  Creating
+ Container steerarco-mac-compat-writer-1  Creating
+ Container steerarco-mac-compat-writer-1  Created
+ Container steerarco-mac-compat-broker-1  Creating
+ Container steerarco-mac-compat-api-1  Creating
+ Container steerarco-mac-compat-janitor-1  Created
+ Container steerarco-mac-compat-broker-1  Created
+ Container steerarco-mac-compat-worker-1  Creating
+ Container steerarco-mac-compat-api-1  Created
+ Container steerarco-mac-compat-gateway-1  Creating
+ Container steerarco-mac-compat-gateway-1  Created
+ Container steerarco-mac-compat-worker-1  Created
+ Container steerarco-mac-compat-postgres-1  Starting
+ Container steerarco-mac-compat-fake-provider-1  Starting
+ Container steerarco-mac-compat-renderer-1  Starting
+ Container steerarco-mac-compat-renderer-1  Started
+ Container steerarco-mac-compat-postgres-1  Started
+ Container steerarco-mac-compat-postgres-1  Waiting
+ Container steerarco-mac-compat-fake-provider-1  Started
+ Container steerarco-mac-compat-postgres-1  Healthy
+ Container steerarco-mac-compat-init-db-1  Starting
+ Container steerarco-mac-compat-init-db-1  Started
+ Container steerarco-mac-compat-init-db-1  Waiting
+ Container steerarco-mac-compat-init-db-1  Waiting
+ Container steerarco-mac-compat-init-db-1  Exited
+ Container steerarco-mac-compat-janitor-1  Starting
+ Container steerarco-mac-compat-init-db-1  Exited
+ Container steerarco-mac-compat-writer-1  Starting
+ Container steerarco-mac-compat-janitor-1  Started
+ Container steerarco-mac-compat-writer-1  Started
+ Container steerarco-mac-compat-fake-provider-1  Waiting
+ Container steerarco-mac-compat-writer-1  Waiting
+ Container steerarco-mac-compat-writer-1  Waiting
+ Container steerarco-mac-compat-renderer-1  Waiting
+ Container steerarco-mac-compat-renderer-1  Exited
+ Container steerarco-mac-compat-fake-provider-1  Healthy
+ Container steerarco-mac-compat-writer-1  Healthy
+ Container steerarco-mac-compat-broker-1  Starting
+ Container steerarco-mac-compat-writer-1  Healthy
+ Container steerarco-mac-compat-api-1  Starting
+ Container steerarco-mac-compat-broker-1  Started
+ Container steerarco-mac-compat-broker-1  Waiting
+ Container steerarco-mac-compat-api-1  Started
+ Container steerarco-mac-compat-api-1  Waiting
+ Container steerarco-mac-compat-broker-1  Healthy
+ Container steerarco-mac-compat-worker-1  Starting
+ Container steerarco-mac-compat-api-1  Healthy
+ Container steerarco-mac-compat-gateway-1  Starting
+ Container steerarco-mac-compat-worker-1  Started
+ Container steerarco-mac-compat-gateway-1  Started
+ Container steerarco-mac-compat-api-1  Waiting
+ Container steerarco-mac-compat-janitor-1  Waiting
+ Container steerarco-mac-compat-gateway-1  Waiting
+ Container steerarco-mac-compat-fake-provider-1  Waiting
+ Container steerarco-mac-compat-renderer-1  Waiting
+ Container steerarco-mac-compat-postgres-1  Waiting
+ Container steerarco-mac-compat-worker-1  Waiting
+ Container steerarco-mac-compat-broker-1  Waiting
+ Container steerarco-mac-compat-init-db-1  Waiting
+ Container steerarco-mac-compat-writer-1  Waiting
+ Container steerarco-mac-compat-writer-1  Healthy
+ Container steerarco-mac-compat-postgres-1  Healthy
+ Container steerarco-mac-compat-init-db-1  Exited
+ Container steerarco-mac-compat-renderer-1  Exited
+ Container steerarco-mac-compat-broker-1  Healthy
+ Container steerarco-mac-compat-janitor-1  Healthy
+ Container steerarco-mac-compat-api-1  Healthy
+ Container steerarco-mac-compat-fake-provider-1  Healthy
+ Container steerarco-mac-compat-worker-1  Healthy
+ Container steerarco-mac-compat-gateway-1  Healthy
+SteerArco local fixture UI: http://127.0.0.1:18002
+Operator bootstrap file: .runtime/operator-bootstrap (human operator only)

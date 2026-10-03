@@ -6,7 +6,16 @@ permissions:
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-24.04
+    name: Kernel (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     services:
       postgres:
@@ -46,14 +55,16 @@ jobs:
       - name: Run phase checks
         run: python scripts/acceptance.py --stack
       - name: Prove committed fresh-checkout startup and browser workflow
-        run: scripts/acceptance-fresh-checkout.sh HEAD
+        run: |
+          scripts/dev-compose.sh stop
+          scripts/acceptance-fresh-checkout.sh HEAD
       - name: Capture service logs
         if: always()
         run: scripts/dev-compose.sh logs --no-color > docs/evidence/ci-stack.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: phase1-evidence
+          name: phase1-evidence-${{ matrix.arch }}
           path: |
             docs/evidence/
             reports/

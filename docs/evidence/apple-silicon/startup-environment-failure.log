@@ -1,0 +1,4 @@
+Starting SteerArco using native linux/amd64 containers.
+Local fixture credentials prepared. Operator bootstrap file: .runtime/operator-bootstrap
+failed to update builder last activity time: open /home/agent/.docker/buildx/activity/.tmp-default592975352: read-only file system
+

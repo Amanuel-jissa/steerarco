@@ -12,6 +12,11 @@ Local fixture startup is `scripts/dev-up.sh`; it uses pinned PostgreSQL 18 and
 isolated services. Human login requires the operator bootstrap file shown by
 setup. Live sending and production authentication are disabled in this phase.
 
+**MacBook Air / Apple Silicon:** use [the Mac setup guide](docs/MAC_SETUP.md).
+Native ARM containers run through Docker Desktop; no UTM or Ubuntu installation
+is needed. The Phase 1 behavior is preserved. Platform verification and its
+limits are recorded separately in [the compatibility handoff](docs/APPLE_SILICON_HANDOFF.md).
+
 The original handoff below remains the source specification. Its original
 manifest was verified before implementation; baseline evidence is in
 `docs/evidence/baseline/`. New implementation evidence is recorded separately.

@@ -9,6 +9,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = [str(ROOT / "scripts/dev-compose.sh")]
+DOCKER = [str(ROOT / "scripts/dev-docker.sh")]
 FOLDERS = ("backend", "contracts", "examples", "db", "scripts", "client/dist")
 
 
@@ -29,7 +30,7 @@ def main():
     images = {}
     for service in services:
         container = subprocess.check_output(COMPOSE + ["ps", "--all", "-q", service], cwd=ROOT, text=True).strip()
-        images[service] = subprocess.check_output(["docker", "--host=unix:///var/run/docker.sock", "inspect",
+        images[service] = subprocess.check_output(DOCKER + ["inspect",
                                                   "--format", "{{.Image}}", container], text=True).strip()
     if len(set(images.values())) != 1:
         raise RuntimeError("STALE_DEPLOYMENT: application processes use different image generations")

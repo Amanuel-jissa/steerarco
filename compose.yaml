@@ -2,7 +2,7 @@ name: steerarco-m1
 
 x-app: &app
   image: steerarco-m1:local
-  platform: linux/amd64
+  platform: ${STEERARCO_PLATFORM:?Run scripts/dev-up.sh or scripts/dev-compose.sh}
   build:
     context: .
     secrets: [proxy_ca]
@@ -29,7 +29,7 @@ services:
   postgres:
     image: postgres:18.0-bookworm@sha256:3f55f8895c4ed50603e2fbdfc72fffeeaba3173321fee5cb825bbbeb30d9d854
     command: [postgres, -c, max_connections=200]
-    platform: linux/amd64
+    platform: ${STEERARCO_PLATFORM:?Run scripts/dev-up.sh or scripts/dev-compose.sh}
     env_file: .local/postgres.env
     networks: [database]
     volumes: [postgres-data:/var/lib/postgresql]

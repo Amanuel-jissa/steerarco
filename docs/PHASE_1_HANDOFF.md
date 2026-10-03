@@ -3,8 +3,11 @@
 **Prompt 1 is complete.** B01–B06 and the minimal complete M1 invoice/recovery
 interface are accepted for the isolated synthetic environment. Prompt 2 has not
 started. **Accepted executable source:** `86f4508ef6079e9adcd978b47c93f51f32aa0ad5` on branch `work`.
-Later commits contain only the final evidence/documentation. Their source remains
-identical to this tested candidate; the branch tip is the final handoff checkpoint.
+The original handoff checkpoint `32513d0` contains final evidence/documentation
+with the same executable source. It was subsequently published on
+`codex/steerarco-phase-1-checkpoint`; the publication note at the end of this
+historical handoff predates that push. The later user-requested Apple Silicon
+platform adaptation is tracked in [its own handoff](APPLE_SILICON_HANDOFF.md).
 
 ## Preserved baseline and implemented behavior
 

@@ -1,0 +1,65 @@
+[
+  {
+    "image": "python",
+    "index_sha256": "593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "platforms": [
+      {
+        "digest": "sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        }
+      },
+      {
+        "digest": "sha256:228390eced221ad2986a3dd77e10b1accca6ba8ceb36f1572de1b346a337cc1a",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      }
+    ]
+  },
+  {
+    "image": "node",
+    "index_sha256": "48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57",
+    "platforms": [
+      {
+        "digest": "sha256:44b49d6e2d23f6754fb084ef9d34ff14590343ad1ee168f8acf8f7bc9fccde2f",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        }
+      },
+      {
+        "digest": "sha256:1f70dfa8d7be2321da1247e671217c11a555cd005edf4ccb014af28c9e8f78ca",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      }
+    ]
+  },
+  {
+    "image": "postgres",
+    "index_sha256": "3f55f8895c4ed50603e2fbdfc72fffeeaba3173321fee5cb825bbbeb30d9d854",
+    "platforms": [
+      {
+        "digest": "sha256:786fd90777b1a1cc1c4f90088042b26b5d13985aafb9d26d5a9b4a8b2890c958",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        }
+      },
+      {
+        "digest": "sha256:9369b4a0732846a182797984a3ef83b20a5cb4cf4de100f166140b71d8fecad3",
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      }
+    ]
+  }
+]

@@ -3,7 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source_revision="${1:-HEAD}"
 checkout_root="$(mktemp -d "${TMPDIR:-/tmp}/steerarco-checkout.XXXXXXXX")"
-evidence_root="$(pwd)/docs/evidence/fresh-checkout"
+evidence_root="${STEERARCO_FRESH_EVIDENCE_DIR:-$(pwd)/docs/evidence/fresh-checkout}"
+case "$evidence_root" in /*) ;; *) evidence_root="$(pwd)/$evidence_root" ;; esac
 mkdir -p "$evidence_root"
 git rev-parse "$source_revision" > "$evidence_root/source-commit.txt"
 export STEERARCO_SOURCE_COMMIT="$(cat "$evidence_root/source-commit.txt")"

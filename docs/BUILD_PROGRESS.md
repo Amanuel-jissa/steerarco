@@ -1,7 +1,9 @@
 # Phase 1 build progress
 
 Scope: Prompt 1 only, B01–B06 plus the minimal M1 API and TypeScript interface.
-Current acceptance: **IN PROGRESS — M1 is not accepted**.
+Current status: **M1 accepted; Apple Silicon compatibility update in progress**.
+The dated entries below preserve earlier incomplete milestones. The final M1
+acceptance and the newest compatibility checkpoint appear at the end.
 
 ## Baseline — 2026-10-02
 
@@ -321,3 +323,45 @@ The final evidence/documentation commit on `work` preserves this accepted source
 without additional application edits. GitHub has only the observed `main` at
 `bf8decfe`; implementation checkpoints remain local because automatic approval
 review rejected the earlier publication without explicit authorization.
+
+## Apple Silicon compatibility — 2026-10-04, implementation in progress
+
+User requested native MacBook Air support while preserving SteerArco's logic.
+Inspected clean branch `codex/steerarco-phase-1-checkpoint`, HEAD `32513d0`,
+untracked files, saved execution evidence and the Phase 1 handoff. No attached
+terminal existed. GitHub readback confirms this checkpoint is published on that
+branch; `main` remains `bf8decfe`. Older unpublished-status entries are historical.
+Existing stopped fixture stacks and the running acceptance PostgreSQL database
+are preserved. No provider effect or migration was retried during inspection.
+
+Scope is platform compatibility within Phase 1, not Prompt 2. Pinned image
+indexes already include Linux arm64. Changes in progress select the Docker
+server's native architecture, use Docker Desktop's Mac context and CA bundle,
+bootstrap credentials with containerized Python, add hashes for the same-version
+ARM wheels, and enforce the janitor write-open restrictions on Linux aarch64.
+Application workflows, SQL migrations, contracts, client, provider behavior,
+budget/approval rules and encrypted-storage design are unchanged.
+
+Last verified compatibility step: shell syntax and `git diff --check` passed;
+registry metadata confirms the existing image indexes contain both architectures.
+Implementation, dependency download, regression and native ARM execution are
+not yet accepted. This executor is Linux x86_64; it cannot establish Mac runtime
+qualification. Exact next action: add platform/sandbox regressions, verify ARM
+wheel hashes, exercise the new startup and original acceptance suite, then commit
+and push to the existing authorized branch and inspect both CI architectures.
+
+Compatibility implementation checkpoint: **23 focused unit checks passed**, with
+no skips, including real x86_64 Linux filter installation/denials and simulated
+Mac Docker routing. All locked ARM runtime/test wheels downloaded with required
+hash validation; four binary-wheel hashes also match PyPI metadata. The new
+launcher booted an independent `steerarco-mac-compat` stack at port 18002 and HTTP
+health passed. Existing credential bytes were unchanged. The initial cloud-only
+buildx cache permission failure and successful retry are retained in evidence.
+All 45 original core/backend (except the syscall sandbox), SQL, contract, client
+and outer seccomp-profile files are byte-identical to `32513d0`.
+
+This is a reviewable compatibility checkpoint, not a claim of completed Mac
+qualification. Next: rebuild after the enhanced mode-0600 isolation probe,
+run full regression/fresh checkout, and inspect the native amd64/arm64 CI jobs.
+The user's actual MacBook Air/Docker Desktop startup remains an explicit separate
+check. The existing Phase 1 branch is the authorized publication target.
