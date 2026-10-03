@@ -105,7 +105,9 @@ B07–B14, full six views/OIDC, live Resend qualification, general intent/search
 deployed KMS/PITR, operator pilot and performance/release decisions remain pending.
 D01–D06 are not silently resolved by local fixture success. Production is blocked.
 
-GitHub availability: **local checkpoints only**. Read-only remote inspection found
-only `main` at `bf8decfe`. Automatic approval review rejected the earlier push
-because exporting repository contents to that destination was not explicitly
-authorized. No retry or alternate publication route was used.
+GitHub availability: the user subsequently authorized publication, and checkpoint
+`32513d0` was pushed to `codex/steerarco-phase-1-checkpoint`. The later native ARM
+compatibility checkpoint `2e90edc` is also published there and passed full native
+ARM64/amd64 CI. See [the compatibility handoff](APPLE_SILICON_HANDOFF.md) for
+current setup and verification. The earlier rejected publication attempt remains
+recorded in BUILD_PROGRESS; no force push or merge into `main` was performed.

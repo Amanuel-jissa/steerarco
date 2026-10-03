@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/runner/work/steerarco/steerarco
+configfile: pyproject.toml
+collected 127 items
+
+tests/unit/test_contracts.py .....................................       [ 29%]
+tests/unit/test_execution_validation.py .............                    [ 39%]
+tests/unit/test_janitor_sandbox.py ..........                            [ 47%]
+tests/unit/test_local_launcher.py .............                          [ 57%]
+tests/unit/test_material_execution_mutations.py ........................ [ 76%]
+.................                                                        [ 89%]
+tests/unit/test_semantics.py .............                               [100%]
+
+- generated xml file: /home/runner/work/steerarco/steerarco/docs/evidence/phase1-run/unit.xml -
+============================= 127 passed in 4.43s ==============================

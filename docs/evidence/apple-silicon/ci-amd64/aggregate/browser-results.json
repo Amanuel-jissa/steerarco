@@ -1,0 +1,524 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/steerarco/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/home/runner/work/steerarco/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/Amanuel-jissa/steerarco/commit/2e90edc2d44002837718573ea7a6085cf6c0c697",
+        "commitHash": "2e90edc2d44002837718573ea7a6085cf6c0c697",
+        "buildHref": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37155805943"
+      },
+      "gitCommit": {
+        "shortHash": "2e90edc",
+        "hash": "2e90edc2d44002837718573ea7a6085cf6c0c697",
+        "subject": "Support native ARM containers and Docker Desktop on Apple Silicon",
+        "body": "Support native ARM containers and Docker Desktop on Apple Silicon\n",
+        "author": {
+          "name": "Perfectoid",
+          "email": "lueltsega7@gmail.com",
+          "time": 1791063472000
+        },
+        "committer": {
+          "name": "Perfectoid",
+          "email": "lueltsega7@gmail.com",
+          "time": 1791063472000
+        },
+        "branch": "codex/steerarco-phase-1-checkpoint"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/runner/work/steerarco/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/steerarco/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/Amanuel-jissa/steerarco/commit/2e90edc2d44002837718573ea7a6085cf6c0c697",
+            "commitHash": "2e90edc2d44002837718573ea7a6085cf6c0c697",
+            "buildHref": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37155805943"
+          },
+          "gitCommit": {
+            "shortHash": "2e90edc",
+            "hash": "2e90edc2d44002837718573ea7a6085cf6c0c697",
+            "subject": "Support native ARM containers and Docker Desktop on Apple Silicon",
+            "body": "Support native ARM containers and Docker Desktop on Apple Silicon\n",
+            "author": {
+              "name": "Perfectoid",
+              "email": "lueltsega7@gmail.com",
+              "time": 1791063472000
+            },
+            "committer": {
+              "name": "Perfectoid",
+              "email": "lueltsega7@gmail.com",
+              "time": 1791063472000
+            },
+            "branch": "codex/steerarco-phase-1-checkpoint"
+          },
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/steerarco/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "m1.spec.ts",
+      "file": "m1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1014,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:06.786Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-c50b202e8243dd1f78a0",
+          "file": "m1.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "actual-provider-evidence",
+                  "description": "{\"root_id\":\"5835565c-d822-51e2-92e8-f4baa3764e12\",\"operation_id\":\"9651ea7f-aed6-585f-96c5-cb81087765b0\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:08.774Z",
+                  "annotations": [
+                    {
+                      "type": "actual-provider-evidence",
+                      "description": "{\"root_id\":\"5835565c-d822-51e2-92e8-f4baa3764e12\",\"operation_id\":\"9651ea7f-aed6-585f-96c5-cb81087765b0\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-06b45c0bb0bd8c34f9e3",
+          "file": "m1.spec.ts",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "actual-provider-evidence",
+                  "description": "{\"root_id\":\"f802cd43-36e8-5bae-9602-62f410d5bc57\",\"operation_id\":\"50de8f98-257c-5385-8d51-bd753e48faf5\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"2\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13548,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:20.241Z",
+                  "annotations": [
+                    {
+                      "type": "actual-provider-evidence",
+                      "description": "{\"root_id\":\"f802cd43-36e8-5bae-9602-62f410d5bc57\",\"operation_id\":\"50de8f98-257c-5385-8d51-bd753e48faf5\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"2\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-80420db74955d1728010",
+          "file": "m1.spec.ts",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "M1 snapshot overwrite and restore consumes original hold once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8566,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:33.810Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-b5336070e880b50da159",
+          "file": "m1.spec.ts",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "M1 newer human edit survives failed restore with protected pins and hold",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:42.391Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-ae987d3d2c3aa4e0334a",
+          "file": "m1.spec.ts",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "M1 separate tenant browser session cannot read another tenant task or review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4224,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:53.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-9da8b4fb2c0313018cba",
+          "file": "m1.spec.ts",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "title": "M1 narrow viewport retains readable destinations and exact approval control",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3925,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:43:57.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-4ee4c004abf713be6557",
+          "file": "m1.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "M1 agent token and missing CSRF cannot acquire human approval authority",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4513,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-03T21:44:01.441Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-d0a20336c53c6040e9e4",
+          "file": "m1.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "E04 material review transport mutations fail browser verification and cannot approve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "transport-negative-cases",
+                  "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "recipient",
+                      "duration": 1191
+                    },
+                    {
+                      "title": "cc",
+                      "duration": 1211
+                    },
+                    {
+                      "title": "bcc",
+                      "duration": 2163
+                    },
+                    {
+                      "title": "sender",
+                      "duration": 1236
+                    },
+                    {
+                      "title": "subject",
+                      "duration": 2132
+                    },
+                    {
+                      "title": "body",
+                      "duration": 1334
+                    },
+                    {
+                      "title": "attachment_filename",
+                      "duration": 1382
+                    },
+                    {
+                      "title": "attachment_bytes",
+                      "duration": 1195
+                    },
+                    {
+                      "title": "attachment_version",
+                      "duration": 2312
+                    },
+                    {
+                      "title": "attachment_size",
+                      "duration": 1177
+                    },
+                    {
+                      "title": "html",
+                      "duration": 1345
+                    },
+                    {
+                      "title": "request_bytes",
+                      "duration": 1149
+                    },
+                    {
+                      "title": "binding_digest",
+                      "duration": 2137
+                    },
+                    {
+                      "title": "operation_identity",
+                      "duration": 1190
+                    },
+                    {
+                      "title": "adapter_config",
+                      "duration": 2240
+                    },
+                    {
+                      "title": "action_version",
+                      "duration": 2151
+                    }
+                  ],
+                  "startTime": "2026-10-03T21:44:05.976Z",
+                  "annotations": [
+                    {
+                      "type": "transport-negative-cases",
+                      "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-5c4170dcc092cf3b3e43",
+          "file": "m1.spec.ts",
+          "line": 222,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-03T21:43:05.975Z",
+    "duration": 90101.785,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

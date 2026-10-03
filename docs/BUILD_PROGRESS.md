@@ -1,7 +1,8 @@
 # Phase 1 build progress
 
 Scope: Prompt 1 only, B01–B06 plus the minimal M1 API and TypeScript interface.
-Current status: **M1 accepted; Apple Silicon compatibility update in progress**.
+Current status: **M1 accepted; native ARM64/amd64 compatibility checks passed**.
+Physical MacBook Air/Docker Desktop startup remains an operator check.
 The dated entries below preserve earlier incomplete milestones. The final M1
 acceptance and the newest compatibility checkpoint appear at the end.
 
@@ -365,3 +366,41 @@ qualification. Next: rebuild after the enhanced mode-0600 isolation probe,
 run full regression/fresh checkout, and inspect the native amd64/arm64 CI jobs.
 The user's actual MacBook Air/Docker Desktop startup remains an explicit separate
 check. The existing Phase 1 branch is the authorized publication target.
+
+## Apple Silicon compatibility complete — 2026-10-04
+
+Executable source `2e90edc2d44002837718573ea7a6085cf6c0c697` was committed and
+pushed by normal fast-forward to `codex/steerarco-phase-1-checkpoint`.
+[GitHub run 37155805943](https://github.com/Amanuel-jissa/steerarco/actions/runs/37155805943)
+completed with **SUCCESS on both native Linux ARM64 and amd64**. On each runner:
+127 unit tests, 51 real PostgreSQL integration tests, all nine browser workflows,
+and an independent committed fresh startup with all nine browser workflows
+passed. There were zero skips, failures or flaky tests. Reference/conformance,
+generation, build, source-identity and process-isolation checks also passed.
+The source/configuration digest matches across both architectures.
+
+Both GitHub artifacts were downloaded and their SHA-256 digests verified.
+Current-run reports, JUnit, browser JSON and startup/isolation logs are preserved
+under `docs/evidence/apple-silicon/ci-arm64` and `ci-amd64`, with provenance and
+workflow/job metadata. Historical artifact screenshots were deliberately not
+counted as current evidence. All 45 core application/SQL/contract/UI/outer-profile
+files remain byte-identical to the original accepted published checkpoint.
+
+Local post-commit checks also passed: startup, 66-file deployed-source equality,
+and 25 actual isolation probes, including mode-0600 janitor write denials. Before
+stopping the new local stack, inspection found 13 migration receipts and zero
+operations/attempts/obligations. All volumes, credentials and previous stacks
+remain preserved. No uncertain external effect was retried. Local disk space is
+low after builds; further builds are unnecessary for this accepted candidate.
+
+The final evidence/handoff checkpoint changes documentation only and uses
+`[skip ci]` to avoid rerunning identical executable files. `main` remains unchanged;
+no force push or merge is part of this task.
+
+Remaining platform qualification: the user's physical MacBook Air with Docker
+Desktop and Safari/Chrome is **NOT_RUN here**. This is distinct from the completed
+native Linux ARM runtime acceptance. Exact next action: follow `docs/MAC_SETUP.md`
+on the Mac, update the Phase 1 branch, run `./scripts/dev-up.sh`, sign in and
+complete the sample invoice task. The launcher should select `linux/arm64`.
+No Prompt 2 work was started. See `docs/APPLE_SILICON_HANDOFF.md` for the complete
+compatibility scope, evidence and preserved-state handoff.

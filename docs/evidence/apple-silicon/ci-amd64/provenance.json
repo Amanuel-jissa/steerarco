@@ -1,0 +1,65 @@
+{
+  "run_id": 37155805943,
+  "job_id": 111298824060,
+  "artifact_id": 11285747843,
+  "artifact_sha256": "fc87ed7832fdb51d3d83c80c596a20bbbce2d8f5bcf801997f5244fc56d57fef",
+  "source_commit": "2e90edc2d44002837718573ea7a6085cf6c0c697",
+  "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+  "workflow_url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37155805943",
+  "status": "PASS",
+  "counts": {
+    "unit": {
+      "tests": 127,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "integration": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "startTime": "2026-10-03T21:43:05.975Z",
+      "duration": 90101.785,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "fresh_browser": {
+      "startTime": "2026-10-03T21:45:15.108Z",
+      "duration": 91963.713,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "files": {
+    "aggregate/results.json": "e335cbf889e61f3508b6befa718066bbf2837316829ebda479e7bb95a91db235",
+    "aggregate/unit.xml": "fb16d1dd18907e6ed2d0854bbc0b3f13784ecd1036a1c90bca7984702a00d2b2",
+    "aggregate/integration.xml": "569cf18b01e251ad3d97d1efd5d85ca11cb7fd4ffc9e61b37637f0d997fc6fee",
+    "aggregate/implementation-unit.log": "51d6b4dac69e552646c8528f557246c32ffd56632a093c9a4f6f29dd2fbb0f60",
+    "aggregate/implementation-integration.log": "253cf1e1e381af000e5a74bb7c29cadaf0a2da8e577b95f0d1dd76fd95f25f06",
+    "aggregate/process-isolation.log": "9d067c2a1a7995fb9ee165eeff935ff2034b44eb89b536874f4cfb348684f41d",
+    "aggregate/deployed-source.log": "35f63688248f1f4a233df1eb3998c698f732ce96107d04073d5c608182342725",
+    "aggregate/browser-workflow.log": "088d9c344cf50037f7d905fe5892cf28a0129d53ef917b5463c46513300a9bdd",
+    "aggregate/client-conformance.log": "49f7d06f9ad9b1ca961a1146a902a09846da0c918b963e630c760e1c1b0b7724",
+    "aggregate/contract-generation.log": "e43fec98400cec9cce402901d63afb99fb317ae7453440ac95e4fde6fad292ed",
+    "aggregate/client-build.log": "805a18cf2ecdd1688d50982809b4377fe21dbf78be6b56a6a63f6c743130904b",
+    "aggregate/reference-node.log": "2d6ac18538ff160b7073fcc6c4f1b15f6e1296fa8e47786d9eac24f22d8325ca",
+    "aggregate/reference-python.log": "02bee43afa2f04662978358813bff07b1dae9e9637e18e014c0423239abf94f5",
+    "fresh-checkout/source-commit.txt": "d3aa497b65f166b301dcaeff9d85d90d2f5b83ecbf76cfa38ad4b3906b74190c",
+    "fresh-checkout/status.txt": "f5ec12c994d18c7357d25b33f44a6374bc692f10b50d38ab66c2a513dee5408a",
+    "fresh-checkout/http.log": "46aa96f232615f9b72c76fec88f1bf156f18dd030efc494585e4c32cb61bceda",
+    "fresh-checkout/isolation.log": "9d067c2a1a7995fb9ee165eeff935ff2034b44eb89b536874f4cfb348684f41d",
+    "fresh-checkout/deployed-source.log": "35f63688248f1f4a233df1eb3998c698f732ce96107d04073d5c608182342725",
+    "fresh-checkout/browser.log": "cf620ada4da1f4af021d78bce056ac07b36b924ae3456112fbc6977037911fec",
+    "fresh-checkout/startup.log": "338842148f02b164f3d72884dcb65858cbd311cd5834dc817f820ba9cab1d390",
+    "fresh-checkout/reports/browser-results.json": "1c4e326fd0f1266d66543286222c009fd132973c4fef981678636ce3056da732",
+    "aggregate/browser-results.json": "1b9c08f6491ccaac1f1bbb67749ebdc96d87b0607035187c19be7b54765ba192"
+  },
+  "note": "Selected current-run evidence only. Old repository screenshots and historical evidence bundled in the artifact are not relabeled as this run."
+}

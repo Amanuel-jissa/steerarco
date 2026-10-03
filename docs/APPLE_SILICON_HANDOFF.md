@@ -5,6 +5,12 @@ Prompt 2 has not started. Baseline is published commit
 `32513d0739785dc0c1089a3ef2610cf1ade35d13` on
 `codex/steerarco-phase-1-checkpoint`; `main` is not modified.
 
+**Implemented and verified on native Linux ARM64 and amd64** at executable
+commit `2e90edc2d44002837718573ea7a6085cf6c0c697`.
+[GitHub workflow 37155805943](https://github.com/Amanuel-jissa/steerarco/actions/runs/37155805943)
+completed successfully on both architectures. The user's physical MacBook Air
+with Docker Desktop remains a separate operator check, not a claimed test result.
+
 ## Implementation
 
 - Compose selects the Docker server's native Linux amd64/arm64 architecture.
@@ -33,7 +39,7 @@ provider behavior, immutable storage/recovery rule, UI, or fixture was changed.
 No credentials, generated runtime files or browser traces are included in Git.
 The original acceptance evidence and all old local stacks/volumes are preserved.
 
-## Verification checkpoint — in progress
+## Executed verification — 2026-10-04
 
 Current executor: Linux x86_64. Completed initial checks: shell syntax, diff
 whitespace checks, 23 platform/sandbox unit checks, and hash-verified download of
@@ -46,12 +52,62 @@ were preserved. Its first attempt was blocked solely by the cloud sandbox's
 read-only Docker buildx cache; the failure log remains, and a narrowly scoped
 cache write grant allowed the same build to complete. No data volumes were reset.
 
-Full regression, new native ARM CI and actual MacBook Air/Docker Desktop
-verification are still pending at this checkpoint. Shell routing simulations
-are not a claim of execution on macOS. Native Linux ARM evidence, when available,
-does not substitute for the remaining Docker Desktop/physical Mac check.
+After rebuilding the committed candidate, local deployed-source equality passed
+for 66 files, and all 25 actual process/credential/network/filesystem probes
+passed. The enhanced janitor probe used mode 0600 to establish filter enforcement
+independently of read-only file permissions. Source-only whitespace and shell
+syntax checks passed; verbatim tool logs retain their original whitespace.
 
-Exact next action: rebuild the committed candidate (the isolation probe was
-strengthened after the first build), execute the Phase 1 regressions, inspect both CI architectures,
-and record their actual outcomes here. The Mac operator then follows
-[MAC_SETUP.md](MAC_SETUP.md) to establish the Docker Desktop result.
+Both native GitHub runners completed the following against the same source and
+configuration digest, with no skipped or flaky tests:
+
+| Check | Linux ARM64 | Linux amd64 |
+| --- | --- | --- |
+| Implementation unit tests, including native kernel sandbox execution | 127 passed | 127 passed |
+| Actual PostgreSQL 18 ledger/recovery/runtime integration | 51 passed | 51 passed |
+| Browser workflows against the running complete stack | 9 passed | 9 passed |
+| Independent committed fresh checkout, startup, HTTP, deployed source and isolation | PASS | PASS |
+| Browser workflows in that independent fresh checkout | 9 passed | 9 passed |
+| Reference Python/Node, generated contracts, 55 client conformance assertions, client build | PASS | PASS |
+
+The native ARM result is actual Linux aarch64 execution, not CPU emulation or a
+mock. It includes exact approval/provider bytes, lost-response UNKNOWN/replay,
+protected restore/conflict, tenant/agent boundaries, mobile layout and material
+review mutations. Business source invariance is separately recorded for all 45
+unchanged core files.
+
+Evidence is under [evidence/apple-silicon](evidence/apple-silicon/):
+[ARM provenance](evidence/apple-silicon/ci-arm64/provenance.json),
+[amd64 provenance](evidence/apple-silicon/ci-amd64/provenance.json), current-run
+aggregate reports, JUnit, browser JSON, fresh-start logs and workflow/job status.
+Both downloaded artifact SHA-256 values were verified against GitHub's digests;
+selected files retain their original bytes. Historical screenshots and older
+evidence bundled in the CI artifact were not relabeled as this run.
+
+## Publication, preserved state and exact next action
+
+Executable checkpoint `2e90edc` is pushed to the existing authorized Phase 1
+branch. The final handoff/evidence commit changes documentation only, and uses
+`[skip ci]` to avoid repeating the already-passing suite on identical executable
+files. No force push or main-branch merge was performed.
+
+The local compatibility stack was inspected before being stopped: 13 migration
+receipts, zero operations, zero attempts and zero obligations. Its containers,
+credentials and volumes remain available, as do the earlier Phase 1 stacks and
+acceptance database. Only this task's new idle stack was stopped. Local disk space
+is low after the builds; inspect capacity before any additional build, and do
+not delete the preserved data to reproduce the already-completed checks.
+
+Remaining qualification: **actual macOS/Docker Desktop startup on the user's
+MacBook Air is NOT_RUN here**, as is a physical Safari/Chrome operator check.
+Mac shell/context routing was tested with controlled command responses; it is
+not represented as running on Mac hardware. Native Linux ARM acceptance covers
+the container architecture and application, not Docker Desktop's host integration.
+
+Exact next action: the Mac operator installs/opens Docker Desktop for Apple
+silicon, updates `codex/steerarco-phase-1-checkpoint`, and runs `./scripts/dev-up.sh`
+as documented in [MAC_SETUP.md](MAC_SETUP.md). Expect native `linux/arm64`, open
+`http://127.0.0.1:8000`, sign in using the generated local operator key, and complete
+the sample invoice review/dispatch. If that host check fails, preserve its data
+and inspect the specific Docker/service error. No additional Phase 1 business
+logic work or Phase 2 implementation is required for this compatibility update.

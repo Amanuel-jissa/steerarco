@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/runner/work/steerarco/steerarco
+configfile: pyproject.toml
+collected 51 items
+
+tests/integration/test_ledger.py .........                               [ 17%]
+tests/integration/test_recovery.py ..................                    [ 52%]
+tests/integration/test_sql_contracts.py ......                           [ 64%]
+tests/integration/test_workflow.py ..................                    [100%]
+
+- generated xml file: /home/runner/work/steerarco/steerarco/docs/evidence/phase1-run/integration.xml -
+======================== 51 passed in 82.08s (0:01:22) =========================

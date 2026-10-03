@@ -1,0 +1,13 @@
+
+> steerarco-m1-client@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v7.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 7 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 0.46 kB[22m[1m[22m[2m │ gzip:  0.30 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-CmDBR13q.css  [39m[1m[2m 5.07 kB[22m[1m[22m[2m │ gzip:  1.89 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-DnxQLpSD.js   [39m[1m[2m65.41 kB[22m[1m[22m[2m │ gzip: 17.59 kB[22m
+[32m✓ built in 268ms[39m

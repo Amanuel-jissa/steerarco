@@ -1,0 +1,1 @@
+{"status":"PASS","runtime":"v24.11.1","vectors":6,"assertions":55,"implementation":"client/src/contracts.ts"}

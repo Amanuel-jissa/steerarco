@@ -1,0 +1,18 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 9 tests using 1 worker
+
+  ✓  1 ../tests/browser/m1.spec.ts:71:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (1.0s)
+  ✓  2 ../tests/browser/m1.spec.ts:88:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (11.4s)
+  ✓  3 ../tests/browser/m1.spec.ts:116:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (13.5s)
+  ✓  4 ../tests/browser/m1.spec.ts:140:1 › M1 snapshot overwrite and restore consumes original hold once (8.6s)
+  ✓  5 ../tests/browser/m1.spec.ts:157:1 › M1 newer human edit survives failed restore with protected pins and hold (10.8s)
+  ✓  6 ../tests/browser/m1.spec.ts:180:1 › M1 separate tenant browser session cannot read another tenant task or review (4.2s)
+  ✓  7 ../tests/browser/m1.spec.ts:193:1 › M1 narrow viewport retains readable destinations and exact approval control (3.9s)
+  ✓  8 ../tests/browser/m1.spec.ts:205:1 › M1 agent token and missing CSRF cannot acquire human approval authority (4.5s)
+  ✓  9 ../tests/browser/m1.spec.ts:222:1 › E04 material review transport mutations fail browser verification and cannot approve (30.0s)
+
+  9 passed (1.5m)
