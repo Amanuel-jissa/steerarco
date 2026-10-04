@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "scope": "local synthetic invoice and controlled report; not live provider qualification",
+  "model_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "domain": "invoice",
+      "root_id": "e198a99f-91e5-5bed-89a6-0a05146436cf",
+      "status": "SUCCEEDED",
+      "operation_id": "d29c3d26-1c6f-52c0-ac9d-bac3d90f4303",
+      "ledger": [
+        {
+          "approved": "262144",
+          "dimension": "app_egress_bytes",
+          "held": "0",
+          "scope_id": "2cd31f7a-1d73-5a06-997f-db5d2fbc245f",
+          "spent": "1177"
+        },
+        {
+          "approved": "12",
+          "dimension": "attempt_calls",
+          "held": "0",
+          "scope_id": "2cd31f7a-1d73-5a06-997f-db5d2fbc245f",
+          "spent": "1"
+        },
+        {
+          "approved": "20",
+          "dimension": "read_calls",
+          "held": "0",
+          "scope_id": "2cd31f7a-1d73-5a06-997f-db5d2fbc245f",
+          "spent": "3"
+        },
+        {
+          "approved": "1",
+          "dimension": "send_ops",
+          "held": "0",
+          "scope_id": "2cd31f7a-1d73-5a06-997f-db5d2fbc245f",
+          "spent": "1"
+        },
+        {
+          "approved": "2",
+          "dimension": "write_ops",
+          "held": "0",
+          "scope_id": "2cd31f7a-1d73-5a06-997f-db5d2fbc245f",
+          "spent": "0"
+        },
+        {
+          "approved": "262144",
+          "dimension": "app_egress_bytes",
+          "held": "0",
+          "scope_id": "6c7d9c7c-4094-524a-adfe-3904518da3d1",
+          "spent": "1177"
+        },
+        {
+          "approved": "12",
+          "dimension": "attempt_calls",
+          "held": "0",
+          "scope_id": "6c7d9c7c-4094-524a-adfe-3904518da3d1",
+          "spent": "1"
+        },
+        {
+          "approved": "20",
+          "dimension": "read_calls",
+          "held": "0",
+          "scope_id": "6c7d9c7c-4094-524a-adfe-3904518da3d1",
+          "spent": "6"
+        },
+        {
+          "approved": "1",
+          "dimension": "send_ops",
+          "held": "0",
+          "scope_id": "6c7d9c7c-4094-524a-adfe-3904518da3d1",
+          "spent": "1"
+        },
+        {
+          "approved": "2",
+          "dimension": "write_ops",
+          "held": "0",
+          "scope_id": "6c7d9c7c-4094-524a-adfe-3904518da3d1",
+          "spent": "0"
+        }
+      ],
+      "agent": "SCRIPTED_NOT_LIVE"
+    },
+    {
+      "domain": "internal_report",
+      "root_id": "243fba8e-ddaa-5496-af0c-917234543a07",
+      "status": "SUCCEEDED",
+      "operation_id": "9db974e6-96b6-5047-9a44-36d5b590747d",
+      "ledger": [
+        {
+          "approved": "262144",
+          "dimension": "app_egress_bytes",
+          "held": "0",
+          "scope_id": "2cb24421-9185-532f-a6b4-6a646b50d1ea",
+          "spent": "0"
+        },
+        {
+          "approved": "12",
+          "dimension": "attempt_calls",
+          "held": "1",
+          "scope_id": "2cb24421-9185-532f-a6b4-6a646b50d1ea",
+          "spent": "2"
+        },
+        {
+          "approved": "20",
+          "dimension": "read_calls",
+          "held": "0",
+          "scope_id": "2cb24421-9185-532f-a6b4-6a646b50d1ea",
+          "spent": "2"
+        },
+        {
+          "approved": "0",
+          "dimension": "send_ops",
+          "held": "0",
+          "scope_id": "2cb24421-9185-532f-a6b4-6a646b50d1ea",
+          "spent": "0"
+        },
+        {
+          "approved": "3",
+          "dimension": "write_ops",
+          "held": "1",
+          "scope_id": "2cb24421-9185-532f-a6b4-6a646b50d1ea",
+          "spent": "2"
+        },
+        {
+          "approved": "262144",
+          "dimension": "app_egress_bytes",
+          "held": "0",
+          "scope_id": "9b344153-7ce6-5c4f-bc93-7078a5ff1ea4",
+          "spent": "0"
+        },
+        {
+          "approved": "12",
+          "dimension": "attempt_calls",
+          "held": "1",
+          "scope_id": "9b344153-7ce6-5c4f-bc93-7078a5ff1ea4",
+          "spent": "2"
+        },
+        {
+          "approved": "20",
+          "dimension": "read_calls",
+          "held": "0",
+          "scope_id": "9b344153-7ce6-5c4f-bc93-7078a5ff1ea4",
+          "spent": "2"
+        },
+        {
+          "approved": "0",
+          "dimension": "send_ops",
+          "held": "0",
+          "scope_id": "9b344153-7ce6-5c4f-bc93-7078a5ff1ea4",
+          "spent": "0"
+        },
+        {
+          "approved": "3",
+          "dimension": "write_ops",
+          "held": "1",
+          "scope_id": "9b344153-7ce6-5c4f-bc93-7078a5ff1ea4",
+          "spent": "2"
+        }
+      ],
+      "agent": "SCRIPTED_NOT_LIVE"
+    }
+  ]
+}

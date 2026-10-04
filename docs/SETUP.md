@@ -1,4 +1,4 @@
-# Phase 1 local setup
+# Local setup and agent extension
 
 This is an isolated synthetic M1 fixture environment. It does not enable live email,
 production identities, or qualify a live connector. Python services refuse startup
@@ -130,3 +130,109 @@ The CA bundle and local credentials are never copied into image layers.
 The supplied `reference/` tests remain M0 design evidence. Passing them does not
 substitute for PostgreSQL concurrency, crash/restart, recovery, process isolation,
 fresh-checkout or browser evidence.
+
+
+## Approved packages and agent clients
+
+The extension is additive to the synthetic stack above. Migration
+`014_domain_packages.sql` adds immutable approved package, proposal, root binding,
+segment and model-request admission records. Keep existing volumes and `.local/`
+credentials and apply new migrations normally; never edit old migration receipts
+or rewrite historical approvals to upgrade them.
+
+Deployed package implementations live under `backend/steerarco/domains/`:
+
+| Package | Versioned payload | Supported local work |
+| --- | --- | --- |
+| `invoice` version `1` | `steerarco.invoice.task/1` | Existing curated invoice render, exact mail review and fake-provider dispatch; conditional controlled draft recovery |
+| `internal_report` version `1` | `steerarco.internal_report.task/1` | Prepare report title/content and update a controlled internal document using snapshot, reserved restore capacity and expected-head comparison |
+
+The report payload requires `title` and `content`, bounded to 256 and 16,384 UTF-8
+bytes respectively. The invoice payload supports only its declared local fixture
+profile/fault fields. Payload validators reject unknown fields. Package metadata
+pins the deployed implementation, PDDL, action/tool definitions and evidence and
+recovery contracts; installing a JSON declaration does not install arbitrary code.
+
+An entitled HUMAN owner/admin installs an exact package version for the tenant.
+An agent submits a `steerarco.task_envelope/1` containing `package` (name, version,
+digest) and `payload`; authenticated identity supplies the tenant. The human
+acceptance route creates a draft contract from the exact envelope digest; the
+human inspects and confirms that contract before any forward execution. The
+resulting immutable package/payload binding refers to the confirmed root and its
+contract digest. Delegated agents use that root's existing scope and budgets.
+Human confirmation of the envelope and exact content/action approval remain
+separate decisions.
+
+Model use additionally requires an explicit `model_policy` in the accepted envelope
+with `endpoint`, `model`, `source_fields` and decimal-string `max_output_bytes`.
+The policy binds exact model destination/configuration and disclosure scope; its
+absence denies model requests even when the root has spare budget. Inspect this
+policy before accepting the envelope. The managed boundary must prevent one
+root's observations being sent under another root's policy; see
+[AGENT_BOUNDARY.md](AGENT_BOUNDARY.md) for enforced paths and external-client
+responsibilities.
+
+The package and human confirmation routes are documented in
+[AGENT_API.md](AGENT_API.md): `GET /v1/agent/packages/available` lists deployed
+candidates; `POST /v1/agent/packages/install` installs the exact name/version/digest
+for the tenant; `POST /v1/agent/proposals/{id}/accept` checks the envelope digest and
+creates the draft; `POST /v1/agent/tasks/{root}/confirm` confirms the reviewed root.
+These human routes are unavailable to agent credentials.
+
+Use the client commands and complete request shapes in [AGENT_SDK.md](AGENT_SDK.md).
+With `STEERARCO_API_URL` and a scoped `STEERARCO_AGENT_TOKEN` already configured,
+the Python proposal client is:
+
+```bash
+PYTHONPATH=backend .venv/bin/python -m steerarco.agents.run \
+  --envelope /absolute/path/to/task-envelope.json --key stable-proposal-key
+```
+
+The independently implemented JavaScript client is
+`sdk/javascript/client.mjs`; `examples/agents/run.mjs` uses it. Preserve command
+keys across retries and retain returned proposal/root/operation references.
+Do not convert an UNKNOWN response into a new proposal or replacement effect.
+
+## Real LLM execution and qualification
+
+The real tool-use loop is implemented in `steerarco.agents.llm`. It consumes the
+same governed API as other agents and submits model-selected tool calls as
+untrusted proposals. The model bridge, `steerarco.agents.model_bridge`, holds the
+OpenAI-compatible endpoint/model credentials. Those credentials belong only in
+that isolated process; the agent receives only its own scoped interface token.
+
+After package installation, human root confirmation and agent delegation, a
+configured client can run against an existing root:
+
+```bash
+PYTHONPATH=backend .venv/bin/python -m steerarco.agents.run \
+  --root CONFIRMED_ROOT_UUID --objective 'Complete the approved task.'
+```
+
+Set `STEERARCO_MODEL_BRIDGE_URL` for the agent. Configure the bridge endpoint,
+model, request/output ceilings and credential as described in AGENT_SDK.md.
+`STEERARCO_INTERNAL_HTTP=1` is limited to an isolated internal network; external
+connections require the documented transport boundary. The client pauses for
+human review and reports blocked/uncertain outcomes instead of self-approving.
+
+Model admission charges the original root/ancestor scope before network dispatch,
+with durable duplicate identity and a conservative bounded output-byte allowance.
+Every tool action still needs its own exact execution authorization. Review
+[the extension handoff](AGENT_EXTENSIBILITY_HANDOFF.md) for actual tested/qualified
+limits, including process, filesystem, network and output mediation. Running a
+client on an ordinary host with unrelated credentials does not make those paths
+governed. External-agent deployments must restrict them independently.
+
+Live invoice/report LLM demonstration requires an authorized OpenAI-compatible
+model endpoint, its working credential/model identifier, permitted model egress,
+and the human-confirmed package/root plus exact operation decisions. When these
+are unavailable, record **NOT_RUN** and the precise missing input. Scripted model
+responses, fake-provider effects and SDK unit tests remain local protocol evidence.
+The invoice fixture never sends to a live recipient; live connector qualification
+has its own authorized account/recipient and release-gate requirements.
+
+PDDL syntax, lowerable parser/grounding/search limits, compiled-IR interface and
+rejection examples are in [PDDL.md](PDDL.md). Imported initial-state facts cannot
+satisfy authority or replace trusted observations. Current extension test commands
+and evidence are in the handoff; run the original regression checks above as well
+when application, SQL, contracts or process configuration changes.

@@ -5,9 +5,11 @@
 
 A finite-task execution kernel for AI work within confirmed boundaries.
 
-**Version 1.1 candidate | 2 October 2026 | Architecture and implementation handoff**
+**Version 1.2 extension | 4 October 2026 | Architecture and implementation handoff**
 
-Prepared for Codex and engineers building the first client-invoice workflow. This specification retains the supplied architecture's intent, shared root limits, exact authority, uncertain-outcome handling and protected recovery. It resolves implementation ambiguities and provides executable contract fixtures.
+The approved domain/agent extension in section 49 updates the original invoice-only scope. Existing numbered requirements and governance invariants retain their meaning. Historical authoring and Phase 1 evidence remains historical; current implementation and qualification status is recorded in `docs/AGENT_EXTENSIBILITY_HANDOFF.md`. This Markdown is current; the accompanying PDF is the historical v1.1 authoring snapshot until explicitly rebuilt and verified.
+
+Prepared for engineers building finite governed workflows across approved business domains and agent clients, with the client-invoice workflow retained as the compatibility baseline. This specification retains the supplied architecture's intent, shared root limits, exact authority, uncertain-outcome handling and protected recovery. It resolves implementation ambiguities and provides executable contract fixtures.
 
 **Release promise.** Select a permitted route, show the same route the server executes, mediate every supported sensitive read and effect, preserve limits across delegation and replanning, and restore supported document modifications when the recorded conditions still hold.
 
@@ -42,12 +44,14 @@ The PDF outline and this contents page link to the numbered design sections. Sou
 | Level | Required deliverable | Boundary |
 |---|---|---|
 | P0 kernel | Typed IR; reviewed packages; reference semantics; independent validator; durable scheduler; exact review; root/child ledger; mediation; history; cancellation; recovery | Reviewed finite actions only |
-| P0 invoice domain | Tenant catalog/import; scoped projection; reuse or deterministic rendering; task-private draft update; plain-text email plus PDF; acceptance/delivery observations | One selected client and one To mailbox per initial workflow; CC/BCC represented but empty under initial policy |
+| P0 domain interface | Approved immutable packages, generic task envelopes, versioned domain payloads, bounded PDDL input and registered execution contracts | No package or imported initial fact grants authority |
+| P0 demonstration domains | Invoice catalog/projection/render/review/send and controlled internal report preparation/update through the common governed interface | Invoice mail retains one selected client/To mailbox and empty CC/BCC; report recovery is conditional |
+| P0 agent interface | Provider-neutral proposals, permitted observations, bounded continuation, exact review waits and durable outcome status | Agent reasoning is untrusted; every concrete execution segment is validated and authorized |
 | P0 operations | OIDC sessions; tenant isolation; per-connector secrets; outbox; backup/restore; incident switches; retention and dependency-aware cleanup | One region, one authoritative PostgreSQL writer |
 | PILOT | Approved test sender; explicit customer onboarding; shadow imports; conformance evidence; fixed-template comparison; measured workload | Small tenant cohort and provider quotas, without relaxing P0 gates |
-| LATER | Other business domains; external document restores; general graphical authoring; HTML mail; unattended sending; continuous agents; arbitrary tools | Separate models, threat review and acceptance suites |
+| LATER | External document restores; general graphical authoring; HTML mail; unattended sending; continuous unbounded agents; unregistered arbitrary tools | Separate models, threat review and acceptance suites |
 
-**Initial connectors.** A local versioned invoice catalog, a SteerArco-controlled document store, and one Resend HTTP email adapter. Imported catalog data is authoritative only for its declared local scope. No Gmail, Microsoft Graph, desktop automation, payment connector or arbitrary browser permission is implied.
+**Initial connectors.** A local versioned invoice catalog, a SteerArco-controlled document store shared by approved domains, and the planned Resend HTTP email adapter. New tools require an approved versioned implementation contract and capability-specific qualification. Imported catalog data is authoritative only for its declared local scope. No Gmail, Microsoft Graph, desktop automation, payment connector or arbitrary browser permission is implied.
 
 **Supported modification.** A task may update an existing controlled private draft using expected-head comparison, verified original bytes and a recovery obligation. Immutable artifact creation uses storage quota; it does not count as a mutable write. Multi-document recovery is supported for distinct targets. First release forbids more than one unresolved task recovery obligation per document, avoiding ambiguous chained restoration.
 
@@ -258,7 +262,7 @@ The package includes restricted canonicalization vectors containing integers abo
 <!-- page -->
 # 11. Compilation, scheduling and revision invalidation
 
-**R08 / P0.** Compilation pipeline: strict parse -> normalize -> resolve anchored entities -> typecheck -> expand reviewed sub-workflows -> bind scoped objects -> instantiate template/search prefix -> explicit dependency/conflict analysis -> independent validation -> persist immutable manifest/report -> issue run reference. Each stage emits structured diagnostics and deterministic digests. An LLM is optional before strict parsing and never supplies trusted bindings.
+**R08 / P0.** Both approved PDDL input and agent proposals enter the common compilation pipeline: strict parse -> normalize -> resolve anchored entities -> typecheck -> expand reviewed sub-workflows -> bind scoped objects -> instantiate template/search prefix -> explicit dependency/conflict analysis -> independent validation -> persist immutable manifest/report -> issue run reference. Each stage emits structured diagnostics and deterministic digests. An LLM is optional before strict parsing and never supplies trusted bindings.
 
 **Node execution states.** WAITING_INPUT, CONDITIONAL, READY, WAITING_REVIEW, AUTHORIZING, RESERVED, COMMITTED, IN_FLIGHT, SUCCEEDED, FAILED_NO_EFFECT, UNKNOWN, BLOCKED, SKIPPED, CANCELLED. `reason_code` distinguishes policy, stale evidence, version conflict, capacity and recovery conditions. The node points to an operation for external/local mutations. Recovery has its own durable obligation states; do not overload node success with recovery completion.
 
@@ -280,7 +284,7 @@ Committed/unknown operations persist through all revisions. Reconciliation and s
 <!-- page -->
 # 12. Intent and the client-invoice workflow
 
-**R09 / P0.** Initial request: “Send Client A the current approved invoice to its selected billing contact, using only that client's data, at most once.” Resolve client/contact IDs from tenant-scoped curated records. Identical names, multiple billing contacts or incomplete invoice scope require a human choice. Email destination is a confirmed mailbox string, not a name match or model inference.
+**R09 / P0.** Invoice-domain specialization of the generic task envelope in section 49. Initial request: “Send Client A the current approved invoice to its selected billing contact, using only that client's data, at most once.” Resolve client/contact IDs from tenant-scoped curated records. Identical names, multiple billing contacts or incomplete invoice scope require a human choice. Email destination is a confirmed mailbox string, not a name match or model inference.
 
 Confirmation displays client ID/name, chosen contact/mailbox, invoice selection mode, catalog source/sync time, allowed fields and actions, send/read/write/request budgets, deadline, recovery behavior and irreversible send. This establishes a task envelope, not approval of unknown future content. An agent can propose the draft and start confirmed work if entitled; only a human can confirm or expand the envelope.
 
@@ -360,18 +364,20 @@ Effects: add/remove fact, assign bounded scalar, integer increment and condition
 
 | Feature | Native v1 | PDDL interchange |
 |---|---|---|
-| Typed finite objects; conjunctive propositional actions | Required | Optional typed STRIPS export |
+| Typed finite objects; conjunctive propositional actions | Required | Bounded typed STRIPS import through approved package contracts; optional export |
 | Negation, disjunction, bounded quantifiers, bounded integer guards | Required bounded AST | Reject unsupported export or explicitly lower with equivalence tests |
 | Conditional effects; checked integer updates | Required | No generic numeric/ADL support claim |
 | Evidence, exact hashes, budgets, recovery, approvals | Native authoritative gates | Sidecar omissions manifest; export cannot authorize tools |
 | Durative/continuous/stochastic effects, arbitrary axioms, recursion | Excluded | UNSUPPORTED_MODEL |
+
+PDDL import/export maps anchored IDs through explicit symbol tables. Imported problem objects must resolve to approved same-tenant anchored resources. Imported initial facts are model inputs, never trusted observations, approvals, permissions or budget state. The implemented subset and fixed parser/grounding/search limits are documented in `docs/PDDL.md`; unsupported features fail closed.
 
 PDDL export maps anchored IDs to reversible symbol tables. TRUE/FALSE epistemic facts become explicit known predicates; unknown is never exported as a useful negative fact. Export after review can include approved facts as fixed inputs, but no action may manufacture approval. VAL may check an exported supported segment as an additional test; the native validator remains mandatory. [W9]
 
 <!-- page -->
 # 16. Reviewed templates and bounded route search
 
-**R12 / P0.** Default to the reviewed invoice template, which offers reuse and projection/render routes. Templates and searched candidates both pass the same native validator. Search is useful when it finds a permitted route with less field exposure or fewer steps; it is not mandatory for a simple fixed suffix.
+**R12 / P0.** Default to a reviewed package template; the invoice package offers reuse and projection/render routes. Templates and searched candidates both pass the same native validator. Search is useful when it finds a permitted route with less field exposure or fewer steps; it is not mandatory for a simple fixed suffix.
 
 Hard constraints filter candidates before scoring: tenant/client identity, recipient relation, allowed actions/fields, policy, source mode, budget, deadline and recovery. No favorable cost can offset a failed gate. The lexicographic nonnegative vector is `(exposure, authority, irreversible_count, review_count, step_count)`.
 
@@ -1275,11 +1281,11 @@ Source use is paraphrased and narrowly attributed. All concrete state names, pro
 | G09 usability | Six authoritative views, accessible controls, clear uncertainty/irreversibility, operator comprehension |
 | G10 performance/value | Reproducible W1-W6; fixed-template comparison; agreed pilot benefit and capacity envelope |
 
-**Specified in this handoff.** Finite-task kernel and invoice domain; shared typed IR; semantics and search; approval/budget/dispatch/recovery protocols; modules, schemas, API and structural DDL; eight worked traces; tests, experiments, risks, UI and backlog.
+**Specified in this handoff.** Finite-task kernel, approved domain and agent interfaces, invoice and controlled-report domains; shared typed IR; semantics and search; approval/budget/dispatch/recovery protocols; modules, schemas, API and structural DDL; eight worked traces; tests, experiments, risks, UI and backlog.
 
-**Demonstrated during authoring.** Only checks recorded in the companion validation report: artifact/schema consistency, selected reference-model behavior, fake-provider scenarios and document rendering/navigation QA. Those checks exercise a small runnable reference, not production infrastructure. Treat the report as the authoritative list of executed checks.
+**Historical v1.1 authoring evidence.** Only checks recorded in the companion validation report: artifact/schema consistency, selected reference-model behavior, fake-provider scenarios and document rendering/navigation QA. Those checks exercise a small runnable reference, not production infrastructure. Treat the report as the authoritative list of executed checks.
 
-**Unverified.** Full Python runtime implementation; database transaction/lock correctness under real concurrency; deployed credential isolation; Resend live conformance and lost-ID correlation; browser exact-review behavior; object-store/KMS failure behavior; customer usefulness; measured latency/throughput; operational disaster recovery. All corresponding release gates remain open.
+**Unverified at v1.1 authoring time (superseded for executed local scopes by the Phase 1 and extension handoffs).** Full Python runtime implementation; database transaction/lock correctness under real concurrency; deployed credential isolation; Resend live conformance and lost-ID correlation; browser exact-review behavior; object-store/KMS failure behavior; customer usefulness; measured latency/throughput; operational disaster recovery. All corresponding release gates remain open.
 
 The design can now guide implementation. Finalization is evidence-driven: resolve E01-E04 first, update any affected protocol/contracts together, and retain the capability restrictions when evidence is insufficient. “Production ready” may be used only after the implemented release, not this document, passes its gates.
 
@@ -1296,13 +1302,13 @@ The order below is normative for dependency management; estimates are relative e
 | B04 | Root/ancestor ledger, slots, reservation/settlement procedures | B02-B03 | E01 real concurrency evidence; invariants audited |
 | B05 | Durable scheduler, operation/attempt state machine and fake provider | B04 | T01-T04/T08 restart/lost-reply traces through API |
 | B06 | Immutable blobs, document CAS, snapshot/key pins and restore manager | B03-B05 | E03, successful/conflicting restore and GC races |
-| B07 | Catalog import completeness, invoice projection and deterministic renderer | B02/B06 | Exact invoice fixture and provenance receipt |
-| B08 | OIDC roles, exact review, front panel/history/recovery/admin | B05-B07 | E04 byte correspondence and entitlement tests |
-| B09 | Qualified Resend adapter, webhook ingestion and reconciliation | B05/B08 | E02 capability report; conservative fallback retained |
-| B10 | Fixed invoice workflow from confirmation to acceptance/recovery | B07-B09 | Real authorized end-to-end tasks under gates |
+| B07 | Approved domain registry/envelope; invoice package extraction; controlled-report package; catalog/render contracts | B02/B06 | Immutable owner-installed packages; both domains through common interfaces; provenance receipts |
+| B08 | OIDC roles, package administration, domain-aware exact review and six views | B05-B07 | E04 byte correspondence; package/role/tenant entitlement tests |
+| B09 | Registered tool gateway/adapters, model-request boundary, Resend/webhook qualification | B05/B08 | Exact dispatch footprint; E02 reports per capability; conservative fallback |
+| B10 | Shared agent API/SDK, real tool-using LLM client, independent second client; invoice/report workflows | B07-B09 | Real authorized two-domain execution and client portability; missing live evidence NOT_RUN |
 | B11 | Generated block diagram, probe and semantic revision handling | B08/B10 | UI agrees with IR and durable state |
-| B12 | Bounded route search, independent validator, cache discipline | B02/B10 | E05 oracle and cost/depth tests; fixed baseline retained |
-| B13 | Isolation hardening, backup/failover/retention, observability/runbooks | B03-B12 | E06 plus security review; all critical risks dispositioned |
+| B12 | Bounded PDDL import/grounding/search, independent validation and continuation/cache discipline | B02/B10 | E05 supported-subset oracle; authority-forgery rejection; fixed baseline retained |
+| B13 | Agent/tool/model/output isolation; package upgrades; backup/failover/retention and runbooks | B03-B12 | E06 plus actual bypass/credential/egress tests; all critical risks dispositioned |
 | B14 | Pilot workload/value/performance and release review | B10-B13 | E07/E08, gate report and explicit production decision |
 
 Do not begin an arbitrary-tool marketplace, general visual language or full PDDL compiler while B04-B06 remain unproven. These foundational mechanisms determine whether every later connector inherits dependable limits and recovery.
@@ -1330,4 +1336,26 @@ M1 must also prepare a controlled-document snapshot, perform one CAS overwrite a
 
 Give Codex this specification plus the complete handoff package and ask it to implement B01-B06 toward M1, preserving requirement IDs and writing experiment reports. Review E01-E04 before expanding to live sending. A complete first production release is B01-B14 plus passed gates; M1 is the first credible runnable proof of the design's central behavior.
 
-The next engineering action is B01, followed immediately by the real PostgreSQL ledger experiment. The design is specified; the implementation must now earn the production claims with evidence.
+The original next action above described the unimplemented v1.1 handoff. The accepted M1 now supplies the baseline; resume current work from `docs/BUILD_PROGRESS.md` and the latest handoff, preserving its executed evidence and outstanding gates.
+
+
+<!-- page -->
+# 49. Approved domain and agent extensibility
+
+**Authorized scope update, 4 October 2026.** SteerArco accepts two common inputs: an owner/admin-approved domain package and an agent connected through the governed interface. “Universal” means interface portability across compatible approved domains, tools and agent clients. It does not mean trusting arbitrary PDDL, executing arbitrary code, universal rollback, or controlling paths outside the deployed mediation boundary. This section supersedes invoice-only scope restrictions in the original candidate while retaining R01–R34 and all unresolved release decisions.
+
+**Task/package boundary.** A generic task proposal envelope identifies the package/version/digest and its versioned domain payload. Its separate immutable human-approved binding identifies the authenticated tenant, existing root/contract digest and payload digest; the confirmed root supplies resource/destination scope, budgets, deadlines and continuation/delegation bounds. A proposal envelope itself is not a confirmed contract. Optional model-disclosure policy binds an exact endpoint/model, source fields and bounded output allowance to the same human-accepted envelope; absence denies model dispatch. Accounting capacity alone grants no disclosure permission. Domain payloads carry invoice/report business data without changing core authority, ledger, scheduler or validator algorithms. Existing v1 invoice contracts and approvals remain readable with their original hashes; conversion or new schemas never silently reinterpret an old approval.
+
+An approved package defines nominal types, anchored resources, action models, constraints, resource scopes, evidence requirements and immutable implementation references. Its execution sidecar binds tool/adapter identity and version, typed arguments, actual resource/destination footprint, quantity resolver, current permission requirements, exact-review policy, deadlines, outcome verifier, failure/reconciliation/retry rules and recovery limitations. Function names resolve only through the deployed trusted registry; package content cannot select arbitrary code or network routes. Installation, permission changes and quarantine require current entitled owner/admin authority. An agent may propose use of an installed package but cannot approve or install its own authority.
+
+**Models and evidence.** PDDL supplies bounded planning structure compiled into the existing typed IR. Parser, object, grounding, plan and search limits are enforced before execution. The native validator independently checks the concrete compiled segment, scoped resources, action definitions, predicates, footprints and quantities. Initial-state declarations and predicted effects cannot supply live observations, approvals, permission facts or budget availability. Trusted observers and outcome verifiers establish actual outcomes. A solvable model is not proof that a real action succeeded.
+
+**Agent/tool interface.** Agents may propose tasks, submit bounded plans or incremental actions, obtain permitted observations, and inspect review/blocked/unknown states. They cannot choose privileged principals, reset the root, manufacture evidence, or dispatch raw tools. Every concrete segment returns to validation and current authorization; continuations and delegated clients retain the original accounting. Exact approval includes concrete tool arguments, resource/destination references and dispatched payload bytes. A replacement model, prompt or framework changes neither those gates nor the root ceilings.
+
+Registered adapters mediate actual execution through the controlled gateway. Relevant filesystem reads/writes, network requests, model requests and released output must have declared scope and accounting; package metadata alone does not enforce those paths. The managed agent has no provider, database, owner or controlled-store credentials. Its process, mounts and network permit only the governed interface; model-provider access belongs to a separate restricted request path. Evidence must test actual denied bypasses. External clients with their own credentials or network remain responsible for excluding independent execution paths; SteerArco governs requests submitted to its interface and makes no claim over activity outside it.
+
+**Effects and recovery.** Existing PostgreSQL operation/attempt identities, command deduplication, root/ancestor budgets, ranked locks and current permission gates remain authoritative. Unknown outcomes retain holds through timeout, cancellation and restart. Safe replay requires a qualified adapter, the original immutable binding and a newly charged attempt; irreversible effects are declared and never represented as generally reversible or exactly once. The controlled-report domain reuses original-byte verification, dependency pins, reserved restoration capacity and expected-head CAS. Restoration must preserve a newer human edit. Compensation is a separately authorized forward effect.
+
+**Required extension evidence.** Retain Phase 1 regressions and demonstrate invoice plus controlled report through the same kernel and a real tool-using LLM; verify interface portability with an independently implemented client. Test malicious instructions, approval/evidence forgery, tenant/resource confusion, changed approved arguments/bytes, unregistered tools, direct bypass, simultaneous budget consumption, duplicate commands, cancellation/revocation, timeout and restart. Assert durable ledger/attempt state and independently counted actual effects. Report implementation, local tests, deployed isolation qualification and live-provider qualification separately. Missing live credentials or authorized infrastructure is NOT_RUN with the precise missing input recorded; it does not authorize simulated evidence to be labeled live.
+
+The current API/SDK, supported PDDL subset, deployment assumptions and verification evidence are linked from `docs/AGENT_EXTENSIBILITY_HANDOFF.md`. Phase 2 finishes remaining package/agent/application qualification; Phase 3 qualifies the complete enabled deployment and retains the explicit release-owner decision.

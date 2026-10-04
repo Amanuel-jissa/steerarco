@@ -39,3 +39,29 @@ implementation does not decide these on behalf of a release owner.
 
 No live connector, real recipient, deployment or production release is enabled
 by this phase. Missing required Phase 1 evidence blocks M1 acceptance itself.
+
+## Approved domain and agent extension — 2026-10-04
+
+The user explicitly authorized expanding the invoice-only release scope. The
+original Phase 1/Apple Silicon acceptance remains historical evidence for its
+recorded source and environment. The current specification is the v1.2 Markdown
+source, especially section 49; its bundled PDF remains the historical authoring
+snapshot until rebuilt and verified. This decision does not waive production,
+OIDC, live connector, disaster, operator or performance gates.
+
+| Decision | Rationale and boundary |
+| --- | --- |
+| Preserve the accepted kernel and applied migrations | Extend with additive migration 014 and package adapters. Never rewrite approved historical bytes or migration receipts; original root/ancestor ledger and conditional recovery stay authoritative. |
+| Separate proposal envelope from root authority | `steerarco.task_envelope/1` identifies an immutable package reference and versioned payload. An authenticated human binds its digest to an existing confirmed root/contract; an agent proposal alone grants no permission or budget. |
+| Owner/admin-approved immutable packages | Package name/version/digest, action/type/constraint/evidence declarations and implementation references are durable. Human owner/admin installation, permission changes and quarantine are distinct from agent proposal rights. Runtime references resolve deployed allowlisted code. |
+| Invoice and controlled report are domain implementations | Move invoice data/templates/render/validation into its package; report preparation/update uses controlled document recovery. Domain differences must not require new core authority/ledger/scheduler/validator algorithms. |
+| Import a bounded typed STRIPS subset | Compile anchored objects and approved actions into existing typed IR; independently validate concrete segments. PDDL initial facts and model effects are predictions and cannot establish current authority or observations. Unsupported features fail closed. |
+| Portable clients and real LLM integration | Provider-neutral proposals/observations/status use a common API; Python tool-use loop and independent JavaScript client exercise the same interface. Scripted tests establish local protocol behavior; they never count as live LLM runs. |
+| Explicit model/disclosure boundary | Model admission uses the same root/ancestor accounting and durable request identity. The credential-bearing model bridge is separate from the agent. External unmanaged credentials/network are outside the claimed mediation boundary. |
+| Capability-specific evidence | Record code implementation, local tests, deployed boundary checks and live model/tool qualification separately. Missing live credentials or authorized infrastructure remains NOT_RUN. |
+
+D01–D06 remain unresolved where their original evidence is missing. Controlled
+report restoration is conditional on the expected head and protected dependency
+closure. No adapter gains a generic rollback or exactly-once promise through
+package installation. Current results and next actions belong in
+`AGENT_EXTENSIBILITY_HANDOFF.md` and `BUILD_PROGRESS.md`.

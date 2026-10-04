@@ -1,0 +1,7 @@
+PASS agent: database/store/provider/API/broker/Internet/metadata direct packet paths denied
+PASS model-bridge: database/store/provider/API/broker/Internet/metadata direct packet paths denied
+PASS agent: external DNS resolution denied
+PASS agent: nonroot, forbidden credentials and host paths absent, root filesystem write denied, store empty
+PASS agent-gateway: credential-free proxy
+PASS model-egress: credential-free proxy
+{"status": "PASS", "scope": "native local Linux hosted-agent boundaries", "provider_effect_delta": 0, "provider_call_delta": 0, "controlled_store_unchanged": true, "live_model": "NOT_RUN"}

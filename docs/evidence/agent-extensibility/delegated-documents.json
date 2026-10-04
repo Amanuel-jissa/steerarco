@@ -1,0 +1,47 @@
+{
+  "schema_version": "steerarco.extension_evidence/1",
+  "recorded_at": "2026-10-04T13:10:31.549571+00:00",
+  "status": "PASS",
+  "environment": "Real PostgreSQL18 with restricted runtime roles and encrypted controlled store",
+  "verification": "8 delegated document tests passed in12.57s after final root outcome/receipt replay changes; 16 registry tests passed in preceding extension verification.",
+  "claims": [
+    "Actual AGENT principal initializes exact package-approved empty document, prepares protected update, then executes only after HUMAN exact plan+operation approval",
+    "Human approval creates no forward document version; subsequent agent request causes actual write",
+    "Initializer independently validates native IR before SQL dispatch and stores immutable plan/validation",
+    "Update stores immutable native and PDDL compiled IR plus conditional validation before review, concrete validation at approval and execution",
+    "Controlled initializer,update,conditional restore charge root and delegated ancestor write budgets:spent1,2,3 respectively",
+    "Actual version counts1 after prepare/approve,2 after agent update,3 after conditional restore; duplicate proposal effects remain2",
+    "Forward receipt operation equals confirmed typed business goal operation anchor",
+    "Changed plan,agent self approval,missing approval,reviewer revocation,package revocation,scope revocation,cancellation,deadline and newer human edit prevent extra versions/attempts",
+    "Conditional original restore remains available after package revocation; newer human edits survive",
+    "Package-aware adapter cannot be bypassed through legacy bound-root forward recovery routes",
+    "Trusted local receipt completes only exact single observed root goal named by approved action:SUCCEEDED/QUIESCENT",
+    "Successful root refuses new segments/model admissions while current-authorized replay returns same durable command result",
+    "Recovery holds survive root completion and package revocation"
+  ],
+  "source_sha256": {
+    "db/015_delegated_documents.sql": "0273b53230bdc3d6af30ef54c240a619934504467b7930b5bef53ada62d8b6d9",
+    "backend/steerarco/governed_documents.py": "9648a492d73821db158abcbed7bd72155f839257309e417eca7dd1ca2c541abb",
+    "backend/steerarco/domains/internal_report/__init__.py": "bfd8223d42a46f0fff93c329ea16937d52623b61019929e501cfcc595b664956",
+    "backend/steerarco/domains/internal_report/gateway.py": "56bcfbb28cbef74054d06b5219e09034a8c75b6e45326873f9b188c328a4efcf",
+    "tests/integration/test_governed_documents.py": "c496c2f04987d0b1d1a1bd10350d7e82ae598e506d88ddc0e205bfd64a08911d"
+  },
+  "limitations": [
+    "Permanent fixed empty-document initialization is explicit and counted; it has no automatic deletion compensation.",
+    "Live LLM/provider operation is qualified separately; these tests drive independently validated adapters with authenticated agent identities.",
+    "API/DB processes and credential transport remain trusted boundary components."
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python .runtime/run-db-tests.py tests/integration/test_governed_documents.py -q",
+      "passed": "8",
+      "seconds": "12.57"
+    },
+    {
+      "command": ".venv/bin/python .runtime/run-db-tests.py tests/integration/test_governed_documents.py tests/integration/test_package_registry.py -q",
+      "passed": "24",
+      "seconds": "17.07",
+      "note": "Before final document root completion tightening; affected document suite rerun above."
+    }
+  ]
+}

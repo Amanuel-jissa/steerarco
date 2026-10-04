@@ -1,0 +1,35 @@
+{
+  "schema_version": "steerarco.isolation_evidence/1",
+  "recorded_at": "2026-10-04T12:11:50.330884+00:00",
+  "unit": {
+    "status": "PASS",
+    "count": 24,
+    "command": "PYTHONPATH=backend .venv/bin/pytest tests/unit/test_agent_isolation.py -q"
+  },
+  "native": {
+    "status": "PASS",
+    "command": "COMPOSE_PROJECT_NAME=steerarco-extension-baseline python scripts/acceptance-agent-isolation.py",
+    "platform": "linux/amd64",
+    "image_id": "sha256:cb3592586a30626c7ea1287a961af3ccfd32182dd91c8366964c10cf127f3ef7",
+    "image_source_commit": "0a4066085d500b173a38c2108049e2627f5e18a9",
+    "scope": "Final additive network/process profile with baseline image; commands override entrypoints with stdlib denial probes. New HTTP gateway and proxy source exercised by unit tests. Rerun native probes on final extension image before claiming final image qualification.",
+    "profile_routes": "NOT_RUN; final image and running profile required",
+    "root_binding": "NOT_RUN on recorded baseline image; new root-binding controls pass unit tests and require running-profile rerun"
+  },
+  "live_model": {
+    "status": "NOT_RUN",
+    "missing_inputs": [
+      "Provider API key",
+      "Operator-approved model/HTTPS endpoint",
+      "Runtime network policy permitting the configured model endpoint"
+    ],
+    "note": "Configured managed environment has no secrets and package-manager-only egress."
+  },
+  "source_sha256": {
+    "compose.agent.yaml": "c8a7e3e1523b9904dcd9b9879bbbbedca7da7cb17ab9afe1d7470833139b0eaa",
+    "backend/steerarco/agent_gateway.py": "ce02c6ac7893f94456d145549fc437334134c8a9cca68c9c00e5a6ab5cfc563e",
+    "backend/steerarco/model_egress.py": "1bac164fa20926d28950cf196e65161f6e71ab648bf000d8f577c46dbee0879d",
+    "scripts/acceptance-agent-isolation.py": "fa466fb446e93f3a6cd53aaddfc65ccc34b412632d876ea4edd940f8149e6959",
+    "tests/unit/test_agent_isolation.py": "69cd2cf5646d52dcb0c05872d6e9178657b1473acf63f1c687099e349df3db72"
+  }
+}

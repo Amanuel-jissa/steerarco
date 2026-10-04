@@ -1,7 +1,36 @@
 # Phase 1 build progress
 
-Scope: Prompt 1 only, B01–B06 plus the minimal M1 API and TypeScript interface.
-Current status: **M1 accepted; native ARM64/amd64 compatibility checks passed**.
+## Agent/domain extensibility — delivery checkpoint 2026-10-04
+
+The user authorized expanding the invoice-only scope. Work branch:
+`codex/steerarco-agent-extensibility`, based on the exact requested Phase 1
+checkpoint `0a4066085d500b173a38c2108049e2627f5e18a9`. Publish only the new branch;
+do not merge or deploy. No applicable AGENTS.md was present in the checkout or
+its workspace ancestors. Historical progress below remains unchanged.
+
+Baseline inspected: Phase 1/Apple Silicon handoffs, production specification,
+three-phase prompts, decisions, contract gaps and acceptance evidence. Reusable
+components are the independent typed validator, PostgreSQL roots/ancestor ledger,
+durable broker attempts and conditional document recovery. Invoice coupling is
+in fixture generation, API orchestration, provenance and legacy SQL mail gates.
+The extension keeps the existing ledger/validator algorithms and migrations
+001–013 intact, adding approved package/envelope interfaces and a report package.
+
+Baseline checks: 127 implementation unit tests passed; 20 Python reference tests,
+six Node hash vectors and launcher shell syntax passed. Separate checkpoint
+worktree at `/workspace/steerarco-baseline` is used for startup verification.
+Live provider/model credentials are absent; live LLM/provider qualification is
+NOT_RUN until explicit endpoint/credentials are available. Implementation commit:
+`b1323536f9b5a41374f68cb26f047e713f5ea9f1`. The package registry, bounded PDDL import,
+common gateway, two independent clients and report recovery are complete.
+Current evidence: 243 unit tests, 80 PostgreSQL tests, five final common-gateway
+tests, all nine browser workflows, both deployed domain demos, startup and
+101-file deployed-source equality pass. Final hosted boundary probes also pass
+with zero provider call/effect deltas and unchanged controlled storage. See
+`docs/AGENT_EXTENSIBILITY_HANDOFF.md` and the final checkpoint at this file's end.
+
+Historical Phase 1 scope: B01–B06 plus the minimal M1 API and TypeScript interface.
+Baseline status: **M1 accepted; native ARM64/amd64 compatibility checks passed**.
 Physical MacBook Air/Docker Desktop startup remains an operator check.
 The dated entries below preserve earlier incomplete milestones. The final M1
 acceptance and the newest compatibility checkpoint appear at the end.
@@ -404,3 +433,81 @@ on the Mac, update the Phase 1 branch, run `./scripts/dev-up.sh`, sign in and
 complete the sample invoice task. The launcher should select `linux/arm64`.
 No Prompt 2 work was started. See `docs/APPLE_SILICON_HANDOFF.md` for the complete
 compatibility scope, evidence and preserved-state handoff.
+
+## Extensibility resume checkpoint — 2026-10-04
+
+Work remains on `codex/steerarco-agent-extensibility`; no commit/push yet.
+The requested base `0a406608` started successfully in a separate unchanged worktree
+and Compose project `steerarco-extension-baseline` on port 18000. Docker build
+cache required the supported sandbox escalation. No existing volume was deleted.
+A separate synthetic PostgreSQL18 controller runs on localhost55432; ignored
+`.runtime/run-db-tests.py` supplies its generated test credentials without printing.
+
+Implemented in working files: invoice package extraction with exact legacy
+protocol digests preserved, internal report package, immutable approved package
+registry and task envelopes, bounded PDDL import/search/native validation,
+common agent HTTP gateway, Python tool-use LLM driver, independent JavaScript
+client, fixed endpoint model bridge, and isolated Compose agent profile.
+At this checkpoint 214 unit tests passed. Registry tests and original recovery/SQL
+checks passed separately (15 registry and 24 recovery/SQL, latest registry scope).
+Native physical agent boundary probes used the baseline image and showed zero
+provider call/effect deltas and unchanged controlled storage; final extension
+image route checks remain pending.
+
+Review found and is closing material issues before acceptance: explicit accepted
+model endpoint/model/source-field disclosure policy, bound proposal read checks
+after revocation, continuation caps, duplicate model admission identity, and an
+actual delegated report preparation/approval/execution path with frozen validated
+plans. SQL015/report adapter integration is in progress; do not count report
+completion or final full-stack acceptance yet. Some worker/tool turns were
+interrupted by usage-limit errors; the working tree and all prior evidence remain.
+Exact next actions: finish SQL015 and common interface integration tests; inspect
+security review findings; run full regression, browser/startup and final deployed
+agent isolation; update HANDOFF/API/example evidence, create reviewable commits,
+then push only the new branch. Live LLM/provider remains NOT_RUN without model
+credentials and an authorized reachable endpoint; no production deploy/merge.
+
+## Extensibility implementation and local acceptance complete — 2026-10-04
+
+Implementation commit `b1323536f9b5a41374f68cb26f047e713f5ea9f1` completes the
+approved domain registry, versioned generic envelopes, invoice extraction,
+controlled report domain, bounded PDDL import, common tool gateway, actual
+tool-use LLM implementation, independent Python/JavaScript clients, explicit
+model disclosure/admission and fixed-root isolated agent profile. SQL migrations
+014/015 are additive; migrations 001–013, native validator, worker, broker and
+conditional recovery algorithms remain unchanged. Existing pending invoice
+bindings survive package extraction. Specification/backlog/Phase 2/3 scope is
+updated under the user's explicit authorization.
+
+Final local results: **243 unit tests, 80 PostgreSQL integration tests, five
+affected agent gateway integration tests rerun after final SDK changes, all nine
+browser workflows, 20 Python reference tests, six Node vectors and 55 client
+conformance assertions pass with zero skips**. Generated contracts and client
+build pass. The original checkpoint and final extension both start; the committed
+extension's 101 deployed files exactly match its source. Both domain demos finish
+with durable root/ancestor accounting: invoice spends one send; report spends two
+writes (initialization plus update) and retains one restore hold. Real local
+effects are verified; model responses are explicitly scripted test transport.
+
+The final hosted profile permits authorized root status and denies other-root
+reads/model dispatch, enumeration, operator routes, direct tool/store/database
+access, public/metadata network access, host credentials/filesystem writes and
+unapproved model-host CONNECT. Provider call/effect deltas are zero and controlled
+storage is unchanged. The final manifest hashes 148 committed source/config/test
+files. Raw evidence, resolved probe/configuration errors and qualification limits
+are retained under `docs/evidence/agent-extensibility/`. Historical evidence was
+restored unchanged after capturing this run separately.
+
+The report demo correctly refused a second root while the first root's recovery
+obligation remained active; neither that obligation nor its document was removed.
+The final independent tenant-b demo passed. Current synthetic projects and
+volumes are preserved. No live model credentials are configured, and the managed
+network has no approved model host. Live LLM invoice/report completion and live
+business-provider qualification remain **NOT_RUN**, as do extension native ARM64
+and physical Mac qualification until their actual checks execute. No production
+readiness, generic exactly-once execution or arbitrary rollback is claimed.
+
+Delivery target: push the implementation plus documentation/evidence commits to
+`codex/steerarco-agent-extensibility` only, then verify the remote head. Do not
+change the base checkpoint or `main`. Future work starts from the handoff's
+concrete live-input and qualification list; do not repeat passed unchanged checks.

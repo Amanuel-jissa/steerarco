@@ -1,0 +1,46 @@
+{
+  "schema_version": "steerarco.extension_evidence/1",
+  "recorded_at": "2026-10-04T13:07:04.031213+00:00",
+  "status": "PASS",
+  "environment": "real PostgreSQL 18, restricted API/writer login roles, encrypted local object store",
+  "commands": [
+    {
+      "command": ".venv/bin/python .runtime/run-db-tests.py tests/integration/test_governed_documents.py tests/integration/test_package_registry.py -q",
+      "passed": "24",
+      "seconds": "17.07"
+    },
+    {
+      "command": ".venv/bin/python .runtime/run-db-tests.py tests/integration/test_governed_documents.py tests/integration/test_package_registry.py tests/integration/test_recovery.py tests/integration/test_sql_contracts.py -q",
+      "passed": "48",
+      "seconds": "27.63",
+      "note": "Before final added bound-proposal field-scope read restriction and confirmed goal-anchor tightening; affected extension suites rerun above."
+    }
+  ],
+  "claims": [
+    "HUMAN owner/admin package lifecycle, tenant isolation and runtime table privilege denial",
+    "Immutable package version, task envelope and root bindings",
+    "Agent proposal creates no authority; current membership and delegated scopes required",
+    "Bounded continuations remain within original root accounting",
+    "Concurrent model request dedup admits once; original scope/ancestor budgets charged atomically",
+    "Model admission cannot be replayed following response loss or wrapper restart",
+    "Concurrent independent admissions respect shared root capacity",
+    "Package revoke blocks real document version write, preserves existing reservations",
+    "Conditional protected restoration remains available after package revoke",
+    "Existing recovery and semantic SQL regressions preserved",
+    "Bound reads recheck current client permission and active scope, including full release field scope",
+    "Continuation ceiling is minimum of requested cap, max_nodes,32,initial segment plus confirmed max_continuations",
+    "Model egress requires immutable owner-accepted endpoint/model/full source field policy and bounded output maximum",
+    "Model policy cannot survive a changed confirmed contract without rebinding",
+    "Legacy bound-root forward document entrypoint rejects alternate execution paths"
+  ],
+  "source_sha256": {
+    "db/014_domain_packages.sql": "3f008b364326e3e60cf0af764fc957d4c3d1efdd64057ac17c23749fb56858c3",
+    "backend/steerarco/package_registry.py": "c5d8540232a9d05424660d10bf4b701a0233a0d61001fd55fb81fbda6ac45318",
+    "tests/integration/test_package_registry.py": "1c4ec15ddeefbe7bf1e2c566075627e21338e1b1b2d45444344e06db7791ad42"
+  },
+  "limitations": [
+    "Live model/provider execution not exercised by these registry tests; separate integration evidence required.",
+    "Legacy Phase 1 roots without a package binding retain their original behavior.",
+    "Model admission conservatively spends full output maximum; no automatic ambiguous request replay."
+  ]
+}

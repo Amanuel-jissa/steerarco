@@ -16,3 +16,49 @@ These routine conservative completions preserve authority, permission and connec
 9. **Missing fixture parameter binding discovered during execution.** The supplied `action_mail_send.json` declares the `operation` parameter but the original IR fixture supplies only `message`. The native checker rejects this unbound parameter. Executable fixtures add the anchored operation binding; the supplied original fixture is preserved as reference evidence, and is not represented as independently executable.
 
 10. **Digest prefixes and reviewed definitions.** New executable records retain the supplied `task`, `evidence-manifest`, `domain`, `ir`, `message` and `operation-binding` domain prefixes. The action registry is trusted server code bound to its reviewed package; accepting an action body from an API caller is prohibited. Original example action digests are synthetic identities, not a content-signature qualification. The first-release one-To constraint now explicitly rejects empty recipient arrays as well as multiple recipients.
+
+## Extension contract decisions — 2026-10-04
+
+The user authorized domain/agent scope expansion. These additions preserve the
+original meanings of all approved v1 records and the existing safety invariants.
+
+11. **Proposal versus confirmed envelope.** `steerarco.task_envelope/1` contains
+    its schema tag, immutable package reference and domain payload, plus an optional
+    explicit model-disclosure policy. Tenant
+    and principal come from authentication. The proposal is untrusted until an
+    entitled human binds package/payload digest to an existing confirmed root and
+    contract digest. That binding, its delegated scope and original root ceilings
+    govern every continuation; a new command key or client is not a new allowance.
+12. **Package approval is independent authority.** Immutable packages contain
+    nominal declarations and complete execution contracts, including actual
+    footprint/quantity resolvers, typed tool arguments, observer/verifier refs,
+    retry/failure rules and recovery limits. References resolve approved deployed
+    implementations, never arbitrary imports or executable PDDL. Installation,
+    permission changes and quarantine require a current HUMAN owner/admin. Legacy
+    trusted fixture domain records do not authorize general agent installation.
+13. **Versioned domain payloads.** Invoice and report payload schemas specialize
+    a common proposal interface. Preserve old invoice record digests/readers and
+    one-recipient mail constraints; isolate business-specific rendering and
+    validation behind package references. A package is compatible only if its
+    execution primitives fit the existing governance contracts.
+14. **PDDL is planning input.** Supported syntax, explicit rejection and enforced
+    bounds are defined in `PDDL.md`. Symbols must resolve exact anchored objects
+    and approved actions. Initial facts never enter the concrete validator as
+    trusted state. Native validation uses independently supplied trusted facts,
+    current scope and registered actual footprint/quantity implementations.
+15. **Model and tool calls remain distinct effects.** A provider-neutral LLM
+    tool-call response is an untrusted action proposal. Model request admission
+    has its own durable request identity and original-root charges, including a
+    conservative bounded output allowance. Model policy pins endpoint, model,
+    source fields and maximum output bytes in the exact accepted envelope; absence
+    denies model egress. Duplicate admitted requests cannot
+    silently replay network work. Tool dispatch still requires exact approved
+    arguments/bytes and ordinary operation/attempt gates.
+16. **Integration boundary.** Hosted agent isolation must account for credentials,
+    filesystem, egress, model-request and output paths. External clients retain
+    responsibility for their own independent execution paths. Schema validity or
+    a cooperative SDK does not prove process isolation; actual denial probes and
+    source/environment-bound evidence are required.
+
+These are contract decisions, not blanket evidence of execution. See the extension
+handoff for implemented, tested and qualified scopes, including live NOT_RUN work.

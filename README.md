@@ -1,25 +1,43 @@
-# SteerArco engineering handoff — v1.1 candidate
+# SteerArco — governed domains and agents
 
-**Phase 1 local M1 is accepted** at executable source `86f4508`.
-The Python/PostgreSQL kernel and minimal TypeScript invoice/recovery workflow
-passed their required local checks, including an independent fresh checkout
-and all nine browser scenarios. See the [handoff](docs/PHASE_1_HANDOFF.md),
-[gate report](docs/PHASE_1_GATE_REPORT.md), [setup](docs/SETUP.md) and
-[build progress](docs/BUILD_PROGRESS.md). Phase 2 has not started;
-live sending and production qualification remain pending.
+SteerArco keeps one governance kernel for approved domain packages and agent
+clients. A package supplies bounded planning models and the execution contracts;
+an agent proposes work through the governed API. Exact human approval, current
+permissions, tenant isolation, shared root budgets and durable outcome accounting
+remain independent of the agent and model.
 
-Local fixture startup is `scripts/dev-up.sh`; it uses pinned PostgreSQL 18 and
-isolated services. Human login requires the operator bootstrap file shown by
-setup. Live sending and production authentication are disabled in this phase.
+The extension adds an immutable approved package registry, a generic task proposal
+envelope with versioned payloads, bounded typed PDDL import, invoice and controlled
+internal-report packages, a provider-neutral Python tool-using LLM client, and an
+independent JavaScript client. The invoice compatibility path retains its original
+contracts. Report updates reuse controlled-document snapshots and conditional
+restoration; a newer human edit is preserved.
 
-**MacBook Air / Apple Silicon:** use [the Mac setup guide](docs/MAC_SETUP.md).
-Native ARM containers run through Docker Desktop; no UTM or Ubuntu installation
-is needed. The Phase 1 behavior is preserved. Platform verification and its
-limits are recorded separately in [the compatibility handoff](docs/APPLE_SILICON_HANDOFF.md).
+Current changes, executed evidence, limitations and next steps are recorded in the
+[extension handoff](docs/AGENT_EXTENSIBILITY_HANDOFF.md). Implementation, local tests,
+deployed isolation and live model/tool qualification are separate statuses. A real
+LLM run requires configured model credentials and an authorized endpoint; absent
+those inputs its status is **NOT_RUN**. Production qualification remains pending.
 
-The original handoff below remains the source specification. Its original
-manifest was verified before implementation; baseline evidence is in
-`docs/evidence/baseline/`. New implementation evidence is recorded separately.
+Start the synthetic application with `scripts/dev-up.sh`, then follow
+[setup](docs/SETUP.md), the [agent SDK](docs/AGENT_SDK.md) and
+[supported PDDL subset](docs/PDDL.md). Package installation and root/content approval
+require an entitled human. An agent receives no operator bootstrap or tool/provider
+credentials. External agents must enforce their own independent execution
+boundaries; SteerArco governs work submitted through its controlled interfaces.
+
+**Preserved baseline:** Phase 1 local M1 was accepted at executable source
+`86f4508`, with later native ARM64/amd64 compatibility verification. See its
+[handoff](docs/PHASE_1_HANDOFF.md), [gate report](docs/PHASE_1_GATE_REPORT.md),
+[compatibility handoff](docs/APPLE_SILICON_HANDOFF.md) and
+[build progress](docs/BUILD_PROGRESS.md). Those historical results are not evidence
+for newly changed code. MacBook Air setup uses [Docker Desktop](docs/MAC_SETUP.md).
+
+The [v1.2 Markdown specification](SteerArco_Production_Specification.md), section 49,
+and [updated Phase 2/3 prompts](SteerArco_Three_Phase_Build_Prompts.md) govern the
+extension scope. The bundled PDF remains the historical v1.1 authoring snapshot
+until rebuilt and verified. Original authoring materials below remain preserved
+as provenance; current runtime status comes from the implementation handoffs.
 
 **Historical authoring baseline (current implementation status is above).**
 
@@ -80,8 +98,13 @@ The build script expects DejaVu fonts under `/usr/share/fonts/truetype/dejavu`; 
 
 `validate_artifacts.py` overwrites `validation_report.json` with the local run's evidence. SQL validation there is syntax parsing with pglast, not execution against PostgreSQL. No listed production gate becomes PASS as a consequence of these scripts.
 
-## Implement next
+## Continue implementation
 
-Follow B01-B06 to establish strict contracts, the independent semantic baseline, actual PostgreSQL procedures, durable attempts and protected restoration. Build the minimal fixture API/panel required by M1, then expand through B07-B14. Run E01-E04 before enabling live sending. Preserve requirement IDs and capture reproducible failing interleavings.
+Read the extension handoff and `docs/BUILD_PROGRESS.md`, then use the revised
+Phase 2/3 prompts and B07–B14 backlog. Preserve the accepted M1 behavior, immutable
+historical bindings and additive migrations. A new compatible domain extends the
+approved package/adapter registry without changing the authority, ledger,
+scheduler or native validator algorithms. Required live and deployed evidence
+remains a release gate; local synthetic results do not qualify production.
 
 The prose defines required behavior; endpoint-specific OpenAPI contracts define requests. Schemas only define shapes. The generic Command definition is a base envelope; use each endpoint's concrete request schema. If artifacts conflict, stop that path and amend all affected artifacts together. Do not resolve a discrepancy by granting authority or discarding an unknown outcome.
