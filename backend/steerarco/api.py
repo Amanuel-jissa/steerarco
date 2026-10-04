@@ -1,4 +1,4 @@
-"""M1 fixture API. Production startup is deliberately disabled until OIDC exists."""
+"""Governed operator/agent API; fixture and verified tenant identities stay separate."""
 from __future__ import annotations
 import argparse
 import base64
@@ -31,32 +31,77 @@ def command_schema(name: str,payload: dict):
     uint63(payload['expected_revision'])
 
 class Application:
-    def __init__(self,db,store,operator_key: str,challenge_secret: str|None=None,recovery=None):
-        if not operator_key:raise ValueError('OPERATOR_BOOTSTRAP_KEY_REQUIRED')
+    def __init__(self,db,store,operator_key: str,challenge_secret: str|None=None,recovery=None,*,mode=None,authentication=None):
+        self.mode=mode or os.environ.get('STEERARCO_MODE','local-fixture')
+        if self.mode not in ('local-fixture','live-tenant'):raise ValueError('UNSUPPORTED_MODE')
+        if self.mode=='local-fixture' and not operator_key:raise ValueError('OPERATOR_BOOTSTRAP_KEY_REQUIRED')
+        if self.mode=='live-tenant' and not challenge_secret:raise ValueError('CHALLENGE_SECRET_REQUIRED')
+        self.authentication=authentication
+        if self.mode=='live-tenant' and self.authentication is None:
+            from .authentication import OIDCAuthentication
+            self.authentication=OIDCAuthentication.from_environment(db)
         self.db=db;self.store=store;self.operator_key=operator_key;self.secret=(challenge_secret or operator_key).encode();self.recovery=recovery
         self.sessions={};self.session_lock=threading.Lock();self.command_locks=[threading.RLock() for _ in range(256)]
         from .governed import GovernedAPI
         self.governed=GovernedAPI(self)
+        if os.environ.get('STEERARCO_CONNECTED_BROKER_URL'):
+            from .connected_dispatch import ConnectorDispatch
+            self.connected_dispatch=ConnectorDispatch(os.environ['STEERARCO_CONNECTED_BROKER_URL'],os.environ['STEERARCO_CONNECTED_BROKER_TOKEN'])
+    @property
+    def services(self):
+        if not hasattr(self,'_services'):
+            from .services import ServiceConnections
+            self._services=ServiceConnections(self)
+        return self._services
+    @property
+    def enrollment(self):
+        if not hasattr(self,'_enrollment'):
+            from .enrollment import Enrollment
+            self._enrollment=Enrollment(self)
+        return self._enrollment
+    @property
+    def scope_rules(self):
+        if not hasattr(self,'_scope_rules'):
+            from .scope_rules import ScopeRules
+            self._scope_rules=ScopeRules(self)
+        return self._scope_rules
     def nonce(self,kind,identity,digest):
         return hmac.new(self.secret,f'{kind}:{identity}:{digest}'.encode(),hashlib.sha256).hexdigest()
     def authenticate(self,headers):
         bearer=headers.get('Authorization','')
         if bearer:
-            for identity in fixtures.identities():
-                if identity['kind']=='AGENT' and hmac.compare_digest(bearer,'Bearer '+identity['token']):return identity
+            if not bearer.startswith('Bearer '):raise ContractError('UNAUTHENTICATED')
+            token=bearer[7:]
+            if token.startswith('sa_agent_'):
+                identity=self.enrollment.authenticate(token)
+                if self.mode=='live-tenant' and identity.get('fixture_only',False):raise ContractError('UNAUTHENTICATED')
+                return identity
+            if self.mode=='local-fixture':
+                for identity in fixtures.identities():
+                    if identity['kind']=='AGENT' and hmac.compare_digest(bearer,'Bearer '+identity['token']):return identity
+            elif self.mode=='live-tenant':
+                return self.authentication.authenticate(token)
             raise ContractError('UNAUTHENTICATED')
         cookies=SimpleCookie();cookies.load(headers.get('Cookie',''))
         session=cookies.get('steerarco_session')
         with self.session_lock:record=self.sessions.get(session.value if session else '')
         if record is None:raise ContractError('UNAUTHENTICATED')
         if record['expires']<datetime.now(timezone.utc).timestamp():raise ContractError('UNAUTHENTICATED')
+        if self.mode=='live-tenant':self.authentication.current(record)
         return record
     def login(self,p):
+        if self.mode!='local-fixture':raise ContractError('UNAUTHENTICATED')
         if set(p)!= {'operator_key','tenant'} or p['tenant'] not in ('a','b') or not isinstance(p['operator_key'],str) or not hmac.compare_digest(p['operator_key'],self.operator_key):raise ContractError('UNAUTHENTICATED')
         identity=next(i for i in fixtures.identities() if i['token']==f'local-human-{p["tenant"]}');identity.pop('token')
         session=secrets.token_urlsafe(32);csrf=secrets.token_urlsafe(32)
         with self.session_lock:self.sessions[session]={**identity,'csrf':csrf,'expires':datetime.now(timezone.utc).timestamp()+3600}
         return {'identity':identity,'csrf':csrf},session
+    def oidc_login(self,p):
+        if self.mode!='live-tenant' or set(p)!={'token'}:raise ContractError('UNAUTHENTICATED')
+        identity=self.authentication.authenticate(p['token'])
+        session=secrets.token_urlsafe(32);csrf=secrets.token_urlsafe(32)
+        with self.session_lock:self.sessions[session]={**identity,'csrf':csrf,'expires':min(identity['expires'],datetime.now(timezone.utc).timestamp()+3600)}
+        return {'identity':{k:identity[k] for k in ('name','tenant_id','principal_id','kind')},'csrf':csrf,'mode':self.mode},session
     def snapshot(self,identity,root=None):return self.db.snapshot(identity['tenant_id'],identity['principal_id'],root)
     def root(self,identity,root):
         state=self.snapshot(identity,root)
@@ -106,9 +151,16 @@ class Application:
         op=next((o for o in ops if o['slot_name']=='invoice-send-primary'),None)
         return {'schema_version':'steerarco.run/1','tenant_id':identity['tenant_id'],'root_id':root,'run_id':fixtures.child_id(root,'run'),'semantic_digest':semantic_digest('ir',op['plan']['ir']) if op else '0'*64,'lifecycle':r['lifecycle'],'outcome':r['outcome'],'health_flags':flags,'as_of_sequence':str(int(r['next_event_seq'])-1),'ledger':[{k:b[k] for k in ('scope_id','dimension','approved','spent','held')} for b in s['budgets']],'unresolved_operation_ids':unknown,'unresolved_obligation_ids':unresolved}
     def read(self,identity,path):
+        if path=='/services' or path=='/connections' or path.startswith('/connections/'):
+            return self.services.read(identity,path)
+        if path=='/agents' or path.startswith('/enrollment/'):
+            return self.enrollment.read(identity,path)
+        if path in ('/policies','/templates'):
+            return self.scope_rules.read(identity,path)
         if path.startswith('/agent/'):
             return self.governed.read(identity,path)
-        if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf')}
+        if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf'),'mode':self.mode}
+        if self.mode=='live-tenant' and path.startswith('/local/'):raise ContractError('NOT_FOUND')
         if path=='/local/catalog':
             clients=self.db.read_index(identity['tenant_id'],identity['principal_id'],'clients');invoice=fixtures.catalog(identity['tenant_id'])
             if not any(c['client_id']==invoice['client_id'] for c in clients):raise ContractError('NOT_FOUND')
@@ -153,6 +205,16 @@ class Application:
     def mutate(self,identity,path,key,p):
         if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
         if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
+        # Pairing and credential commands use their own durable hash-only identities.
+        # Never persist credential/pairing responses in the generic API cache.
+        if path=='/enrollment' or path.startswith('/enrollment/') or path.startswith('/agents/'):
+            return self.enrollment.mutate(identity,path,key,p)
+        if path=='/connections' or path.startswith('/connections/'):
+            return self.services.mutate(identity,path,key,p)
+        if path in ('/policies','/policies/preview','/templates'):
+            return self.scope_rules.mutate(identity,path,key,p)
+        if self.mode=='live-tenant' and (path.startswith('/local/') or path=='/tasks/drafts'):
+            raise ContractError('UNSUPPORTED_TASK')
         # A replayed model admission is explicitly non-dispatchable. Returning a
         # cached ADMITTED API result would incorrectly grant a second network call.
         if re.fullmatch(r'/agent/tasks/[0-9a-f-]+/model-requests',path):
@@ -288,8 +350,13 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(status,{'schema_version':'steerarco.error/1','request_id':str(uuid4()),'code':code,'message':code.replace('_',' ').lower(),'retryable':False,'entity_id':None,'current_revision':None})
     def do_GET(self):
         try:
-            if self.path=='/health':return self.respond(200,{'status':'ok','mode':'local-fixture'})
-            if self.path=='/v1/local/identities':return self.respond(200,{'identities':[i for i in fixtures.identities() if i['kind']=='AGENT'],'tenants':['a','b']})
+            if self.path=='/health':return self.respond(200,{'status':'ok','mode':self.server.app.mode})
+            if self.path=='/v1/local/identities':
+                if self.server.app.mode!='local-fixture':raise ContractError('NOT_FOUND')
+                return self.respond(200,{'identities':[i for i in fixtures.identities() if i['kind']=='AGENT'],'tenants':['a','b']})
+            if self.path=='/v1/enrollment/artifact':
+                body=self.server.app.enrollment.artifact_bytes()
+                self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(body);return
             if not self.path.startswith('/v1/'):
                 root=fixtures.REPO/'client/dist';path=root/self.path.lstrip('/')
                 if self.path=='/' or not path.is_file():path=root/'index.html'
@@ -307,21 +374,26 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
             if self.path=='/v1/local/login':
                 result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
+            if self.path=='/v1/auth/login':
+                result,session=self.server.app.oidc_login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
+            if self.path in ('/v1/enrollment/device','/v1/enrollment/redeem'):
+                return self.respond(200,self.server.app.enrollment.public(self.path[3:],p))
             identity=self.server.app.authenticate(self.headers)
-            if identity['kind']=='HUMAN' and not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),identity['csrf']):raise ContractError('CSRF_REQUIRED')
+            if identity['kind']=='HUMAN' and 'csrf' in identity and not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),identity['csrf']):raise ContractError('CSRF_REQUIRED')
             if not self.path.startswith('/v1/'):raise ContractError('NOT_FOUND')
             result=self.server.app.mutate(identity,self.path[3:],self.headers.get('Idempotency-Key',''),p);self.respond(202,result)
         except Exception as exc:self.error(exc)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--host',default=os.environ.get('BIND_HOST','127.0.0.1'));parser.add_argument('--port',type=int,default=8000);args=parser.parse_args()
-    if os.environ.get('STEERARCO_MODE')!='local-fixture':raise SystemExit('M1 API requires local-fixture mode; production authentication is not enabled')
+    mode=os.environ.get('STEERARCO_MODE')
+    if mode not in ('local-fixture','live-tenant'):raise SystemExit('Explicit local-fixture or live-tenant mode required')
     from .database import Database
     from .storage import HTTPStore
     from .recovery import RecoveryService
     key=os.environ.get('STEERARCO_OPERATOR_KEY')
-    if not key:key=Path(os.environ['STEERARCO_OPERATOR_KEY_FILE']).read_text().strip()
+    if not key and mode=='local-fixture':key=Path(os.environ['STEERARCO_OPERATOR_KEY_FILE']).read_text().strip()
     db=Database(os.environ['DATABASE_URL']);db.startup_check();store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
-    server=ThreadingHTTPServer((args.host,args.port),Handler);server.app=Application(db,store,key,os.environ.get('STEERARCO_CHALLENGE_SECRET'),recovery);server.serve_forever()
+    server=ThreadingHTTPServer((args.host,args.port),Handler);server.app=Application(db,store,key,os.environ.get('STEERARCO_CHALLENGE_SECRET'),recovery,mode=mode);server.serve_forever()
 
 if __name__=='__main__':main()

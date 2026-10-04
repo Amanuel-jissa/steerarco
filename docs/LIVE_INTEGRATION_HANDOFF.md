@@ -1,0 +1,165 @@
+# Connected services, agents and rules handoff
+
+Work is restricted to `codex/steerarco-agent-extensibility`, based on remote HEAD
+`da3888601db4e1a9aa590e3fb25ce5ceb4c7f9ab`. No main merge or production deployment
+is authorized or performed. [BUILD_PROGRESS.md](BUILD_PROGRESS.md) retains the
+baseline, sequence and historical checkpoints. The current Markdown specification
+is authoritative; historical PDFs and prior evidence are retained.
+
+## Implemented boundary
+
+The operator front panel now manages a truthful Gmail/Calendar/GitHub service
+catalog, protected tenant/owner connections, device-paired Codex CLI/Claude Code/
+HTTP identities, versioned structured policies/presets and side-effect-free
+previews. Registration, recent connection, task authority and verified isolation
+are displayed separately. Dropbox remains an adapter extension target.
+
+These extensions reuse the immutable package/envelope registry, original typed
+contracts/PDDL/independent native validation, operation/attempt identities,
+deduplication, root/ancestor ledger and controlled store. Migrations 016–021 are
+additive. Connection/enrollment/configuration histories are management records,
+not a second accounting or execution system. Legacy core authority, scheduler,
+ledger, validator and recovery algorithms remain intact; narrow registration
+wrappers and current-policy gates protect the same operations.
+
+Connected packages lower typed bounded proposals into the existing validated IR
+and immutable operation binding. Confirmed task scope, untrusted proposed
+arguments, approved content and exact provider payload commitments remain
+distinct. Every effect needs the original kernel gates, current connection and
+policy revisions, exact human review and a trusted verifier. Current restrictions
+cannot silently broaden active tasks. The front panel's diagram reads these
+stored validated plans, including multiple operation plans; it is not a second
+execution representation.
+
+The trusted SERVICE broker has its own restricted SQL role and provider-only
+egress. It admits and charges the existing attempt before reading server-side
+credentials. Agents receive no credential, arbitrary provider proxy, approval,
+package-installation or evidence endpoint. Unknown/possibly committed outcomes
+retain durable holds and never cause a blind mutation retry. Revocation blocks
+forward execution while preserving history and qualified read-only
+reconciliation. Already-started remote effects may finish after revocation.
+
+## Packages and capability status
+
+| Capability | Implementation | Qualification |
+| --- | --- | --- |
+| Invoice | Original curated fixture workflow, exact mail binding and conditional controlled draft recovery retained | Original regression/local fake-provider checks; live LLM/provider qualification NOT_RUN |
+| Internal report | Original package, independent validation, exact report update and conditional newer-head protection retained | Local controlled-store/effect/accounting/browser checks; live LLM NOT_RUN |
+| Issue triage | New package-defined bounded GitHub issue read/create/update workflow using the same IR/kernel/broker | Local simulated-provider effects with real PostgreSQL accounting; live GitHub/LLM NOT_RUN |
+| Gmail and Calendar | Narrow adapters and `service_workflow` package through the same governed connected execution path | Local protocol/governance checks; real designated-account effects NOT_RUN |
+| Codex CLI | Integrity-pinned bridge/config shape accepted by installed CLI; single root MCP and HTTP SDK | Local installer/pairing/MCP checks; actual governed CLI model execution NOT_RUN |
+| Claude Code | Config-preserving bridge and documented MCP entry | Local bridge/config tests; native CLI acceptance and live model execution NOT_RUN |
+| Live tenant identities | Fixed issuer/audience/JWKS RS256 verification, immutable issuer/subject mapping, current DB roles | RSA unit and real PostgreSQL authorization tests; external IdP test NOT_RUN |
+| External agent isolation | Explicit boundaries documented; existing hosted fixed-root isolation preserved | Registration/skill installation does not verify the external host |
+
+Protected credential entry is implemented; automated OAuth consent redirects or
+GitHub App installation are not. Fine-grained GitHub PAT scopes cannot be
+generically introspected: the UI reports that limit. Gmail verified acceptance
+does not mean delivery. GitHub PATCH lacks an atomic documented expected-version
+condition, so concurrent issue updates remain unqualified. Calendar updates use
+ETag/If-Match, exclude invitation/conference/recurring-event modifications and
+send no invitations. External effects have no universal rollback or exactly-once
+execution guarantee.
+
+The connected package binds one connection per root. Multiple bounded actions
+retain separate operation identities and partial completion. A cross-service
+activity currently requires independently confirmed roots; a single plural-
+connection root is a remaining compatible extension, not an advertised feature.
+The hosted gateway still binds one original root and cannot select another task.
+
+## Reproducible evidence
+
+Evidence under [evidence/live-integration](evidence/live-integration/) records the
+unchanged baseline and incremental/final local checks. Baseline: 243 Python unit
+tests, 20 reference tests, six Node vectors and the unchanged archived startup
+passed. The early `baseline-integration` files are an **early regression run** of
+the original 80 integration tests during incremental development, not an
+unchanged-checkout integration claim. Final source/test totals and command hashes
+are recorded in the final verification manifest when that run completes.
+
+Local connector tests use deterministic provider transports and assert actual
+fixture state changes, trusted readback, unknown holds, no duplicate mutating
+replay and durable ancestor accounting. Real PostgreSQL tests use disposable
+databases and restricted API/broker roles. These are implementation checks, not
+live-provider qualification. Browser workflows exercise real fixture APIs,
+pairing, policy preview, exact review and actual controlled report content.
+
+Reproduce with the locked dependencies and a disposable PostgreSQL18 controller:
+
+```sh
+PYTHONPATH=backend .venv/bin/python -m pytest tests/unit -q
+PYTHONPATH=backend .venv/bin/python -m pytest tests/integration -q --tb=short
+python3 -m unittest discover -s reference -p 'test_*.py' -v
+node reference/hash_vectors.mjs
+npm run build --prefix client
+STEERARCO_BROWSER_URL=http://127.0.0.1:18001 npm run test:browser --prefix client
+```
+
+The integration command requires protected `STEERARCO_TEST_ADMIN_DSN`; browser
+setup requires the designated fixture stack and existing operator-bootstrap file.
+Do not print these secrets. Preserve source/configuration hashes and test output;
+do not reinterpret skips or missing inputs as PASS. Consult the repository's
+original acceptance runner for hosted isolation, deployed-source and restart
+checks; those regressions remain required.
+
+## Versions and official sources
+
+Local host: Linux x86_64, Python3.12.14, Node24.19.0, npm11.9.0,
+PostgreSQL18.0; container bases remain the existing digest-pinned Python3.12.12,
+Node24.11.1 and PostgreSQL18.0. Client locks pin TypeScript5.9.3, Vite7.3.6 and
+Playwright1.56.1; browser checks use Chromium151.0.7922.173. The enrolled zipapp
+is version0.3.0 with its exact source-dependent integrity digest supplied by the
+authenticated server. Package and adapter digests come from the runtime registry
+and exact frozen execution manifest, never a model description.
+
+Installed Codex is `codex-cli 0.159.0-alpha.3`. Claude Code is absent; official
+package2.1.289 metadata was inspected without claiming execution. The current
+official Google discovery/GitHub REST schemas and Codex configuration schema
+were retrieved from official repositories and pinned with SHA-256. Rendered
+provider/agent documentation hosts were blocked by the session proxy. Source
+links, revisions and exact hashes are in [SERVICE_CONNECTIONS.md](SERVICE_CONNECTIONS.md)
+and [AGENT_ONBOARDING.md](AGENT_ONBOARDING.md).
+
+## Live checks and missing inputs
+
+The user will connect services and agents after independent implementation and
+local verification. Account details are not required to complete that work. No
+designated live accounts/resources or credentials were used here. Do not use the
+repository under development, schema examples or invented addresses as effect
+destinations. Live provider, actual Codex/Claude model, external IdP, native
+Mac/Windows, rate-limit/concurrency and participant/operator study checks remain
+**NOT_RUN** until the operator configures access and designates test resources.
+
+Required non-secret inputs: test sender and permitted recipients; calendar ID;
+test repository; server/issuer/audience/JWKS and tenant/operator/SERVICE IDs;
+installed agent/model versions; allowed model source fields/endpoints and budget;
+secret environment names or protected file paths. Keep secret values outside chat,
+source, commands, prompts, evidence and logs. Each live run records exact source,
+configuration, package/adapter/model/platform versions, confirmed root, approvals,
+actual observed effects and original durable accounting.
+
+Reusable bounded [live smoke tests](LIVE_SMOKE_TESTS.md) stage an enrolled agent
+proposal, stop for dashboard human acceptance/confirmation, freeze exact
+operation review and require a separate authenticated human approval before
+agent execution. They keep stable identities and inspect trusted receipts and
+ancestor balances. Gmail defaults to a draft; sending requires a separately
+designated send smoke. They have local test-transport coverage and are not
+recorded as live execution.
+
+## Remaining release gates
+
+Use [LIVE_SETUP.md](LIVE_SETUP.md) and the focused setup/API guides before staging
+tests. Production requires audited ingress/identity/egress isolation, operational
+secret management and key rotation, qualified connector concurrency/rate-limit/
+failure/reconciliation behavior, external-agent enforcement, monitoring/backups,
+and completion of the specification's existing release gates. Benchmark and
+operator studies are separate milestones with matched workloads, completion,
+unauthorized/duplicate effects, uncertainty, false blocks, latency/model cost,
+interventions and setup effort. Any Clawvisor comparison needs pinned versions
+and equivalent capability/boundary conditions; no comparison was run here.
+
+Rollback preserves the additive schema, credential/enrollment histories, root
+budgets, exact approvals, unresolved-operation holds and evidence retention.
+Recovery remains conditional on the current document head and separately
+confirmed original restoration authority. An application rollback or disconnect
+must never erase uncertainty or overwrite a newer edit.

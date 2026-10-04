@@ -39,33 +39,33 @@
     },
     {
       "id": "B07",
-      "work_package": "Approved domain registry and generic task envelope; invoice package extraction; controlled internal-report package; catalog/render contracts",
+      "work_package": "Approved immutable domain packages/envelopes; invoice and controlled-report compatibility; issue-triage third domain; package-defined typed arguments and bounded multi-action contracts",
       "depends_on": "B02/B06",
-      "exit_artifact": "Immutable owner-installed package versions; both domains use common interfaces and trusted provenance"
+      "exit_artifact": "Three domains reuse authority, ledger, scheduler and validator algorithms; integration seams/effort recorded; complete observer/verifier/retry/recovery contracts"
     },
     {
       "id": "B08",
-      "work_package": "OIDC roles, package administration, domain-aware exact review, front panel/history/recovery/admin",
+      "work_package": "Authenticated tenant/operator roles; connected-services/agents management; structured policy/rule presets and side-effect-free preview; package-aware exact review/front panel/history/recovery/admin",
       "depends_on": "B05-B07",
-      "exit_artifact": "E04 exact argument/byte correspondence and package/role/tenant entitlement tests"
+      "exit_artifact": "Live fixture exclusion; current-role/tenant tests; immutable policy/configuration approval bindings; all views report authoritative states"
     },
     {
       "id": "B09",
-      "work_package": "Registered tool adapters and controlled gateway; model-request boundary; qualified Resend/webhook reconciliation",
+      "work_package": "Versioned narrow Gmail/Google Calendar/GitHub adapters and connection interface; protected server credentials; current scopes/restrictions/refresh/revoke; controlled broker; Resend/webhook and per-capability qualification",
       "depends_on": "B05/B08",
-      "exit_artifact": "Exact dispatch footprint; capability-specific E02 reports; conservative fallback and explicit external boundary"
+      "exit_artifact": "Current official source references; bounded exact calls/effects/verification; current connection gates; conservative uncertainty/reconciliation; each live capability qualified or explicit NOT_RUN"
     },
     {
       "id": "B10",
-      "work_package": "Provider-neutral governed API/SDK, real tool-using LLM and independent second client; invoice/report workflows",
+      "work_package": "One enrollment backend; one-command Codex CLI/Claude Code device pairing; provider-neutral HTTP/SDK and thin MCP; actual LLM execution across three domains under original roots",
       "depends_on": "B07-B09",
-      "exit_artifact": "Two-domain same-kernel effects and durable accounting; client portability; missing live credentials NOT_RUN"
+      "exit_artifact": "Random short-lived single-use tenant claims with atomic redemption; configuration preservation/repetition/uninstall; agent registration separated from task authority/isolation; real CLI/LLM evidence or precise NOT_RUN inputs"
     },
     {
       "id": "B11",
-      "work_package": "Generated block diagram, probe and semantic revision handling",
+      "work_package": "Package-aware generated front panel/block diagram and probes from validated IR; semantic/layout revision controls; stage graphical polish after the connected vertical slice",
       "depends_on": "B08/B10",
-      "exit_artifact": "UI agrees with IR and durable state"
+      "exit_artifact": "Front panel/diagram match immutable execution and durable evidence; controls do not create authority; functional and graphical/accessibility acceptance recorded separately"
     },
     {
       "id": "B12",
@@ -75,18 +75,44 @@
     },
     {
       "id": "B13",
-      "work_package": "Agent/tool/model/output isolation, package upgrades, backup/failover/retention and runbooks",
+      "work_package": "Hosted/external agent boundaries; protected service credentials and live authentication; deployed mediation; policy/package/connection revocation and additive upgrades; backup/failover/retention/runbooks",
       "depends_on": "B03-B12",
-      "exit_artifact": "E06, actual bypass/credential/egress probes and security review; capability-specific qualification"
+      "exit_artifact": "Actual filesystem/network/credential/model/output denial probes; E06 and current/live qualification; held effects/pins/old approvals preserved; historical evidence not relabeled"
     },
     {
       "id": "B14",
-      "work_package": "Pilot workload/value/performance and release review",
+      "work_package": "Separate matched benchmarks, operator studies and release review; measured setup effort and three-domain value; optional pinned/equivalent Clawvisor comparison",
       "depends_on": "B10-B13",
-      "exit_artifact": "E07/E08, gate report and explicit production decision"
+      "exit_artifact": "Completion, unauthorized/duplicate effects, uncertainty, false blocks, latency, model cost, interventions and setup effort; E07/E08; unavailable participants/comparator NOT_RUN; explicit production decision"
     }
   ],
-  "first_implementation_milestone": "M1 transactional invoice slice accepted; extension adds approved invoice/report packages and portable governed agent clients without replacing kernel algorithms",
+  "first_implementation_milestone": "Accepted M1 retained; first connected extension milestone is connect service → enroll agent → configure restrictions → confirm task → execute through original kernel → inspect verified evidence",
   "reference_milestone": "M0 supplied local model",
-  "scope_revision": "Approved domain and agent extensibility, 2026-10-04; original B01-B14 IDs and historical M1 acceptance retained"
+  "scope_revision": "v1.3 connected services, one-command onboarding, scope/rules and verified-live extension authorized 2026-10-04; original B01-B14 IDs and historical M1 evidence retained",
+  "staged_extension_milestones": [
+    {
+      "id": "C01",
+      "phase": "2",
+      "name": "Functional governed vertical slice and shared-interface service/domain extension",
+      "required_evidence": "Current source-bound local transaction/effect/accounting evidence plus explicitly separate real provider/LLM/Codex/Claude qualification"
+    },
+    {
+      "id": "C02",
+      "phase": "2/3",
+      "name": "Graphical polish and accessibility after functional slice",
+      "required_evidence": "Package-aware front panel/diagram share validated execution; browser/keyboard/narrow viewport/uncertainty comprehension checks"
+    },
+    {
+      "id": "C03",
+      "phase": "3",
+      "name": "Controlled matched benchmarks",
+      "required_evidence": "Pinned source/config/agent/model/package/adapter/platform; equivalent workloads/capabilities/faults; full outcome/cost/setup metrics; unexecuted comparisons NOT_RUN"
+    },
+    {
+      "id": "C04",
+      "phase": "3",
+      "name": "Authorized operator studies and production decision",
+      "required_evidence": "Real authorized participants/resources; measured interventions/setup/comprehension; E07/E08/G01-G10; required missing evidence blocks release"
+    }
+  ]
 }

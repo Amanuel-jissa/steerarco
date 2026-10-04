@@ -41,13 +41,62 @@ class GovernedAPI:
                       permitted_actions=list(adapter.actions))
         result.update(adapter.status(identity, root, context))
         if identity['kind'] == 'HUMAN':
-            r, _ = self.app.root(identity, root)
+            r, snapshot = self.app.root(identity, root)
             cd = semantic_digest('task', r['contract'])
             result.update(contract=r['contract'], contract_digest=cd,
                           confirmation_challenge=self.app.nonce('confirm', root, cd),
                           model_policy=context['envelope'].get('model_policy'),
                           envelope_digest=context['envelope_digest'])
+            result.update(revision=r['current_revision'], operations=snapshot['operations'],
+                          approvals=snapshot['approvals'], events=self.app.events(snapshot),
+                          documents=snapshot['documents'], recovery=snapshot['obligations'])
         return result
+
+    def scope_proposals(self, identity, implementation, adapter, payload, contract, agent_id=None):
+        if hasattr(adapter, 'scope_proposals'):
+            connection = self.app.services.read(identity, '/connections/'+payload['connection_id'])
+            return adapter.scope_proposals(payload, contract, agent_id=agent_id, account=connection['account'])
+        result = []
+        for action in contract['scope']['allowed_actions']:
+            name = action['name']
+            if name in ('docs.restore', 'docs.prepare_recovery'):
+                continue
+            permission = 'send' if name == 'mail.send' else 'write' if name in ('docs.overwrite', 'report.write', 'report.initialize') else 'read'
+            value = {'action': name, 'permission': permission,
+                     'package': implementation.manifest()['name'], 'deadline': contract['deadline']}
+            if agent_id is not None:value['agent_id'] = agent_id
+            if permission == 'send':value['recipients'] = list(set(contract['scope']['to']+contract['scope']['cc']+contract['scope']['bcc']))
+            if permission == 'write':value['document_ids'] = contract['scope']['document_ids']
+            result.append(value)
+        return result
+
+    def graph(self, identity, root):
+        context, _, adapter = self.context(identity, root)
+        if hasattr(adapter, 'graph'):
+            return adapter.graph(identity, root, context)
+        _, snapshot = self.app.root(identity, root)
+        if context['envelope']['package']['name'] == 'internal_report':
+            # History uses current read permission, never active effect authority.
+            # Read the same immutable compiled IR that was independently validated
+            # at preparation; completion cannot make its evidence disappear.
+            from .database import wire
+            with self.app.db.connection(identity['tenant_id'],identity['principal_id']) as conn:
+                history=wire(conn.execute('SELECT steerarco.package_execution_history(%s) AS result',(root,)).fetchone()['result'])
+            if history['plans']:
+                return history['plans'][0] if len(history['plans'])==1 else history
+        plans = [op['plan']['ir'] for op in snapshot['operations'] if isinstance(op.get('plan'),dict) and 'ir' in op['plan']]
+        if not plans:raise ContractError('PLAN_REQUIRED')
+        return plans[0] if len(plans)==1 else {'plans': plans}
+
+    def rule_gate(self, identity, root, context, action, permission, *, destinations=None, require_approval=False):
+        current = self.app.scope_rules.current(identity)
+        if current.get('policy') is None:return
+        frozen = self.app.scope_rules._call(identity, 'scope_rules_read', 'root', root)
+        proposal = {k:v for k,v in frozen['proposal'].items() if k not in ('action','permission','costs','deadline')}
+        proposal.update(action=action, permission=permission, package=context['envelope']['package']['name'])
+        if identity['kind']=='AGENT':proposal['agent_id']=identity['principal_id']
+        if destinations is not None:proposal['destinations']=destinations
+        self.app.scope_rules.check(identity, proposal, root_id=root, require_approval=require_approval)
 
     def read(self, identity, path):
         tenant, actor = self._ids(identity)
@@ -58,6 +107,8 @@ class GovernedAPI:
             self.registry.list(tenant, actor)  # Recheck current membership.
             return {'packages': [dict(name=m['name'], version=m['version'],
                                       digest=package_digest(m), manifest=m) for m in available()]}
+        match = re.fullmatch(r'/agent/tasks/([0-9a-f-]+)/graph', path)
+        if match:return self.graph(identity, match[1])
         match = re.fullmatch(r'/agent/proposals/([0-9a-f-]+)', path)
         if match:
             result = self.registry.inspect(tenant, actor, match[1])
@@ -70,6 +121,7 @@ class GovernedAPI:
                 return self.status(identity, root)
             context, implementation, adapter = self.context(identity, root, active=True)
             if verb == 'observations':
+                self.rule_gate(identity, root, context, 'task.observe', 'read', require_approval=True)
                 self.registry.command(tenant, actor, 'observe', str(uuid4()), {'root_id': root})
                 return {'root_id': root, 'package': context['envelope']['package'],
                         'payload': context['envelope']['payload'],
@@ -112,6 +164,18 @@ class GovernedAPI:
             scope = child_id(root, 'scope')
             previous = next((r for r in self.app.snapshot(identity)['roots'] if r['root_id'] == root), None)
             c = previous['contract'] if previous else implementation.contract(tenant, actor, root, envelope['payload'])
+            adapter = implementation.build_gateway(self.app)
+            rule_proposals = self.scope_proposals(identity, implementation, adapter, envelope['payload'], c,
+                agent_id=proposal['proposer_id'] if proposal['proposer_id'] != actor else None)
+            if envelope.get('model_policy'):
+                for footprint in rule_proposals:
+                    footprint['destinations'] = sorted(set(footprint.get('destinations', [])) | {envelope['model_policy']['endpoint']})
+            rules = self.app.scope_rules.current(identity)
+            if rules.get('policy') is not None:
+                for footprint in rule_proposals:
+                    c = self.app.scope_rules.compile_contract(identity, c, footprint)
+            elif hasattr(adapter, 'scope_proposals'):
+                raise ContractError('MISSING_POLICY_AUTHORITY')
             validate_record(c, 'Contract')
             # Reproducible command identities make a partial HTTP restart resumable.
             draft_key = 'agent-draft-'+proposal['proposal_id']
@@ -127,6 +191,9 @@ class GovernedAPI:
             self.registry.bind(tenant, actor, proposal['proposal_id'], root,
                                semantic_digest('task', c), 'agent-bind-'+proposal['proposal_id'],
                                max_segments=c['limits']['max_continuations'])
+            if rules.get('policy') is not None:
+                if not rule_proposals:raise ContractError('MISSING_POLICY_AUTHORITY')
+                self.app.scope_rules.bind_task(identity, root, rule_proposals[0], 'scope-bind-'+proposal['proposal_id'])
             return self.status(identity, root)
         match = re.fullmatch(r'/agent/tasks/([0-9a-f-]+)/(confirm|cancel|segments|plans|prepare|approve|model-requests)', path)
         if not match:
@@ -141,6 +208,7 @@ class GovernedAPI:
             expected = {'schema_version', 'request_digest', 'request_bytes', 'output_max_bytes', 'model', 'endpoint'}
             if set(p) != expected or p['schema_version'] != 'steerarco.model_request/1':
                 raise ContractError('INVALID_SCHEMA')
+            self.rule_gate(identity, root, context, 'model.request', 'read', destinations=[p['endpoint']], require_approval=True)
             receipt = self.registry.command(tenant, actor, 'model_charge', key,
                                             {'root_id': root, 'request': p})
             return {**receipt, 'status': 'ADMITTED' if receipt['admitted'] else 'ALREADY_ADMITTED'}
@@ -154,7 +222,9 @@ class GovernedAPI:
             return adapter.approve(identity, root, context, p, key)
         if set(p) != {'schema_version', 'action', 'arguments'} or p['schema_version'] != 'steerarco.action_proposal/1':
             raise ContractError('INVALID_ACTION_PROPOSAL')
-        if p['action'] not in adapter.actions or p['arguments'] != {}:
+        if hasattr(adapter, 'validate_proposal'):
+            adapter.validate_proposal(p, context)
+        elif p['action'] not in adapter.actions or p['arguments'] != {}:
             raise ContractError('UNREGISTERED_TOOL_OR_ARGUMENTS')
         segment = self.registry.command(tenant, actor, 'continue', key, {'root_id': root, 'proposal': p})
         result = adapter.propose(identity, root, context, p, 'segment-'+segment['segment_id'])

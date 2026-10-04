@@ -1,8 +1,11 @@
 # Local setup and agent extension
 
 This is an isolated synthetic M1 fixture environment. It does not enable live email,
-production identities, or qualify a live connector. Python services refuse startup
-unless `STEERARCO_MODE=local-fixture`. Fixture agents have no human approval key.
+production identities, or qualify a live connector. The fixture launcher uses
+`STEERARCO_MODE=local-fixture`. The API and connected-service broker additionally
+support explicit authenticated `live-tenant` mode described in
+[LIVE_SETUP.md](LIVE_SETUP.md); fixture identities cannot authorize live operations.
+Fixture agents have no human approval key.
 
 Prerequisites for running the app: Git, Docker Engine with Compose v2 and BuildKit,
 and access to the pinned image/package registries. On an Apple Silicon Mac, use
@@ -146,6 +149,8 @@ Deployed package implementations live under `backend/steerarco/domains/`:
 | --- | --- | --- |
 | `invoice` version `1` | `steerarco.invoice.task/1` | Existing curated invoice render, exact mail review and fake-provider dispatch; conditional controlled draft recovery |
 | `internal_report` version `1` | `steerarco.internal_report.task/1` | Prepare report title/content and update a controlled internal document using snapshot, reserved restore capacity and expected-head comparison |
+| `issue_triage` version `1` | `steerarco.issue_triage.task/1` | Bounded designated-repository issue actions through the connected broker and exact review |
+| `service_workflow` version `1` | `steerarco.service_workflow.task/1` | Bounded Gmail/Calendar actions on one designated connection through the same governed execution path |
 
 The report payload requires `title` and `content`, bounded to 256 and 16,384 UTF-8
 bytes respectively. The invoice payload supports only its declared local fixture

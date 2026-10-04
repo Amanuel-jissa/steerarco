@@ -1,0 +1,151 @@
+# Standalone self-hosted TEST server. Never combine with the fixture composition.
+name: steerarco-live-test
+
+x-live-app: &live-app
+  image: steerarco-live:local
+  platform: ${STEERARCO_PLATFORM:?Use scripts/live-compose.sh}
+  build:
+    context: .
+    secrets: [proxy_ca]
+    args:
+      STEERARCO_SOURCE_COMMIT: ${STEERARCO_SOURCE_COMMIT:-working-tree}
+  init: true
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=32m,mode=1777,noexec,nosuid,nodev"]
+  pids_limit: 128
+  mem_limit: 512m
+  logging:
+    driver: local
+    options: {max-size: "5m", max-file: "2"}
+  restart: unless-stopped
+
+x-internal-env: &internal-env
+  HTTP_PROXY: ""
+  HTTPS_PROXY: ""
+  ALL_PROXY: ""
+  http_proxy: ""
+  https_proxy: ""
+  all_proxy: ""
+  NO_PROXY: "*"
+  no_proxy: "*"
+
+services:
+  postgres:
+    image: postgres:18.0-bookworm@sha256:3f55f8895c4ed50603e2fbdfc72fffeeaba3173321fee5cb825bbbeb30d9d854
+    platform: ${STEERARCO_PLATFORM:?Use scripts/live-compose.sh}
+    user: "999:999"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=32m,mode=1777,noexec,nosuid,nodev", "/var/run/postgresql:size=8m,uid=999,gid=999,mode=0770"]
+    command: [postgres, -c, max_connections=200]
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/postgres.env
+    environment: *internal-env
+    networks: [live-database]
+    volumes: [live-postgres-data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d steerarco_live"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    restart: unless-stopped
+  live-init:
+    <<: *live-app
+    command: [python, scripts/live-init.py, --operator-config, /run/steerarco/operator-config.json]
+    restart: "no"
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/init.env
+    environment: *internal-env
+    networks: [live-database]
+    volumes:
+      - ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/operator-config.json:/run/steerarco/operator-config.json:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+  writer:
+    <<: *live-app
+    security_opt: [no-new-privileges:true, seccomp:./deploy/seccomp/writer.json]
+    command: [python, -m, steerarco.storage, serve, --port, "8092"]
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/writer.env
+    environment: *internal-env
+    networks: [live-database, live-store]
+    volumes: [live-controlled-store:/data]
+    depends_on:
+      live-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8092/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  janitor:
+    <<: *live-app
+    security_opt: [no-new-privileges:true, seccomp:./deploy/seccomp/janitor.json]
+    command: [python, -m, steerarco.janitor_sandbox]
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/janitor.env
+    environment: *internal-env
+    networks: [live-database]
+    volumes: [live-controlled-store:/data]
+    depends_on:
+      live-init: {condition: service_completed_successfully}
+  connected-broker:
+    <<: *live-app
+    command: [python, -m, steerarco.connected_execution, --host, 0.0.0.0, --port, "8098"]
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/broker.env
+    environment:
+      SSL_CERT_FILE: /run/secrets/runtime_ca
+    secrets: [runtime_ca]
+    networks: [live-database, live-store, live-broker, live-provider-egress]
+    depends_on:
+      writer: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8098/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    <<: *live-app
+    command: [python, -m, steerarco.api, --host, 0.0.0.0, --port, "8000"]
+    env_file: ${STEERARCO_LIVE_CONFIG_DIR:-.local/live}/api.env
+    environment:
+      SSL_CERT_FILE: /run/secrets/runtime_ca
+    secrets: [runtime_ca]
+    networks: [live-database, live-store, live-broker, live-frontend, live-oidc-egress]
+    depends_on:
+      writer: {condition: service_healthy}
+      connected-broker: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  gateway:
+    <<: *live-app
+    command: [python, -m, steerarco.gateway]
+    environment: *internal-env
+    networks: [live-frontend, live-ingress]
+    ports: ["127.0.0.1:${STEERARCO_LIVE_PORT:-18020}:8000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+networks:
+  live-database: {internal: true}
+  live-store: {internal: true}
+  live-broker: {internal: true}
+  live-frontend: {internal: true}
+  live-provider-egress:
+  live-oidc-egress:
+  live-ingress:
+volumes:
+  live-postgres-data:
+  live-controlled-store:
+secrets:
+  proxy_ca:
+    file: ${STEERARCO_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}
+  runtime_ca:
+    file: ${STEERARCO_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}

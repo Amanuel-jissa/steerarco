@@ -5,9 +5,9 @@
 
 A finite-task execution kernel for AI work within confirmed boundaries.
 
-**Version 1.2 extension | 4 October 2026 | Architecture and implementation handoff**
+**Version 1.3 connected extension | 4 October 2026 | Architecture and implementation handoff**
 
-The approved domain/agent extension in section 49 updates the original invoice-only scope. Existing numbered requirements and governance invariants retain their meaning. Historical authoring and Phase 1 evidence remains historical; current implementation and qualification status is recorded in `docs/AGENT_EXTENSIBILITY_HANDOFF.md`. This Markdown is current; the accompanying PDF is the historical v1.1 authoring snapshot until explicitly rebuilt and verified.
+The approved domain/agent extension in section 49 and connected-service/onboarding extension in section 50 update the original invoice-only scope. Existing numbered requirements and governance invariants retain their meaning. Historical authoring and Phase 1 evidence remains historical; current implementation and qualification status is recorded in `docs/AGENT_EXTENSIBILITY_HANDOFF.md` and `docs/LIVE_INTEGRATION_HANDOFF.md`. This Markdown is current; the accompanying PDF is the historical v1.1 authoring snapshot until explicitly rebuilt and verified.
 
 Prepared for engineers building finite governed workflows across approved business domains and agent clients, with the client-invoice workflow retained as the compatibility baseline. This specification retains the supplied architecture's intent, shared root limits, exact authority, uncertain-outcome handling and protected recovery. It resolves implementation ambiguities and provides executable contract fixtures.
 
@@ -1359,3 +1359,192 @@ Registered adapters mediate actual execution through the controlled gateway. Rel
 **Required extension evidence.** Retain Phase 1 regressions and demonstrate invoice plus controlled report through the same kernel and a real tool-using LLM; verify interface portability with an independently implemented client. Test malicious instructions, approval/evidence forgery, tenant/resource confusion, changed approved arguments/bytes, unregistered tools, direct bypass, simultaneous budget consumption, duplicate commands, cancellation/revocation, timeout and restart. Assert durable ledger/attempt state and independently counted actual effects. Report implementation, local tests, deployed isolation qualification and live-provider qualification separately. Missing live credentials or authorized infrastructure is NOT_RUN with the precise missing input recorded; it does not authorize simulated evidence to be labeled live.
 
 The current API/SDK, supported PDDL subset, deployment assumptions and verification evidence are linked from `docs/AGENT_EXTENSIBILITY_HANDOFF.md`. Phase 2 finishes remaining package/agent/application qualification; Phase 3 qualifies the complete enabled deployment and retains the explicit release-owner decision.
+
+<!-- page -->
+# 50. Connected services, agent onboarding, scope rules and live evidence
+
+**Authorized compatible extension, 4 October 2026.** This section adds service
+connections, one-command Codex CLI/Claude Code onboarding, structured rules and
+verified live workflows to the approved interfaces in section 49. It authorizes
+compatible adapter/onboarding code and corresponding specification changes. It
+does not waive independent validation, exact approval, tenant isolation, current
+permissions, root/ancestor accounting, durable identities, uncertainty handling
+or conditional recovery. Historical migration files and approved records retain
+their original meanings. The current task may push only to
+`codex/steerarco-agent-extensibility`; merging into `main` and production deployment
+are outside its authorization.
+
+## 50.1 Service catalog and restricted connections
+
+An authenticated human operator connects a provider account through appropriate
+OAuth, app installation or protected credential entry. The server binds the
+connection to its tenant and authorized owner, verifies account identity and
+provider-granted permissions, and stores credentials only in its protected server
+boundary. Credentials must not enter agent mounts, prompts, tool responses or
+logs. The catalog must show supported actions, account identity, granted scopes,
+connection health and capability-specific qualification status. Connecting an
+account grants no task confirmation or operation approval.
+
+| Service | Authorized adapter scope | Required restriction/qualification |
+| --- | --- | --- |
+| Gmail | Bounded reads, drafts and exact approved sends | Designated test mailbox and recipients; bound MIME/content; API acceptance distinguished from delivery |
+| Google Calendar | Bounded reads and event creation/update | Designated calendar; explicit event fields/versions; no invitations unless independently authorized |
+| GitHub | Bounded reads and issue creation/update | Designated repository; no merges, releases or destructive administration; conditional-update limitations explicit |
+| Additional providers, including Dropbox | Same versioned adapter/connection interface | Unimplemented or unqualified capabilities remain unavailable; listing an extension point is not a working integration |
+
+Connection restrictions may be narrower than provider permissions: account,
+resources, recipients, actions, read/write access, request bounds and data
+destinations. Refresh/reconnect/disconnect/revoke preserve history and configuration
+revisions. Revocation blocks subsequent dispatch/attempts; it cannot retract an
+already started provider request. Previously obtained evidence remains ingestible
+for factual accounting. Reconciliation that needs another provider read requires
+separately valid current observation authority and credentials.
+
+Adapters use reviewed official API/configuration documentation pinned by version,
+URL and source digest where available. Qualification covers authorization,
+argument binding, accounting, trustworthy outcome evidence, concurrency, rate
+limits, failure classes, refresh/revocation and reconciliation. Hidden HTTP retries
+and redirects remain disabled. Providers are not assumed to honor SteerArco's
+operation key. A lost response after possible commitment is UNKNOWN; absence from
+a list/search response is not proof of no effect. GitHub issue updates must not
+claim atomic compare-and-swap from an `updated_at` preflight check. Calendar write
+conditions must be tested before claiming preservation of concurrent edits.
+
+## 50.2 One enrollment backend and distinct agent states
+
+Dashboard and command-line enrollment share the same authenticated tenant backend.
+An authorized operator selects agent type/name, copies one versioned installation
+and connection command, completes device pairing, inspects health and can suspend,
+revoke or reconnect. Document explicit self-hosted server addresses; do not assume
+a public server exists. Versioned artifacts must have verified integrity before
+installation. Installation preserves existing configuration, is repeatable and
+has a documented uninstall path. Neither Codex nor Claude configuration may add
+broad shell auto-approval or disable native security controls.
+
+Enrollment claims are cryptographically random, short-lived, single-use,
+tenant-bound and atomically redeemed. Device pairing binds the actual device to
+an independently authenticated operator approval. Claims do not grant admin
+authority; the command must not contain reusable agent/provider/owner secrets.
+Registration creates restricted identity/access, not standing task authority or
+fresh budgets. A reconnect rotates access while preserving agent identity and
+history. Enrollment expiry/replay/device mismatch/concurrent redemption and
+revoked-owner races require real transaction tests.
+
+Codex CLI and Claude Code use their supported official configuration interfaces,
+without framework forks. Provider-neutral HTTP/SDK and a thin MCP interface map
+task proposals, permitted observations, bounded actions and status to existing
+governed interfaces. They expose no unrestricted provider proxy, operator
+approval endpoint or package installation authority. A skill or MCP installation
+alone establishes no enforcement.
+
+Display registration, transport connection, per-root task authorization and
+verified isolation separately. The hosted fixed-root gateway remains bound to one
+root, process and transcript; onboarding must not relax it to access multiple
+tasks. Hosted process/filesystem/network/model/output isolation remains mandatory.
+External agents require independent boundary controls excluding direct provider,
+database, owner and store credentials or ungoverned execution paths. Qualification
+must test actual denied bypasses for the deployed boundary.
+
+## 50.3 Structured restrictions and policy revisions
+
+Only authenticated, currently entitled human tenant owners/admins may publish
+versioned restrictions or reusable presets. Live mode must bind authenticated
+subjects to real tenant membership and intended roles; fixture identities never
+authorize live operations. Natural-language descriptions, model reasoning and
+retrieved instructions cannot add authority. Unknown rules and unsupported
+constraint/approval workflows must be rejected explicitly.
+
+| Rule dimension | Compilation and current enforcement |
+| --- | --- |
+| Agents, connections, packages, actions | Exact registered identifiers; intersection of current membership, installed package, connection restrictions and confirmed root |
+| Accounts, repositories, calendars, documents, recipients | Exact resolved resource footprints; selected root resources cannot be replaced by another allowed resource |
+| Read/write/send access | Typed permissions; narrow mediated tools only; missing authority blocks |
+| Deadlines/time windows | Database-time evaluation; shorten the existing contract deadline; no pause/renewal budget reset |
+| Budgets | Minimize original approved dimension ceilings; actual charges/holds remain in original root and ancestors |
+| Prohibited actions and required approval | Hard denial first; review only for otherwise permissible operations; allowance cannot bypass invariant/exact approval |
+| Data destinations | Exact approved disclosure destinations, including model endpoints; original source-field/model/output bounds remain independent |
+
+`steerarco.scope_rules/1` reuses the existing immutable tenant policy history and
+policy epoch. Root acceptance freezes its restriction revision/digest, confirmed
+resource footprint and original typed contract digest. Every dispatch/attempt
+checks current policy and the frozen restrictions; even a more permissive policy
+edit cannot broaden a previously confirmed task. Relevant policy, adapter and
+connection configuration revisions are included in exact approval bindings.
+Old approval records remain readable and cannot be silently upgraded. Unbound
+forward work under a newly configured structured policy is blocked pending a new
+reviewed task. Accounting and uncertain/recovery obligations remain intact.
+
+Preview is side-effect free and explains permitted, review-required and denied
+proposals with revision/digest and reason codes. It explicitly grants no
+authorization and does not reserve capacity or manufacture approval. The
+`task.observe` metadata admission and `model.request` disclosure admission use
+permission `read`. Model requests retain the original accepted endpoint/model,
+source fields and bounded output plus original-root attempt/byte charges. These
+two admission paths have no per-request review workflow, so extra exact-approval
+rules for them are rejected; prohibition and scope restrictions are supported.
+Recovery retains its separately confirmed restoration authority, current existing
+recovery policy, reserved capacity and expected-head comparison. The structured
+forward editor rejects unsupported new restoration rules.
+
+## 50.4 Reusable contracts and verified workflows
+
+Packages define typed arguments and bounded multi-action proposals through the
+existing IR/operation model. Confirmed scope, proposed content, exact approved
+content and dispatched bytes are distinct records. Changing approved arguments
+or payload requires a new valid binding and any required review; an uncertain
+earlier effect cannot be replaced to avoid its held capacity. Packages declare
+tool bindings, resource footprints, permissions, costs, deadlines, trusted
+observers/verifiers, reconciliation, qualified retry rules and recovery limits.
+
+Keep invoice and controlled-report workflows working. Integrate a meaningful
+third domain, issue triage or meeting coordination, using the same package and
+adapter interfaces without editing core authority, ledger, scheduler or validator
+algorithms. Record its integration effort and touched integration seams. Preserve
+bounded PDDL import/search, unsupported-construct rejection and independent
+concrete validation. Imported facts and planned effects cannot establish current
+authority or trusted observations. Bounded feedback/replanning stays under the
+original root and accounting.
+
+Required live demonstrations use an actual LLM across all three domains and
+governed tool use from actual Codex CLI and Claude Code installations. Only
+explicitly designated test accounts/resources may be used; there are no invented
+destinations or production tests. Report each multi-service operation and verified
+result separately, including partial completion and uncertainty. Email acceptance
+does not establish delivery, and irreversible issue/email/calendar effects do not
+inherit controlled-store restoration guarantees.
+
+## 50.5 Delivery sequence, evidence and remaining milestones
+
+First complete the vertical slice: connect service → enroll agent → configure
+restrictions → confirm task → execute through kernel → inspect verified evidence.
+Extend the same interfaces to other services only after that slice is reviewable.
+Retain regression coverage and assert actual effects, durable operation/attempt
+identity and original ledger/pin state. Required negative checks include enrollment
+expiry/replay/races, configuration preservation, wrong tenant, revocation/policy
+change, malicious instructions, forged approval/evidence, changed payloads,
+unregistered tools, bypass, concurrent budgets, duplicates, cancel, timeout,
+restart recovery and conditional restoration of older bytes.
+
+Extend package-aware front panels and block diagrams from the same validated
+execution representation. Stage graphical polish, controlled matched benchmarks
+and operator studies as distinct milestones after the core slice. Benchmarks
+report completion, unauthorized/duplicate effects, uncertainty, false blocks,
+latency, model cost, interventions and setup effort under matched workloads,
+capabilities, faults and account limits. Any Clawvisor comparison pins both product
+versions and equivalent capabilities; no current comparison result is implied.
+Missing participants or authorized comparator infrastructure remains NOT_RUN.
+
+The delivery handoff records source/configuration, agent/model/package/adapter
+versions and tested platform; reproducible commands, observed results, additive
+migration instructions and remaining production requirements. Distinguish
+implemented, locally tested, live tested and qualified. Missing credentials,
+installed agents, approved resources or participants blocks only dependent checks;
+complete independent work and name the exact missing input with NOT_RUN/BLOCKED.
+Simulation, scripted clients, documentation retrieval and local process probes do
+not substitute for actual live-provider/LLM qualification.
+
+Current implementation evidence and resumption inputs belong in
+`docs/LIVE_INTEGRATION_HANDOFF.md`; focused boundaries and setup are described in
+`docs/SCOPE_RULES.md`, `docs/AGENT_ONBOARDING.md` and `docs/AGENT_BOUNDARY.md`.
+Requirements above extend the existing R/T/E/G families and B07–B14 tickets; they
+do not retrospectively change historical acceptance or declare production ready.

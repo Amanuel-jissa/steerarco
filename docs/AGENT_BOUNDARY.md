@@ -5,6 +5,17 @@ governance stack. It does not replace the API, validator, worker, ledger,
 broker, controlled writer, janitor or their independent credentials. Run
 `scripts/dev-up.sh` first, then configure the agent profile below.
 
+Connected-agent registration and an MCP/skill installation are distinct from this
+hosted isolation boundary. The zipapp's MCP process uses one fixed root after
+explicit binding and exposes no operator/provider proxy. An external Codex/Claude
+process still needs separately enforced filesystem, credential, network, model
+and output controls; its bridge health cannot claim verified isolation. The
+connected SERVICE broker is separate from both the agent and model bridge and
+checks original kernel admission before obtaining server-side provider secrets.
+See [onboarding](AGENT_ONBOARDING.md), [service connections](SERVICE_CONNECTIONS.md)
+and [live setup](LIVE_SETUP.md) for the configuration boundary. Hosted gateway
+root restrictions and the profiles below are preserved.
+
 ## Credential, process and network paths
 
 | Process | Credentials | Reachable application peers |

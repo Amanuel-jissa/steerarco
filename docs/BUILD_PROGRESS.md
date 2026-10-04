@@ -1,5 +1,52 @@
 # Phase 1 build progress
 
+## Connected services / agents / scope extension — 2026-10-04
+
+Authorized branch: `codex/steerarco-agent-extensibility` only. Resolved remote
+HEAD `da3888601db4e1a9aa590e3fb25ce5ceb4c7f9ab` by authenticated Git fetch;
+clean checkout switched from the supplied historical `work` branch. No AGENTS.md
+exists in the repository or workspace ancestors. Existing handoffs, v1.2 current
+Markdown specification, three-phase prompts, architecture/API/database/recovery,
+contract decisions and acceptance mappings were reviewed. The PDF stays historical.
+No main merge or production deployment is authorized or performed.
+
+Baseline: all **243 unit tests**, **20 reference tests**, **six Node hash vectors**
+passed. The unchanged commit archived under `/workspace/steerarco-live-baseline`
+started successfully on loopback port 18000 with all fixture services healthy.
+Initial socket-sandbox test failures were infrastructure denials; the unchanged
+checks passed with supported command permissions. Baseline startup created the
+previously absent local `steerarco-m1` project; its volumes/credentials are retained.
+An isolated PostgreSQL18 controller runs at loopback55432 with protected generated
+credentials. Historical evidence and migrations001–015 remain unchanged.
+
+Implementation sequence:
+1. GitHub issue-triage vertical slice through installed package/confirmed root,
+   immutable operations/IR, separate exact review, restricted connector broker,
+   trusted verification, original root/ancestor accounting and uncertainty holds.
+2. Service catalog/protected credential connection management for narrow Gmail,
+   Calendar and GitHub; tenant/owner/restriction/revocation checks and qualification.
+3. One enrollment/device-pairing backend, Codex CLI/Claude Code versioned installer,
+   provider-neutral SDK and fixed-root MCP; registration grants no task authority.
+4. Versioned typed policy editor/preview compiled into existing contracts and
+   policy epochs; frozen task restrictions plus current dispatch checks.
+5. Live OIDC identity binding/current roles, operator screens, regression/effect/
+   concurrency tests, evidence/specification/handoff and reviewable branch push.
+
+Implementation complete in distinct modules with additive migrations016–021.
+All473 unit tests,20 reference tests, six Node vectors,55 client conformance
+assertions, generated contracts and the client build pass. The full PostgreSQL
+regression and committed fresh-checkout checks are in progress. Final counts,
+source/configuration hashes and branch delivery will be recorded below.
+No provider/model credentials were configured at inspection. Codex CLI was later
+found installed; its configuration acceptance was checked separately from model
+execution. Claude Code is absent. The user clarified that accounts and agents
+will be connected after implementation: independent work proceeds without
+account details, and reusable bounded live smoke tests are included for that setup.
+Real provider/agent checks remain NOT_RUN until access is configured.
+No destinations are invented. Simulated provider/model tests do not qualify live
+execution. Graphical polish, controlled benchmarks and operator studies remain
+separate milestones after the governed slice.
+
 ## Agent/domain extensibility — delivery checkpoint 2026-10-04
 
 The user authorized expanding the invoice-only scope. Work branch:

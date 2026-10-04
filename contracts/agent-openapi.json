@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SteerArco governed agents",
-    "version": "1.0.0",
-    "description": "Extension API. Byte limits are UTF-8 limits checked by implementations. Package installation never executes arbitrary uploaded code. Local fixture authentication is not production OIDC."
+    "version": "1.1.0",
+    "description": "Compatible governed agent API extension. Installed trusted packages define bounded typed arguments; connecting a service or enrolling an agent never approves a task. Byte limits and confirmed resource equality are checked by package/adapter implementations. Live mode requires current authenticated tenant/operator membership; fixture identities never authorize provider operations. Graphs present immutable independently validated kernel IR."
   },
   "servers": [
     {
@@ -984,6 +984,53 @@
           }
         }
       }
+    },
+    "/agent/tasks/{root}/graph": {
+      "get": {
+        "summary": "Inspect immutable independently validated execution plans",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored original IR or grouped plans for a package; no new execution representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionGraph"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1121,6 +1168,12 @@
               },
               {
                 "$ref": "#/components/schemas/ReportPayload"
+              },
+              {
+                "$ref": "#/components/schemas/IssueTriagePayload"
+              },
+              {
+                "$ref": "#/components/schemas/ServiceWorkflowPayload"
               }
             ]
           },
@@ -1143,32 +1196,17 @@
         "additionalProperties": false
       },
       "ActionProposal": {
-        "type": "object",
-        "properties": {
-          "schema_version": {
-            "const": "steerarco.action_proposal/1"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LegacyActionProposal"
           },
-          "action": {
-            "enum": [
-              "invoice.prepare",
-              "invoice.dispatch",
-              "report.prepare",
-              "report.update"
-            ]
+          {
+            "$ref": "#/components/schemas/IssueTriageActionProposal"
           },
-          "arguments": {
-            "type": "object",
-            "properties": {},
-            "required": [],
-            "additionalProperties": false
+          {
+            "$ref": "#/components/schemas/ServiceWorkflowActionProposal"
           }
-        },
-        "required": [
-          "schema_version",
-          "action",
-          "arguments"
-        ],
-        "additionalProperties": false
+        ]
       },
       "ExactApproval": {
         "oneOf": [
@@ -1207,6 +1245,9 @@
               "challenge"
             ],
             "additionalProperties": false
+          },
+          {
+            "$ref": "#/components/schemas/ConnectedExactApproval"
           }
         ]
       },
@@ -1266,6 +1307,1086 @@
             "type": "boolean"
           }
         }
+      },
+      "IssueTriageIntent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "github.repositories.get"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+                  }
+                },
+                "required": [
+                  "repository"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "github.issues.list"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+                  },
+                  "limit": {
+                    "type": "string",
+                    "pattern": "^([1-9]|1[0-9]|20)$"
+                  }
+                },
+                "required": [
+                  "repository",
+                  "limit"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "github.issues.get"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+                  },
+                  "issue_number": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,8}$"
+                  }
+                },
+                "required": [
+                  "repository",
+                  "issue_number"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "github.issues.create"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 256 is independently enforced by the package/adapter."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 16384 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "repository",
+                  "title",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "github.issues.update"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+                  },
+                  "issue_number": {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]{0,8}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 256 is independently enforced by the package/adapter."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16384,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 16384 is independently enforced by the package/adapter."
+                  },
+                  "expected_updated_at": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 64 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "repository",
+                  "issue_number",
+                  "title",
+                  "body",
+                  "expected_updated_at"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "One registered GitHub action. Repository equality with confirmed scope and the provider update-version format are checked again before dispatch."
+      },
+      "GmailIntent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "gmail.messages.list"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "limit": {
+                    "type": "string",
+                    "pattern": "^([1-9]|1[0-9]|20)$"
+                  },
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 512 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "limit"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "gmail.messages.get"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "message_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "message_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "gmail.drafts.create"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "recipients": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 254,
+                      "pattern": "^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "uniqueItems": true
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 512 is independently enforced by the package/adapter."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 65536 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "recipients",
+                  "subject",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "gmail.messages.send"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "recipients": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 254,
+                      "pattern": "^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "uniqueItems": true
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 512 is independently enforced by the package/adapter."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 65536,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 65536 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "recipients",
+                  "subject",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "CalendarIntent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "google_calendar.events.list"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "calendar_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 254,
+                    "pattern": "^[^/\\u0000\\r\\n?#]+$",
+                    "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                  },
+                  "limit": {
+                    "type": "string",
+                    "pattern": "^([1-9]|1[0-9]|20)$"
+                  },
+                  "time_min": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  },
+                  "time_max": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "calendar_id",
+                  "limit",
+                  "time_min",
+                  "time_max"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "google_calendar.events.get"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "calendar_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 254,
+                    "pattern": "^[^/\\u0000\\r\\n?#]+$",
+                    "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                  },
+                  "event_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "calendar_id",
+                  "event_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "google_calendar.events.create"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "calendar_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 254,
+                    "pattern": "^[^/\\u0000\\r\\n?#]+$",
+                    "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 512 is independently enforced by the package/adapter."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 16384,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 16384 is independently enforced by the package/adapter."
+                  },
+                  "start": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  },
+                  "end": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "calendar_id",
+                  "title",
+                  "description",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "google_calendar.events.update"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "calendar_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 254,
+                    "pattern": "^[^/\\u0000\\r\\n?#]+$",
+                    "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 512 is independently enforced by the package/adapter."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 16384,
+                    "pattern": "^[^\\u0000]*$",
+                    "description": "UTF-8 byte ceiling 16384 is independently enforced by the package/adapter."
+                  },
+                  "start": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  },
+                  "end": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "Explicit timezone is required. Paired bounds are ordered and at most 366 days apart, checked by the adapter.",
+                    "format": "date-time"
+                  },
+                  "event_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "expected_etag": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256,
+                    "pattern": "^[^\\u0000\\r\\n]*$",
+                    "description": "UTF-8 byte ceiling 256 is independently enforced by the package/adapter."
+                  }
+                },
+                "required": [
+                  "calendar_id",
+                  "title",
+                  "description",
+                  "start",
+                  "end",
+                  "event_id",
+                  "expected_etag"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "Invitations, attendees, recurrence and conference fields are unsupported. Updates require the exact expected ETag."
+      },
+      "ServiceWorkflowIntent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/GmailIntent"
+          },
+          {
+            "$ref": "#/components/schemas/CalendarIntent"
+          }
+        ]
+      },
+      "IssueTriagePayload": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.issue_triage.task/1"
+          },
+          "client_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "contact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "connection_revision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Decimal string, semantic validator enforces <= 9223372036854775807."
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$"
+          },
+          "intents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueTriageIntent"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "schema_version",
+          "client_id",
+          "contact_id",
+          "connection_id",
+          "connection_revision",
+          "repository",
+          "intents"
+        ],
+        "additionalProperties": false,
+        "description": "One designated connection/repository and one to four confirmed actions. Content is untrusted; payload acceptance does not approve effects."
+      },
+      "ServiceWorkflowPayload": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.service_workflow.task/1"
+          },
+          "client_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "contact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "connection_revision": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Decimal string, semantic validator enforces <= 9223372036854775807."
+          },
+          "service": {
+            "enum": [
+              "gmail",
+              "google_calendar"
+            ]
+          },
+          "resources": {
+            "type": "object",
+            "properties": {
+              "calendars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 254,
+                  "pattern": "^[^\\u0000\\r\\n]*$",
+                  "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 254,
+                  "pattern": "^[^\\u0000\\r\\n]*$",
+                  "description": "UTF-8 byte ceiling 254 is independently enforced by the package/adapter."
+                },
+                "minItems": 0,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "calendars",
+              "recipients"
+            ],
+            "additionalProperties": false
+          },
+          "intents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceWorkflowIntent"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "schema_version",
+          "client_id",
+          "contact_id",
+          "connection_id",
+          "connection_revision",
+          "service",
+          "resources",
+          "intents"
+        ],
+        "additionalProperties": false,
+        "description": "One designated Gmail or Calendar connection per root. Recipient/calendar equality, action count and selected service are enforced by the package and current connection restrictions.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service": {
+                  "const": "gmail"
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "then": {
+              "properties": {
+                "resources": {
+                  "properties": {
+                    "calendars": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "intents": {
+                  "items": {
+                    "$ref": "#/components/schemas/GmailIntent"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "service": {
+                  "const": "google_calendar"
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "then": {
+              "properties": {
+                "resources": {
+                  "properties": {
+                    "calendars": {
+                      "minItems": 1,
+                      "maxItems": 1
+                    },
+                    "recipients": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "intents": {
+                  "items": {
+                    "$ref": "#/components/schemas/CalendarIntent"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "LegacyActionProposal": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.action_proposal/1"
+          },
+          "action": {
+            "enum": [
+              "invoice.prepare",
+              "invoice.dispatch",
+              "report.prepare",
+              "report.update"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "action",
+          "arguments"
+        ],
+        "additionalProperties": false
+      },
+      "IssueTriageActionProposal": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "schema_version": {
+                "const": "steerarco.action_proposal/1"
+              },
+              "action": {
+                "const": "issue_triage.prepare"
+              },
+              "arguments": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "intents": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/IssueTriageIntent"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                      }
+                    },
+                    "required": [
+                      "intents"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "schema_version",
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "schema_version": {
+                "const": "steerarco.action_proposal/1"
+              },
+              "action": {
+                "const": "issue_triage.dispatch"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "schema_version",
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "Prepare may refine typed proposed content within the original confirmed resources, actions and count. Revisions invalidate old review. Dispatch accepts no payload override and requires exact independent human review."
+      },
+      "ServiceWorkflowActionProposal": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "schema_version": {
+                "const": "steerarco.action_proposal/1"
+              },
+              "action": {
+                "const": "service_workflow.prepare"
+              },
+              "arguments": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {},
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "intents": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/ServiceWorkflowIntent"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                      }
+                    },
+                    "required": [
+                      "intents"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "schema_version",
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "schema_version": {
+                "const": "steerarco.action_proposal/1"
+              },
+              "action": {
+                "const": "service_workflow.dispatch"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "schema_version",
+              "action",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "Prepare may refine typed proposed content within the original confirmed resources, actions and count. Revisions invalidate old review. Dispatch accepts no payload override and requires exact independent human review."
+      },
+      "ConnectedReviewSelection": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "binding_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "challenge": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "operation_id",
+          "binding_digest",
+          "challenge"
+        ],
+        "additionalProperties": false
+      },
+      "ConnectedExactApproval": {
+        "type": "object",
+        "properties": {
+          "reviews": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectedReviewSelection"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "reviews"
+        ],
+        "additionalProperties": false,
+        "description": "Exact ordered selections from the displayed immutable connected review. The gateway compares every operation, binding digest and challenge to the current reviewed list; this body cannot set limits or add authority."
+      },
+      "ConnectedExecutionGraph": {
+        "type": "object",
+        "properties": {
+          "root_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "./kernel.schema.json#/$defs/IR"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "source": {
+            "const": "immutable independently validated operation IR"
+          }
+        },
+        "required": [
+          "root_id",
+          "plans",
+          "order",
+          "source"
+        ],
+        "additionalProperties": false,
+        "description": "Stored independently validated IR for each operation, in the same durable operation order. This is a presentation of existing execution plans and does not grant execution authority."
+      },
+      "ExecutionGraph": {
+        "oneOf": [
+          {
+            "$ref": "./kernel.schema.json#/$defs/IR"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "plans": {
+                "type": "array",
+                "items": {
+                  "$ref": "./kernel.schema.json#/$defs/IR"
+                },
+                "minItems": 1,
+                "maxItems": 2000
+              }
+            },
+            "required": [
+              "plans"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$ref": "#/components/schemas/ConnectedExecutionGraph"
+          }
+        ]
       }
     }
   }

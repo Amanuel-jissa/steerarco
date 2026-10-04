@@ -5,7 +5,10 @@ Machine-readable routes and request shapes are in
 All paths below are prefixed `/v1`. Authentication supplies tenant and principal;
 request bodies cannot supply either. The local fixture authenticates agents with
 its synthetic bearer identities and humans with a separately bootstrapped session
-plus CSRF. Production OIDC and live connector qualification remain outstanding.
+plus CSRF. The explicit `live-tenant` mode verifies OIDC and current database
+membership; external IdP/provider qualification remains outstanding. See
+[LIVE_SETUP.md](LIVE_SETUP.md). Enrolled AGENT tokens grant registration only;
+per-root delegation and confirmation remain mandatory.
 Every mutation requires an ASCII `Idempotency-Key` of 1–128 characters. Reusing
 that key with changed content fails. Keep keys across response loss/restart.
 
@@ -21,6 +24,7 @@ that key with changed content fails. Keep keys across response loss/restart.
 | GET `/agent/proposals/{proposal_id}` | Inspect own proposal or owner/admin review, with current tenant/root permissions. |
 | POST `/agent/proposals/{proposal_id}/accept` | Owner/admin: `{envelope_digest}` binds the exact proposal to a DRAFT root and existing delegated scope. |
 | GET `/agent/tasks/{root}` | Durable lifecycle, outcome, ledger, operations, review state and segment proposals. Human additionally sees the exact contract/model disclosure policy and confirmation challenge. |
+| GET `/agent/tasks/{root}/graph` | Existing stored independently validated IR; bounded multi-operation packages return `{plans:[IR,...]}`. No graph grants authority. |
 | POST `/agent/tasks/{root}/confirm` | Human: existing `steerarco.command/1` with `parameters.draft_digest` and `challenge`; confirms displayed contract. |
 | POST `/agent/tasks/{root}/cancel` | Human: existing cancel command including explicit recovery choice/reason. Stops forward effects without erasing uncertainty or recovery holds. |
 

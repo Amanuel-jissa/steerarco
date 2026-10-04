@@ -20,7 +20,11 @@ cleanup() {
     *) printf 'Refusing cleanup of unexpected Compose project\n' >&2; return 1 ;;
   esac
   (cd "$checkout_root" && scripts/dev-compose.sh logs --no-color > "$evidence_root/stack.log" 2>&1) || true
-  (cd "$checkout_root" && scripts/dev-compose.sh down --volumes > "$evidence_root/cleanup.log" 2>&1) || true
+  if [ "${STEERARCO_FRESH_AGENT_BOUNDARY:-0}" = 1 ] && [ -f "$checkout_root/.local/agent.env" ]; then
+    (cd "$checkout_root" && scripts/agent-compose.sh down --volumes > "$evidence_root/cleanup.log" 2>&1) || true
+  else
+    (cd "$checkout_root" && scripts/dev-compose.sh down --volumes > "$evidence_root/cleanup.log" 2>&1) || true
+  fi
   if [ "$test_exit" -ne 0 ]; then
     printf 'FAIL fresh checkout; exit=%s. Inspect captured logs.\n' "$test_exit" > "$evidence_root/status.txt"
   fi
@@ -40,6 +44,23 @@ for path in ('/health','/'):
         print(json.dumps({'path':path,'status':response.status,'bytes':len(body)}))
 PY
 python3 scripts/acceptance-isolation.py > "$evidence_root/isolation.log" 2>&1
+if [ "${STEERARCO_FRESH_AGENT_BOUNDARY:-0}" = 1 ]; then
+  # Physical one-shot boundary probes use nonsecret fixture configuration only.
+  # No model bridge is started and no task/model/provider request is dispatched.
+  export STEERARCO_AGENT_ROOT="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+  python3 - <<'PY'
+from pathlib import Path
+for name, body in (
+    ('agent.env', 'STEERARCO_AGENT_TOKEN=boundary-probe-fixture\n'),
+    ('model-bridge.env', 'STEERARCO_MODEL_API_KEY=boundary-probe-fixture\nSTEERARCO_MODEL_NAME=boundary-probe-fixture\n'),
+):
+    path = Path('.local') / name
+    with path.open('x') as stream:
+        stream.write(body)
+    path.chmod(0o600)
+PY
+  python3 scripts/acceptance-agent-isolation.py > "$evidence_root/agent-isolation.log" 2>&1
+fi
 # Browser dependencies are installed afresh from the lock file.
 npm ci --prefix client > "$evidence_root/npm-install.log" 2>&1
 npm run build --prefix client > "$evidence_root/client-build.log" 2>&1

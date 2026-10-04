@@ -7,6 +7,15 @@ The Python client and the independently implemented Node client use the same
 versioned HTTP protocol; the kernel imports neither an LLM vendor SDK nor an agent
 framework.
 
+Enroll Codex CLI, Claude Code or an HTTP client using the single protected
+[device-pairing backend](AGENT_ONBOARDING.md). The integrity-pinned zipapp exposes
+the existing HTTP SDK through a thin stdio MCP bridge. Use
+[the governed agent skill](../skills/steerarco-governed/SKILL.md) as optional tool
+instructions; it grants no authority or isolation. New connected package payloads,
+bounded action arguments and exact provider review are documented in
+[CONNECTED_WORKFLOWS.md](CONNECTED_WORKFLOWS.md). Service credentials remain on
+the trusted server and are never supplied to these clients.
+
 ## API
 
 Pass `Authorization: Bearer <agent token>` on every request. Mutation keys must

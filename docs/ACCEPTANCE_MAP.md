@@ -60,3 +60,46 @@ conditions. Record missing model credentials, permitted endpoint, live tool acco
 or isolated deployment as specific NOT_RUN inputs. Pure/parser tests, a fake model
 or provider, historical Phase 1 passes and an API error response cannot substitute
 for unexecuted live agent, process isolation or actual durable effect evidence.
+
+## Connected integration acceptance
+
+Specification section 50 extends the same R/T/E/G families and B07–B14 tickets;
+their original IDs and historical assertions remain intact. The vertical slice is
+connect service → enroll agent → configure restrictions → confirm task → execute
+through kernel → inspect verified evidence. The current source-bound commands,
+results, migration record and external blockers belong in
+`LIVE_INTEGRATION_HANDOFF.md` and `BUILD_PROGRESS.md`. The following table maps
+assertions and test locations; a locator does not mark an entire requirement or
+live release gate PASS.
+
+| Connected assertion | Existing obligation ownership | Test/evidence locator and required observations |
+| --- | --- | --- |
+| Authenticated live tenant/operator roles; fixture credentials excluded; revoked/current membership | R04/R14/R15/R27/R32; T13/T15/T16/T22; G06; B08/B13 | `tests/unit/test_authentication.py`, `tests/integration/test_live_authentication.py`; live identity enrollment/configuration and production OIDC/deployed boundary qualification recorded separately |
+| Narrow catalog/adapters, verified account/granted scopes, tenant/owner/resource/action restrictions | R03/R04/R16/R21/R22/R27; T13/T15/T16/T24/T37; E02/G06/G08; B09 | `tests/unit/test_service_adapters.py`, `tests/unit/test_service_connection_rules.py`, `tests/integration/test_service_connections.py`; bounded provider requests, official pinned references, unsupported integrations unavailable, credential values absent from results/logs |
+| Refresh/reconnect/disconnect/revoke prevents later execution and preserves history | R08/R15/R19/R21/R22/R29; T08/T22/T31/T36/T38/T40; E02/E06/G03/G07/G08 | Connection and connected-execution integration suites; actual pre-attempt zero effects plus post-attempt honest uncertainty/history/reconciliation; provider revocation itself requires live test account evidence |
+| One backend, device pairing, tenant-bound expiring single-use claims and restricted identity | R04/R08/R14/R15/R26/R27; T13/T15/T16/T22/T35; G06/G07; B10 | `tests/unit/test_enrollment_clients.py`, `tests/integration/test_enrollment.py`; expiry/replay/device mismatch/wrong tenant/redeem races/current owner; durable membership and zero self-approved roots/budget reset |
+| Codex/Claude supported config preserves prior settings, repetition/uninstall; thin MCP excludes privileged paths | R03/R04/R16/R27/R32; T13/T14/T19/T32; G06; B10/B13 | Enrollment client tests, `AGENT_ONBOARDING.md`, `AGENT_BOUNDARY.md`; actual installed CLI/platform versions and governed tool-use demonstrations separately required; an MCP protocol fixture is not an installed-agent live run |
+| Structured policy/presets compile by narrowing original typed contract/accounting; deny precedence/unsupported rules/preview | R05/R07/R08/R09/R14–R18/R26/R27; T04/T13/T16/T20/T22/T23/T24/T33/T34; E01/E04/G01/G02/G04/G06 | `tests/unit/test_scope_policy.py`, `tests/integration/test_scope_rules.py`, `SCOPE_RULES.md`; actual unchanged original root/ancestor charges/holds, immutable revisions, wrong-tenant/current-role denial, zero preview effects |
+| Current/frozen policy and connection revision bound to exact operations; no silent scope broadening | R08/R14/R15/R17/R19/R20/R26; T04/T08/T22/T31/T33/T35/T36; G02/G03/G04/G06 | Scope and connected-execution suites; more-permissive policy edit still blocks old root, changed payload/config cannot use old approval, current SQL gates reject direct bypass before attempts/effects |
+| Metadata/model admission enforces current/frozen rules and exact accepted destination/source/output scope | R04/R14–R17/R20/R27/R32; T13/T19/T24/T32/T33/T35; G02/G06 | Scope integration suite: rejected model destination creates no request/charge; accepted admission charges original root once; replay is nondispatchable; revoked policy blocks direct metadata read without charge; deployed model/output boundary remains separate |
+| Meaningful third domain and bounded typed multi-action proposals use original IR/kernel | R01/R03/R05/R08/R13/R17/R19/R27; T01/T04/T09/T10/T17/T23/T24/T33/T35; E04/E05/G01/G02/G04 | `tests/unit/test_connected_arguments.py`, `tests/unit/test_agent_live_contracts.py`, `tests/integration/test_connected_execution.py`; issue-triage and service workflows, exact reviewed content/arguments, bounded effects/operations/ancestor accounting, compatible v1.1 agent contract and stored IR graph conformance, touched integration seams and effort recorded |
+| Trusted outcome verification, partial completion and conservative provider ambiguity | R02/R10/R13/R20–R22/R28/R29; T02/T03/T07/T11/T25/T26/T31/T36/T37/T38/T40; E02/E06/G03/G07/G08 | Adapter/connected-execution tests; independently counted injected effects, lost-response UNKNOWN/retained hold/no blind replay, Gmail acceptance distinct from delivery, Calendar invitations absent, GitHub conditional-update limitation explicit; real provider conformance required for qualification |
+| All regressions, malicious instructions/forgery/bypass/concurrent budgets/cancellation/restart/conditional restore | R04/R13–R29/R32/R33; T01–T08/T13–T17/T19/T22/T24/T26/T31–T40; E01/E03/E04/E06/G01–G08 | Existing unit, ledger, workflow, package, recovery, gateway and browser suites plus current connected suites; actual attempts/effects/ledger/pin/newer-head assertions; historical passing source alone is insufficient after relevant change |
+| Actual LLM across invoice/report/third domain and actual Codex/Claude governed tool use | R01/R03/R04/R08/R17/R21/R27/R32/R34; T01/T13/T23/T32/T33; E02/E04/E05/G01/G06/G08 | Live run report with actual CLI/agent/model/package/adapter versions, designated resources, exact approvals, provider/observer evidence and original-root accounting; missing credentials/installations/resources NOT_RUN |
+
+Local protocol/transport fixtures establish working code and deterministic
+assertions within their named environment. They do not qualify real Gmail,
+Calendar, GitHub, Codex CLI, Claude Code or LLM execution. Real provider tests need
+explicitly designated accounts, calendar/repository/test recipients and authority;
+no invented destination or production testing is permitted. Missing inputs must
+be named precisely, and only their dependent checks remain NOT_RUN/BLOCKED.
+
+Graphical polish, matched benchmarks and operator studies are distinct later
+milestones in `tests/backlog.json`. The front panel and block diagram must render
+the same validated execution representation. E07/E08 report completion,
+unauthorized/duplicate effects, uncertainty, false blocks, latency, model cost,
+interventions and setup effort on equivalent workloads/capabilities. A Clawvisor
+comparison additionally requires pinned versions and an authorized equivalent
+environment; without it the comparison is NOT_RUN. Missing operators cannot be
+replaced by synthetic comprehension results. No table above declares production
+readiness or authorizes a production deployment.

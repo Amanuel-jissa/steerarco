@@ -14,7 +14,12 @@ contracts. Report updates reuse controlled-document snapshots and conditional
 restoration; a newer human edit is preserved.
 
 Current changes, executed evidence, limitations and next steps are recorded in the
-[extension handoff](docs/AGENT_EXTENSIBILITY_HANDOFF.md). Implementation, local tests,
+[live integration handoff](docs/LIVE_INTEGRATION_HANDOFF.md) and preserved
+[package extension handoff](docs/AGENT_EXTENSIBILITY_HANDOFF.md). Connected Services,
+Connected Agents and Scope & Rules reuse the original governance kernel. The
+new issue-triage and bounded service-workflow packages use the same immutable
+execution representation, exact review, ledger and trusted verifier boundary.
+Implementation, local tests,
 deployed isolation and live model/tool qualification are separate statuses. A real
 LLM run requires configured model credentials and an authorized endpoint; absent
 those inputs its status is **NOT_RUN**. Production qualification remains pending.
@@ -26,6 +31,12 @@ require an entitled human. An agent receives no operator bootstrap or tool/provi
 credentials. External agents must enforce their own independent execution
 boundaries; SteerArco governs work submitted through its controlled interfaces.
 
+For a designated self-hosted test tenant, follow [live setup](docs/LIVE_SETUP.md),
+[service connections](docs/SERVICE_CONNECTIONS.md), [one-command onboarding](docs/AGENT_ONBOARDING.md)
+and [scope rules](docs/SCOPE_RULES.md). Fixture identities cannot authorize live
+operations. Native agent/provider qualification remains separate from installing
+the bridge or passing simulated-provider tests.
+
 **Preserved baseline:** Phase 1 local M1 was accepted at executable source
 `86f4508`, with later native ARM64/amd64 compatibility verification. See its
 [handoff](docs/PHASE_1_HANDOFF.md), [gate report](docs/PHASE_1_GATE_REPORT.md),
@@ -33,7 +44,7 @@ boundaries; SteerArco governs work submitted through its controlled interfaces.
 [build progress](docs/BUILD_PROGRESS.md). Those historical results are not evidence
 for newly changed code. MacBook Air setup uses [Docker Desktop](docs/MAC_SETUP.md).
 
-The [v1.2 Markdown specification](SteerArco_Production_Specification.md), section 49,
+The [current Markdown specification](SteerArco_Production_Specification.md), sections 49–50,
 and [updated Phase 2/3 prompts](SteerArco_Three_Phase_Build_Prompts.md) govern the
 extension scope. The bundled PDF remains the historical v1.1 authoring snapshot
 until rebuilt and verified. Original authoring materials below remain preserved

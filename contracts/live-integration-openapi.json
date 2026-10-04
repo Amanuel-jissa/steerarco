@@ -1,0 +1,5516 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SteerArco live integration management",
+    "version": "1.0.0",
+    "description": "Implemented management extension, not live qualification. Credentials remain server-side; agent registration and connection never grant task authority. JSON bodies reject duplicate keys/unknown fields; integer quantities are canonical decimal strings. Size/time/current-authority semantics additionally enforced by runtime. Only explicitly designated test resources may be used for qualification."
+  },
+  "servers": [
+    {
+      "url": "/v1",
+      "description": "Self-hosted configured server; no public deployment is assumed."
+    }
+  ],
+  "paths": {
+    "/services": {
+      "get": {
+        "summary": "Inspect implemented service catalog",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Services"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Only Gmail, Google Calendar and GitHub are implemented. Each is marked not live-qualified until designated-resource qualification."
+      }
+    },
+    "/connections": {
+      "get": {
+        "summary": "Inspect tenant connection metadata",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connections"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create protected tenant-owned connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionCreate"
+              }
+            }
+          }
+        },
+        "description": "Current HUMAN owner/admin, nonfixture live-tenant mode and explicit live-connectors policy required. Trusted provider identity/scopes are checked. No OAuth redirect client or standing task approval is created."
+      }
+    },
+    "/connections/{connection_id}": {
+      "get": {
+        "summary": "Inspect a connection",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/history": {
+      "get": {
+        "summary": "Inspect immutable safe connection history",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionHistory"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/connections/{connection_id}/restrict": {
+      "post": {
+        "summary": "Restrict a connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionRestrict"
+              }
+            }
+          }
+        },
+        "description": "Versioned exact allowlists; changes invalidate older execution bindings."
+      }
+    },
+    "/connections/{connection_id}/reconnect": {
+      "post": {
+        "summary": "Reconnect a connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionReconnect"
+              }
+            }
+          }
+        },
+        "description": "Current entitled owner/admin, identical verified account and designated-test restriction; old task approvals do not cover the new revision."
+      }
+    },
+    "/connections/{connection_id}/refresh": {
+      "post": {
+        "summary": "Refresh a connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionRequest"
+              }
+            }
+          }
+        },
+        "description": "Health/credential refresh; possibly committed token rotation is durably uncertain and not blindly retried. Reconnect through protected entry when required."
+      }
+    },
+    "/connections/{connection_id}/revoke": {
+      "post": {
+        "summary": "Revoke a connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionRequest"
+              }
+            }
+          }
+        },
+        "description": "Durable local block precedes bounded provider grant revoke. Google remote revoke may defer for unresolved operations/shared grants; GitHub remote token revoke requires official account settings. Started-operation history/reconciliation is retained."
+      }
+    },
+    "/connections/{connection_id}/disconnect": {
+      "post": {
+        "summary": "Disconnect a connection",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionRequest"
+              }
+            }
+          }
+        },
+        "description": "Block subsequent execution; preserve encrypted historical credentials for already-started reconciliation."
+      }
+    },
+    "/agents": {
+      "get": {
+        "summary": "Inspect owned registrations and boundary status",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agents"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "HUMAN owner/admin only. Registration, last connection, per-root task authority and verified isolation are separate fields."
+      }
+    },
+    "/enrollment": {
+      "post": {
+        "summary": "Issue versioned device pairing command",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentIssued"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollmentCreate"
+              }
+            }
+          }
+        },
+        "description": "HUMAN owner/admin only. Claims are random,60\u2013600 seconds, tenant-bound and single-use. Initial command is not stored as reusable secret; lost issuance requires a new enrollment. Artifact hash is pinned and operator device fingerprint approval is separate."
+      }
+    },
+    "/enrollment/{enrollment_id}": {
+      "get": {
+        "summary": "Inspect pending device pairing",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "enrollment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enrollment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enrollment/{enrollment_id}/approve": {
+      "post": {
+        "summary": "Approve exact device fingerprint",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "enrollment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enrollment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrollmentApprove"
+              }
+            }
+          }
+        },
+        "description": "Human fingerprint approval pairs an identity; it does not confirm or approve any task."
+      }
+    },
+    "/agents/{agent_id}/suspend": {
+      "post": {
+        "summary": "Suspend a registered agent",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionRequest"
+              }
+            }
+          }
+        },
+        "description": "Current HUMAN owner/admin only. Revocation is terminal for that registration. Reconnect issues a new short-lived paired claim; it cannot revive a revoked registration or reset root budgets."
+      }
+    },
+    "/agents/{agent_id}/revoke": {
+      "post": {
+        "summary": "Revoke a registered agent",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionRequest"
+              }
+            }
+          }
+        },
+        "description": "Current HUMAN owner/admin only. Revocation is terminal for that registration. Reconnect issues a new short-lived paired claim; it cannot revive a revoked registration or reset root budgets."
+      }
+    },
+    "/agents/{agent_id}/reconnect": {
+      "post": {
+        "summary": "Reconnect a registered agent",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentIssued"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentReconnect"
+              }
+            }
+          }
+        },
+        "description": "Current HUMAN owner/admin only. Revocation is terminal for that registration. Reconnect issues a new short-lived paired claim; it cannot revive a revoked registration or reset root budgets."
+      }
+    },
+    "/enrollment/device": {
+      "post": {
+        "summary": "Submit paired device proof",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enrollment"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairingRequest"
+              }
+            }
+          }
+        },
+        "description": "Public random-secret pairing endpoint only; no tenant/principal/role is accepted from the caller. Response Cache-Control no-store. Redemption is single-use, owner-current, expiry-checked and fingerprint-approved; a replay never returns another reusable token."
+      }
+    },
+    "/enrollment/redeem": {
+      "post": {
+        "summary": "Atomically redeem approved claim",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairedAgent"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairingRequest"
+              }
+            }
+          }
+        },
+        "description": "Public random-secret pairing endpoint only; no tenant/principal/role is accepted from the caller. Response Cache-Control no-store. Redemption is single-use, owner-current, expiry-checked and fingerprint-approved; a replay never returns another reusable token."
+      }
+    },
+    "/enrollment/artifact": {
+      "get": {
+        "summary": "Download deterministic versioned stdlib agent zipapp",
+        "security": [],
+        "parameters": [],
+        "description": "Public code only. Verify the exact SHA-256 from the authenticated issuance before executing. No tokens are embedded; installer preserves existing configuration.",
+        "responses": {
+          "200": {
+            "description": "Versioned binary zipapp; operator-issued command pins its exact SHA-256.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/policies": {
+      "get": {
+        "summary": "Inspect current versioned scope restrictions",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyCurrent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Publish current tenant restrictions",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyCurrent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyPublish"
+              }
+            }
+          }
+        },
+        "description": "HUMAN owner/admin only. Hard denial wins; review applies only to permissible work. Allowance never bypasses exact approval, current authority or budgets. Publishing cannot silently expand active roots."
+      }
+    },
+    "/policies/preview": {
+      "post": {
+        "summary": "Preview restriction decisions without authority",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyPreview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyPreviewRequest"
+              }
+            }
+          }
+        },
+        "description": "Side-effect-free, current authenticated tenant read. Preview is never authorization or an approval; no budget is reset or provider contacted."
+      }
+    },
+    "/templates": {
+      "get": {
+        "summary": "Inspect latest reusable restriction templates",
+        "security": [
+          {
+            "humanSession": []
+          },
+          {
+            "humanBearer": []
+          },
+          {
+            "agentBearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Templates"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Publish a versioned reusable template",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          },
+          {
+            "humanBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplatePublished"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplatePublish"
+              }
+            }
+          }
+        },
+        "description": "HUMAN owner/admin only. First version uses expected_revision0. Templates compile into the existing confirmed contract/policy representation and convey no standing execution authority."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "humanSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "steerarco_session",
+        "description": "Secure HttpOnly tenant/operator session from trusted OIDC subject mapping. Roles derive from current database membership."
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "Required for mutating human-cookie requests."
+      },
+      "humanBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "OIDC JWT",
+        "description": "Trusted configured issuer/audience and pinned signing key; current tenant/operator role is checked in database, not JWT role claims."
+      },
+      "agentBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "sa_agent_*",
+        "description": "Paired restricted agent identity; conveys no task authority and cannot call management mutations."
+      }
+    },
+    "schemas": {
+      "UInt63": {
+        "type": "string",
+        "pattern": "^(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)$",
+        "description": "Canonical decimal string, 0 through 9223372036854775807; never a JSON number."
+      },
+      "Uuid": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "Digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "DateTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "NullableDateTime": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "NullableUuid": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "CredentialSecret": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192,
+        "pattern": "^[^\\r\\n\\u0000]+$",
+        "writeOnly": true,
+        "description": "Protected server-only entry; maximum 8192 UTF-8 bytes (also checked at runtime). Never place in command arguments, prompts, reusable response caches or logs.",
+        "x-maxUtf8Bytes": 8192,
+        "x-sensitive": true
+      },
+      "Credential": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "$ref": "#/components/schemas/CredentialSecret"
+          },
+          "refresh_token": {
+            "$ref": "#/components/schemas/CredentialSecret"
+          },
+          "client_id": {
+            "$ref": "#/components/schemas/CredentialSecret"
+          },
+          "client_secret": {
+            "$ref": "#/components/schemas/CredentialSecret"
+          }
+        },
+        "required": [
+          "access_token"
+        ],
+        "description": "Existing OAuth access token/application refresh configuration or GitHub protected token entry. No OAuth redirect or app-installation endpoint is implemented."
+      },
+      "ConnectionResources": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\r\\n\\u0000]+$",
+              "x-maxUtf8Bytes": 512
+            },
+            "maxItems": 64
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\r\\n\\u0000]+$",
+              "x-maxUtf8Bytes": 512
+            },
+            "maxItems": 64
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\r\\n\\u0000]+$",
+              "x-maxUtf8Bytes": 512
+            },
+            "maxItems": 64
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^[^\\r\\n\\u0000]+$",
+              "x-maxUtf8Bytes": 512
+            },
+            "maxItems": 64
+          }
+        },
+        "required": [],
+        "description": "Exact resource allowlists; verified account is fixed by server. Service-specific inappropriate nonempty lists are rejected. No wildcard or arbitrary provider proxy."
+      },
+      "ConnectionRestrictions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gmail.messages.list",
+                "gmail.messages.get",
+                "gmail.drafts.create",
+                "gmail.messages.send",
+                "google_calendar.events.list",
+                "google_calendar.events.get",
+                "google_calendar.events.create",
+                "google_calendar.events.update",
+                "github.repositories.get",
+                "github.issues.list",
+                "github.issues.get",
+                "github.issues.create",
+                "github.issues.update"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "resources": {
+            "$ref": "#/components/schemas/ConnectionResources"
+          }
+        },
+        "required": [
+          "actions",
+          "resources"
+        ]
+      },
+      "gmailRestrictions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gmail.messages.list",
+                "gmail.messages.get",
+                "gmail.drafts.create",
+                "gmail.messages.send"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              },
+              "calendars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s<>@,;]+@[^\\s<>@,;]+\\.[^\\s<>@,;]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64
+              }
+            },
+            "required": [],
+            "description": "Exact resource allowlists; verified account is fixed by server. Service-specific inappropriate nonempty lists are rejected. No wildcard or arbitrary provider proxy."
+          }
+        },
+        "required": [
+          "actions",
+          "resources"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "actions": {
+                  "contains": {
+                    "enum": [
+                      "gmail.drafts.create",
+                      "gmail.messages.send"
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "resources": {
+                  "required": [
+                    "recipients"
+                  ],
+                  "properties": {
+                    "recipients": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "google_calendarRestrictions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "google_calendar.events.list",
+                "google_calendar.events.get",
+                "google_calendar.events.create",
+                "google_calendar.events.update"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              },
+              "calendars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64,
+                "minItems": 1
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s<>@,;]+@[^\\s<>@,;]+\\.[^\\s<>@,;]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "calendars"
+            ],
+            "description": "Exact resource allowlists; verified account is fixed by server. Service-specific inappropriate nonempty lists are rejected. No wildcard or arbitrary provider proxy."
+          }
+        },
+        "required": [
+          "actions",
+          "resources"
+        ]
+      },
+      "githubRestrictions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "github.repositories.get",
+                "github.issues.list",
+                "github.issues.get",
+                "github.issues.create",
+                "github.issues.update"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 16
+          },
+          "resources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^(?!.*\\.\\.)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 64,
+                "minItems": 1
+              },
+              "calendars": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\r\\n\\u0000]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^\\s<>@,;]+@[^\\s<>@,;]+\\.[^\\s<>@,;]+$",
+                  "x-maxUtf8Bytes": 512
+                },
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "repositories"
+            ],
+            "description": "Exact resource allowlists; verified account is fixed by server. Service-specific inappropriate nonempty lists are rejected. No wildcard or arbitrary provider proxy."
+          }
+        },
+        "required": [
+          "actions",
+          "resources"
+        ]
+      },
+      "ConnectionCreate": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "gmail"
+              },
+              "credential": {
+                "$ref": "#/components/schemas/Credential"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/gmailRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              }
+            },
+            "required": [
+              "service",
+              "credential",
+              "restrictions",
+              "designated_test"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "google_calendar"
+              },
+              "credential": {
+                "$ref": "#/components/schemas/Credential"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/google_calendarRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              }
+            },
+            "required": [
+              "service",
+              "credential",
+              "restrictions",
+              "designated_test"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "github"
+              },
+              "credential": {
+                "$ref": "#/components/schemas/Credential"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/githubRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              }
+            },
+            "required": [
+              "service",
+              "credential",
+              "restrictions",
+              "designated_test"
+            ]
+          }
+        ]
+      },
+      "ConnectionRestrict": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "restrictions": {
+            "$ref": "#/components/schemas/ConnectionRestrictions"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "restrictions"
+        ]
+      },
+      "ConnectionReconnect": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "credential": {
+            "$ref": "#/components/schemas/Credential"
+          },
+          "designated_test": {
+            "const": true
+          },
+          "restrictions": {
+            "$ref": "#/components/schemas/ConnectionRestrictions"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "credential",
+          "designated_test"
+        ]
+      },
+      "RevisionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name"
+        ]
+      },
+      "Connection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tenant_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "connection_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "gmail",
+              "google_calendar",
+              "github"
+            ]
+          },
+          "owner_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "REVOKED",
+              "DISCONNECTED"
+            ]
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gmail.messages.list",
+                "gmail.messages.get",
+                "gmail.drafts.create",
+                "gmail.messages.send",
+                "google_calendar.events.list",
+                "google_calendar.events.get",
+                "google_calendar.events.create",
+                "google_calendar.events.update",
+                "github.repositories.get",
+                "github.issues.list",
+                "github.issues.get",
+                "github.issues.create",
+                "github.issues.update"
+              ]
+            }
+          },
+          "restrictions": {
+            "$ref": "#/components/schemas/ConnectionRestrictions"
+          },
+          "health": {
+            "type": "string"
+          },
+          "grant_source": {
+            "type": "string"
+          },
+          "permission_qualification": {
+            "type": "string"
+          },
+          "provider_revocation": {
+            "type": "string",
+            "enum": [
+              "NOT_REQUESTED",
+              "REVOKED",
+              "UNKNOWN",
+              "OPERATOR_REQUIRED",
+              "DEFERRED_RECONCILIATION",
+              "DEFERRED_SHARED_GRANT"
+            ]
+          },
+          "designated_test": {
+            "const": true
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "qualification": {
+            "const": "NOT_LIVE_QUALIFIED"
+          },
+          "task_authorization": {
+            "const": false
+          },
+          "adapter_version": {
+            "const": "steerarco.service_adapter/1"
+          },
+          "adapter_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "config_digest": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "connection_id",
+          "service",
+          "owner_id",
+          "revision",
+          "state",
+          "account",
+          "scopes",
+          "actions",
+          "restrictions",
+          "health",
+          "grant_source",
+          "permission_qualification",
+          "provider_revocation",
+          "designated_test",
+          "created_at",
+          "updated_at",
+          "qualification",
+          "task_authorization",
+          "adapter_version",
+          "adapter_digest",
+          "config_digest"
+        ],
+        "description": "Safe metadata; no ciphertext/credentials. Health is last observation, and supported action is not task authority or live qualification."
+      },
+      "ConnectionVersionMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tenant_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "connection_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "gmail",
+              "google_calendar",
+              "github"
+            ]
+          },
+          "owner_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "REVOKED",
+              "DISCONNECTED"
+            ]
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gmail.messages.list",
+                "gmail.messages.get",
+                "gmail.drafts.create",
+                "gmail.messages.send",
+                "google_calendar.events.list",
+                "google_calendar.events.get",
+                "google_calendar.events.create",
+                "google_calendar.events.update",
+                "github.repositories.get",
+                "github.issues.list",
+                "github.issues.get",
+                "github.issues.create",
+                "github.issues.update"
+              ]
+            }
+          },
+          "restrictions": {
+            "$ref": "#/components/schemas/ConnectionRestrictions"
+          },
+          "health": {
+            "type": "string"
+          },
+          "grant_source": {
+            "type": "string"
+          },
+          "permission_qualification": {
+            "type": "string"
+          },
+          "provider_revocation": {
+            "type": "string",
+            "enum": [
+              "NOT_REQUESTED",
+              "REVOKED",
+              "UNKNOWN",
+              "OPERATOR_REQUIRED",
+              "DEFERRED_RECONCILIATION",
+              "DEFERRED_SHARED_GRANT"
+            ]
+          },
+          "designated_test": {
+            "const": true
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "qualification": {
+            "const": "NOT_LIVE_QUALIFIED"
+          },
+          "task_authorization": {
+            "const": false
+          }
+        },
+        "required": [
+          "tenant_id",
+          "connection_id",
+          "service",
+          "owner_id",
+          "revision",
+          "state",
+          "account",
+          "scopes",
+          "actions",
+          "restrictions",
+          "health",
+          "grant_source",
+          "permission_qualification",
+          "provider_revocation",
+          "designated_test",
+          "created_at",
+          "updated_at",
+          "qualification",
+          "task_authorization"
+        ],
+        "description": "Safe metadata; no ciphertext/credentials. Health is last observation, and supported action is not task authority or live qualification."
+      },
+      "Connections": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Connection"
+            }
+          }
+        },
+        "required": [
+          "connections"
+        ]
+      },
+      "ConnectionHistory": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "revision": {
+                  "$ref": "#/components/schemas/UInt63"
+                },
+                "metadata": {
+                  "$ref": "#/components/schemas/ConnectionVersionMetadata"
+                },
+                "changed_by": {
+                  "$ref": "#/components/schemas/Uuid"
+                },
+                "changed_at": {
+                  "$ref": "#/components/schemas/DateTime"
+                }
+              },
+              "required": [
+                "revision",
+                "metadata",
+                "changed_by",
+                "changed_at"
+              ]
+            }
+          }
+        },
+        "required": [
+          "history"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "gmail",
+              "google_calendar",
+              "github"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "Gmail",
+              "Google Calendar",
+              "GitHub"
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "gmail.messages.list",
+                "gmail.messages.get",
+                "gmail.drafts.create",
+                "gmail.messages.send",
+                "google_calendar.events.list",
+                "google_calendar.events.get",
+                "google_calendar.events.create",
+                "google_calendar.events.update",
+                "github.repositories.get",
+                "github.issues.list",
+                "github.issues.get",
+                "github.issues.create",
+                "github.issues.update"
+              ]
+            }
+          },
+          "credential_entry": {
+            "const": "protected-server"
+          },
+          "implemented": {
+            "const": true
+          },
+          "live_qualified": {
+            "const": false
+          },
+          "qualification": {
+            "const": "NOT_LIVE_QUALIFIED"
+          },
+          "adapter_version": {
+            "const": "steerarco.service_adapter/1"
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "actions",
+          "credential_entry",
+          "implemented",
+          "live_qualified",
+          "qualification",
+          "adapter_version",
+          "docs"
+        ]
+      },
+      "Services": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "services"
+        ]
+      },
+      "ServerUrl": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://[^?#@]+$",
+        "description": "Operator-selected self-hosted base URL. TLS is required except HTTP loopback addresses; no credentials, query or fragment. Runtime validates address semantics. No public deployment is assumed."
+      },
+      "EnrollmentCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S",
+            "description": "Trimmed effective name is 1\u201380 characters."
+          },
+          "agent_type": {
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude",
+              "http"
+            ]
+          },
+          "server_url": {
+            "$ref": "#/components/schemas/ServerUrl"
+          },
+          "expires_in": {
+            "type": "string",
+            "pattern": "^(?:[6-9][0-9]|[1-5][0-9]{2}|600)$",
+            "default": "600"
+          }
+        },
+        "required": [
+          "name",
+          "agent_type",
+          "server_url"
+        ]
+      },
+      "EnrollmentApprove": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "device_fingerprint": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          }
+        },
+        "required": [
+          "device_fingerprint",
+          "expected_revision"
+        ]
+      },
+      "AgentReconnect": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "server_url": {
+            "$ref": "#/components/schemas/ServerUrl"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "server_url"
+        ]
+      },
+      "EnrollmentSecret": {
+        "type": "string",
+        "minLength": 32,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "writeOnly": true,
+        "x-sensitive": true,
+        "description": "Random pairing claim/device proof, never reusable administrator authority. Claim is short-lived, tenant-bound, atomically single-use; device proof stays on paired client. Do not log/store plaintext in response caches."
+      },
+      "PairingRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "$ref": "#/components/schemas/EnrollmentSecret"
+          },
+          "device_secret": {
+            "$ref": "#/components/schemas/EnrollmentSecret"
+          }
+        },
+        "required": [
+          "claim",
+          "device_secret"
+        ]
+      },
+      "Enrollment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enrollment_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "agent_type": {
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude",
+              "http"
+            ]
+          },
+          "server_url": {
+            "$ref": "#/components/schemas/ServerUrl"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "WAITING_DEVICE",
+              "WAITING_APPROVAL",
+              "APPROVED",
+              "REDEEMED",
+              "EXPIRED"
+            ]
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "device_fingerprint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/NullableUuid"
+          }
+        },
+        "required": [
+          "enrollment_id",
+          "name",
+          "agent_type",
+          "server_url",
+          "revision",
+          "state",
+          "expires_at",
+          "device_fingerprint",
+          "agent_id"
+        ]
+      },
+      "EnrollmentIssued": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enrollment_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "agent_type": {
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude",
+              "http"
+            ]
+          },
+          "server_url": {
+            "$ref": "#/components/schemas/ServerUrl"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "WAITING_DEVICE",
+              "WAITING_APPROVAL",
+              "APPROVED",
+              "REDEEMED",
+              "EXPIRED"
+            ]
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "device_fingerprint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Digest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/NullableUuid"
+          },
+          "command": {
+            "type": "string",
+            "readOnly": true,
+            "x-sensitive": true,
+            "description": "Initial response only: verified artifact installer with short-lived one-use pairing claim. Contains no reusable bearer/provider secret; do not persist/cache/log. A lost issuance response requires a new enrollment."
+          },
+          "artifact": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "const": "0.3.0"
+              },
+              "sha256": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "integrity": {
+                "const": "sha256-pinned-zipapp"
+              }
+            },
+            "required": [
+              "version",
+              "sha256",
+              "integrity"
+            ]
+          }
+        },
+        "required": [
+          "enrollment_id",
+          "name",
+          "agent_type",
+          "server_url",
+          "revision",
+          "state",
+          "expires_at",
+          "device_fingerprint",
+          "agent_id",
+          "command",
+          "artifact"
+        ]
+      },
+      "Agent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "agent_type": {
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude",
+              "http"
+            ]
+          },
+          "owner_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED",
+              "REVOKED"
+            ]
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "last_seen_at": {
+            "$ref": "#/components/schemas/NullableDateTime"
+          },
+          "registration": {
+            "const": "REGISTERED"
+          },
+          "connection": {
+            "type": "string",
+            "enum": [
+              "SUSPENDED",
+              "REVOKED",
+              "UNSEEN",
+              "CONNECTED"
+            ]
+          },
+          "task_authorization": {
+            "const": "PER_ROOT_REQUIRED"
+          },
+          "isolation": {
+            "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+          }
+        },
+        "required": [
+          "agent_id",
+          "name",
+          "agent_type",
+          "owner_id",
+          "status",
+          "revision",
+          "created_at",
+          "last_seen_at",
+          "registration",
+          "connection",
+          "task_authorization",
+          "isolation"
+        ]
+      },
+      "Agents": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.connected_agents/1"
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Agent"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "agents"
+        ]
+      },
+      "PairedAgent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "agent_type": {
+            "type": "string",
+            "enum": [
+              "codex",
+              "claude",
+              "http"
+            ]
+          },
+          "owner_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SUSPENDED",
+              "REVOKED"
+            ]
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "last_seen_at": {
+            "$ref": "#/components/schemas/NullableDateTime"
+          },
+          "registration": {
+            "const": "REGISTERED"
+          },
+          "connection": {
+            "type": "string",
+            "enum": [
+              "SUSPENDED",
+              "REVOKED",
+              "UNSEEN",
+              "CONNECTED"
+            ]
+          },
+          "task_authorization": {
+            "const": "PER_ROOT_REQUIRED"
+          },
+          "isolation": {
+            "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+          },
+          "tenant_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "principal_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "kind": {
+            "const": "AGENT"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 128,
+            "pattern": "^sa_agent_[A-Za-z0-9_-]+$",
+            "readOnly": true,
+            "x-sensitive": true,
+            "description": "Issued exactly once after atomic pairing redemption; hash only at rest. Save only in owner-only local agent credential storage, never commands/logs/browser caches. Replay does not return it again. Registration grants no root authority."
+          }
+        },
+        "required": [
+          "agent_id",
+          "name",
+          "agent_type",
+          "owner_id",
+          "status",
+          "revision",
+          "created_at",
+          "last_seen_at",
+          "registration",
+          "connection",
+          "task_authorization",
+          "isolation",
+          "tenant_id",
+          "principal_id",
+          "kind",
+          "token"
+        ]
+      },
+      "Budgets": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "read_calls": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "write_ops": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "send_ops": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "attempt_calls": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "app_egress_bytes": {
+            "$ref": "#/components/schemas/UInt63"
+          }
+        },
+        "required": [
+          "read_calls",
+          "write_ops",
+          "send_ops",
+          "attempt_calls",
+          "app_egress_bytes"
+        ]
+      },
+      "Costs": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "read_calls": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "write_ops": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "send_ops": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "attempt_calls": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "app_egress_bytes": {
+            "$ref": "#/components/schemas/UInt63"
+          }
+        },
+        "required": []
+      },
+      "ScopeRules": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.scope_rules/1"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "budgets": {
+            "$ref": "#/components/schemas/Budgets"
+          },
+          "valid_from": {
+            "$ref": "#/components/schemas/NullableDateTime"
+          },
+          "valid_until": {
+            "$ref": "#/components/schemas/NullableDateTime"
+          },
+          "deadline": {
+            "$ref": "#/components/schemas/NullableDateTime"
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "calendars": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "document_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read",
+                "write",
+                "send"
+              ]
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "required_approval": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$",
+              "not": {
+                "enum": [
+                  "docs.restore",
+                  "model.request",
+                  "task.observe"
+                ]
+              }
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "prohibited_actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$",
+              "not": {
+                "const": "docs.restore"
+              }
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "schema_version",
+          "name",
+          "budgets",
+          "valid_from",
+          "valid_until",
+          "deadline",
+          "agents",
+          "connections",
+          "packages",
+          "actions",
+          "accounts",
+          "repositories",
+          "calendars",
+          "document_ids",
+          "recipients",
+          "destinations",
+          "permissions",
+          "required_approval",
+          "prohibited_actions"
+        ],
+        "description": "Exactly supported structured restrictions. All fields required; empty allowlists deny relevant authority. No wildcard/natural-language grants. Window ordering, active revisions and total canonical UTF-8 size <=65536 are checked at runtime."
+      },
+      "ScopeProposal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+          },
+          "permission": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "send"
+            ]
+          },
+          "agent_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "connection_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "package": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+          },
+          "account": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+          },
+          "calendar": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+          },
+          "document_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "pattern": "^(?!.*\\*)(?!.*[\\u0000-\\u001f]).+$"
+            },
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "deadline": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "costs": {
+            "$ref": "#/components/schemas/Costs"
+          }
+        },
+        "required": [
+          "action",
+          "permission"
+        ]
+      },
+      "PolicyPublish": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/ScopeRules"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "policy"
+        ]
+      },
+      "PolicyCurrent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeRules"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "server_time": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        },
+        "required": [
+          "policy",
+          "revision",
+          "policy_epoch",
+          "digest",
+          "server_time"
+        ]
+      },
+      "PolicyPreviewRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "proposal": {
+            "$ref": "#/components/schemas/ScopeProposal"
+          },
+          "root_id": {
+            "$ref": "#/components/schemas/Uuid"
+          }
+        },
+        "required": [
+          "proposal"
+        ]
+      },
+      "PolicyPreview": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "PERMITTED",
+              "REVIEW_REQUIRED",
+              "DENIED"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_approval": {
+            "type": "boolean"
+          },
+          "authorization": {
+            "const": false
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "policy_epoch": {
+            "$ref": "#/components/schemas/UInt63"
+          }
+        },
+        "required": [
+          "decision",
+          "reason_codes",
+          "required_approval",
+          "authorization",
+          "revision",
+          "digest",
+          "policy_epoch"
+        ],
+        "description": "Side-effect-free explanation only. PERMITTED is not execution authority; exact approval, package, connection, root budgets and all current gates remain mandatory."
+      },
+      "TemplatePublish": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/ScopeRules"
+          }
+        },
+        "required": [
+          "name",
+          "expected_revision",
+          "policy"
+        ]
+      },
+      "TemplatePublished": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/ScopeRules"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "required": [
+          "name",
+          "revision",
+          "policy",
+          "digest"
+        ]
+      },
+      "TemplateRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tenant_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "body": {
+            "$ref": "#/components/schemas/ScopeRules"
+          },
+          "digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "name",
+          "revision",
+          "body",
+          "digest",
+          "created_by",
+          "created_at"
+        ]
+      },
+      "Templates": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemplateRecord"
+            }
+          }
+        },
+        "required": [
+          "templates"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.error/1"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z_]{2,100}$"
+          },
+          "message": {
+            "type": "string"
+          },
+          "retryable": {
+            "const": false
+          },
+          "entity_id": {
+            "type": "null"
+          },
+          "current_revision": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "code",
+          "message",
+          "retryable",
+          "entity_id",
+          "current_revision"
+        ]
+      }
+    }
+  },
+  "x-governance-boundary": "Existing task/contract/validation/approval/ledger kernel remains authoritative. No provider proxy, operator approval endpoint for agents, OAuth callback, budget reset or installation privilege is exposed. Live checks remain NOT_RUN until configured authorized inputs are supplied."
+}

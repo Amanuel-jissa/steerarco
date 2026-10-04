@@ -35,8 +35,9 @@ def source_digest(directory: Path) -> str:
 def resolve(name: str, version: str = '1') -> DomainImplementation:
     # Adding an installed implementation modifies this catalog, never authority,
     # accounting, scheduler or native validator algorithms.
-    from . import invoice, internal_report
-    implementations = {('invoice', '1'): invoice, ('internal_report', '1'): internal_report}
+    from . import invoice, internal_report, issue_triage, service_workflow
+    implementations = {('invoice', '1'): invoice, ('internal_report', '1'): internal_report,
+                       ('issue_triage', '1'): issue_triage, ('service_workflow', '1'): service_workflow}
     if not isinstance(name, str) or not isinstance(version, str):
         raise ContractError('UNREGISTERED_DOMAIN_PACKAGE')
     implementation = implementations.get((name, version))
@@ -63,7 +64,7 @@ def package_digest(value: dict) -> str:
 
 def available() -> list[dict]:
     """Candidate package metadata; availability is not tenant approval."""
-    return [resolve(name).manifest() for name in ('invoice', 'internal_report')]
+    return [resolve(name).manifest() for name in ('invoice', 'internal_report', 'issue_triage', 'service_workflow')]
 
 
 def legacy_projection_queries() -> dict[str, str]:
