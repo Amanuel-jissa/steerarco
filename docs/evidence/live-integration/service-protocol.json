@@ -1,0 +1,46 @@
+{
+  "schema_version": "steerarco.service_protocol_evidence/1",
+  "recorded_at": "2026-10-04T19:43:54.522953+00:00",
+  "source_head": "uncommitted implementation on authorized delivery branch; final commit recorded by aggregate evidence",
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cryptography": "50.0.2",
+  "psycopg": "3.2.13",
+  "postgresql": "18",
+  "adapter_version": "steerarco.service_adapter/1",
+  "encryption_format": "aes-gcm/1",
+  "provider_protocol": "injected MemoryProvider; NOT_LIVE",
+  "unit": {
+    "passed": 121,
+    "command": "PYTHONPATH=backend .venv/bin/python -m pytest tests/unit/test_service_adapters.py tests/unit/test_service_connection_rules.py -q"
+  },
+  "integration": {
+    "passed": 16,
+    "command": "STEERARCO_TEST_ADMIN_DSN=<controller-only disposable PostgreSQL18> PYTHONPATH=backend .venv/bin/python -m pytest tests/integration/test_service_connections.py -q"
+  },
+  "qualification": {
+    "gmail_live": "NOT_RUN",
+    "calendar_live": "NOT_RUN",
+    "github_live": "NOT_RUN",
+    "reason": "No explicitly designated provider test accounts/resources/credentials supplied; fixture and MemoryProvider success are not live qualification."
+  },
+  "source_sha256": {
+    "backend/steerarco/services/adapters.py": "4a0793bb242c7a15f8ac56d3bc68adf8afa321a4ba27a314a999d8af79b384b8",
+    "backend/steerarco/services/connections.py": "ee13406cc5843ac592b200c224bf8ca8f5869cc488b00039b3bcc838e0cdaddf",
+    "db/016_service_connections.sql": "83c8f4ce4e28438c9ee7c2b0d7a0ee93e7c4baa9ddda5df50964ef6afb413dba",
+    "tests/unit/test_service_adapters.py": "04b83c110592b22c46a6f669d6540db560b566ace5430391eca7a2810a57369b",
+    "tests/unit/test_service_connection_rules.py": "78ada97175f630aee0f2d31600d808b6e0db73c739b25b1a7ae138a9d09377a8",
+    "tests/integration/test_service_connections.py": "63113c6b0239e6d80390ff9673a6b921ef47613bf895f2932881d77bcf630fec",
+    "contracts/live-integration-openapi.json": "9f53b0b5b5646b7d22aa6eddbea86b273306973cdf08df48ebf4af329a04e225",
+    "tests/unit/test_live_management_contract.py": "fd0121355ff44373d4779341496e07e4f1f4f98e85220ff49c55712d928fdda7"
+  },
+  "management_contract": {
+    "passed": 19,
+    "command": "PYTHONPATH=backend .venv/bin/python -m pytest tests/unit/test_live_management_contract.py -q",
+    "schema": "contracts/live-integration-openapi.json"
+  },
+  "verification_revision_pins": {
+    "dispatch": "actual adapter source SHA bound into immutable configuration; checked before credential decryption and primary HTTP",
+    "reconciliation": "historical immutable connection metadata plus current source SHA must match original operation configuration; changed verifier leaves original uncertainty and holds"
+  }
+}

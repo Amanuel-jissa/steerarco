@@ -1,0 +1,15 @@
+{
+  "status": "PRESERVED",
+  "volumes": [
+    {
+      "name": "steerarco-live-final-28361ff_live-postgres-data",
+      "driver": "local",
+      "project": "steerarco-live-final-28361ff"
+    },
+    {
+      "name": "steerarco-live-final-28361ff_live-controlled-store",
+      "driver": "local",
+      "project": "steerarco-live-final-28361ff"
+    }
+  ]
+}

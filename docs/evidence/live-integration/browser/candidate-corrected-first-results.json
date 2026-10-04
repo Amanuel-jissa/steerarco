@@ -1,0 +1,286 @@
+{
+  "config": {
+    "configFile": "/workspace/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/workspace/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-integration.spec.ts",
+      "file": "live-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real device pairing registers restricted identity and revocation preserves task state",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60183,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 87,
+                        "line": 28
+                      },
+                      "message": "Error: locator.inputValue: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Single-use installation command', { exact: true })\u001b[22m\n\n\n  26 |   await page.getByRole('button',{name:'Create pairing command',exact:true}).click();\n  27 |   await expect(page.getByTestId('pairing')).toContainText('WAITING_DEVICE');\n> 28 |   const command=await page.getByLabel('Single-use installation command',{exact:true}).inputValue();\n     |                                                                                       ^\n  29 |   const claim=command.trim().split(/\\s+/).at(-1)!;\n  30 |   expect(claim).toMatch(/^[A-Za-z0-9_-]{43}$/);\n  31 |   const digest=(await page.getByTestId('pairing').textContent())!.match(/\\/ ([a-f0-9]{64})/)?.[1];\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:28:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:15:53.313Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-372be781cf584094a11b",
+          "file": "live-integration.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "service catalog is honest and fixture identity cannot register live credentials",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:16:55.862Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-5648e0fb47c2d2efd821",
+          "file": "live-integration.spec.ts",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "policy preview leaves authoritative restrictions, tasks and ledger unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:17:00.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-3214d294bd4df2b7e516",
+          "file": "live-integration.spec.ts",
+          "line": 166,
+          "column": 1
+        },
+        {
+          "title": "report package proposal, exact review and guarded write use the original durable root",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9248,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  7\u001b[39m\n\u001b[31m+ Received  + 11\u001b[39m\n\n\u001b[33m@@ -1,8 +1,10 @@\u001b[39m\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"as_of_sequence\": \"4\",\u001b[39m\n\u001b[32m-   \"health_flags\": Array [],\u001b[39m\n\u001b[31m+   \"as_of_sequence\": \"6\",\u001b[39m\n\u001b[31m+   \"health_flags\": Array [\u001b[39m\n\u001b[31m+     \"RECOVERY_PENDING\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"ledger\": Array [\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"262144\",\u001b[22m\n\u001b[2m        \"dimension\": \"app_egress_bytes\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -10,13 +12,13 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"12\",\u001b[22m\n\u001b[2m        \"dimension\": \"attempt_calls\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"1\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"20\",\u001b[22m\n\u001b[2m        \"dimension\": \"read_calls\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -31,20 +33,22 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"3\",\u001b[22m\n\u001b[2m        \"dimension\": \"write_ops\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"2\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"lifecycle\": \"CONFIRMED\",\u001b[22m\n\u001b[2m    \"outcome\": \"UNDECIDED\",\u001b[22m\n\u001b[2m    \"root_id\": \"6e9ce9aa-b373-5816-af07-836ea0912c32\",\u001b[22m\n\u001b[2m    \"run_id\": \"3b0fa89d-c60a-5bf4-b13d-6baaf5cbd2ee\",\u001b[22m\n\u001b[2m    \"schema_version\": \"steerarco.run/1\",\u001b[22m\n\u001b[2m    \"semantic_digest\": \"0000000000000000000000000000000000000000000000000000000000000000\",\u001b[22m\n\u001b[2m    \"tenant_id\": \"e6a3b9cd-3539-5cd0-89a8-fa84877deffd\",\u001b[22m\n\u001b[32m-   \"unresolved_obligation_ids\": Array [],\u001b[39m\n\u001b[31m+   \"unresolved_obligation_ids\": Array [\u001b[39m\n\u001b[31m+     \"1ea88c26-bee4-4081-bc26-e1fa9f243e41\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"unresolved_operation_ids\": Array [],\u001b[22m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  7\u001b[39m\n\u001b[31m+ Received  + 11\u001b[39m\n\n\u001b[33m@@ -1,8 +1,10 @@\u001b[39m\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"as_of_sequence\": \"4\",\u001b[39m\n\u001b[32m-   \"health_flags\": Array [],\u001b[39m\n\u001b[31m+   \"as_of_sequence\": \"6\",\u001b[39m\n\u001b[31m+   \"health_flags\": Array [\u001b[39m\n\u001b[31m+     \"RECOVERY_PENDING\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"ledger\": Array [\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"262144\",\u001b[22m\n\u001b[2m        \"dimension\": \"app_egress_bytes\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -10,13 +12,13 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"12\",\u001b[22m\n\u001b[2m        \"dimension\": \"attempt_calls\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"1\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"20\",\u001b[22m\n\u001b[2m        \"dimension\": \"read_calls\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -31,20 +33,22 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"3\",\u001b[22m\n\u001b[2m        \"dimension\": \"write_ops\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"2\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"lifecycle\": \"CONFIRMED\",\u001b[22m\n\u001b[2m    \"outcome\": \"UNDECIDED\",\u001b[22m\n\u001b[2m    \"root_id\": \"6e9ce9aa-b373-5816-af07-836ea0912c32\",\u001b[22m\n\u001b[2m    \"run_id\": \"3b0fa89d-c60a-5bf4-b13d-6baaf5cbd2ee\",\u001b[22m\n\u001b[2m    \"schema_version\": \"steerarco.run/1\",\u001b[22m\n\u001b[2m    \"semantic_digest\": \"0000000000000000000000000000000000000000000000000000000000000000\",\u001b[22m\n\u001b[2m    \"tenant_id\": \"e6a3b9cd-3539-5cd0-89a8-fa84877deffd\",\u001b[22m\n\u001b[32m-   \"unresolved_obligation_ids\": Array [],\u001b[39m\n\u001b[31m+   \"unresolved_obligation_ids\": Array [\u001b[39m\n\u001b[31m+     \"1ea88c26-bee4-4081-bc26-e1fa9f243e41\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"unresolved_operation_ids\": Array [],\u001b[22m\n\u001b[2m  }\u001b[22m\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:156:44",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                      "column": 44,
+                      "line": 156
+                    },
+                    "snippet": "  154 |   await expect(page.getByRole('button',{name:'Approve exact package operations',exact:true})).toBeDisabled();\n  155 |   expect((await get(page,`/local/tasks/${root}`)).approvals).toEqual(before.approvals);\n> 156 |   expect(await get(page,`/tasks/${root}`)).toEqual(unapproved);\n      |                                            ^\n  157 |   await page.unroute(`**/v1/agent/tasks/${root}/review`);\n  158 |   await page.getByRole('button',{name:'Refresh state',exact:true}).click();\n  159 |   await expect(page.getByTestId('package-byte-verification')).toContainText('Browser verified');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 44,
+                        "line": 156
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  7\u001b[39m\n\u001b[31m+ Received  + 11\u001b[39m\n\n\u001b[33m@@ -1,8 +1,10 @@\u001b[39m\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"as_of_sequence\": \"4\",\u001b[39m\n\u001b[32m-   \"health_flags\": Array [],\u001b[39m\n\u001b[31m+   \"as_of_sequence\": \"6\",\u001b[39m\n\u001b[31m+   \"health_flags\": Array [\u001b[39m\n\u001b[31m+     \"RECOVERY_PENDING\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"ledger\": Array [\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"262144\",\u001b[22m\n\u001b[2m        \"dimension\": \"app_egress_bytes\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -10,13 +12,13 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"12\",\u001b[22m\n\u001b[2m        \"dimension\": \"attempt_calls\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"1\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"20\",\u001b[22m\n\u001b[2m        \"dimension\": \"read_calls\",\u001b[22m\n\u001b[2m        \"held\": \"0\",\u001b[22m\n\u001b[33m@@ -31,20 +33,22 @@\u001b[39m\n\u001b[2m        \"spent\": \"0\",\u001b[22m\n\u001b[2m      },\u001b[22m\n\u001b[2m      Object {\u001b[22m\n\u001b[2m        \"approved\": \"3\",\u001b[22m\n\u001b[2m        \"dimension\": \"write_ops\",\u001b[22m\n\u001b[32m-       \"held\": \"0\",\u001b[39m\n\u001b[31m+       \"held\": \"2\",\u001b[39m\n\u001b[2m        \"scope_id\": \"f63ec0d4-8b15-536c-8a9f-8e13bf63bf37\",\u001b[22m\n\u001b[32m-       \"spent\": \"0\",\u001b[39m\n\u001b[31m+       \"spent\": \"1\",\u001b[39m\n\u001b[2m      },\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m    \"lifecycle\": \"CONFIRMED\",\u001b[22m\n\u001b[2m    \"outcome\": \"UNDECIDED\",\u001b[22m\n\u001b[2m    \"root_id\": \"6e9ce9aa-b373-5816-af07-836ea0912c32\",\u001b[22m\n\u001b[2m    \"run_id\": \"3b0fa89d-c60a-5bf4-b13d-6baaf5cbd2ee\",\u001b[22m\n\u001b[2m    \"schema_version\": \"steerarco.run/1\",\u001b[22m\n\u001b[2m    \"semantic_digest\": \"0000000000000000000000000000000000000000000000000000000000000000\",\u001b[22m\n\u001b[2m    \"tenant_id\": \"e6a3b9cd-3539-5cd0-89a8-fa84877deffd\",\u001b[22m\n\u001b[32m-   \"unresolved_obligation_ids\": Array [],\u001b[39m\n\u001b[31m+   \"unresolved_obligation_ids\": Array [\u001b[39m\n\u001b[31m+     \"1ea88c26-bee4-4081-bc26-e1fa9f243e41\",\u001b[39m\n\u001b[31m+   ],\u001b[39m\n\u001b[2m    \"unresolved_operation_ids\": Array [],\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  154 |   await expect(page.getByRole('button',{name:'Approve exact package operations',exact:true})).toBeDisabled();\n  155 |   expect((await get(page,`/local/tasks/${root}`)).approvals).toEqual(before.approvals);\n> 156 |   expect(await get(page,`/tasks/${root}`)).toEqual(unapproved);\n      |                                            ^\n  157 |   await page.unroute(`**/v1/agent/tasks/${root}/review`);\n  158 |   await page.getByRole('button',{name:'Refresh state',exact:true}).click();\n  159 |   await expect(page.getByTestId('package-byte-verification')).toContainText('Browser verified');\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:156:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:17:03.545Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                    "column": 44,
+                    "line": 156
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-bf9c279adb8442306cfd",
+          "file": "live-integration.spec.ts",
+          "line": 223,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T19:15:51.875Z",
+    "duration": 81180.016,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

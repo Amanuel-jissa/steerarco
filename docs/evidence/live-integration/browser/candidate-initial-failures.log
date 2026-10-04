@@ -1,0 +1,178 @@
+
+Running 14 tests using 1 worker
+
+(node:184521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:184521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (1.0m)
+(node:193333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:193333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 tests/browser/live-integration.spec.ts:128:1 › service catalog is honest and fixture identity cannot register live credentials (2.5s)
+(node:193967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:193967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   3 tests/browser/live-integration.spec.ts:171:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (1.0m)
+(node:202108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:202108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 tests/browser/live-integration.spec.ts:206:1 › management views remain readable at a narrow viewport (2.1s)
+  ✘   5 tests/browser/live-integration.spec.ts:226:1 › report package proposal, exact review and guarded write use the original durable root (1.0m)
+(node:210708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:210708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (1.4s)
+  ✓   7 tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (16.5s)
+  ✓   8 tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (17.7s)
+  ✓   9 tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (9.5s)
+  ✓  10 tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (13.5s)
+  ✓  11 tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (7.5s)
+  ✓  12 tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (7.1s)
+  ✓  13 tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (5.9s)
+  ✓  14 tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (46.7s)
+
+
+  1) tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for getByLabel('Agent type', { exact: true })[22m
+
+
+      22 |   const name=`Browser pairing ${randomBytes(8).toString('hex')}`;
+      23 |   await page.getByLabel('Agent name',{exact:true}).fill(name);
+    > 24 |   await page.getByLabel('Agent type',{exact:true}).selectOption('codex');
+         |                                                    ^
+      25 |   await page.getByLabel('Self-hosted server URL',{exact:true}).fill(new URL(page.url()).origin);
+      26 |   await page.getByRole('button',{name:'Create pairing command',exact:true}).click();
+      27 |   await expect(page.getByTestId('pairing')).toContainText('WAITING_DEVICE');
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:24:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/live-integration.spec.ts:128:1 › service catalog is honest and fixture identity cannot register live credentials 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 5[39m
+    [31m+ Received  + 1[39m
+
+    [32m- Array [[39m
+    [32m-   "github",[39m
+    [32m-   "gmail",[39m
+    [32m-   "google_calendar",[39m
+    [32m- ][39m
+    [31m+ Array [][39m
+
+      66 |   await expect(page.locator('#panel')).toContainText('awaiting live qualification');
+      67 |   const values=await page.getByLabel('Service',{exact:true}).locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value));
+    > 68 |   expect(values.sort()).toEqual(['github','gmail','google_calendar']);
+         |                         ^
+      69 |   await expect(page.locator('#panel')).not.toContainText('Dropbox');
+      70 |   const before=await get(page,'/connections');
+      71 |   await page.getByLabel('Service',{exact:true}).selectOption('github');
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:68:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/live-integration.spec.ts:171:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for getByLabel('Permission', { exact: true })[22m
+
+
+      90 |   await expect(page.getByRole('heading',{name:'Structured policy editor',exact:true})).toBeVisible();
+      91 |   await page.getByLabel('Action',{exact:true}).fill('github.repositories.destroy');
+    > 92 |   await page.getByLabel('Permission',{exact:true}).selectOption('write');
+         |                                                    ^
+      93 |   await page.getByRole('button',{name:'Preview proposal',exact:true}).click();
+      94 |   await expect(page.getByTestId('policy-preview')).toContainText('DENIED');
+      95 |   await expect(page.getByTestId('policy-preview')).toContainText('authorization: false');
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:92:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/live-integration.spec.ts:226:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.selectOption: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for getByLabel('Registered action', { exact: true })[22m
+
+
+      137 |   await page.getByRole('button',{name:'Confirm task scope',exact:true}).click();
+      138 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');
+    > 139 |   await page.getByLabel('Registered action',{exact:true}).selectOption('report.prepare');
+          |                                                           ^
+      140 |   await page.getByRole('button',{name:'Submit governed action proposal',exact:true}).click();
+      141 |   await expect(page.getByTestId('operation-state')).toHaveText('WAITING_REVIEW');
+      142 |   const before=await get(page,`/local/tasks/${root}`);
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:139:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state 
+    tests/browser/live-integration.spec.ts:128:1 › service catalog is honest and fixture identity cannot register live credentials 
+    tests/browser/live-integration.spec.ts:171:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged 
+    tests/browser/live-integration.spec.ts:226:1 › report package proposal, exact review and guarded write use the original durable root 
+  10 passed (5.4m)

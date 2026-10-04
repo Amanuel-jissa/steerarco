@@ -1,0 +1,541 @@
+Starting SteerArco using native linux/amd64 containers.
+Unable to find image 'python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c' locally
+docker.io/library/python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c: Pulling from library/python
+84a2afebaf4d: Pulling fs layer
+2e8ff2a71e95: Pulling fs layer
+f9f25941dc13: Pulling fs layer
+dbeb2af0e7bd: Pulling fs layer
+dbeb2af0e7bd: Waiting
+2e8ff2a71e95: Verifying Checksum
+2e8ff2a71e95: Download complete
+dbeb2af0e7bd: Verifying Checksum
+dbeb2af0e7bd: Download complete
+f9f25941dc13: Verifying Checksum
+f9f25941dc13: Download complete
+84a2afebaf4d: Verifying Checksum
+84a2afebaf4d: Download complete
+84a2afebaf4d: Pull complete
+2e8ff2a71e95: Pull complete
+f9f25941dc13: Pull complete
+dbeb2af0e7bd: Pull complete
+Digest: sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+Status: Downloaded newer image for python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+Local fixture credentials prepared. Operator bootstrap file: .runtime/operator-bootstrap
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.41kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.31kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 DONE 1.5s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#4 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e done
+#4 sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e 9.08kB / 9.08kB done
+#4 sha256:7b32114e84ca21aeb2d6f871a0b62b3a0762193f75d9afd048ee4cbe889f3148 1.13kB / 1.13kB done
+#4 sha256:528c92d70d7e39dbb3dd1c6681f6750c565c7e45b70527cda47c1a61495c1b6a 1.41kB / 1.41kB done
+#4 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 0B / 14.28MB 0.1s
+#4 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 8.39MB / 14.28MB 0.7s
+#4 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 11.53MB / 14.28MB 0.8s
+#4 sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 14.28MB / 14.28MB 0.9s done
+#4 extracting sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 0.1s
+#4 extracting sha256:9d2b4f57f9e20f33279375ce25c6ff14f30f64270ed5c7b613b2b30256754f62 0.1s done
+#4 DONE 1.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#6 DONE 1.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 153B done
+#7 DONE 0.0s
+
+#8 [stage-1  1/11] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 1.17MB 0.0s done
+#9 DONE 0.1s
+
+#10 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#10 resolve docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57 done
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 0B / 49.08MB 0.1s
+#10 sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57 5.20kB / 5.20kB done
+#10 sha256:44b49d6e2d23f6754fb084ef9d34ff14590343ad1ee168f8acf8f7bc9fccde2f 1.93kB / 1.93kB done
+#10 sha256:8598a80c63b03719156f1a26903cf8f036e76363c00f0fc6c6a29d599a019e77 6.88kB / 6.88kB done
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 0B / 28.23MB 0.1s
+#10 sha256:c07742b579f376bdc0e0461fcccbc3f0d4f9521ae9543c4584ff8b66415e63f3 0B / 3.31kB 0.1s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 3.15MB / 49.08MB 0.5s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 2.10MB / 28.23MB 0.5s
+#10 sha256:c07742b579f376bdc0e0461fcccbc3f0d4f9521ae9543c4584ff8b66415e63f3 3.31kB / 3.31kB 0.3s done
+#10 sha256:9ac4a27cbf90ec9324f33057b48d86a7e61c9577da8461c7c3b0c729c97de060 0B / 1.71MB 0.5s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 6.29MB / 49.08MB 0.6s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 4.19MB / 28.23MB 0.6s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 6.29MB / 28.23MB 0.7s
+#10 sha256:9ac4a27cbf90ec9324f33057b48d86a7e61c9577da8461c7c3b0c729c97de060 1.05MB / 1.71MB 0.7s
+#10 ...
+
+#11 [stage-1  2/11] WORKDIR /app
+#11 DONE 0.8s
+
+#10 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 10.49MB / 49.08MB 0.8s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 8.39MB / 28.23MB 0.8s
+#10 sha256:9ac4a27cbf90ec9324f33057b48d86a7e61c9577da8461c7c3b0c729c97de060 1.71MB / 1.71MB 0.7s done
+#10 sha256:7d9197aa0804ec89e2104eab73f1f7cf8e5d0bbef427fd973aaf9bb0eca13299 0B / 445B 0.8s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 14.68MB / 49.08MB 1.0s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 12.58MB / 28.23MB 1.0s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 17.83MB / 49.08MB 1.1s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 15.73MB / 28.23MB 1.1s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 17.83MB / 28.23MB 1.2s
+#10 sha256:7d9197aa0804ec89e2104eab73f1f7cf8e5d0bbef427fd973aaf9bb0eca13299 445B / 445B 1.2s done
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 24.12MB / 49.08MB 1.4s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 22.02MB / 28.23MB 1.4s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 29.36MB / 49.08MB 1.6s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 26.21MB / 28.23MB 1.6s
+#10 sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 28.23MB / 28.23MB 1.7s done
+#10 ...
+
+#12 [stage-1  3/11] COPY requirements.lock ./
+#12 DONE 0.9s
+
+#10 [client 1/7] FROM docker.io/library/node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 33.55MB / 49.08MB 1.8s
+#10 extracting sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 38.80MB / 49.08MB 2.0s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 42.99MB / 49.08MB 2.2s
+#10 sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 49.08MB / 49.08MB 2.4s done
+#10 extracting sha256:ae4ce04d0e1ccb5db08fa441b79635de5590399fae652d10bd3379b231be0ead 1.2s done
+#10 extracting sha256:c07742b579f376bdc0e0461fcccbc3f0d4f9521ae9543c4584ff8b66415e63f3
+#10 extracting sha256:c07742b579f376bdc0e0461fcccbc3f0d4f9521ae9543c4584ff8b66415e63f3 done
+#10 extracting sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941
+#10 extracting sha256:588e36a5b33bfa54857a147744e6b3db0647f5a32eee9e17d4610121de003941 1.2s done
+#10 extracting sha256:9ac4a27cbf90ec9324f33057b48d86a7e61c9577da8461c7c3b0c729c97de060
+#10 extracting sha256:9ac4a27cbf90ec9324f33057b48d86a7e61c9577da8461c7c3b0c729c97de060 0.4s done
+#10 extracting sha256:7d9197aa0804ec89e2104eab73f1f7cf8e5d0bbef427fd973aaf9bb0eca13299
+#10 extracting sha256:7d9197aa0804ec89e2104eab73f1f7cf8e5d0bbef427fd973aaf9bb0eca13299 done
+#10 DONE 5.2s
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 2.297 Collecting attrs==26.1.0 (from -r requirements.lock (line 2))
+#13 2.561   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#13 2.869 Collecting cffi==2.1.1 (from -r requirements.lock (line 3))
+#13 3.052   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#13 3.276 Collecting cryptography==50.0.2 (from -r requirements.lock (line 4))
+#13 3.309   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#13 3.558      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 21.6 MB/s eta 0:00:00#13 ...
+
+#14 [client 2/7] WORKDIR /app/client
+#14 DONE 0.3s
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 3.558      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 21.6 MB/s eta 0:00:00
+#13 3.600 Collecting jsonschema-specifications==2025.9.1 (from -r requirements.lock (line 5))
+#13 3.743   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#13 3.792 Collecting jsonschema==4.26.0 (from -r requirements.lock (line 6))
+#13 3.829   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#13 ...
+
+#15 [client 3/7] COPY client/package.json client/package-lock.json ./
+#15 DONE 0.2s
+
+#16 [client 4/7] RUN --mount=type=secret,id=proxy_ca,required=true     NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca npm ci --strict-ssl=true
+#16 1.857 
+#16 1.857 added 18 packages, and audited 19 packages in 1s
+#16 1.857 
+#16 1.857 5 packages are looking for funding
+#16 1.857   run `npm fund` for details
+#16 1.858 
+#16 1.858 found 0 vulnerabilities
+#16 1.860 npm notice
+#16 1.860 npm notice New minor version of npm available! 11.6.2 -> 11.21.0
+#16 1.860 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.0
+#16 1.860 npm notice To update run: npm install -g npm@11.21.0
+#16 1.860 npm notice
+#16 DONE 1.9s
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 4.232 Collecting psycopg-binary==3.2.13 (from -r requirements.lock (line 7))
+#13 4.333   Downloading psycopg_binary-3.2.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#13 4.592      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 21.9 MB/s eta 0:00:00
+#13 4.637 Collecting psycopg==3.2.13 (from -r requirements.lock (line 8))
+#13 4.673   Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#13 4.836 Collecting pycparser==3.0 (from -r requirements.lock (line 9))
+#13 4.885   Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+#13 5.136 Collecting referencing==0.37.0 (from -r requirements.lock (line 10))
+#13 5.201   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#13 5.542 Collecting rpds-py==2026.6.3 (from -r requirements.lock (line 11))
+#13 5.578   Downloading rpds_py-2026.6.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (366 kB)
+#13 5.637 Collecting typing-extensions==4.16.0 (from -r requirements.lock (line 12))
+#13 5.669   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 5.726 Installing collected packages: typing-extensions, rpds-py, pycparser, psycopg-binary, attrs, referencing, psycopg, cffi, jsonschema-specifications, cryptography, jsonschema
+#13 ...
+
+#17 [client 5/7] COPY client/ ./
+#17 DONE 0.4s
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 6.363 Successfully installed attrs-26.1.0 cffi-2.1.1 cryptography-50.0.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 psycopg-3.2.13 psycopg-binary-3.2.13 pycparser-3.0 referencing-0.37.0 rpds-py-2026.6.3 typing-extensions-4.16.0
+#13 6.364 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 ...
+
+#18 [client 6/7] COPY contracts/ /app/contracts/
+#18 DONE 0.4s
+
+#13 [stage-1  4/11] RUN --mount=type=secret,id=proxy_ca,required=true     PIP_CERT=/run/secrets/proxy_ca pip install --no-cache-dir --require-hashes -r requirements.lock
+#13 6.697 
+#13 6.697 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#13 6.697 [notice] To update, run: pip install --upgrade pip
+#13 DONE 6.8s
+
+#19 [client 7/7] RUN npm run build
+#19 0.579 
+#19 0.579 > steerarco-m1-client@0.1.0 build
+#19 0.579 > tsc --noEmit && vite build
+#19 0.579 
+#19 ...
+
+#20 [stage-1  5/11] COPY backend/ backend/
+#20 DONE 0.3s
+
+#21 [stage-1  6/11] COPY contracts/ contracts/
+#21 DONE 0.3s
+
+#19 [client 7/7] RUN npm run build
+#19 ...
+
+#22 [stage-1  7/11] COPY examples/ examples/
+#22 DONE 0.3s
+
+#23 [stage-1  8/11] COPY db/ db/
+#23 DONE 0.4s
+
+#19 [client 7/7] RUN npm run build
+#19 ...
+
+#24 [stage-1  9/11] COPY scripts/ scripts/
+#24 DONE 0.4s
+
+#19 [client 7/7] RUN npm run build
+#19 2.103 vite v7.3.6 building client environment for production...
+#19 2.155 transforming...
+#19 2.291 ✓ 7 modules transformed.
+#19 2.324 rendering chunks...
+#19 2.329 computing gzip size...
+#19 2.332 dist/index.html                  0.46 kB │ gzip:  0.30 kB
+#19 2.332 dist/assets/index-CmDBR13q.css   5.07 kB │ gzip:  1.89 kB
+#19 2.333 dist/assets/index-BRutq08M.js   65.41 kB │ gzip: 17.60 kB
+#19 2.333 ✓ built in 208ms
+#19 DONE 2.3s
+
+#25 [stage-1 10/11] COPY --from=client /app/client/dist/ client/dist/
+#25 DONE 0.2s
+
+#26 [stage-1 11/11] RUN chmod -R a+rX /app && mkdir -p /data /fixtures && chown -R 10001:10001 /data /fixtures
+#26 DONE 0.4s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 1.2s done
+#27 writing image sha256:2a1cefece0e85f4170ae623e66cc1fd322ae9954f71a5edf9e0016b7983bd82f done
+#27 naming to docker.io/library/steerarco-m1:local done
+#27 DONE 1.2s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ steerarco-m1:local  Built
+ postgres Pulling 
+ 1adabd6b0d6b Pulling fs layer 
+ 799548af46de Pulling fs layer 
+ 7b697787d5d2 Pulling fs layer 
+ 861643ce2817 Pulling fs layer 
+ cdfd017c753d Pulling fs layer 
+ 974175074a8f Pulling fs layer 
+ 0dac5f77c330 Pulling fs layer 
+ 5e83761a8bfc Pulling fs layer 
+ ce5a92a4b912 Pulling fs layer 
+ 874755ceb1f0 Pulling fs layer 
+ 4cf7c086165e Pulling fs layer 
+ bd01fa164bdc Pulling fs layer 
+ 1fa512a5b6f3 Pulling fs layer 
+ cdfd017c753d Waiting 
+ 974175074a8f Waiting 
+ 0dac5f77c330 Waiting 
+ 5e83761a8bfc Waiting 
+ ce5a92a4b912 Waiting 
+ 874755ceb1f0 Waiting 
+ 4cf7c086165e Waiting 
+ bd01fa164bdc Waiting 
+ 1fa512a5b6f3 Waiting 
+ 861643ce2817 Waiting 
+ 799548af46de Downloading [==================================================>]  1.164kB/1.164kB
+ 799548af46de Verifying Checksum 
+ 799548af46de Download complete 
+ 1adabd6b0d6b Downloading [>                                                  ]  293.1kB/28.23MB
+ 7b697787d5d2 Downloading [>                                                  ]  59.59kB/4.534MB
+ 1adabd6b0d6b Downloading [=====>                                             ]  2.922MB/28.23MB
+ 7b697787d5d2 Downloading [=======================>                           ]  2.146MB/4.534MB
+ 861643ce2817 Downloading [=>                                                 ]  26.87kB/1.25MB
+ 861643ce2817 Downloading [==================================================>]   1.25MB/1.25MB
+ 861643ce2817 Download complete 
+ 7b697787d5d2 Verifying Checksum 
+ 7b697787d5d2 Download complete 
+ 1adabd6b0d6b Downloading [=========>                                         ]  5.562MB/28.23MB
+ 1adabd6b0d6b Downloading [==============>                                    ]   8.19MB/28.23MB
+ 1adabd6b0d6b Downloading [===================>                               ]  10.83MB/28.23MB
+ 974175074a8f Downloading [=>                                                 ]  26.79kB/1.196MB
+ 1adabd6b0d6b Downloading [=======================>                           ]  13.46MB/28.23MB
+ 974175074a8f Verifying Checksum 
+ 974175074a8f Download complete 
+ 1adabd6b0d6b Downloading [============================>                      ]   16.1MB/28.23MB
+ cdfd017c753d Downloading [>                                                  ]  90.11kB/8.066MB
+ 1adabd6b0d6b Downloading [=================================>                 ]  18.71MB/28.23MB
+ cdfd017c753d Downloading [===>                                               ]  581.6kB/8.066MB
+ 1adabd6b0d6b Downloading [=====================================>             ]  21.35MB/28.23MB
+ cdfd017c753d Downloading [===================>                               ]  3.203MB/8.066MB
+ 1adabd6b0d6b Downloading [==========================================>        ]  23.98MB/28.23MB
+ cdfd017c753d Downloading [=============================================>     ]  7.414MB/8.066MB
+ cdfd017c753d Verifying Checksum 
+ cdfd017c753d Download complete 
+ 0dac5f77c330 Download complete 
+ 1adabd6b0d6b Downloading [===============================================>   ]  26.58MB/28.23MB
+ 1adabd6b0d6b Verifying Checksum 
+ 1adabd6b0d6b Download complete 
+ 1adabd6b0d6b Extracting [>                                                  ]  294.9kB/28.23MB
+ 1adabd6b0d6b Extracting [==========>                                        ]  6.193MB/28.23MB
+ 1adabd6b0d6b Extracting [=================>                                 ]  10.03MB/28.23MB
+ 1adabd6b0d6b Extracting [============================>                      ]  16.22MB/28.23MB
+ ce5a92a4b912 Downloading [>                                                  ]  531.9kB/113.7MB
+ 874755ceb1f0 Downloading [=========>                                         ]  3.468kB/19.09kB
+ 874755ceb1f0 Downloading [==================================================>]  19.09kB/19.09kB
+ 874755ceb1f0 Verifying Checksum 
+ 874755ceb1f0 Download complete 
+ 1adabd6b0d6b Extracting [=========================================>         ]  23.59MB/28.23MB
+ ce5a92a4b912 Downloading [=>                                                 ]  3.187MB/113.7MB
+ 1adabd6b0d6b Extracting [==========================================>        ]  24.18MB/28.23MB
+ ce5a92a4b912 Downloading [==>                                                ]  5.832MB/113.7MB
+ 1adabd6b0d6b Extracting [================================================>  ]  27.13MB/28.23MB
+ 4cf7c086165e Downloading [==================================================>]     127B/127B
+ 4cf7c086165e Verifying Checksum 
+ 4cf7c086165e Download complete 
+ ce5a92a4b912 Downloading [===>                                               ]  8.471MB/113.7MB
+ 1adabd6b0d6b Extracting [================================================>  ]  27.43MB/28.23MB
+ ce5a92a4b912 Downloading [====>                                              ]  11.13MB/113.7MB
+ 1adabd6b0d6b Extracting [==================================================>]  28.23MB/28.23MB
+ 1adabd6b0d6b Pull complete 
+ 799548af46de Extracting [==================================================>]  1.164kB/1.164kB
+ 799548af46de Extracting [==================================================>]  1.164kB/1.164kB
+ ce5a92a4b912 Downloading [======>                                            ]  13.77MB/113.7MB
+ bd01fa164bdc Downloading [============================>                      ]   3.47kB/6.077kB
+ bd01fa164bdc Downloading [==================================================>]  6.077kB/6.077kB
+ bd01fa164bdc Verifying Checksum 
+ bd01fa164bdc Download complete 
+ 799548af46de Pull complete 
+ 7b697787d5d2 Extracting [>                                                  ]  65.54kB/4.534MB
+ ce5a92a4b912 Downloading [=======>                                           ]  16.42MB/113.7MB
+ ce5a92a4b912 Downloading [========>                                          ]  19.07MB/113.7MB
+ 7b697787d5d2 Extracting [==>                                                ]  262.1kB/4.534MB
+ 7b697787d5d2 Extracting [==================================================>]  4.534MB/4.534MB
+ ce5a92a4b912 Downloading [=========>                                         ]  21.72MB/113.7MB
+ 7b697787d5d2 Pull complete 
+ 861643ce2817 Extracting [=>                                                 ]  32.77kB/1.25MB
+ ce5a92a4b912 Downloading [==========>                                        ]  24.35MB/113.7MB
+ 861643ce2817 Extracting [==========>                                        ]  262.1kB/1.25MB
+ 861643ce2817 Extracting [==================================================>]   1.25MB/1.25MB
+ 861643ce2817 Pull complete 
+ cdfd017c753d Extracting [>                                                  ]   98.3kB/8.066MB
+ 1fa512a5b6f3 Downloading [==================================================>]     183B/183B
+ 1fa512a5b6f3 Verifying Checksum 
+ 1fa512a5b6f3 Download complete 
+ ce5a92a4b912 Downloading [===========>                                       ]     27MB/113.7MB
+ cdfd017c753d Extracting [=>                                                 ]  196.6kB/8.066MB
+ ce5a92a4b912 Downloading [=============>                                     ]  29.64MB/113.7MB
+ cdfd017c753d Extracting [=============================>                     ]  4.719MB/8.066MB
+ ce5a92a4b912 Downloading [==============>                                    ]  32.28MB/113.7MB
+ cdfd017c753d Extracting [==================================================>]  8.066MB/8.066MB
+ cdfd017c753d Pull complete 
+ 974175074a8f Extracting [=>                                                 ]  32.77kB/1.196MB
+ ce5a92a4b912 Downloading [===============>                                   ]  34.92MB/113.7MB
+ ce5a92a4b912 Downloading [================>                                  ]  37.57MB/113.7MB
+ 974175074a8f Extracting [==========>                                        ]  262.1kB/1.196MB
+ 974175074a8f Extracting [==================================================>]  1.196MB/1.196MB
+ 974175074a8f Extracting [==================================================>]  1.196MB/1.196MB
+ 974175074a8f Pull complete 
+ 0dac5f77c330 Extracting [==================================================>]     114B/114B
+ 0dac5f77c330 Extracting [==================================================>]     114B/114B
+ ce5a92a4b912 Downloading [=================>                                 ]  40.21MB/113.7MB
+ ce5a92a4b912 Downloading [==================>                                ]  42.32MB/113.7MB
+ 0dac5f77c330 Pull complete 
+ ce5a92a4b912 Downloading [===================>                               ]  44.97MB/113.7MB
+ ce5a92a4b912 Downloading [====================>                              ]   47.6MB/113.7MB
+ ce5a92a4b912 Downloading [======================>                            ]  50.25MB/113.7MB
+ ce5a92a4b912 Downloading [=======================>                           ]  52.89MB/113.7MB
+ ce5a92a4b912 Downloading [========================>                          ]  55.53MB/113.7MB
+ ce5a92a4b912 Downloading [=========================>                         ]  58.17MB/113.7MB
+ ce5a92a4b912 Downloading [==========================>                        ]  60.82MB/113.7MB
+ ce5a92a4b912 Downloading [===========================>                       ]  63.46MB/113.7MB
+ ce5a92a4b912 Downloading [=============================>                     ]  66.12MB/113.7MB
+ 5e83761a8bfc Downloading [==================================================>]  3.139kB/3.139kB
+ 5e83761a8bfc Verifying Checksum 
+ 5e83761a8bfc Download complete 
+ 5e83761a8bfc Extracting [==================================================>]  3.139kB/3.139kB
+ 5e83761a8bfc Extracting [==================================================>]  3.139kB/3.139kB
+ ce5a92a4b912 Downloading [==============================>                    ]  68.77MB/113.7MB
+ 5e83761a8bfc Pull complete 
+ ce5a92a4b912 Downloading [===============================>                   ]  71.42MB/113.7MB
+ ce5a92a4b912 Downloading [================================>                  ]  74.06MB/113.7MB
+ ce5a92a4b912 Downloading [=================================>                 ]   76.7MB/113.7MB
+ ce5a92a4b912 Downloading [==================================>                ]  79.34MB/113.7MB
+ ce5a92a4b912 Downloading [====================================>              ]  81.98MB/113.7MB
+ ce5a92a4b912 Downloading [=====================================>             ]  84.62MB/113.7MB
+ ce5a92a4b912 Downloading [======================================>            ]  87.27MB/113.7MB
+ ce5a92a4b912 Downloading [=======================================>           ]  89.91MB/113.7MB
+ ce5a92a4b912 Downloading [========================================>          ]  92.55MB/113.7MB
+ ce5a92a4b912 Downloading [=========================================>         ]  95.19MB/113.7MB
+ ce5a92a4b912 Downloading [===========================================>       ]  97.84MB/113.7MB
+ ce5a92a4b912 Downloading [============================================>      ]  100.5MB/113.7MB
+ ce5a92a4b912 Downloading [=============================================>     ]  103.1MB/113.7MB
+ ce5a92a4b912 Downloading [==============================================>    ]  105.8MB/113.7MB
+ ce5a92a4b912 Downloading [===============================================>   ]  108.4MB/113.7MB
+ ce5a92a4b912 Downloading [================================================>  ]  111.1MB/113.7MB
+ ce5a92a4b912 Downloading [=================================================> ]  113.7MB/113.7MB
+ ce5a92a4b912 Verifying Checksum 
+ ce5a92a4b912 Download complete 
+ ce5a92a4b912 Extracting [>                                                  ]  557.1kB/113.7MB
+ ce5a92a4b912 Extracting [===>                                               ]  7.799MB/113.7MB
+ ce5a92a4b912 Extracting [=====>                                             ]  12.81MB/113.7MB
+ ce5a92a4b912 Extracting [========>                                          ]  18.94MB/113.7MB
+ ce5a92a4b912 Extracting [===========>                                       ]  26.18MB/113.7MB
+ ce5a92a4b912 Extracting [===============>                                   ]  36.21MB/113.7MB
+ ce5a92a4b912 Extracting [====================>                              ]  46.79MB/113.7MB
+ ce5a92a4b912 Extracting [========================>                          ]  55.71MB/113.7MB
+ ce5a92a4b912 Extracting [===========================>                       ]   63.5MB/113.7MB
+ ce5a92a4b912 Extracting [================================>                  ]  74.65MB/113.7MB
+ ce5a92a4b912 Extracting [====================================>              ]  82.44MB/113.7MB
+ ce5a92a4b912 Extracting [========================================>          ]  91.36MB/113.7MB
+ ce5a92a4b912 Extracting [==========================================>        ]  97.48MB/113.7MB
+ ce5a92a4b912 Extracting [============================================>      ]  101.9MB/113.7MB
+ ce5a92a4b912 Extracting [===============================================>   ]    107MB/113.7MB
+ ce5a92a4b912 Extracting [================================================>  ]  109.2MB/113.7MB
+ ce5a92a4b912 Extracting [=================================================> ]    112MB/113.7MB
+ ce5a92a4b912 Extracting [=================================================> ]  113.6MB/113.7MB
+ ce5a92a4b912 Extracting [==================================================>]  113.7MB/113.7MB
+ ce5a92a4b912 Pull complete 
+ 874755ceb1f0 Extracting [==================================================>]  19.09kB/19.09kB
+ 874755ceb1f0 Extracting [==================================================>]  19.09kB/19.09kB
+ 874755ceb1f0 Pull complete 
+ 4cf7c086165e Extracting [==================================================>]     127B/127B
+ 4cf7c086165e Extracting [==================================================>]     127B/127B
+ 4cf7c086165e Pull complete 
+ bd01fa164bdc Extracting [==================================================>]  6.077kB/6.077kB
+ bd01fa164bdc Extracting [==================================================>]  6.077kB/6.077kB
+ bd01fa164bdc Pull complete 
+ 1fa512a5b6f3 Extracting [==================================================>]     183B/183B
+ 1fa512a5b6f3 Extracting [==================================================>]     183B/183B
+ 1fa512a5b6f3 Pull complete 
+ postgres Pulled 
+ Network steerarco-m1_store  Creating
+ Network steerarco-m1_store  Created
+ Network steerarco-m1_provider  Creating
+ Network steerarco-m1_provider  Created
+ Network steerarco-m1_broker  Creating
+ Network steerarco-m1_broker  Created
+ Network steerarco-m1_frontend  Creating
+ Network steerarco-m1_frontend  Created
+ Network steerarco-m1_ingress  Creating
+ Network steerarco-m1_ingress  Created
+ Network steerarco-m1_database  Creating
+ Network steerarco-m1_database  Created
+ Volume steerarco-m1_provider-log  Creating
+ Volume steerarco-m1_provider-log  Created
+ Volume steerarco-m1_controlled-store  Creating
+ Volume steerarco-m1_controlled-store  Created
+ Volume steerarco-m1_postgres-data  Creating
+ Volume steerarco-m1_postgres-data  Created
+ Volume steerarco-m1_rendered-fixtures  Creating
+ Volume steerarco-m1_rendered-fixtures  Created
+ Container steerarco-m1-fake-provider-1  Creating
+ Container steerarco-m1-renderer-1  Creating
+ Container steerarco-m1-postgres-1  Creating
+ Container steerarco-m1-renderer-1  Created
+ Container steerarco-m1-fake-provider-1  Created
+ Container steerarco-m1-postgres-1  Created
+ Container steerarco-m1-init-db-1  Creating
+ Container steerarco-m1-init-db-1  Created
+ Container steerarco-m1-janitor-1  Creating
+ Container steerarco-m1-writer-1  Creating
+ Container steerarco-m1-janitor-1  Created
+ Container steerarco-m1-writer-1  Created
+ Container steerarco-m1-api-1  Creating
+ Container steerarco-m1-broker-1  Creating
+ Container steerarco-m1-api-1  Created
+ Container steerarco-m1-gateway-1  Creating
+ Container steerarco-m1-broker-1  Created
+ Container steerarco-m1-worker-1  Creating
+ Container steerarco-m1-gateway-1  Created
+ Container steerarco-m1-worker-1  Created
+ Container steerarco-m1-fake-provider-1  Starting
+ Container steerarco-m1-renderer-1  Starting
+ Container steerarco-m1-postgres-1  Starting
+ Container steerarco-m1-fake-provider-1  Started
+ Container steerarco-m1-renderer-1  Started
+ Container steerarco-m1-postgres-1  Started
+ Container steerarco-m1-postgres-1  Waiting
+ Container steerarco-m1-postgres-1  Healthy
+ Container steerarco-m1-init-db-1  Starting
+ Container steerarco-m1-init-db-1  Started
+ Container steerarco-m1-init-db-1  Waiting
+ Container steerarco-m1-init-db-1  Waiting
+ Container steerarco-m1-init-db-1  Exited
+ Container steerarco-m1-writer-1  Starting
+ Container steerarco-m1-init-db-1  Exited
+ Container steerarco-m1-janitor-1  Starting
+ Container steerarco-m1-janitor-1  Started
+ Container steerarco-m1-writer-1  Started
+ Container steerarco-m1-writer-1  Waiting
+ Container steerarco-m1-fake-provider-1  Waiting
+ Container steerarco-m1-writer-1  Waiting
+ Container steerarco-m1-renderer-1  Waiting
+ Container steerarco-m1-renderer-1  Exited
+ Container steerarco-m1-fake-provider-1  Healthy
+ Container steerarco-m1-writer-1  Healthy
+ Container steerarco-m1-broker-1  Starting
+ Container steerarco-m1-writer-1  Healthy
+ Container steerarco-m1-api-1  Starting
+ Container steerarco-m1-api-1  Started
+ Container steerarco-m1-api-1  Waiting
+ Container steerarco-m1-broker-1  Started
+ Container steerarco-m1-broker-1  Waiting
+ Container steerarco-m1-api-1  Healthy
+ Container steerarco-m1-gateway-1  Starting
+ Container steerarco-m1-broker-1  Healthy
+ Container steerarco-m1-worker-1  Starting
+ Container steerarco-m1-worker-1  Started
+ Container steerarco-m1-gateway-1  Started
+ Container steerarco-m1-broker-1  Waiting
+ Container steerarco-m1-gateway-1  Waiting
+ Container steerarco-m1-init-db-1  Waiting
+ Container steerarco-m1-writer-1  Waiting
+ Container steerarco-m1-renderer-1  Waiting
+ Container steerarco-m1-janitor-1  Waiting
+ Container steerarco-m1-postgres-1  Waiting
+ Container steerarco-m1-api-1  Waiting
+ Container steerarco-m1-worker-1  Waiting
+ Container steerarco-m1-fake-provider-1  Waiting
+ Container steerarco-m1-postgres-1  Healthy
+ Container steerarco-m1-broker-1  Healthy
+ Container steerarco-m1-writer-1  Healthy
+ Container steerarco-m1-renderer-1  Exited
+ Container steerarco-m1-fake-provider-1  Healthy
+ Container steerarco-m1-api-1  Healthy
+ Container steerarco-m1-janitor-1  Healthy
+ Container steerarco-m1-worker-1  Healthy
+ Container steerarco-m1-init-db-1  Exited
+ Container steerarco-m1-gateway-1  Healthy
+SteerArco local fixture UI: http://127.0.0.1:18000
+Operator bootstrap file: .runtime/operator-bootstrap (human operator only)

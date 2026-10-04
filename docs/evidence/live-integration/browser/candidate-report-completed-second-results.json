@@ -1,0 +1,152 @@
+{
+  "config": {
+    "configFile": "/workspace/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/workspace/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-integration.spec.ts",
+      "file": "live-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "report package proposal, exact review and guarded write use the original durable root",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17304,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('execution-diagram')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('execution-diagram')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('execution-diagram')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('execution-diagram')\u001b[22m\n\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:205:55",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                      "column": 55,
+                      "line": 205
+                    },
+                    "snippet": "  203 |   expect(run.ledger.find((row:any)=>row.dimension==='write_ops').held).toBe('1');\n  204 |   await page.getByRole('tab',{name:'Executed route',exact:true}).click();\n> 205 |   await expect(page.getByTestId('execution-diagram')).toBeVisible();\n      |                                                       ^\n  206 |   expect(JSON.parse((await page.getByTestId('executed-ir').textContent())!)).toEqual(await get(page,`/agent/tasks/${root}/graph`));\n  207 | });\n  208 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 55,
+                        "line": 205
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('execution-diagram')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('execution-diagram')\u001b[22m\n\n\n  203 |   expect(run.ledger.find((row:any)=>row.dimension==='write_ops').held).toBe('1');\n  204 |   await page.getByRole('tab',{name:'Executed route',exact:true}).click();\n> 205 |   await expect(page.getByTestId('execution-diagram')).toBeVisible();\n      |                                                       ^\n  206 |   expect(JSON.parse((await page.getByTestId('executed-ir').textContent())!)).toEqual(await get(page,`/agent/tasks/${root}/graph`));\n  207 | });\n  208 |\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:205:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:32:59.825Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                    "column": 55,
+                    "line": 205
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-bf9c279adb8442306cfd",
+          "file": "live-integration.spec.ts",
+          "line": 224,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T19:32:58.326Z",
+    "duration": 20229.158,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "services": {
+    "api": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": []
+    },
+    "connected-broker": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": []
+    },
+    "gateway": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8000,
+          "published": "18021",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "janitor": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true",
+        "seccomp:./deploy/seccomp/janitor.json"
+      ],
+      "ports": []
+    },
+    "live-init": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": []
+    },
+    "postgres": {
+      "user": "999:999",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "ports": []
+    },
+    "writer": {
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true",
+        "seccomp:./deploy/seccomp/writer.json"
+      ],
+      "ports": []
+    }
+  },
+  "volumes": {
+    "live-controlled-store": "steerarco-live-final-28361ff_live-controlled-store",
+    "live-postgres-data": "steerarco-live-final-28361ff_live-postgres-data"
+  },
+  "networks": {
+    "live-broker": {
+      "internal": true
+    },
+    "live-database": {
+      "internal": true
+    },
+    "live-frontend": {
+      "internal": true
+    },
+    "live-ingress": {
+      "internal": false
+    },
+    "live-oidc-egress": {
+      "internal": false
+    },
+    "live-provider-egress": {
+      "internal": false
+    },
+    "live-store": {
+      "internal": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+(node:363586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:363586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (7.9s)
+
+
+  1) tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    TypeError: Cannot read properties of undefined (reading 'sha256')
+
+      162 |   const prepared=before.recovery[0];
+      163 |   const reviewed=completedResume
+    > 164 |     ? {content:prepared.proposed_content,sha256:before.operations.find((item:any)=>item.operation_id===prepared.forward_operation_id).binding.payload.sha256}
+          |                                                                                                                                                      ^
+      165 |     : await get(page,`/agent/tasks/${root}/review`);
+      166 |   expect(reviewed.content).toContain(content);
+      167 |   expect(createHash('sha256').update(reviewed.content).digest('hex')).toBe(reviewed.sha256);
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:164:150
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 

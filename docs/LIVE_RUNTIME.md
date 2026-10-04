@@ -84,3 +84,20 @@ volumes were not used. OIDC-authenticated requests, real provider execution,
 Codex/Claude sessions, live LLM execution and production qualification were
 `NOT_RUN` in this startup check; they require the designated identities,
 credentials, resources and installed agents described in the handoff.
+
+A second isolated startup verified the committed candidate
+`28361ff91aa421ebddab48582d4d0e9c891ef082` in project
+`steerarco-live-final-28361ff`, loopback port18021. Image
+`sha256:0211e7e0098df79ecaec1de5ffa432af5a8ba478887303730b362f63beebecf7`
+has that exact source label and Linux amd64 platform. All six persistent services
+were ready and the initializer exited successfully. PostgreSQL18.0 reported
+20 receipts002–021 plus the applied structural001, one synthetic non-fixture
+tenant with HUMAN/SERVICE identities and `live_connectors=false`, and zero roots,
+operations or connections. Repeated initialization preserved all eight protected
+configuration files and their modes. HTTP readiness/authentication rejection and
+runtime-role checks passed. Only this new project was stopped; its two independent
+data volumes and ignored `.local/live-runtime-final-28361ff` configuration remain
+preserved. [Final runtime evidence](evidence/live-integration/live-runtime-final/)
+records the exact image, configuration boundaries and results. This is process
+startup qualification with placeholder identities; external OIDC/provider/model
+and native-agent qualification remain NOT_RUN.

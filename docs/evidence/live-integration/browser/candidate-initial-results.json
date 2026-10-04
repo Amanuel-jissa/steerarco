@@ -1,0 +1,794 @@
+{
+  "config": {
+    "configFile": "/workspace/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/workspace/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-integration.spec.ts",
+      "file": "live-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real device pairing registers restricted identity and revocation preserves task state",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60512,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 52,
+                        "line": 24
+                      },
+                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Agent type', { exact: true })\u001b[22m\n\n\n  22 |   const name=`Browser pairing ${randomBytes(8).toString('hex')}`;\n  23 |   await page.getByLabel('Agent name',{exact:true}).fill(name);\n> 24 |   await page.getByLabel('Agent type',{exact:true}).selectOption('codex');\n     |                                                    ^\n  25 |   await page.getByLabel('Self-hosted server URL',{exact:true}).fill(new URL(page.url()).origin);\n  26 |   await page.getByRole('button',{name:'Create pairing command',exact:true}).click();\n  27 |   await expect(page.getByTestId('pairing')).toContainText('WAITING_DEVICE');\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:24:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:08:54.354Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-372be781cf584094a11b",
+          "file": "live-integration.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "service catalog is honest and fixture identity cannot register live credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2466,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 5\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"github\",\u001b[39m\n\u001b[32m-   \"gmail\",\u001b[39m\n\u001b[32m-   \"google_calendar\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 5\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"github\",\u001b[39m\n\u001b[32m-   \"gmail\",\u001b[39m\n\u001b[32m-   \"google_calendar\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:68:25",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                      "column": 25,
+                      "line": 68
+                    },
+                    "snippet": "  66 |   await expect(page.locator('#panel')).toContainText('awaiting live qualification');\n  67 |   const values=await page.getByLabel('Service',{exact:true}).locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value));\n> 68 |   expect(values.sort()).toEqual(['github','gmail','google_calendar']);\n     |                         ^\n  69 |   await expect(page.locator('#panel')).not.toContainText('Dropbox');\n  70 |   const before=await get(page,'/connections');\n  71 |   await page.getByLabel('Service',{exact:true}).selectOption('github');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 25,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 5\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"github\",\u001b[39m\n\u001b[32m-   \"gmail\",\u001b[39m\n\u001b[32m-   \"google_calendar\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\n  66 |   await expect(page.locator('#panel')).toContainText('awaiting live qualification');\n  67 |   const values=await page.getByLabel('Service',{exact:true}).locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value));\n> 68 |   expect(values.sort()).toEqual(['github','gmail','google_calendar']);\n     |                         ^\n  69 |   await expect(page.locator('#panel')).not.toContainText('Dropbox');\n  70 |   const before=await get(page,'/connections');\n  71 |   await page.getByLabel('Service',{exact:true}).selectOption('github');\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:68:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:09:58.715Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-service-c-029e0-t-register-live-credentials/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                    "column": 25,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-5648e0fb47c2d2efd821",
+          "file": "live-integration.spec.ts",
+          "line": 128,
+          "column": 1
+        },
+        {
+          "title": "policy preview leaves authoritative restrictions, tasks and ledger unchanged",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60117,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 52,
+                        "line": 92
+                      },
+                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Permission', { exact: true })\u001b[22m\n\n\n  90 |   await expect(page.getByRole('heading',{name:'Structured policy editor',exact:true})).toBeVisible();\n  91 |   await page.getByLabel('Action',{exact:true}).fill('github.repositories.destroy');\n> 92 |   await page.getByLabel('Permission',{exact:true}).selectOption('write');\n     |                                                    ^\n  93 |   await page.getByRole('button',{name:'Preview proposal',exact:true}).click();\n  94 |   await expect(page.getByTestId('policy-preview')).toContainText('DENIED');\n  95 |   await expect(page.getByTestId('policy-preview')).toContainText('authorization: false');\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:92:52"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:10:03.231Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-policy-pr-0c302--tasks-and-ledger-unchanged/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-3214d294bd4df2b7e516",
+          "file": "live-integration.spec.ts",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "management views remain readable at a narrow viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:11:05.342Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-483a2c21ceccda826962",
+          "file": "live-integration.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "report package proposal, exact review and guarded write use the original durable root",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60289,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 59,
+                        "line": 139
+                      },
+                      "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Registered action', { exact: true })\u001b[22m\n\n\n  137 |   await page.getByRole('button',{name:'Confirm task scope',exact:true}).click();\n  138 |   await expect(page.getByTestId('lifecycle')).toHaveText('CONFIRMED');\n> 139 |   await page.getByLabel('Registered action',{exact:true}).selectOption('report.prepare');\n      |                                                           ^\n  140 |   await page.getByRole('button',{name:'Submit governed action proposal',exact:true}).click();\n  141 |   await expect(page.getByTestId('operation-state')).toHaveText('WAITING_REVIEW');\n  142 |   const before=await get(page,`/local/tasks/${root}`);\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:139:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:11:08.436Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-bf9c279adb8442306cfd",
+          "file": "live-integration.spec.ts",
+          "line": 226,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "m1.spec.ts",
+      "file": "m1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1404,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:12:10.240Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-c50b202e8243dd1f78a0",
+          "file": "m1.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "actual-provider-evidence",
+                  "description": "{\"root_id\":\"ae1a4c5b-d36f-5c23-9380-0ebcdfe1585e\",\"operation_id\":\"549571aa-b6da-52e7-abee-caf8ff113e4e\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16529,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:12:12.628Z",
+                  "annotations": [
+                    {
+                      "type": "actual-provider-evidence",
+                      "description": "{\"root_id\":\"ae1a4c5b-d36f-5c23-9380-0ebcdfe1585e\",\"operation_id\":\"549571aa-b6da-52e7-abee-caf8ff113e4e\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"1\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-06b45c0bb0bd8c34f9e3",
+          "file": "m1.spec.ts",
+          "line": 151,
+          "column": 1
+        },
+        {
+          "title": "M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "actual-provider-evidence",
+                  "description": "{\"root_id\":\"b740cd5d-3d10-5172-94ba-7e38d6384514\",\"operation_id\":\"f0f820ba-bd61-5f68-80cc-91a54fc8bc25\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"2\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17675,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:12:29.221Z",
+                  "annotations": [
+                    {
+                      "type": "actual-provider-evidence",
+                      "description": "{\"root_id\":\"b740cd5d-3d10-5172-94ba-7e38d6384514\",\"operation_id\":\"f0f820ba-bd61-5f68-80cc-91a54fc8bc25\",\"reviewed_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"actual_provider_request_sha256\":\"ea39a823ad08592e5dc2e8a05371b9f5d7c36ca67a7cfc3b46d5fcbdab660463\",\"effect_count\":\"1\",\"calls\":\"2\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-80420db74955d1728010",
+          "file": "m1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "M1 snapshot overwrite and restore consumes original hold once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9518,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:12:46.913Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-b5336070e880b50da159",
+          "file": "m1.spec.ts",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "M1 newer human edit survives failed restore with protected pins and hold",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:12:56.451Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-ae987d3d2c3aa4e0334a",
+          "file": "m1.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "M1 separate tenant browser session cannot read another tenant task or review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:13:10.038Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-9da8b4fb2c0313018cba",
+          "file": "m1.spec.ts",
+          "line": 333,
+          "column": 1
+        },
+        {
+          "title": "M1 narrow viewport retains readable destinations and exact approval control",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:13:17.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-4ee4c004abf713be6557",
+          "file": "m1.spec.ts",
+          "line": 356,
+          "column": 1
+        },
+        {
+          "title": "M1 agent token and missing CSRF cannot acquire human approval authority",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:13:24.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-d0a20336c53c6040e9e4",
+          "file": "m1.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "E04 material review transport mutations fail browser verification and cannot approve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "transport-negative-cases",
+                  "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46684,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "recipient",
+                      "duration": 1650
+                    },
+                    {
+                      "title": "cc",
+                      "duration": 2186
+                    },
+                    {
+                      "title": "bcc",
+                      "duration": 2214
+                    },
+                    {
+                      "title": "sender",
+                      "duration": 1182
+                    },
+                    {
+                      "title": "subject",
+                      "duration": 2201
+                    },
+                    {
+                      "title": "body",
+                      "duration": 1365
+                    },
+                    {
+                      "title": "attachment_filename",
+                      "duration": 3336
+                    },
+                    {
+                      "title": "attachment_bytes",
+                      "duration": 3368
+                    },
+                    {
+                      "title": "attachment_version",
+                      "duration": 3215
+                    },
+                    {
+                      "title": "attachment_size",
+                      "duration": 2339
+                    },
+                    {
+                      "title": "html",
+                      "duration": 2298
+                    },
+                    {
+                      "title": "request_bytes",
+                      "duration": 3369
+                    },
+                    {
+                      "title": "binding_digest",
+                      "duration": 2201
+                    },
+                    {
+                      "title": "operation_identity",
+                      "duration": 2200
+                    },
+                    {
+                      "title": "adapter_config",
+                      "duration": 3289
+                    },
+                    {
+                      "title": "action_version",
+                      "duration": 3211
+                    }
+                  ],
+                  "startTime": "2026-10-04T19:13:30.656Z",
+                  "annotations": [
+                    {
+                      "type": "transport-negative-cases",
+                      "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-5c4170dcc092cf3b3e43",
+          "file": "m1.spec.ts",
+          "line": 456,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T19:08:52.614Z",
+    "duration": 325008.158,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

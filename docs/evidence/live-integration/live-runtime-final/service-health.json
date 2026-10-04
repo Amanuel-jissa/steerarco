@@ -1,0 +1,44 @@
+[
+  {
+    "Service": "api",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0
+  },
+  {
+    "Service": "connected-broker",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0
+  },
+  {
+    "Service": "gateway",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0
+  },
+  {
+    "Service": "janitor",
+    "State": "running",
+    "Health": "",
+    "ExitCode": 0
+  },
+  {
+    "Service": "live-init",
+    "State": "exited",
+    "Health": "",
+    "ExitCode": 0
+  },
+  {
+    "Service": "postgres",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0
+  },
+  {
+    "Service": "writer",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0
+  }
+]

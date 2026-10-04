@@ -1,0 +1,57 @@
+{
+  "schema_version": "steerarco.live-runtime-startup-evidence/1",
+  "result": "PASS",
+  "qualification": "LOCALLY_TESTED_STARTUP_ONLY",
+  "source_commit": "28361ff91aa421ebddab48582d4d0e9c891ef082",
+  "image": {
+    "image_id": "sha256:0211e7e0098df79ecaec1de5ffa432af5a8ba478887303730b362f63beebecf7",
+    "created": "2026-10-04T19:52:37.560064964Z",
+    "platform": "linux/amd64",
+    "source_commit": "28361ff91aa421ebddab48582d4d0e9c891ef082"
+  },
+  "platform": "linux/amd64",
+  "docker_engine_version": "28.4.0",
+  "docker_compose_version": "2.40.3",
+  "started_at": "2026-10-04T19:54:17Z",
+  "finished_at": "2026-10-04T19:58:13Z",
+  "project": "steerarco-live-final-28361ff",
+  "configuration_directory": ".local/live-runtime-final-28361ff (ignored, protected, preserved)",
+  "loopback_port": "18021",
+  "checks": {
+    "committed_image_label": "PASS",
+    "composition_boundaries": "PASS",
+    "frontend_and_image_build": "PASS",
+    "fresh_volume_initialization": "PASS",
+    "twenty_recorded_migrations_and_structural_001": "PASS",
+    "six_runtime_services_and_initializer_exit_zero": "PASS",
+    "loopback_health_200": "PASS",
+    "unauthenticated_connections_401": "PASS",
+    "zero_roots_operations_connections": "PASS",
+    "connectors_disabled": "PASS",
+    "configuration_repeat_and_modes": "PASS",
+    "project_stopped": "PASS",
+    "volumes_preserved": "PASS"
+  },
+  "not_run": [
+    "real_OIDC_authenticated_operator",
+    "live_provider_requests",
+    "agent_enrollment_or_native_Codex_Claude_execution",
+    "live_LLM_execution",
+    "live_adapter_qualification",
+    "production_deployment"
+  ],
+  "external_provider_effect_count": "0",
+  "earlier_projects_and_volumes": "Untouched",
+  "commands": [
+    "STEERARCO_LIVE_PROJECT=steerarco-live-final-28361ff STEERARCO_LIVE_CONFIG_DIR=<protected-directory> STEERARCO_LIVE_PORT=18021 scripts/live-compose.sh init-config",
+    "scripts/live-compose.sh config --quiet",
+    "scripts/live-compose.sh build api",
+    "scripts/live-compose.sh up -d --wait --wait-timeout 120",
+    "scripts/live-compose.sh ps --all --format json (sanitized)",
+    "scripts/live-compose.sh exec -T postgres psql -U postgres -d steerarco_live -At -v ON_ERROR_STOP=1 < docs/evidence/live-integration/live-runtime-final/database-receipts.sql",
+    "GET http://127.0.0.1:18021/health; GET http://127.0.0.1:18021/v1/connections (unauthenticated)",
+    "scripts/live-compose.sh init-config (repeat)",
+    "scripts/live-compose.sh down (no volume deletion)"
+  ],
+  "note": "The runtime was built from committed source 28361ff. Synthetic nonfixture bootstrap identities and an unusable .invalid OIDC issuer were used with live_connectors=false. This run establishes process startup only; it does not qualify provider, OIDC, model or native-agent execution."
+}

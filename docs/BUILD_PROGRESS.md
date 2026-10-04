@@ -32,11 +32,11 @@ Implementation sequence:
 5. Live OIDC identity binding/current roles, operator screens, regression/effect/
    concurrency tests, evidence/specification/handoff and reviewable branch push.
 
-Implementation complete in distinct modules with additive migrations016–021.
-All473 unit tests,20 reference tests, six Node vectors,55 client conformance
-assertions, generated contracts and the client build pass. The full PostgreSQL
-regression and committed fresh-checkout checks are in progress. Final counts,
-source/configuration hashes and branch delivery will be recorded below.
+Implementation complete in distinct modules with additive migrations 016–021.
+All 473 unit tests, 150 PostgreSQL integration tests, 20 reference tests, six Node
+vectors, 55 client conformance assertions, generated contracts and client build
+pass. Committed fresh-checkout startup, isolation and all fifteen browser
+workflows pass. Final source/configuration hashes and delivery are recorded below.
 No provider/model credentials were configured at inspection. Codex CLI was later
 found installed; its configuration acceptance was checked separately from model
 execution. Claude Code is absent. The user clarified that accounts and agents
@@ -46,6 +46,55 @@ Real provider/agent checks remain NOT_RUN until access is configured.
 No destinations are invented. Simulated provider/model tests do not qualify live
 execution. Graphical polish, controlled benchmarks and operator studies remain
 separate milestones after the governed slice.
+
+## Connected integration local completion — 2026-10-04
+
+Executable candidate: `28361ff91aa421ebddab48582d4d0e9c891ef082`.
+Connected Services, paired Connected Agents, versioned Scope & Rules, exact typed
+multi-action issue/service packages, independent trusted provider verification,
+current authenticated tenant roles, package-aware IR/history panels, self-hosted
+startup and bounded operator-run smoke tests are implemented. Credentials stay
+server-side; external-agent registration and skill installation do not establish
+isolation. Protected provider credential entry is supported; automated OAuth
+redirect/App-installation flows are not advertised.
+
+Final stable-source regression: **473 unit + 150 PostgreSQL integration tests**,
+zero failures/errors/skips. Original invoice/report, budgets, races, revocation,
+cancellation, deduplication, uncertainty, restart and conditional recovery checks
+remain covered. The frozen candidate's archive passed startup/HTTP/locked build,
+134-file deployed-source equality, existing process/storage isolation, physical
+hosted-agent boundaries with zero provider-call/effect deltas and unchanged
+controlled storage, and all fifteen browser workflows. Reference checks remain
+20 Python tests, six Node vectors and 55 client conformance assertions.
+
+The independent self-hosted test composition at the same commit passed startup
+on Linux amd64 with PostgreSQL18.0/migrations002–021 plus structural001, restricted
+runtime roles, synthetic non-fixture HUMAN/SERVICE identities, connectors disabled
+and zero roots/operations/connections. Repetition preserved configuration. Both
+its new volumes and earlier baseline/candidate/startup volumes remain intact;
+idle task-created fixture stacks were stopped to avoid contention. Only the fresh
+archive's temporary fixture project/volumes were removed by its bounded cleanup.
+Historical evidence and migrations001–015 remain unchanged.
+
+Reproducible raw/JUnit/browser traces, earlier failures and corrections, platform,
+source/configuration/package/adapter/artifact pins and qualification limits are in
+`docs/evidence/live-integration/README.md` and `verification-manifest.json`.
+`docs/LIVE_INTEGRATION_HANDOFF.md` links first-run/OIDC/OAuth/credential/enrollment/
+rules/recovery guides and staged smoke tests. Specification1.3, acceptance map,
+backlog and Phase2/3 instructions reflect the authorized compatible extension.
+
+Real provider/IdP/LLM/native Codex/Claude execution and qualification remain
+**NOT_RUN** until the operator configures access. Connected roots currently bind
+one connection; cross-service activity needs independently confirmed roots. Live
+concurrency/rate-limit/failure qualification, audited production boundaries,
+operational secrets/backups, graphical polish, matched benchmarks and operator
+studies remain separate milestones. No universal rollback, external exactly-once
+execution or production readiness is claimed.
+
+Delivery consists of the implementation commit and final documentation/evidence
+commit, using a normal push only to `codex/steerarco-agent-extensibility` and an
+exact remote-HEAD readback. `main` is neither merged nor changed; no production
+deployment is performed.
 
 ## Agent/domain extensibility — delivery checkpoint 2026-10-04
 

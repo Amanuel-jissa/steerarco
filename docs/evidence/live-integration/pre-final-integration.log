@@ -1,0 +1,132 @@
+......................................................FF...F............ [ 49%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_create-1] _
+backend/steerarco/agents/client.py:97: in request
+    with self.opener.open(request, timeout=self.timeout) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 409: Conflict
+
+The above exception was the direct cause of the following exception:
+tests/integration/test_live_smoke_http.py:90: in test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits
+    prepared = runner.prepare()
+             ^^^^^^^^^^^^^^^^
+scripts/live-smoke.py:326: in execute
+    if typed != 'APPROVE '+self.state['review_digest']:
+scripts/live-smoke.py:148: in mutate
+    self.save(self.state)
+                 ^^^^^^^^^
+scripts/live-smoke.py:326: in <lambda>
+    if typed != 'APPROVE '+self.state['review_digest']:
+                                    ^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/agents/client.py:155: in submit_segment
+    return self.http.request("POST", "/tasks/" + resource_id(root_id) + "/segments",
+backend/steerarco/agents/client.py:108: in request
+    raise GovernanceError(str(problem.get("code", problem.get("reason_code", "HTTP_ERROR"))),
+E   steerarco.agents.client.GovernanceError: NUMERIC_JSON_FORBIDDEN
+----------------------------- Captured stdout call -----------------------------
+{
+  "status": "WAITING_TASK_CONFIRMATION",
+  "proposal_id": "db9571df-3fe0-4195-87fc-dd35f47ade6d",
+  "next": "Accept and confirm this exact proposal as HUMAN in the dashboard; rerun prepare."
+}
+_ test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_read-0] _
+backend/steerarco/agents/client.py:97: in request
+    with self.opener.open(request, timeout=self.timeout) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 409: Conflict
+
+The above exception was the direct cause of the following exception:
+tests/integration/test_live_smoke_http.py:90: in test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits
+    prepared = runner.prepare()
+             ^^^^^^^^^^^^^^^^
+scripts/live-smoke.py:326: in execute
+    if typed != 'APPROVE '+self.state['review_digest']:
+scripts/live-smoke.py:148: in mutate
+    self.save(self.state)
+                 ^^^^^^^^^
+scripts/live-smoke.py:326: in <lambda>
+    if typed != 'APPROVE '+self.state['review_digest']:
+                                    ^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/agents/client.py:155: in submit_segment
+    return self.http.request("POST", "/tasks/" + resource_id(root_id) + "/segments",
+backend/steerarco/agents/client.py:108: in request
+    raise GovernanceError(str(problem.get("code", problem.get("reason_code", "HTTP_ERROR"))),
+E   steerarco.agents.client.GovernanceError: NUMERIC_JSON_FORBIDDEN
+----------------------------- Captured stdout call -----------------------------
+{
+  "status": "WAITING_TASK_CONFIRMATION",
+  "proposal_id": "61969ddd-6762-47d5-8e30-598913b3a0fb",
+  "next": "Accept and confirm this exact proposal as HUMAN in the dashboard; rerun prepare."
+}
+_______ test_smoke_possible_commit_stops_with_durable_hold_and_no_repeat _______
+backend/steerarco/agents/client.py:97: in request
+    with self.opener.open(request, timeout=self.timeout) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E   urllib.error.HTTPError: HTTP Error 409: Conflict
+
+The above exception was the direct cause of the following exception:
+tests/integration/test_live_smoke_http.py:123: in test_smoke_possible_commit_stops_with_durable_hold_and_no_repeat
+    runner.prepare(); confirm_independently(operator, state['proposal_id']); runner.prepare()
+             ^^^^^^^^^^^^^^^^
+scripts/live-smoke.py:326: in execute
+    if typed != 'APPROVE '+self.state['review_digest']:
+scripts/live-smoke.py:148: in mutate
+    self.save(self.state)
+                 ^^^^^^^^^
+scripts/live-smoke.py:326: in <lambda>
+    if typed != 'APPROVE '+self.state['review_digest']:
+                                    ^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/agents/client.py:155: in submit_segment
+    return self.http.request("POST", "/tasks/" + resource_id(root_id) + "/segments",
+backend/steerarco/agents/client.py:108: in request
+    raise GovernanceError(str(problem.get("code", problem.get("reason_code", "HTTP_ERROR"))),
+E   steerarco.agents.client.GovernanceError: NUMERIC_JSON_FORBIDDEN
+--------------------------- Captured stdout teardown ---------------------------
+{"experiment": "E03", "database": "recovery_acceptance_f920b1e784", "server": "PostgreSQL 18", "seed": "17", "storage": "/tmp/pytest-of-agent/pytest-48/encrypted-objects11"}
+- generated xml file: /workspace/steerarco/docs/evidence/live-integration/final-integration.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_create-1]
+FAILED tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_read-0]
+FAILED tests/integration/test_live_smoke_http.py::test_smoke_possible_commit_stops_with_durable_hold_and_no_repeat
+3 failed, 142 passed in 567.71s (0:09:27)

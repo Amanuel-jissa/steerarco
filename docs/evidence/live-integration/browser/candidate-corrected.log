@@ -1,0 +1,139 @@
+
+Running 4 tests using 1 worker
+
+(node:241568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:241568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (1.0m)
+(node:249725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:249725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/browser/live-integration.spec.ts:126:1 › service catalog is honest and fixture identity cannot register live credentials (3.1s)
+  ✓  3 tests/browser/live-integration.spec.ts:166:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (3.5s)
+  ✘  4 tests/browser/live-integration.spec.ts:223:1 › report package proposal, exact review and guarded write use the original durable root (9.2s)
+
+
+  1) tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.inputValue: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for getByLabel('Single-use installation command', { exact: true })[22m
+
+
+      26 |   await page.getByRole('button',{name:'Create pairing command',exact:true}).click();
+      27 |   await expect(page.getByTestId('pairing')).toContainText('WAITING_DEVICE');
+    > 28 |   const command=await page.getByLabel('Single-use installation command',{exact:true}).inputValue();
+         |                                                                                       ^
+      29 |   const claim=command.trim().split(/\s+/).at(-1)!;
+      30 |   expect(claim).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      31 |   const digest=(await page.getByTestId('pairing').textContent())!.match(/\/ ([a-f0-9]{64})/)?.[1];
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:28:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-real-devi-c3898-cation-preserves-task-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/live-integration.spec.ts:223:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  -  7[39m
+    [31m+ Received  + 11[39m
+
+    [33m@@ -1,8 +1,10 @@[39m
+    [2m  Object {[22m
+    [32m-   "as_of_sequence": "4",[39m
+    [32m-   "health_flags": Array [],[39m
+    [31m+   "as_of_sequence": "6",[39m
+    [31m+   "health_flags": Array [[39m
+    [31m+     "RECOVERY_PENDING",[39m
+    [31m+   ],[39m
+    [2m    "ledger": Array [[22m
+    [2m      Object {[22m
+    [2m        "approved": "262144",[22m
+    [2m        "dimension": "app_egress_bytes",[22m
+    [2m        "held": "0",[22m
+    [33m@@ -10,13 +12,13 @@[39m
+    [2m        "spent": "0",[22m
+    [2m      },[22m
+    [2m      Object {[22m
+    [2m        "approved": "12",[22m
+    [2m        "dimension": "attempt_calls",[22m
+    [32m-       "held": "0",[39m
+    [31m+       "held": "1",[39m
+    [2m        "scope_id": "f63ec0d4-8b15-536c-8a9f-8e13bf63bf37",[22m
+    [32m-       "spent": "0",[39m
+    [31m+       "spent": "1",[39m
+    [2m      },[22m
+    [2m      Object {[22m
+    [2m        "approved": "20",[22m
+    [2m        "dimension": "read_calls",[22m
+    [2m        "held": "0",[22m
+    [33m@@ -31,20 +33,22 @@[39m
+    [2m        "spent": "0",[22m
+    [2m      },[22m
+    [2m      Object {[22m
+    [2m        "approved": "3",[22m
+    [2m        "dimension": "write_ops",[22m
+    [32m-       "held": "0",[39m
+    [31m+       "held": "2",[39m
+    [2m        "scope_id": "f63ec0d4-8b15-536c-8a9f-8e13bf63bf37",[22m
+    [32m-       "spent": "0",[39m
+    [31m+       "spent": "1",[39m
+    [2m      },[22m
+    [2m    ],[22m
+    [2m    "lifecycle": "CONFIRMED",[22m
+    [2m    "outcome": "UNDECIDED",[22m
+    [2m    "root_id": "6e9ce9aa-b373-5816-af07-836ea0912c32",[22m
+    [2m    "run_id": "3b0fa89d-c60a-5bf4-b13d-6baaf5cbd2ee",[22m
+    [2m    "schema_version": "steerarco.run/1",[22m
+    [2m    "semantic_digest": "0000000000000000000000000000000000000000000000000000000000000000",[22m
+    [2m    "tenant_id": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd",[22m
+    [32m-   "unresolved_obligation_ids": Array [],[39m
+    [31m+   "unresolved_obligation_ids": Array [[39m
+    [31m+     "1ea88c26-bee4-4081-bc26-e1fa9f243e41",[39m
+    [31m+   ],[39m
+    [2m    "unresolved_operation_ids": Array [],[22m
+    [2m  }[22m
+
+      154 |   await expect(page.getByRole('button',{name:'Approve exact package operations',exact:true})).toBeDisabled();
+      155 |   expect((await get(page,`/local/tasks/${root}`)).approvals).toEqual(before.approvals);
+    > 156 |   expect(await get(page,`/tasks/${root}`)).toEqual(unapproved);
+          |                                            ^
+      157 |   await page.unroute(`**/v1/agent/tasks/${root}/review`);
+      158 |   await page.getByRole('button',{name:'Refresh state',exact:true}).click();
+      159 |   await expect(page.getByTestId('package-byte-verification')).toContainText('Browser verified');
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:156:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state 
+    tests/browser/live-integration.spec.ts:223:1 › report package proposal, exact review and guarded write use the original durable root 
+  2 passed (1.4m)

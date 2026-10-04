@@ -1,0 +1,17 @@
+[
+  {
+    "method": "GET",
+    "origin": "http://127.0.0.1:18021",
+    "path": "/health",
+    "status": 200,
+    "authenticated": false,
+    "health_status": "ok"
+  },
+  {
+    "method": "GET",
+    "origin": "http://127.0.0.1:18021",
+    "path": "/v1/connections",
+    "status": 401,
+    "authenticated": false
+  }
+]

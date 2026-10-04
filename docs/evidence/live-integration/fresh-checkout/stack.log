@@ -1,0 +1,474 @@
+renderer-1  | {"files": [{"byte_length": "669", "path": "99da97d6-dc99-5438-ab1c-6ca99eba6d69.pdf", "sha256": "6b7d09da63c8e04065c2b24e2b9208c7f7991dc5bad46ab598521cfc6f08605f", "tenant_id": "99da97d6-dc99-5438-ab1c-6ca99eba6d69"}, {"byte_length": "669", "path": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd.pdf", "sha256": "9da4fdf76965a7f629ad832c559ae0252b7550a0b57f70b855be1ec59b1cdce8", "tenant_id": "e6a3b9cd-3539-5cd0-89a8-fa84877deffd"}], "renderer": "m1-fixed-fixture/1", "schema_version": "steerarco.fixture-render/1"}
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... Etc/UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | waiting for server to start....2026-10-04 19:52:46.282 UTC [59] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-04 19:52:46.283 UTC [59] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-04 19:52:46.289 UTC [65] LOG:  database system was shut down at 2026-10-04 19:52:46 UTC
+postgres-1  | 2026-10-04 19:52:46.292 UTC [59] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2026-10-04 19:52:46.449 UTC [59] LOG:  received fast shutdown request
+postgres-1  | 2026-10-04 19:52:46.449 UTC [59] LOG:  aborting any active transactions
+postgres-1  | 2026-10-04 19:52:46.450 UTC [59] LOG:  background worker "logical replication launcher" (PID 68) exited with exit code 1
+postgres-1  | 2026-10-04 19:52:46.451 UTC [63] LOG:  shutting down
+postgres-1  | 2026-10-04 19:52:46.452 UTC [63] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-04 19:52:46.559 UTC [63] LOG:  checkpoint complete: wrote 941 buffers (5.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.099 s, total=0.108 s; sync files=303, longest=0.003 s, average=0.001 s; distance=4335 kB, estimate=4335 kB; lsn=0/1B92F70, redo lsn=0/1B92F70
+postgres-1  | 2026-10-04 19:52:46.567 UTC [59] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-10-04 19:52:46.670 UTC [1] LOG:  starting PostgreSQL 18.0 (Debian 18.0-1.pgdg12+3) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-04 19:52:46.670 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-04 19:52:46.670 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-04 19:52:46.671 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-04 19:52:46.673 UTC [81] LOG:  database system was shut down at 2026-10-04 19:52:46 UTC
+postgres-1  | 2026-10-04 19:52:46.675 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-04 19:53:38.886 UTC [892] ERROR:  POLICY_DENIED
+postgres-1  | 2026-10-04 19:53:38.886 UTC [892] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('POLICY_DENIED')"
+postgres-1  | 	PL/pgSQL function gate(boolean) line 7 at PERFORM
+postgres-1  | 	PL/pgSQL function agent_enrollment_command(text,text,jsonb) line 10 at assignment
+postgres-1  | 2026-10-04 19:53:38.886 UTC [892] STATEMENT:  SELECT steerarco.agent_enrollment_command($1,$2,$3) AS result
+postgres-1  | 2026-10-04 19:53:39.254 UTC [915] ERROR:  UNAUTHENTICATED
+postgres-1  | 2026-10-04 19:53:39.254 UTC [915] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('UNAUTHENTICATED')"
+postgres-1  | 	PL/pgSQL function agent_token_identity(text) line 5 at PERFORM
+postgres-1  | 2026-10-04 19:53:39.254 UTC [915] STATEMENT:  SELECT steerarco.agent_token_identity($1) AS result
+postgres-1  | 2026-10-04 19:53:57.055 UTC [1408] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:53:57.055 UTC [1408] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:53:57.055 UTC [1408] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:53:57.486 UTC [1426] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:53:57.486 UTC [1426] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:53:57.486 UTC [1426] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:53:58.105 UTC [1447] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:53:58.105 UTC [1447] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:53:58.105 UTC [1447] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:53:59.754 UTC [1511] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:53:59.754 UTC [1511] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:53:59.754 UTC [1511] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:01.192 UTC [1594] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:01.192 UTC [1594] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:01.192 UTC [1594] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:03.180 UTC [1664] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:03.180 UTC [1664] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:03.180 UTC [1664] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:06.017 UTC [1734] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:06.017 UTC [1734] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:06.017 UTC [1734] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:06.359 UTC [1749] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:06.359 UTC [1749] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:06.359 UTC [1749] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:07.093 UTC [1775] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:07.093 UTC [1775] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:07.093 UTC [1775] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:08.138 UTC [1831] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:08.138 UTC [1831] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:08.138 UTC [1831] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:09.847 UTC [1914] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:09.847 UTC [1914] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:09.847 UTC [1914] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:10.526 UTC [1957] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:10.526 UTC [1957] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:10.526 UTC [1957] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:12.829 UTC [2023] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:12.829 UTC [2023] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:12.829 UTC [2023] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:15.021 UTC [2080] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:15.021 UTC [2080] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:15.021 UTC [2080] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:18.498 UTC [2161] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:18.498 UTC [2161] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:18.498 UTC [2161] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:18.943 UTC [2177] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:18.943 UTC [2177] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:18.943 UTC [2177] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:19.529 UTC [2199] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:19.529 UTC [2199] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:19.529 UTC [2199] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:20.617 UTC [2245] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:20.617 UTC [2245] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function recovery_inspect(uuid,uuid,uuid) line 8 at PERFORM
+postgres-1  | 2026-10-04 19:54:20.617 UTC [2245] STATEMENT:  select steerarco.recovery_inspect($1,$2,$3) as result
+postgres-1  | 2026-10-04 19:54:20.957 UTC [2263] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:20.957 UTC [2263] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:20.957 UTC [2263] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:22.580 UTC [2313] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:22.580 UTC [2313] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:22.580 UTC [2313] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:24.468 UTC [2372] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:24.468 UTC [2372] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:24.468 UTC [2372] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:27.639 UTC [2448] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:27.639 UTC [2448] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:27.639 UTC [2448] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:28.059 UTC [2463] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:28.059 UTC [2463] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:28.059 UTC [2463] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:28.644 UTC [2486] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:28.644 UTC [2486] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:28.644 UTC [2486] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:30.170 UTC [2546] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:30.170 UTC [2546] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:30.170 UTC [2546] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:30.863 UTC [2582] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:30.863 UTC [2582] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:30.863 UTC [2582] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:31.813 UTC [2630] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:31.813 UTC [2630] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:31.813 UTC [2630] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:33.746 UTC [2687] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:33.746 UTC [2687] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:33.746 UTC [2687] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:36.452 UTC [2755] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:36.452 UTC [2755] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:36.452 UTC [2755] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:36.833 UTC [2771] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:36.833 UTC [2771] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:36.833 UTC [2771] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:37.453 UTC [2796] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:37.453 UTC [2796] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:37.453 UTC [2796] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:41.044 UTC [2889] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:41.044 UTC [2889] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:41.044 UTC [2889] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:41.407 UTC [2904] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:41.407 UTC [2904] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:41.407 UTC [2904] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:42.002 UTC [2928] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:42.002 UTC [2928] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:42.002 UTC [2928] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:44.759 UTC [3003] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:44.759 UTC [3003] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:44.759 UTC [3003] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:45.098 UTC [3017] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:45.098 UTC [3017] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:45.098 UTC [3017] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:45.827 UTC [3044] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:45.827 UTC [3044] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:45.827 UTC [3044] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:48.141 UTC [3116] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:48.141 UTC [3116] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:48.141 UTC [3116] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:48.793 UTC [3143] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:48.793 UTC [3143] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:48.793 UTC [3143] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:49.392 UTC [3168] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:49.392 UTC [3168] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:49.392 UTC [3168] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:50.103 UTC [3197] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:50.103 UTC [3197] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:50.103 UTC [3197] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:51.329 UTC [3240] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:51.329 UTC [3240] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:51.329 UTC [3240] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:52.394 UTC [3271] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:52.394 UTC [3271] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:52.394 UTC [3271] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:53.630 UTC [3311] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:53.630 UTC [3311] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:53.630 UTC [3311] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:54.626 UTC [3342] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:54.626 UTC [3342] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:54.626 UTC [3342] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:55.732 UTC [3385] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:55.732 UTC [3385] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:55.732 UTC [3385] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:56.793 UTC [3416] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:56.793 UTC [3416] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:56.793 UTC [3416] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:57.437 UTC [3449] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:57.437 UTC [3449] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:57.437 UTC [3449] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:58.658 UTC [3481] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:58.658 UTC [3481] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:58.658 UTC [3481] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:54:59.670 UTC [3521] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:54:59.670 UTC [3521] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:54:59.670 UTC [3521] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:00.974 UTC [3555] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:00.974 UTC [3555] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:00.974 UTC [3555] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:02.018 UTC [3591] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:02.018 UTC [3591] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:02.018 UTC [3591] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:03.154 UTC [3625] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:03.154 UTC [3625] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:03.154 UTC [3625] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:04.214 UTC [3663] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:04.214 UTC [3663] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:04.214 UTC [3663] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:05.273 UTC [3696] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:05.273 UTC [3696] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:05.273 UTC [3696] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+postgres-1  | 2026-10-04 19:55:06.421 UTC [3737] ERROR:  NOT_FOUND
+postgres-1  | 2026-10-04 19:55:06.421 UTC [3737] CONTEXT:  PL/pgSQL function fail(text) line 1 at RAISE
+postgres-1  | 	SQL statement "SELECT fail('NOT_FOUND')"
+postgres-1  | 	PL/pgSQL function package_registry_read(text,text) line 11 at PERFORM
+postgres-1  | 2026-10-04 19:55:06.421 UTC [3737] STATEMENT:  SELECT steerarco.package_registry_read($1,$2) AS result
+init-db-1   | Applied 001_core.sql 37fe13f39ee785adeda3435dde0ec21bc66c0d16cf4c2cc02c9ac110ef50a6e4
+init-db-1   | Applied 002_kernel.sql 90680978d403d1d151412030d5118ff66f35f935b1a0c99d18a55d59aed471cc
+init-db-1   | Applied 003_recovery.sql 2f514c47c258d63f1f0791bed5a71da4562a769563d449e611be89c0926eef39
+init-db-1   | Applied 004_kernel_hardening.sql 106cddd0ce6ee1c33b2ce28200693bfd4f7836cb2ee3863d52930a3d9eee8fbf
+init-db-1   | Applied 005_read_projections.sql 502201f606abcbc40efdd7e5b3cd37c7c7a1465b0e5a79763dcedf1e371edc5c
+init-db-1   | Applied 006_contract_digests.sql 80254e724f1347452249ba760422807d840670a96875eab1f94aef6c88fe3394
+init-db-1   | Applied 007_binding_pins.sql 45312e3d5b418b472daed1bae1a2d6c1459e90412ad3fa0d56a3893f526dee1c
+init-db-1   | Applied 008_recovery_sequencing.sql 2eeef7669a1fe968896b0f9ade6824c8a1b26c817f1c2e44b4cd8d124a447005
+init-db-1   | Applied 009_fixed_execution.sql 29fe646311f18dfe1a146048bd1345eddad8b661986e1a3c5706b87f2f8fce87
+init-db-1   | Applied 010_api_command_identity.sql add6dadf9b6a7c29cae03f3fbd77fde419a09d0c2381d431a055f0f81c8854e8
+init-db-1   | Applied 011_cancel_recovery_choice.sql ff444d17bbbd47ba9b661f8cf05567cb4d9f35ed135aa72ace6a9a9702f97727
+init-db-1   | Applied 012_security_search_path.sql 810b919e89457689e1bd971bc6f82104452282be5b31bd680fe2522c7f3acc6c
+init-db-1   | Applied 013_validation_ready_guard.sql 46b8d870478eeb7f2eb01f262174f6b365e2628ead713dcaf9f74b446e0bf687
+init-db-1   | Applied 014_domain_packages.sql 3f008b364326e3e60cf0af764fc957d4c3d1efdd64057ac17c23749fb56858c3
+init-db-1   | Applied 015_delegated_documents.sql 0273b53230bdc3d6af30ef54c240a619934504467b7930b5bef53ada62d8b6d9
+init-db-1   | Applied 016_service_connections.sql 83c8f4ce4e28438c9ee7c2b0d7a0ee93e7c4baa9ddda5df50964ef6afb413dba
+init-db-1   | Applied 017_agent_enrollment.sql 4fb4a82f3db7c16196de3a589646aae3eedb2ba4358537c3d3e06c870b934bde
+init-db-1   | Applied 018_scope_rules.sql 8976155303c9f0783783f8a92e603326009f00c26ec84f3a12e061c00a68a81a
+init-db-1   | Applied 019_connected_execution.sql 3596a23b867949262f4ee97e8daef195d86d087390318c5024cafb3183ea51aa
+init-db-1   | Applied 020_live_authentication.sql 1ee326e8a413de0b2715049ffe3c42e3da57df8d054ff161f83d443f718bdb81
+init-db-1   | Applied 021_execution_history.sql 310303f89dbb4a428bf70efd7a3a2ae5ccd2d73851c727ff5640ad5c009d9507
+init-db-1   | Two local fixture tenants initialized; no live provider enabled.
+worker-1    | {"channel":"outbox","event_id":"fa4bb4b3-d112-4ca8-81c5-ae6ba0e4b7a8","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"9c33f62c-4c5b-42f5-b8bd-7211835956fd","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"2","kind":"agent.task_bound"}
+worker-1    | {"channel":"outbox","event_id":"c90cb9d9-087e-4ab5-91dc-e4d33e43cbee","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"3","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"bf0a9fb5-0ebb-4aa2-87c5-299208d34c07","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"4","kind":"agent.segment_proposed"}
+worker-1    | {"channel":"outbox","event_id":"00615fcc-87b8-4504-b87d-45c3b92698f5","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"5","kind":"document.initialized"}
+worker-1    | {"channel":"outbox","event_id":"64250d04-3e13-4b1f-a993-b37b59ad6fcd","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"dad76e9a-0c36-4184-b385-043c4477d20b","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"7","kind":"agent.segment_proposed"}
+worker-1    | {"channel":"outbox","event_id":"b716f9d7-0540-4f3c-a3b4-81d0a0d25a6b","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"8","kind":"obligation.active"}
+worker-1    | {"channel":"outbox","event_id":"aba21d61-a846-4689-9996-7ccc9d625575","root_id":"083a0816-a4a2-5dfc-96ea-8aac27042a86","sequence":"9","kind":"task.goal_verified"}
+worker-1    | {"channel":"outbox","event_id":"6ba1d239-5e26-43d7-b96b-6999c1ad40ea","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"ea121f5d-2d3c-4309-a7aa-da25ea348873","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"73962942-a0dd-4849-95f2-3ba46b0e4b00","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"d41b16e4-86f1-43fe-a90c-cb01be7b004c","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"c8de70fb-8859-4595-b7ae-e63b12beaa25","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f66869d9-9dfc-46a0-a185-e75cef940c87","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"37a7406a-48ed-4461-9205-dbaa7249970e","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"7","kind":"review.decided"}
+worker-1    | {"channel":"outbox","event_id":"24411a85-055b-4129-a071-523edc764bc0","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"91d1613e-dea0-43a9-99c5-314f7e24a3b7","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"7f15c766-ef37-470d-8f24-956a97fd67cd","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"10","kind":"reservation.held"}
+worker-1    | {"channel":"outbox","event_id":"9adab17a-45ab-41e5-b36b-6ad2f5cb9bad","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"11","kind":"dispatch.committed"}
+worker-1    | {"channel":"outbox","event_id":"be048e7b-32e4-4b16-ad5a-b872a27ca1ec","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"79525de0-6073-4884-a6f6-d46d43b583ea","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"13","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"af5333ae-d1a2-4299-b4a9-0142bd34f334","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"14","kind":"operation.accepted"}
+worker-1    | {"channel":"outbox","event_id":"b1dedbf8-cd4a-4803-8e32-35ab6ba2088c","root_id":"2a516e78-7287-570f-8fdd-276072ce5b27","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"ebe97034-00af-4737-9c7d-881c36d2f9a7","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"b16f00d5-d8bd-4c1f-8869-39e084931897","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"86ff273d-35f1-4049-b307-d52562e9bab7","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"797987bc-e5d0-46fc-bf71-a9f6e9898ac5","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"623f5984-c3c2-461a-ad98-50acf8088e10","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"bde0e70e-0279-4196-b049-ef77a8f17230","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"58ef5282-08c7-44ba-908d-85f0e90a6455","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"7","kind":"review.decided"}
+worker-1    | {"channel":"outbox","event_id":"4f8eb784-48e8-457e-93c5-89b99fad7df8","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"8fd0405c-3d39-41ca-ac9d-c57e7599025c","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"6131b66b-2637-4514-81d8-a19503a5c027","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"10","kind":"reservation.held"}
+worker-1    | {"channel":"outbox","event_id":"ea5866a4-19f4-489a-837a-3b8426fd5234","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"11","kind":"dispatch.committed"}
+worker-1    | {"channel":"outbox","event_id":"aa866fe4-b339-4241-a58c-377466433410","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"582e8f6e-a460-41f8-8096-166e7858ef3c","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"13","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"ef8fedac-cde8-4e6c-a84a-c9d9c62f91f6","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"14","kind":"operation.unknown"}
+worker-1    | {"channel":"outbox","event_id":"e37a41b7-124f-40d2-8214-1237ff128527","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"b3c1fdfc-0f1e-48b2-8921-daa199dca530","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"16","kind":"operation.replay_requested"}
+worker-1    | {"channel":"outbox","event_id":"11860abb-5bee-438f-9fdf-5e5bdfbe7462","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"17","kind":"attempt.started"}
+worker-1    | {"channel":"outbox","event_id":"5ccaa536-4ba3-4100-b285-c324375ffc9f","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"18","kind":"operation.accepted"}
+worker-1    | {"channel":"outbox","event_id":"fd89aa01-8a1b-48ea-b40d-8a6a8980cc99","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"19","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f57a5e55-efee-41c5-80b2-50e4e278704e","root_id":"5effe23f-1006-5ec7-b466-78c03c580735","sequence":"20","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"a0893413-3054-41aa-8e41-b72d038f8f42","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"57528b99-56ea-4e73-a6ee-d2fa106914f6","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"b99daa12-1d83-49d6-b9bb-b6a9dc3a89be","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"4cd4548d-3068-4322-9ef8-fb41fc2918df","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"40124a25-796c-4c9c-8c57-3516be3c3590","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"b313ce9e-039e-4957-968b-5286b87bec1f","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"96b076c7-6852-44ff-9e37-acc035960b22","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"36b2e97c-ea8e-4fe2-9380-eac92af983c7","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"8","kind":"obligation.active"}
+worker-1    | {"channel":"outbox","event_id":"7d5b832d-1e09-4a1f-86fb-0ab57e312cf4","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"23c15d14-e987-4e4c-a4d2-0dc8ac7b5e6e","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"10","kind":"obligation.restored"}
+worker-1    | {"channel":"outbox","event_id":"cb14fdfb-b600-4b31-bc84-9e617904ac2c","root_id":"e468b6fa-e529-5830-ad65-6be38d9ed5f1","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"250db754-d722-41de-a035-b7fff813a280","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"19e9a96a-db4d-428c-b19a-f67a2830269d","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"b2b3af01-b608-4065-beb4-e7a6cc87a162","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"87c872db-f6d1-4d89-9ec9-04b24ae74c5c","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"685d416f-e4e4-4849-a473-2208f1d9939c","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"b4e72bef-9589-4dc7-8c95-479aac698731","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"6","kind":"obligation.prepared"}
+worker-1    | {"channel":"outbox","event_id":"fdd85fa1-cc9e-405b-b089-345f4441b959","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"22b05ae7-c15c-4be6-aece-0a5b7c6f92f5","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"8","kind":"obligation.active"}
+worker-1    | {"channel":"outbox","event_id":"4cf670b4-5af3-4fcb-919b-5b595ff030a4","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"22abd5b8-341a-4938-900e-6a98a78bb4d9","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"10","kind":"document.human_edited"}
+worker-1    | {"channel":"outbox","event_id":"8c5959a3-2950-4141-aa78-60bd6dc53dc8","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"bc7db2cb-945d-466f-82ac-ed564a409141","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"12","kind":"obligation.conflicted"}
+worker-1    | {"channel":"outbox","event_id":"04264ff8-cedb-4314-9f72-b3e2b80d22f3","root_id":"b5f70509-7bc1-59d8-a826-e0fdbc4dc22d","sequence":"13","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"0af8cb56-79b2-4106-bbaf-0b604b592536","root_id":"d8f6cf39-597f-5ae7-9446-da20d582dd9d","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"80441fd8-9338-4eab-9ff7-2c7c850f6735","root_id":"d8f6cf39-597f-5ae7-9446-da20d582dd9d","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"d7196f11-cdc0-44a2-a962-b71919eddd05","root_id":"d8f6cf39-597f-5ae7-9446-da20d582dd9d","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"26b2ef87-7955-4504-8caa-f7e9ecd753ff","root_id":"d8f6cf39-597f-5ae7-9446-da20d582dd9d","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"9c1f28d9-cf95-4357-a3c6-f647f4e117e0","root_id":"d8f6cf39-597f-5ae7-9446-da20d582dd9d","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"288280f9-00eb-4918-9765-e33cf9a5cbb6","root_id":"90f8c90f-c98f-5b3c-acd0-5fdcb6d3c186","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"0a03d6d5-0515-4c47-b000-61697ae04018","root_id":"90f8c90f-c98f-5b3c-acd0-5fdcb6d3c186","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"7e780738-687f-4281-8dd3-076864a3a2f6","root_id":"90f8c90f-c98f-5b3c-acd0-5fdcb6d3c186","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"29fd3ea8-69df-453d-90c7-864b1e3f52e9","root_id":"90f8c90f-c98f-5b3c-acd0-5fdcb6d3c186","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"8fe2dfea-dce1-42a9-9fc5-5ea0636dcfeb","root_id":"90f8c90f-c98f-5b3c-acd0-5fdcb6d3c186","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"8cb0d66a-5514-421d-a674-c58949aa9532","root_id":"8d1e7e67-7bbf-54bf-9d83-8c9ea367b7a7","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"84dc4af8-3b52-4d7c-8361-e83ef7005e52","root_id":"8d1e7e67-7bbf-54bf-9d83-8c9ea367b7a7","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"fb13a001-7e0f-415f-9c33-9204e6d3901e","root_id":"8d1e7e67-7bbf-54bf-9d83-8c9ea367b7a7","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"2c5bfd1a-7d8f-4e6d-bc09-d2fe614317a9","root_id":"8d1e7e67-7bbf-54bf-9d83-8c9ea367b7a7","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"965fe701-25b4-48f7-b8cb-52170bd7363b","root_id":"8d1e7e67-7bbf-54bf-9d83-8c9ea367b7a7","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"1a1a83cc-107c-47fe-9ac7-44ecec6180a6","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"1","kind":"task.drafted"}
+worker-1    | {"channel":"outbox","event_id":"c3a26c2e-5f31-41ed-8b2b-0bab795fa3f2","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"2","kind":"task.confirm"}
+worker-1    | {"channel":"outbox","event_id":"38a13a76-d27d-49f3-a344-27530c32eaf9","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"3","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"fd2be500-b032-467b-9cf9-dcd143e2ba3f","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"4","kind":"review.requested"}
+worker-1    | {"channel":"outbox","event_id":"4c55c108-5da6-46c6-8c25-882369c23d96","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"5","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"098b9a72-3676-4e97-8c6e-7929c0790b44","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"6","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"d07548c6-7533-4c1e-93b8-6de749641a3b","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"7","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f3a05f14-5a5e-49db-ab01-b4ff73651cc1","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"8","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"f4bd0464-c647-49d1-b310-b93aced535a5","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"9","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"50da9111-e0f3-4dad-8008-599146cd4b84","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"10","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"0503f04c-f7a5-4949-abba-b243c3802579","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"11","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"e9d811a8-1b63-4270-bdeb-0224d326bd21","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"12","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"30606bec-b0f0-4606-8a1a-de4543d14145","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"13","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"df17b143-4f81-4c58-bb77-a4838ad29937","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"14","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"4db2e720-40d5-4487-ad2f-d86d4036f729","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"15","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"62f04845-65aa-4437-aac8-6fd2675ed020","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"16","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"6592a7cc-35ea-4b9d-9084-ff8f52d2a175","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"17","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"5a91e28d-47c0-4a49-8606-9c6cabd74d3a","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"18","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"56054208-f023-4793-80b5-b49767e32635","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"19","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"99d42763-71e4-42ed-9e77-03a8c87c715f","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"20","kind":"task.read"}
+worker-1    | {"channel":"outbox","event_id":"4560a94e-d088-4f74-9ae2-d0b6855bf0d9","root_id":"3cbf1bfd-40e2-54c0-bd64-084d74899cf6","sequence":"21","kind":"task.read"}

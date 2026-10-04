@@ -1,0 +1,1 @@
+Protected test configuration retained/prepared. Edit the operator identity and OIDC issuer/audience/JWKS fields before authenticated use. Provider connectors remain disabled in the generated operator configuration.

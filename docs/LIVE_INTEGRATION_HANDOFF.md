@@ -72,10 +72,22 @@ The hosted gateway still binds one original root and cannot select another task.
 Evidence under [evidence/live-integration](evidence/live-integration/) records the
 unchanged baseline and incremental/final local checks. Baseline: 243 Python unit
 tests, 20 reference tests, six Node vectors and the unchanged archived startup
-passed. The early `baseline-integration` files are an **early regression run** of
+passed. Candidate `28361ff91aa421ebddab48582d4d0e9c891ef082` passed all **473 unit
+tests, 150 PostgreSQL integration tests, fifteen browser workflows, 20 reference
+tests, six Node vectors and 55 client conformance assertions**, with zero skips.
+Its committed archive passed fresh startup, locked build, 134-file deployed-source
+equality and actual process/storage/hosted-agent physical isolation probes. The
+agent probe produced zero provider-call/effect deltas and unchanged storage;
+its running-profile route and live-model checks remain explicitly NOT_RUN.
+The same candidate's separate self-hosted test composition also started with
+all current migrations and zero tasks/operations/connections. See the
+[evidence guide](evidence/live-integration/README.md) and
+[verification manifest](evidence/live-integration/verification-manifest.json).
+The early `baseline-integration` files are an **early regression run** of
 the original 80 integration tests during incremental development, not an
-unchanged-checkout integration claim. Final source/test totals and command hashes
-are recorded in the final verification manifest when that run completes.
+unchanged-checkout integration claim. Final source/configuration hashes and
+command identities are recorded in the verification manifest. Earlier failed
+checks are retained separately with their corrections and exact scope.
 
 Local connector tests use deterministic provider transports and assert actual
 fixture state changes, trusted readback, unknown holds, no duplicate mutating

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "configFile": "/workspace/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/workspace/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-integration.spec.ts",
+      "file": "live-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "report package proposal, exact review and guarded write use the original durable root",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7895,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading 'sha256')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading 'sha256')\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:164:150",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                      "column": 150,
+                      "line": 164
+                    },
+                    "snippet": "  162 |   const prepared=before.recovery[0];\n  163 |   const reviewed=completedResume\n> 164 |     ? {content:prepared.proposed_content,sha256:before.operations.find((item:any)=>item.operation_id===prepared.forward_operation_id).binding.payload.sha256}\n      |                                                                                                                                                      ^\n  165 |     : await get(page,`/agent/tasks/${root}/review`);\n  166 |   expect(reviewed.content).toContain(content);\n  167 |   expect(createHash('sha256').update(reviewed.content).digest('hex')).toBe(reviewed.sha256);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                        "column": 150,
+                        "line": 164
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading 'sha256')\n\n  162 |   const prepared=before.recovery[0];\n  163 |   const reviewed=completedResume\n> 164 |     ? {content:prepared.proposed_content,sha256:before.operations.find((item:any)=>item.operation_id===prepared.forward_operation_id).binding.payload.sha256}\n      |                                                                                                                                                      ^\n  165 |     : await get(page,`/agent/tasks/${root}/review`);\n  166 |   expect(reviewed.content).toContain(content);\n  167 |   expect(createHash('sha256').update(reviewed.content).digest('hex')).toBe(reviewed.sha256);\n    at /workspace/steerarco/tests/browser/live-integration.spec.ts:164:150"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-04T19:30:34.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/live-integration.spec.ts",
+                    "column": 150,
+                    "line": 164
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-bf9c279adb8442306cfd",
+          "file": "live-integration.spec.ts",
+          "line": 224,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-04T19:30:32.770Z",
+    "duration": 11036.028,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

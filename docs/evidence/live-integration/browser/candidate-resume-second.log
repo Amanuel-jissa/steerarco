@@ -1,0 +1,43 @@
+
+Running 3 tests using 1 worker
+
+(node:350993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:350993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (7.2s)
+  ✘  2 tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (7.8s)
+(node:353269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:353269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/browser/live-integration.spec.ts:386:1 › connected review rejects changed provider request bytes, headers and commitments (1.4s)
+
+
+  1) tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    Error: page.evaluate: Error: HTTP 403
+        at eval (eval at evaluate (:290:30), <anonymous>:5:29)
+        at async <anonymous>:316:30
+        at eval (eval at evaluate (:290:30), <anonymous>:5:29)
+        at async <anonymous>:316:30
+        at get (/workspace/steerarco/tests/browser/live-integration.spec.ts:16:68)
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:163:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+  2 passed (21.4s)

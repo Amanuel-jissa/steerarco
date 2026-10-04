@@ -94,6 +94,16 @@ explicitly designated accounts, calendar/repository/test recipients and authorit
 no invented destination or production testing is permitted. Missing inputs must
 be named precisely, and only their dependent checks remain NOT_RUN/BLOCKED.
 
+Final candidate `28361ff` has 473 unit, 150 PostgreSQL integration and fifteen
+archived-checkout browser checks passing with zero skips, plus reference,
+contract, build, deployed-source and physical isolation checks. The independent
+self-hosted test composition also passed current-source startup with no tasks or
+connections. [Current evidence](evidence/live-integration/README.md) binds those
+results to source/configuration hashes and separates fixtures, earlier failures
+and every pending live qualification. Completed-root history checks in
+`tests/integration/test_execution_history.py` assert the stored validated IR,
+unchanged accounting, tenant/current-reader denial and absence of write grants.
+
 Graphical polish, matched benchmarks and operator studies are distinct later
 milestones in `tests/backlog.json`. The front panel and block diagram must render
 the same validated execution representation. E07/E08 report completion,

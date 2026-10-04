@@ -1,0 +1,28 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 15 tests using 1 worker
+
+(node:533643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:533643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 ../tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (3.0s)
+  ✓   2 ../tests/browser/live-integration.spec.ts:127:1 › service catalog is honest and fixture identity cannot register live credentials (1.9s)
+  ✓   3 ../tests/browser/live-integration.spec.ts:167:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (1.5s)
+  ✓   4 ../tests/browser/live-integration.spec.ts:204:1 › management views remain readable at a narrow viewport (1.6s)
+  ✓   5 ../tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (9.4s)
+  ✓   6 ../tests/browser/live-integration.spec.ts:399:1 › connected review rejects changed provider request bytes, headers and commitments (689ms)
+  ✓   7 ../tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (698ms)
+  ✓   8 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (9.4s)
+  ✓   9 ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (12.0s)
+  ✓  10 ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (8.7s)
+  ✓  11 ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (9.6s)
+  ✓  12 ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (4.4s)
+  ✓  13 ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (3.4s)
+  ✓  14 ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (3.7s)
+  ✓  15 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (20.4s)
+
+  15 passed (1.5m)

@@ -1,0 +1,49 @@
+
+Running 1 test using 1 worker
+
+(node:383650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:383650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (17.3s)
+
+
+  1) tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByTestId('execution-diagram')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 10000ms[22m
+    [2m  - waiting for getByTestId('execution-diagram')[22m
+
+
+      203 |   expect(run.ledger.find((row:any)=>row.dimension==='write_ops').held).toBe('1');
+      204 |   await page.getByRole('tab',{name:'Executed route',exact:true}).click();
+    > 205 |   await expect(page.getByTestId('execution-diagram')).toBeVisible();
+          |                                                       ^
+      206 |   expect(JSON.parse((await page.getByTestId('executed-ir').textContent())!)).toEqual(await get(page,`/agent/tasks/${root}/graph`));
+      207 | });
+      208 |
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:205:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace .runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 

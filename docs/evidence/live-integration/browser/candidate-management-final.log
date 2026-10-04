@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:437233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:437233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (5.0s)
+  ✓  2 tests/browser/live-integration.spec.ts:127:1 › service catalog is honest and fixture identity cannot register live credentials (3.5s)
+  ✓  3 tests/browser/live-integration.spec.ts:167:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (4.0s)
+  ✓  4 tests/browser/live-integration.spec.ts:204:1 › management views remain readable at a narrow viewport (2.7s)
+  ✓  5 tests/browser/live-integration.spec.ts:399:1 › connected review rejects changed provider request bytes, headers and commitments (913ms)
+
+  5 passed (18.5s)

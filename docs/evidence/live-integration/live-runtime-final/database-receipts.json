@@ -1,0 +1,37 @@
+{
+  "server_version": "18.0 (Debian 18.0-1.pgdg12+3)",
+  "recorded_migration_count": 20,
+  "recorded_migrations": [
+    "002_kernel",
+    "003_recovery",
+    "004_kernel_hardening",
+    "005_read_projections",
+    "006_contract_digests",
+    "007_binding_pins",
+    "008_recovery_sequencing",
+    "009_fixed_execution",
+    "010_api_command_identity",
+    "011_cancel_recovery_choice",
+    "012_security_search_path",
+    "013_validation_ready_guard",
+    "014_domain_packages",
+    "015_delegated_documents",
+    "016_service_connections",
+    "017_agent_enrollment",
+    "018_scope_rules",
+    "019_connected_execution",
+    "020_live_authentication",
+    "021_execution_history"
+  ],
+  "structural_001_applied": true,
+  "tenant_count": 1,
+  "membership_kinds": [
+    "HUMAN",
+    "SERVICE"
+  ],
+  "root_count": 0,
+  "operation_count": 0,
+  "connection_count": 0,
+  "all_live_connectors_disabled": true,
+  "restricted_live_roles": true
+}
