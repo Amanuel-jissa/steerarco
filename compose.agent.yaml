@@ -1,0 +1,100 @@
+# Additive hosted-agent profile. Use scripts/agent-compose.sh after dev-up.sh.
+# Environment files are operator-owned configuration, never filesystem mounts.
+x-agent-process: &agent-process
+  image: steerarco-m1:local
+  platform: ${STEERARCO_PLATFORM:?Use scripts/agent-compose.sh}
+  init: true
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+  pids_limit: 64
+  mem_limit: 256m
+  cpus: 1
+  logging:
+    driver: local
+    options: {max-size: "1m", max-file: "2"}
+  environment: &agent-no-proxy
+    HTTP_PROXY: ""
+    HTTPS_PROXY: ""
+    ALL_PROXY: ""
+    http_proxy: ""
+    https_proxy: ""
+    all_proxy: ""
+    NO_PROXY: "*"
+    no_proxy: "*"
+
+services:
+  api:
+    networks: [agent-api-upstream]
+  agent-gateway:
+    <<: *agent-process
+    command: [python, -m, steerarco.agent_gateway]
+    environment:
+      <<: *agent-no-proxy
+      STEERARCO_AGENT_ROOT: ${STEERARCO_AGENT_ROOT:?Set the single approved hosted agent root}
+    networks: [agent-runtime, agent-api-upstream]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8080),timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  model-egress:
+    <<: *agent-process
+    command: [python, -m, steerarco.model_egress]
+    environment:
+      <<: *agent-no-proxy
+      STEERARCO_MODEL_URL: ${STEERARCO_MODEL_URL:-https://api.openai.com/v1/chat/completions}
+    networks: [model-egress, model-internet]
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8094),timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  model-bridge:
+    <<: *agent-process
+    command: [python, -m, steerarco.agents.model_bridge, --host, 0.0.0.0, --port, "8091"]
+    env_file: .local/model-bridge.env
+    environment:
+      <<: *agent-no-proxy
+      STEERARCO_API_URL: http://agent-gateway:8080
+      STEERARCO_INTERNAL_HTTP: "1"
+      STEERARCO_AGENT_ROOT: ${STEERARCO_AGENT_ROOT:?Set the single approved hosted agent root}
+      STEERARCO_MODEL_URL: ${STEERARCO_MODEL_URL:-https://api.openai.com/v1/chat/completions}
+      HTTPS_PROXY: http://model-egress:8094
+      https_proxy: http://model-egress:8094
+      NO_PROXY: agent-gateway,localhost,127.0.0.1
+      no_proxy: agent-gateway,localhost,127.0.0.1
+    networks: [agent-runtime, model-egress]
+    depends_on:
+      agent-gateway: {condition: service_healthy}
+      model-egress: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8091),timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  agent:
+    <<: *agent-process
+    command: [python, -m, steerarco.agents.run, --root, "${STEERARCO_AGENT_ROOT:?Set the single approved hosted agent root}", --objective, "${STEERARCO_AGENT_OBJECTIVE:-Complete the approved task}"]
+    env_file: .local/agent.env
+    environment:
+      <<: *agent-no-proxy
+      STEERARCO_API_URL: http://agent-gateway:8080
+      STEERARCO_MODEL_BRIDGE_URL: http://model-bridge:8091
+      STEERARCO_INTERNAL_HTTP: "1"
+      STEERARCO_AGENT_ROOT: ${STEERARCO_AGENT_ROOT:?Set the single approved hosted agent root}
+    networks: [agent-runtime]
+    depends_on:
+      agent-gateway: {condition: service_healthy}
+      model-bridge: {condition: service_healthy}
+    restart: "no"
+
+networks:
+  agent-runtime: {internal: true}
+  agent-api-upstream: {internal: true}
+  model-egress: {internal: true}
+  model-internet:

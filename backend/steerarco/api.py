@@ -35,6 +35,8 @@ class Application:
         if not operator_key:raise ValueError('OPERATOR_BOOTSTRAP_KEY_REQUIRED')
         self.db=db;self.store=store;self.operator_key=operator_key;self.secret=(challenge_secret or operator_key).encode();self.recovery=recovery
         self.sessions={};self.session_lock=threading.Lock();self.command_locks=[threading.RLock() for _ in range(256)]
+        from .governed import GovernedAPI
+        self.governed=GovernedAPI(self)
     def nonce(self,kind,identity,digest):
         return hmac.new(self.secret,f'{kind}:{identity}:{digest}'.encode(),hashlib.sha256).hexdigest()
     def authenticate(self,headers):
@@ -104,6 +106,8 @@ class Application:
         op=next((o for o in ops if o['slot_name']=='invoice-send-primary'),None)
         return {'schema_version':'steerarco.run/1','tenant_id':identity['tenant_id'],'root_id':root,'run_id':fixtures.child_id(root,'run'),'semantic_digest':semantic_digest('ir',op['plan']['ir']) if op else '0'*64,'lifecycle':r['lifecycle'],'outcome':r['outcome'],'health_flags':flags,'as_of_sequence':str(int(r['next_event_seq'])-1),'ledger':[{k:b[k] for k in ('scope_id','dimension','approved','spent','held')} for b in s['budgets']],'unresolved_operation_ids':unknown,'unresolved_obligation_ids':unresolved}
     def read(self,identity,path):
+        if path.startswith('/agent/'):
+            return self.governed.read(identity,path)
         if path=='/local/session':return {'identity':{k:v for k,v in identity.items() if k in ('name','tenant_id','principal_id','kind')},'csrf':identity.get('csrf')}
         if path=='/local/catalog':
             clients=self.db.read_index(identity['tenant_id'],identity['principal_id'],'clients');invoice=fixtures.catalog(identity['tenant_id'])
@@ -149,6 +153,10 @@ class Application:
     def mutate(self,identity,path,key,p):
         if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
         if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
+        # A replayed model admission is explicitly non-dispatchable. Returning a
+        # cached ADMITTED API result would incorrectly grant a second network call.
+        if re.fullmatch(r'/agent/tasks/[0-9a-f-]+/model-requests',path):
+            return self.governed.mutate(identity,path,key,p)
         wire_digest=digest('api-command',p)
         # A bounded local lock avoids duplicate staging by concurrent HTTP threads;
         # the durable original-wire identity survives crashes and process restarts.
@@ -158,8 +166,10 @@ class Application:
             if cached is not None:return cached
             result=self._mutate(identity,path,key,p)
             return self.db.check_api_command(identity['tenant_id'],identity['principal_id'],path,key,wire_digest,result)
-    def _mutate(self,identity,path,key,p):
+    def _mutate(self,identity,path,key,p,*,execution_scope_id=None):
         if not re.fullmatch(r'[!-~]{1,128}',key):raise ContractError('INVALID_IDEMPOTENCY_KEY')
+        if path.startswith('/agent/'):
+            return self.governed.mutate(identity,path,key,p)
         tenant=identity['tenant_id'];actor=identity['principal_id'];params=p.get('parameters',{})
         if path=='/tasks/drafts':
             command_schema('draft',p)
@@ -189,7 +199,12 @@ class Application:
                 if params['contract_revision']!=r['current_revision']:raise ContractError('VERSION_CHANGED')
                 existing=next((o for o in s['operations'] if o['slot_name']=='invoice-send-primary'),None)
                 if existing:return self.result(root,existing['state'],'/v1/tasks/'+root)
-                self.invoke(identity,'read','projection-'+raw_digest(key.encode()),{'root_id':root,'expected_revision':p['expected_revision']})
+                if execution_scope_id is not None:
+                    context=self.governed.registry.check_active(tenant,actor,root)
+                    if context['scope_id']!=execution_scope_id:raise ContractError('SCOPE_DENIED')
+                    self.governed.registry.command(tenant,actor,'observe','projection-'+raw_digest(key.encode()),{'root_id':root})
+                else:
+                    self.invoke(identity,'read','projection-'+raw_digest(key.encode()),{'root_id':root,'expected_revision':p['expected_revision']})
                 contents=fixtures.content(tenant);pdf=fixtures.invoice_pdf(tenant)
                 folder=os.environ.get('STEERARCO_FIXTURE_DIR')
                 if folder:
@@ -201,12 +216,12 @@ class Application:
                 config=r.get('fixture_config',{'profile':'qualified_fake','fault':'accept'});config_digest=raw_digest(canonical({'provider':'fixture-v1','profile':config['profile']}))
                 rd=request_commitment(body,config_digest,fixtures.registry()[1]['adapter'],msg['sender_identity_id'])
                 package=fixtures.execution_package(tenant,root,c,msg);opid=fixtures.child_id(root,'send');review=fixtures.child_id(root,'review')
-                binding={'mode':'FORWARD','reconciles_operation_id':None,'tenant_id':tenant,'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'effect_slot':'invoice-send-primary','generation':'1','node_id':fixtures.child_id(root,'send-node'),'action':package['action']['action'],'contract_revision':'1','plan_revision':'1','policy_epoch':'1','manifest_digest':semantic_digest('message',msg),'request_digest':rd,'payload':payload,'adapter_config_digest':config_digest,'provider_key':f'sa1-{tenant}-{opid}'}
+                binding={'mode':'FORWARD','reconciles_operation_id':None,'tenant_id':tenant,'root_id':root,'scope_id':execution_scope_id or r['root_scope_id'],'operation_id':opid,'effect_slot':'invoice-send-primary','generation':'1','node_id':fixtures.child_id(root,'send-node'),'action':package['action']['action'],'contract_revision':'1','plan_revision':'1','policy_epoch':'1','manifest_digest':semantic_digest('message',msg),'request_digest':rd,'payload':payload,'adapter_config_digest':config_digest,'provider_key':f'sa1-{tenant}-{opid}'}
                 bd=semantic_digest('operation-binding',binding);inv=fixtures.catalog(tenant)
                 op={'operation_id':opid,'tenant_id':tenant,'plan':package,'manifest':msg,'request_bytes':str(len(body))}
                 validation=self.validate_package(op,c).to_dict()
                 msg['_fixture_config']=config
-                result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':r['root_scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'run_id':fixtures.child_id(root,'run'),'validation_report':validation,'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
+                result=self.invoke(identity,'propose',key,{'root_id':root,'scope_id':binding['scope_id'],'operation_id':opid,'node_id':binding['node_id'],'slot_name':'invoice-send-primary','generation':'1','contract_revision':'1','plan_revision':'1','policy_epoch':'1','action_digest':binding['action']['digest'],'request_digest':rd,'binding_digest':bd,'payload_resource_id':payload['blob_id'],'adapter_config_digest':config_digest,'provider_key':binding['provider_key'],'retry_until':c['deadline'],'request_bytes':str(len(body)),'binding':binding,'manifest':msg,'plan':package,'review_id':review,'nonce_digest':raw_digest(self.nonce('review',review,bd).encode()),'run_id':fixtures.child_id(root,'run'),'validation_report':validation,'evidence_records':[fixtures.rendering_evidence(tenant,root,msg,c)],'source_versions':{'client_id':inv['client_id'],'contact_id':inv['contact_id'],'contact_revision':'1','invoice_version_id':inv['invoice_version_id'],'catalog_revision':'1'}})
                 return self.result(root,result.get('state','PROPOSED'),'/v1/tasks/'+root)
             if verb in ('cancel','pause'):
                 result=self.invoke(identity,verb,key,{'root_id':root,'expected_revision':p['expected_revision'],**(params if verb=='cancel' else {})});return self.result(root,result.get('state',verb.upper()),'/v1/tasks/'+root)

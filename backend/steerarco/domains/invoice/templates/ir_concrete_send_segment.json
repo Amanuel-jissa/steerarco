@@ -1,0 +1,78 @@
+{
+  "schema_version": "steerarco.ir/1",
+  "tenant_id": "72ed9370-4098-54f3-9eca-3a020d173d17",
+  "root_id": "bdbe99ba-344f-5550-a45e-942866f22e6d",
+  "plan_id": "437412ef-0328-5cd0-bf91-6e41618bb5a2",
+  "revision": "1",
+  "contract_revision": "1",
+  "contract_digest": "ce9c32d39d6d39867d0fa5cfcdb25b10194118a992e40850a11eeb331b01df50",
+  "policy_epoch": "5",
+  "domain_digest": "fbe9510ccadab91c65318715e7ec930e2a398308b1b1c74e27ed25bfe2c9b7ec",
+  "evidence_digest": "a898e2e346ab1fd4fef31a5e8da977f760121af05782dd7365c9fbd81de48fb6",
+  "compiler_version": "reference-1.1",
+  "nodes": [
+    {
+      "node_id": "64e5e895-5f75-540b-b9b8-7cacadac5af0",
+      "call_path": [
+        "invoice",
+        "send"
+      ],
+      "action": {
+        "name": "mail.send",
+        "version": "1",
+        "digest": "e3425579280ac04e01dd8aebfac1489578d521b5029323486600f07d2b45596a"
+      },
+      "effect_slot": "invoice-send-primary",
+      "inputs": [
+        {
+          "name": "message",
+          "type": "message_manifest_ref",
+          "schema_digest": "24990384819974b7b04287a6b34da5f244ca1bdca128a6153718e3efeb10f21a",
+          "required": true,
+          "client_id": "965d7229-e4c2-5776-8116-78d44c35a0b3"
+        }
+      ],
+      "outputs": [],
+      "bindings": {
+        "message": {
+          "kind": "object",
+          "type": "message_manifest_ref",
+          "object_id": "8ab7bb1f-46d0-51bb-a29c-828ea6eef243"
+        }
+      },
+      "guard": {
+        "op": "atom",
+        "name": "exact_approval_valid",
+        "args": [
+          {
+            "kind": "object",
+            "type": "operation",
+            "id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46"
+          }
+        ]
+      },
+      "barrier": "NONE",
+      "conditional": false
+    }
+  ],
+  "edges": [],
+  "segment_goal": {
+    "op": "atom",
+    "name": "modeled.mail_accepted",
+    "args": [
+      {
+        "kind": "object",
+        "type": "operation",
+        "id": "2ae5d117-8fb2-528b-bf2d-31136d4e5b46"
+      }
+    ]
+  },
+  "limits": {
+    "max_objects": "64",
+    "max_actions": "2000",
+    "max_expansions": "100000",
+    "max_depth": "32",
+    "max_time_ms": "2000",
+    "max_memory_bytes": "268435456"
+  }
+}

@@ -1,0 +1,1272 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SteerArco governed agents",
+    "version": "1.0.0",
+    "description": "Extension API. Byte limits are UTF-8 limits checked by implementations. Package installation never executes arbitrary uploaded code. Local fixture authentication is not production OIDC."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "paths": {
+    "/agent/packages": {
+      "get": {
+        "summary": "List tenant-installed packages",
+        "parameters": [],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/packages/available": {
+      "get": {
+        "summary": "Inspect trusted operator-installed package candidates",
+        "parameters": [],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/packages/install": {
+      "post": {
+        "summary": "Install an exact reviewed package reference",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageRef"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/packages/revoke": {
+      "post": {
+        "summary": "revoke package use",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "digest"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/packages/enable": {
+      "post": {
+        "summary": "enable package use",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "digest"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/proposals": {
+      "post": {
+        "summary": "Propose an immutable task without authority",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskEnvelope"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/proposals/{proposal_id}": {
+      "get": {
+        "summary": "Read proposal with current tenant/root permissions",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/proposals/{proposal_id}/accept": {
+      "post": {
+        "summary": "Bind exact reviewed envelope to a draft root",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "envelope_digest": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "envelope_digest"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}": {
+      "get": {
+        "summary": "Read durable status and accounting",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/observations": {
+      "get": {
+        "summary": "Read permitted metered package observations",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/confirm": {
+      "post": {
+        "summary": "Human confirm through existing kernel command",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./openapi.json#/components/schemas/confirmRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/cancel": {
+      "post": {
+        "summary": "Human cancel through existing kernel command",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./openapi.json#/components/schemas/cancelRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/segments": {
+      "post": {
+        "summary": "Propose a bounded concrete action on the original root",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionProposal"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/review": {
+      "get": {
+        "summary": "Review exact frozen arguments, content and plan",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/approve": {
+      "post": {
+        "summary": "Approve only displayed immutable binding and plan",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExactApproval"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/prepare": {
+      "post": {
+        "summary": "Compatibility human review preparation; never agent authority",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/tasks/{root}/model-requests": {
+      "post": {
+        "summary": "Admit one exact charged model request; duplicate never grants dispatch",
+        "parameters": [
+          {
+            "name": "root",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            }
+          }
+        ],
+        "security": [
+          {
+            "agentBearer": []
+          },
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "agentBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "humanSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "steerarco_session"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token"
+      }
+    },
+    "schemas": {
+      "PackageRef": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "ModelPolicy": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "model": {
+            "type": "string"
+          },
+          "max_output_bytes": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "source_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "endpoint",
+          "model",
+          "max_output_bytes",
+          "source_fields"
+        ],
+        "additionalProperties": false
+      },
+      "InvoicePayload": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.invoice.task/1"
+          },
+          "profile": {
+            "enum": [
+              "qualified_fake",
+              "conservative_fake"
+            ]
+          },
+          "fault": {
+            "enum": [
+              "accept",
+              "drop_response",
+              "delay_response"
+            ]
+          }
+        },
+        "required": [
+          "schema_version"
+        ],
+        "additionalProperties": false
+      },
+      "ReportPayload": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.internal_report.task/1"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "schema_version",
+          "title",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "TaskEnvelope": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.task_envelope/1"
+          },
+          "package": {
+            "$ref": "#/components/schemas/PackageRef"
+          },
+          "payload": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InvoicePayload"
+              },
+              {
+                "$ref": "#/components/schemas/ReportPayload"
+              }
+            ]
+          },
+          "model_policy": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ModelPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "package",
+          "payload"
+        ],
+        "additionalProperties": false
+      },
+      "ActionProposal": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.action_proposal/1"
+          },
+          "action": {
+            "enum": [
+              "invoice.prepare",
+              "invoice.dispatch",
+              "report.prepare",
+              "report.update"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "action",
+          "arguments"
+        ],
+        "additionalProperties": false
+      },
+      "ExactApproval": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "binding_digest": {
+                "type": "string"
+              },
+              "challenge": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "binding_digest",
+              "challenge"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "binding_digest": {
+                "type": "string"
+              },
+              "plan_digest": {
+                "type": "string"
+              },
+              "challenge": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "binding_digest",
+              "plan_digest",
+              "challenge"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ModelRequest": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.model_request/1"
+          },
+          "request_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "request_bytes": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "output_max_bytes": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "model": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_digest",
+          "request_bytes",
+          "output_max_bytes",
+          "endpoint",
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

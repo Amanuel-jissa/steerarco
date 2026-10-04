@@ -69,7 +69,7 @@ class Database:
         after = datetime.now(timezone.utc)
         if not 180000 <= int(info['version']) < 190000 or info['fsync'] != 'on' or info['synchronous_commit'] not in ('on', 'remote_apply'):
             raise KernelError('AUTHORITY_UNAVAILABLE')
-        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity','011_cancel_recovery_choice','012_security_search_path','013_validation_ready_guard'} <= installed:
+        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity','011_cancel_recovery_choice','012_security_search_path','013_validation_ready_guard','014_domain_packages','015_delegated_documents'} <= installed:
             raise KernelError('SCHEMA_VERSION_MISMATCH')
         if not before.timestamp()-2 <= info['server_time'].timestamp() <= after.timestamp()+2:
             raise KernelError('CLOCK_SKEW')
@@ -156,6 +156,7 @@ class Database:
             if not conn.execute('SELECT steerarco.can_read() AS allowed').fetchone()['allowed']:
                 raise KernelError('POLICY_DENIED')
             # Row policies also recheck current membership and root/client scope.
+            from .domains import legacy_projection_queries
             result: dict[str, Any] = {}
             queries = {
                 'roots': '''SELECT r.*,c.body AS contract,c.digest AS contract_digest FROM steerarco.roots r JOIN steerarco.contract_revisions c USING(tenant_id,root_id) WHERE c.revision=r.current_revision''',
@@ -178,8 +179,7 @@ class Database:
                 'resources': 'SELECT * FROM steerarco.dependency_resources',
                 'clients': 'SELECT * FROM steerarco.clients',
                 'contacts': 'SELECT * FROM steerarco.contacts',
-                'invoices': 'SELECT * FROM steerarco.invoice_versions',
-                'invoice_pointers': 'SELECT * FROM steerarco.current_invoice_pointer',
+                **legacy_projection_queries(),
                 'receipts': 'SELECT * FROM steerarco.receipts',
                 'evidence': 'SELECT body FROM steerarco.evidence WHERE invalidated_at IS NULL AND expires_at>clock_timestamp()',
             }
@@ -261,8 +261,17 @@ def seed_fixture(admin_dsn: str) -> dict[str, dict[str, str]]:
                          (t,ids['connector'],hashlib.sha256(b'{"profile":"qualified_fake","provider":"fixture-v1"}').hexdigest(),hashlib.sha256(b'fake-adapter-v1').hexdigest(),Jsonb({'safe_ambiguity_replay':True,'window_seconds':'86400','profile':'QUALIFIED_FAKE_ONLY'}),'fixture://broker-token'))
             conn.execute('INSERT INTO steerarco.connector_configs VALUES(%s,%s,2,%s,%s,%s,%s,true) ON CONFLICT DO NOTHING',
                          (t,ids['connector'],hashlib.sha256(b'{"profile":"conservative_fake","provider":"fixture-v1"}').hexdigest(),hashlib.sha256(b'fake-adapter-v1').hexdigest(),Jsonb({'safe_ambiguity_replay':False,'window_seconds':'0','profile':'CONSERVATIVE_FAKE_ONLY'}),'fixture://broker-token'))
-            conn.execute('INSERT INTO steerarco.clients VALUES(%s,%s,%s,1) ON CONFLICT DO NOTHING',(t,ids['client'],'Example Client '+name.upper()))
-            conn.execute('INSERT INTO steerarco.contacts VALUES(%s,%s,%s,%s,1) ON CONFLICT DO NOTHING',(t,ids['client'],ids['contact'],f'billing-{name}@example.test'))
-            conn.execute('INSERT INTO steerarco.invoice_versions VALUES(%s,%s,%s,%s,%s,%s,now(),true) ON CONFLICT DO NOTHING',(t,ids['client'],ids['invoice'],ids['invoice'],Jsonb({'invoice_number':f'INV-{name.upper()}-001','currency':'USD','amount_minor':'12500','client_name':'Example Client '+name.upper(),'description':'Synthetic October consulting'}),'fixture-v1'))
-            conn.execute('INSERT INTO steerarco.current_invoice_pointer VALUES(%s,%s,%s,1,%s,true) ON CONFLICT DO NOTHING',(t,ids['client'],ids['invoice'],Jsonb({'client_id':ids['client'],'source':'synthetic-v1'})))
+            # Administrative local fixture setup invokes trusted package hooks.
+            # No HTTP/agent-controlled name or package can grant entitlements.
+            from .domains import resolve
+            resolve('invoice').seed_resources(conn, t, ids, name)
+            for package_name in ('internal_report',):
+                resources = resolve(package_name).seed_resources(conn, t)
+                conn.execute("""UPDATE steerarco.memberships SET
+                    entitlement=jsonb_set(entitlement,'{client_ids}',
+                      (entitlement->'client_ids') || to_jsonb(%s::text)),revision=revision+1
+                    WHERE tenant_id=%s AND principal_id=ANY(%s::uuid[])
+                      AND entitlement->>'fixture_only'='true' AND revoked_at IS NULL
+                      AND NOT (entitlement->'client_ids' ? %s)""",
+                    (resources['client_id'], t, [ids[k] for k in ('human', 'agent', 'service')], resources['client_id']))
     return identities

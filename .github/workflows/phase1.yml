@@ -54,6 +54,21 @@ jobs:
           echo "CHROMIUM_PATH=$browser_path" >> "$GITHUB_ENV"
       - name: Run phase checks
         run: python scripts/acceptance.py --stack
+      - name: Exercise common agent workflows and hosted boundary
+        run: |
+          python scripts/demo-extensibility.py --approve-fixtures --output .runtime/extensibility-demo.json
+          python - <<'PY'
+          from pathlib import Path
+          Path('.local/agent.env').write_text('STEERARCO_AGENT_TOKEN=local-agent-a\n')
+          Path('.local/model-bridge.env').write_text('STEERARCO_MODEL_API_KEY=nonsecret-no-live-test\nSTEERARCO_MODEL_NAME=fixture-model\n')
+          for name in ('agent.env','model-bridge.env'):
+              (Path('.local')/name).chmod(0o600)
+          PY
+          export STEERARCO_AGENT_ROOT=$(python -c "import json; print(json.load(open('.runtime/extensibility-demo.json'))['tasks'][-1]['root_id'])")
+          scripts/agent-compose.sh up -d --wait --wait-timeout 120 agent-gateway model-egress model-bridge
+          python scripts/acceptance-agent-isolation.py --running-profile > docs/evidence/ci-agent-isolation.log
+          cp .runtime/extensibility-demo.json docs/evidence/ci-agent-demo.json
+          scripts/agent-compose.sh stop agent-gateway model-egress model-bridge
       - name: Prove committed fresh-checkout startup and browser workflow
         run: |
           scripts/dev-compose.sh stop

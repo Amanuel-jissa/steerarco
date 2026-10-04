@@ -185,6 +185,11 @@ def validate_record(value: Any, definition: str | None = None) -> dict:
     if errors:
         raise ContractError('SCHEMA_INVALID', errors[0].message[:300])
     _semantic_scalars(value)
+    if isinstance(value, dict) and value.get('schema_version') == 'steerarco.task/1':
+        # Document-only packages have no destination. Mail retains its exact
+        # one-recipient contract, independently rechecked by the mail adapter.
+        if any(a['name'] == 'mail.send' for a in value['scope']['allowed_actions']) and len(value['scope']['to']) != 1:
+            raise ContractError('INVALID_MAILBOX_SCOPE')
     if isinstance(value,dict) and value.get('schema_version') == 'steerarco.attempt/1':
         if uint63(value['number']) == 0: raise ContractError('INVALID_ATTEMPT_NUMBER')
         if value['ended_at'] and value['ended_at'] < value['started_at']: raise ContractError('INVALID_TIME_ORDER')

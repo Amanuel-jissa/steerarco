@@ -655,7 +655,7 @@
             "$ref": "#/$defs/Mailbox"
           },
           "maxItems": 1,
-          "minItems": 1
+          "minItems": 0
         },
         "cc": {
           "type": "array",

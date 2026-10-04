@@ -39,27 +39,27 @@
     },
     {
       "id": "B07",
-      "work_package": "Catalog import completeness, invoice projection and deterministic renderer",
+      "work_package": "Approved domain registry and generic task envelope; invoice package extraction; controlled internal-report package; catalog/render contracts",
       "depends_on": "B02/B06",
-      "exit_artifact": "Exact invoice fixture and provenance receipt"
+      "exit_artifact": "Immutable owner-installed package versions; both domains use common interfaces and trusted provenance"
     },
     {
       "id": "B08",
-      "work_package": "OIDC roles, exact review, front panel/history/recovery/admin",
+      "work_package": "OIDC roles, package administration, domain-aware exact review, front panel/history/recovery/admin",
       "depends_on": "B05-B07",
-      "exit_artifact": "E04 byte correspondence and entitlement tests"
+      "exit_artifact": "E04 exact argument/byte correspondence and package/role/tenant entitlement tests"
     },
     {
       "id": "B09",
-      "work_package": "Qualified Resend adapter, webhook ingestion and reconciliation",
+      "work_package": "Registered tool adapters and controlled gateway; model-request boundary; qualified Resend/webhook reconciliation",
       "depends_on": "B05/B08",
-      "exit_artifact": "E02 capability report; conservative fallback retained"
+      "exit_artifact": "Exact dispatch footprint; capability-specific E02 reports; conservative fallback and explicit external boundary"
     },
     {
       "id": "B10",
-      "work_package": "Fixed invoice workflow from confirmation to acceptance/recovery",
+      "work_package": "Provider-neutral governed API/SDK, real tool-using LLM and independent second client; invoice/report workflows",
       "depends_on": "B07-B09",
-      "exit_artifact": "Real authorized end-to-end tasks under gates"
+      "exit_artifact": "Two-domain same-kernel effects and durable accounting; client portability; missing live credentials NOT_RUN"
     },
     {
       "id": "B11",
@@ -69,15 +69,15 @@
     },
     {
       "id": "B12",
-      "work_package": "Bounded route search, independent validator, cache discipline",
+      "work_package": "Bounded supported-subset PDDL import, grounding and search; native validation and continuation/cache discipline",
       "depends_on": "B02/B10",
-      "exit_artifact": "E05 oracle and cost/depth tests; fixed baseline retained"
+      "exit_artifact": "E05 oracle/bounds tests; forged initial authority rejection; same-root continuation; fixed baseline retained"
     },
     {
       "id": "B13",
-      "work_package": "Isolation hardening, backup/failover/retention, observability/runbooks",
+      "work_package": "Agent/tool/model/output isolation, package upgrades, backup/failover/retention and runbooks",
       "depends_on": "B03-B12",
-      "exit_artifact": "E06 plus security review; all critical risks dispositioned"
+      "exit_artifact": "E06, actual bypass/credential/egress probes and security review; capability-specific qualification"
     },
     {
       "id": "B14",
@@ -86,6 +86,7 @@
       "exit_artifact": "E07/E08, gate report and explicit production decision"
     }
   ],
-  "first_implementation_milestone": "M1 transactional invoice slice; see final specification page",
-  "reference_milestone": "M0 supplied local model"
+  "first_implementation_milestone": "M1 transactional invoice slice accepted; extension adds approved invoice/report packages and portable governed agent clients without replacing kernel algorithms",
+  "reference_milestone": "M0 supplied local model",
+  "scope_revision": "Approved domain and agent extensibility, 2026-10-04; original B01-B14 IDs and historical M1 acceptance retained"
 }
