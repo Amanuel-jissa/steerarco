@@ -16,6 +16,7 @@ import json
 import os
 import re
 import secrets
+import ssl
 import stat
 import tempfile
 import threading
@@ -25,6 +26,7 @@ import webbrowser
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
@@ -271,6 +273,33 @@ class NoRedirect(HTTPRedirectHandler):
         raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED')
 
 
+# Only these fixed codes may leave the provider boundary. Never include Google's
+# description, raw response, exception text, code, secret or token in an error.
+TOKEN_ERROR_CODES = {
+    'invalid_client': 'GOOGLE_TOKEN_INVALID_CLIENT',
+    'invalid_grant': 'GOOGLE_TOKEN_INVALID_GRANT',
+    'redirect_uri_mismatch': 'GOOGLE_TOKEN_REDIRECT_MISMATCH',
+    'unauthorized_client': 'GOOGLE_TOKEN_UNAUTHORIZED_CLIENT',
+    'invalid_request': 'GOOGLE_TOKEN_INVALID_REQUEST',
+    'access_denied': 'GOOGLE_TOKEN_ACCESS_DENIED',
+    'temporarily_unavailable': 'GOOGLE_TOKEN_PROVIDER_UNAVAILABLE',
+}
+
+
+def token_error_code(status, raw):
+    fallback = ('GOOGLE_TOKEN_RATE_LIMITED' if status == 429 else
+                'GOOGLE_TOKEN_PROVIDER_UNAVAILABLE' if isinstance(status, int) and 500 <= status < 600 else
+                'GOOGLE_TOKEN_EXCHANGE_FAILED')
+    if not isinstance(raw, bytes) or len(raw) > 65536:
+        return fallback
+    try:
+        result = strict_loads(raw, allow_numbers=True)
+    except (Exception, KeyboardInterrupt):
+        return fallback
+    error = result.get('error') if isinstance(result, dict) else None
+    return TOKEN_ERROR_CODES.get(error, fallback) if isinstance(error, str) else fallback
+
+
 def exchange(code, verifier, client_id, client_secret, *, opener=None):
     body = urlencode({'code': code, 'code_verifier': verifier, 'client_id': client_id,
                       'client_secret': client_secret, 'redirect_uri': REDIRECT_URI,
@@ -278,15 +307,36 @@ def exchange(code, verifier, client_id, client_secret, *, opener=None):
     try:
         with (opener or build_opener(NoRedirect())).open(Request(TOKEN_URL, data=body,
                 headers={'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json'}), timeout=10) as response:
+            status = response.status
             raw = response.read(65537)
-            if response.status != 200 or len(raw) > 65536:
-                raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED')
+    except HTTPError as exc:
+        try:
+            with exc:
+                category = token_error_code(exc.code, exc.read(65537))
+        except (Exception, KeyboardInterrupt):
+            category = 'GOOGLE_TOKEN_EXCHANGE_FAILED'
+        raise SetupError(category) from None
+    except (URLError, OSError) as exc:
+        reason = exc.reason if isinstance(exc, URLError) else exc
+        category = ('GOOGLE_TOKEN_TLS_CERTIFICATE_ERROR' if isinstance(reason, ssl.SSLCertVerificationError) else
+                    'GOOGLE_TOKEN_TIMEOUT' if isinstance(reason, TimeoutError) else
+                    'GOOGLE_TOKEN_NETWORK_ERROR')
+        raise SetupError(category) from None
+    except (Exception, KeyboardInterrupt):
+        raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED') from None
+    if status != 200:
+        raise SetupError(token_error_code(status, raw)) from None
+    if not isinstance(raw, bytes) or len(raw) > 65536:
+        raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED') from None
+    try:
         result = strict_loads(raw, allow_numbers=True)
-        if not isinstance(result, dict) or 'error' in result or not isinstance(result.get('id_token'), str):
-            raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED')
-        return result['id_token']
-    except (Exception, KeyboardInterrupt) as exc:
-        raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED') from exc
+    except (Exception, KeyboardInterrupt):
+        raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED') from None
+    if isinstance(result, dict) and 'error' in result:
+        raise SetupError(token_error_code(status, raw)) from None
+    if not isinstance(result, dict) or not isinstance(result.get('id_token'), str) or not result['id_token']:
+        raise SetupError('GOOGLE_TOKEN_EXCHANGE_FAILED') from None
+    return result['id_token']
 
 
 def verified_subject(token, client_id, nonce, *, authentication=None):

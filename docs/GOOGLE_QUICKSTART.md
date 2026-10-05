@@ -180,3 +180,51 @@ still require exact human review and original accounting admission.
 The tests in `tests/unit/test_google_setup.py` use local signed-token, HTTP and
 protected-file fixtures. They establish local flow/configuration behavior, not
 live Google, provider execution, installed-agent or production qualification.
+
+## Diagnose a setup failure without sharing credentials
+
+The browser page `Google sign-in received. Return to the setup terminal to finish
+verification.` means only that the callback arrived. Setup completes only when
+the terminal prints `Verified Google operator binding saved before provisioning.`
+A failed exchange or ID-token verification writes no operator binding or OAuth
+configuration. Reuse that same never-provisioned configuration after correcting
+the failure; do not create a new tenant or reset an existing database to retry.
+Every rerun obtains a fresh state, PKCE verifier, nonce and authorization code.
+The wizard never retries a token exchange or reuses a callback code automatically.
+
+Use a Git clone of the branch, not a GitHub source ZIP: `live-compose.sh` uses
+Git metadata to identify its source. Run commands from the directory containing
+`pyproject.toml`, `scripts/live-compose.sh` and `scripts/google-setup.py`. Create
+`.venv` in that directory as described above. The two callback addresses are
+values for Google Cloud's **Authorized redirect URIs**, not shell commands or
+pages to open manually.
+
+Token exchange errors now expose only fixed categories, never Google's raw
+response, descriptions, exception messages, authorization codes or tokens:
+
+| Terminal code | Next check |
+| --- | --- |
+| `GOOGLE_TOKEN_INVALID_CLIENT` | Use the active Client ID and Client secret from the same Google **Web application** client. A masked secret, Gmail password or API key cannot substitute. |
+| `GOOGLE_TOKEN_INVALID_GRANT` | Start a fresh wizard/browser flow; never reuse the callback URL or authorization code. Check the local clock and client configuration if it recurs. |
+| `GOOGLE_TOKEN_REDIRECT_MISMATCH` | Register the exact `http://localhost:18025/callback` setup redirect on that client. |
+| `GOOGLE_TOKEN_UNAUTHORIZED_CLIENT`, `GOOGLE_TOKEN_ACCESS_DENIED` | Check application type, audience, test users and organization policy. |
+| `GOOGLE_TOKEN_TLS_CERTIFICATE_ERROR` | Configure Python with the operator's trusted CA bundle, retaining TLS verification. |
+| `GOOGLE_TOKEN_TIMEOUT`, `GOOGLE_TOKEN_NETWORK_ERROR` | Check Python's access to `oauth2.googleapis.com`, required DNS/TLS connectivity and the configured proxy/firewall. Browser or curl access alone does not prove Python access. |
+| `GOOGLE_TOKEN_RATE_LIMITED`, `GOOGLE_TOKEN_PROVIDER_UNAVAILABLE` | Inspect provider status and wait before initiating a new, manually reviewed sign-in flow. |
+| `GOOGLE_TOKEN_INVALID_REQUEST`, `GOOGLE_TOKEN_EXCHANGE_FAILED` | Record the source commit and fixed error code for diagnosis; do not paste provider responses or credentials. |
+
+On macOS, where `/etc/ssl/cert.pem` is the appropriate readable trusted system
+bundle, this configures the **current terminal's Python process**:
+
+```sh
+export SSL_CERT_FILE=/etc/ssl/cert.pem
+```
+
+A managed proxy may require its documented combined CA bundle instead. Preserve
+its trust/proxy policy; certificate verification remains required. This terminal
+setting does not install certificates, change the system network or configure the
+server containers. The live runtime has its own `STEERARCO_CA_BUNDLE` configuration.
+An HTTPS GET to Google's token endpoint may return HTTP404 because GET is not a
+token exchange; that proves a response for the probe, not correct OAuth credentials
+or a successful authorization-code POST. Keep secret input in the wizard's hidden
+prompt or protected environment. Share only the fixed terminal error code.

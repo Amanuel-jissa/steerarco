@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "c8fbe44944e4231b8880d49e8b9069de5cfbb2eb",
+  "source_sha256": {
+    "scripts/google-setup.py": "d296d66ff1bee8cf3cd5fb02a267e6bd2208d1f85eb8d233f765e14855ba9b4f",
+    "tests/unit/test_google_setup.py": "cede9ef056c1bf84ffd27bd3b05f4efb02ab403205c9072bfc60b7a6a316cfd8",
+    "docs/GOOGLE_QUICKSTART.md": "dfebaecffc444493dd63667901819bb33f1e04999ce6b03b7996ce30256d99d9",
+    "docs/BUILD_PROGRESS.md": "3842543aad75592d478d27b3a2cd9d2446ed7f43b296f30ad4b85198d4e447f8"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+    "pytest": "8.4.2",
+    "cryptography": "50.0.2",
+    "psycopg": "3.2.13",
+    "jsonschema": "4.26.0"
+  },
+  "checks": {
+    "unit": {
+      "status": "PASS",
+      "tests": 583,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "real_google_exchange_diagnosis": "NOT_RUN",
+    "macos_execution": "NOT_RUN",
+    "postgresql_browser_container_rechecks": "NOT_RUN; host setup helper only"
+  },
+  "qualification": "Local fixture tests; no real provider/model/account qualification.",
+  "artifacts": [
+    "unit.txt",
+    "unit.xml"
+  ]
+}

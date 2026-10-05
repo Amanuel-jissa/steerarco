@@ -2,14 +2,17 @@
 import base64
 import http.client
 import importlib.util
+import io
 import json
 import os
 import stat
+import ssl
 import threading
 import warnings
 from contextlib import closing
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -212,7 +215,7 @@ def test_error_response_cannot_hide_behind_an_id_token():
         def __enter__(self): return self
         def __exit__(self, *_args): pass
         def read(self, limit): return b'{"error":"invalid_grant","id_token":"untrusted"}'
-    with pytest.raises(setup.SetupError, match='GOOGLE_TOKEN_EXCHANGE_FAILED'):
+    with pytest.raises(setup.SetupError, match='GOOGLE_TOKEN_INVALID_GRANT'):
         setup.exchange('code', 'verifier', CLIENT_ID, CLIENT_SECRET,
                        opener=SimpleNamespace(open=lambda *_a, **_k: Response()))
 
@@ -404,3 +407,112 @@ def test_guided_first_run_links_browser_pkce_nonce_and_explicit_test_choice(conf
     config = json.loads((root / 'operator-config.json').read_bytes())
     assert config['issuer'] == setup.ISSUER and config['subject'] == SUBJECT and config['live_connectors'] is True
     assert CLIENT_SECRET not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('status, error, category', [
+    (401, 'invalid_client', 'GOOGLE_TOKEN_INVALID_CLIENT'),
+    (400, 'invalid_grant', 'GOOGLE_TOKEN_INVALID_GRANT'),
+    (400, 'redirect_uri_mismatch', 'GOOGLE_TOKEN_REDIRECT_MISMATCH'),
+    (400, 'unauthorized_client', 'GOOGLE_TOKEN_UNAUTHORIZED_CLIENT'),
+    (400, 'invalid_request', 'GOOGLE_TOKEN_INVALID_REQUEST'),
+    (403, 'access_denied', 'GOOGLE_TOKEN_ACCESS_DENIED'),
+    (503, 'temporarily_unavailable', 'GOOGLE_TOKEN_PROVIDER_UNAVAILABLE'),
+    (429, 'unknown-private-error', 'GOOGLE_TOKEN_RATE_LIMITED'),
+    (502, 'unknown-private-error', 'GOOGLE_TOKEN_PROVIDER_UNAVAILABLE'),
+    (400, 'unknown-private-error', 'GOOGLE_TOKEN_EXCHANGE_FAILED'),
+    (400, {'private': 'error'}, 'GOOGLE_TOKEN_EXCHANGE_FAILED'),
+])
+def test_exchange_http_error_categories_never_expose_provider_body(status, error, category, capsys):
+    secrets = [CLIENT_SECRET, 'private-code', 'private-verifier', 'private-token', 'private-description']
+    raw = json.dumps({'error': error, 'error_description': ' '.join(secrets),
+                      'id_token': 'private-token'}).encode()
+    body = io.BytesIO(raw)
+    calls = []
+
+    def failed(request, timeout):
+        calls.append(request)
+        raise HTTPError(setup.TOKEN_URL, status, ' '.join(secrets), {}, body)
+
+    with pytest.raises(setup.SetupError) as caught:
+        setup.exchange('private-code', 'private-verifier', CLIENT_ID, CLIENT_SECRET,
+                       opener=SimpleNamespace(open=failed))
+    assert str(caught.value) == category
+    assert caught.value.__suppress_context__ is True
+    assert body.closed
+    assert len(calls) == 1
+    assert capsys.readouterr().out == ''
+    assert all(secret not in str(caught.value) for secret in secrets)
+
+
+@pytest.mark.parametrize('reason, category', [
+    (ssl.SSLCertVerificationError('private-secret'), 'GOOGLE_TOKEN_TLS_CERTIFICATE_ERROR'),
+    (TimeoutError('private-secret'), 'GOOGLE_TOKEN_TIMEOUT'),
+    (ConnectionResetError('private-secret'), 'GOOGLE_TOKEN_NETWORK_ERROR'),
+])
+@pytest.mark.parametrize('wrapped', [False, True])
+def test_exchange_transport_failures_are_classified_without_retry(reason, category, wrapped, capsys):
+    calls = []
+
+    def failed(request, timeout):
+        calls.append(request)
+        raise URLError(reason) if wrapped else reason
+
+    with pytest.raises(setup.SetupError) as caught:
+        setup.exchange('private-code', 'private-verifier', CLIENT_ID, CLIENT_SECRET,
+                       opener=SimpleNamespace(open=failed))
+    assert str(caught.value) == category
+    assert 'private-secret' not in str(caught.value)
+    assert caught.value.__suppress_context__ is True
+    assert len(calls) == 1
+    assert capsys.readouterr().out == ''
+
+
+@pytest.mark.parametrize('raw', [b'not-json-private-token', b'{}', b'{"id_token":""}',
+                               b'{"id_token":"first","id_token":"private-token"}',
+                               b'x' * 65537])
+def test_exchange_malformed_or_oversized_success_is_never_an_identity(raw):
+    class Response:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *_args): pass
+        def read(self, limit):
+            assert limit == 65537
+            return raw
+
+    with pytest.raises(setup.SetupError, match='^GOOGLE_TOKEN_EXCHANGE_FAILED$'):
+        setup.exchange('code', 'verifier', CLIENT_ID, CLIENT_SECRET,
+                       opener=SimpleNamespace(open=lambda *_a, **_k: Response()))
+
+
+@pytest.mark.parametrize('failure, category', [
+    ('credentials', 'GOOGLE_TOKEN_INVALID_CLIENT'),
+    ('certificate', 'GOOGLE_TOKEN_TLS_CERTIFICATE_ERROR'),
+    ('timeout', 'GOOGLE_TOKEN_TIMEOUT'),
+])
+def test_main_categorized_exchange_failure_preserves_configuration(configuration, monkeypatch, capsys, failure, category):
+    root = configuration
+    before = {path.name: path.read_bytes() for path in root.iterdir()}
+    answers = iter(['FIRST RUN', setup.CONNECTOR_CONFIRMATION])
+    calls = []
+    monkeypatch.setattr('builtins.input', lambda _: next(answers))
+    monkeypatch.setenv('STEERARCO_GOOGLE_CLIENT_ID', CLIENT_ID)
+    monkeypatch.setenv('STEERARCO_GOOGLE_CLIENT_SECRET', CLIENT_SECRET)
+    monkeypatch.setattr(setup.LoopbackCallback, 'receive', lambda *_a, **_k: 'private-code')
+    monkeypatch.setattr(setup, 'verified_subject', lambda *_a, **_k: pytest.fail('failed exchange cannot establish identity'))
+
+    def failed(request, timeout):
+        calls.append(request)
+        if failure == 'credentials':
+            raw = json.dumps({'error': 'invalid_client', 'error_description': CLIENT_SECRET,
+                              'id_token': 'private-token'}).encode()
+            raise HTTPError(setup.TOKEN_URL, 401, 'private-code', {}, io.BytesIO(raw))
+        reason = ssl.SSLCertVerificationError(CLIENT_SECRET) if failure == 'certificate' else TimeoutError(CLIENT_SECRET)
+        raise URLError(reason)
+
+    monkeypatch.setattr(setup, 'build_opener', lambda *_a: SimpleNamespace(open=failed))
+    assert setup.main(['--config-dir', str(root)]) == 1
+    assert len(calls) == 1
+    assert {path.name: path.read_bytes() for path in root.iterdir() if path.name != '.google-setup.lock'} == before
+    output = capsys.readouterr().out
+    assert category in output
+    assert all(value not in output for value in (CLIENT_SECRET, 'private-code', 'private-token'))

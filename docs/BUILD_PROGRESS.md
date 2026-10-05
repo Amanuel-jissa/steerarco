@@ -652,3 +652,41 @@ because the workspace cannot allocate Git staging/new evidence. Next: rerun the
 fresh browser suite with free disk, configure the operator's own Google Web client
 once, and complete consent plus independently reviewed bounded smoke tests.
 Push only the specified branch; no main merge or production deployment.
+
+## Google setup token-exchange diagnosis — 2026-10-05
+
+Resolved latest authorized branch HEAD `c8fbe44944e4231b8880d49e8b9069de5cfbb2eb`
+in a fresh Git checkout. No repository/workspace AGENTS.md applies. The original
+workspace, configuration, histories and volumes remain intact; disk exhaustion
+required an independent temporary checkout for this patch.
+
+An operator reported a received browser callback followed by the generic
+`GOOGLE_TOKEN_EXCHANGE_FAILED`. The operator's macOS Python probe first failed
+certificate verification, then returned HTTP404 after selecting the system CA
+bundle; the actual authorization-code POST still failed. These are operator
+reports, not an independently qualified live Google run, and do not establish
+that credentials or the POST are valid.
+
+The setup helper now classifies bounded Google token error responses using an
+explicit fixed allowlist, and classifies certificate, timeout and network errors.
+Unknown/malformed/oversized responses remain generic failures. Raw provider bodies,
+descriptions, exception messages, authorization codes, secrets and tokens never
+enter terminal output. Error bodies are closed, exception chaining is suppressed,
+empty ID tokens are rejected, and every exchange still has one attempt, the same
+fixed provider endpoint/redirect, PKCE, TLS verification, ten-second socket timeout
+and response-size bound. Independent signature/issuer/audience/nonce verification,
+first-run-only configuration, conditional writes and all governance engines are
+unchanged. No migration, new provider permission or approval relaxation is added.
+
+Verification: **583 unit tests PASS**, including 25 additional cases for safe
+provider/transport classification, single-attempt behavior, malformed responses
+and actual wizard failures preserving configuration and rejecting identity creation.
+The quickstart distinguishes callback receipt from completed verification and
+covers Git checkout, redirect values, trusted CA setup and safe diagnostics.
+Raw results/source hashes are in
+`docs/evidence/google-onboarding/token-exchange-diagnostics/`.
+PostgreSQL integration/browser/build checks were not repeated for this host-only
+helper/doc patch. Real Google error classification, actual account enrollment and
+macOS execution remain **NOT_RUN** by the implementation environment until the
+operator retries the updated helper. No new tenant or database reset is needed
+for a failed exchange in the retained never-provisioned configuration.
