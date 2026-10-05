@@ -4,4 +4,4 @@ tests/integration/test_live_recovery.py::test_repeated_recovery_readback_keeps_a
 tests/integration/test_live_recovery.py::test_restart_guard_prevents_accidental_second_tenant_before_role_rotation
 tests/integration/test_live_recovery.py::test_quoted_subject_is_data_and_cannot_modify_other_records
 
-5 tests collected in 0.43s
+5 tests collected in 0.38s

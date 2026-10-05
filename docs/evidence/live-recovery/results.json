@@ -3,7 +3,7 @@
   "helper_version": 1,
   "local_unit": {
     "status": "PASS",
-    "tests": 628,
+    "tests": 634,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -29,9 +29,9 @@
     "No database/file atomicity or external rollback guarantee; uncertainty/reconciliation retained"
   ],
   "artifacts": {
-    "scripts/live-recover.py": "ee50a3b2448ef8c00101e6ee640f31604861e95c26b280d2472716414683b6b6",
+    "scripts/live-recover.py": "4ec7e377c6068309111d4254cc40f19d4168569da31e47b8f6646eaba8b77f5a",
     "scripts/live-init.py": "b5d05de35910fedd0e4980971c3f7e4b356ee2c3710901b2bbe82ca19f1bc1a5",
-    "tests/unit/test_live_recovery.py": "d8a13116fcd12f09b4759aa26b1fc4a286d0d620cead754f6679303844292a6f",
+    "tests/unit/test_live_recovery.py": "4203fcbd629dff943244d85bfdc4d99d1d29d1de5c570daacb717f61278e560d",
     "tests/integration/test_live_recovery.py": "80e8d500e630736a7974b76520c9ea40edeb56d1137a1fcabf4edec7aba97cac"
   },
   "ci_pending": true,
@@ -42,5 +42,15 @@
     "cryptography": "50.0.2",
     "pytest": "8.4.2",
     "jsonschema": "4.26.0"
-  }
+  },
+  "ci_runs": [
+    {
+      "id": 37366603433,
+      "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37366603433",
+      "source_commit": "9787245d1bd388c20a69115457b23a40a42c4b7a",
+      "status": "QUEUED",
+      "scope": "before password synchronization follow-up"
+    }
+  ],
+  "admin_password_transport": "locally tested with labeled fixtures; real Docker/psql recovery NOT_RUN"
 }

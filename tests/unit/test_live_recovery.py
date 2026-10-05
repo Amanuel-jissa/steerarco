@@ -60,13 +60,13 @@ def bundle(tmp_path):
                     'STEERARCO_GOOGLE_CLIENT_SECRET': 'fixture-secret-never-printed',
                     'STEERARCO_PUBLIC_URL': recovery.GOOGLE['PUBLIC_URL']},
         'broker.env': {'STEERARCO_CONNECTION_KEY': key, 'STEERARCO_CONNECTED_SERVICE_ACTORS': '{}'},
-        'postgres.env': {'POSTGRES_PASSWORD': 'fixture-only'},
-        'init.env': {'STEERARCO_ADMIN_DATABASE_URL': 'fixture-only'},
+        'postgres.env': {'POSTGRES_PASSWORD': 'f' * 64},
+        'init.env': {'STEERARCO_ADMIN_DATABASE_URL': 'postgresql://postgres:' + 'f' * 64 + '@postgres/steerarco_live'},
         'writer.env': {'DATABASE_URL': 'fixture-only'}, 'janitor.env': {'DATABASE_URL': 'fixture-only'}}
     for name, entries in environments.items():
         (root/name).write_text(''.join(k+'='+v+'\n' for k,v in entries.items()))
         (root/name).chmod(0o600)
-    (root/'credentials.json').write_text(json.dumps({'connection_key': key, 'postgres': 'fixture-only'}))
+    (root/'credentials.json').write_text(json.dumps({'connection_key': key, 'postgres': 'f' * 64}))
     (root/'credentials.json').chmod(0o600)
     (root/'operator-config.json').write_text(json.dumps(supplied()))
     (root/'operator-config.json').chmod(0o644)
@@ -80,6 +80,8 @@ class FixtureDatabase:
         pass
     def snapshot(self):
         return deepcopy(self.state)
+    def sync_admin_password(self, password):
+        assert password == 'f' * 64
     def retained_keys(self):
         return []
     def backup(self, path):
@@ -389,3 +391,42 @@ def test_concurrent_local_edit_blocks_alias_before_database_commit(snapshot, bun
     assert database.state == before
     assert database.mutations == []
     assert (root/'api.env').read_bytes().endswith(b'# newer operator edit\n')
+
+
+def test_password_synchronization_uses_only_protected_input(monkeypatch):
+    password = 'f' * 64
+    calls = []
+    def command(arguments, **kwargs):
+        calls.append((arguments, kwargs))
+        assert all(password not in arg for arg in arguments)
+        assert '-e' not in arguments
+        return b'1\n'
+    monkeypatch.setattr(recovery, 'checked_run', command)
+    recovery.LocalDatabase('steerarco-live-fixture').sync_admin_password(password)
+    assert len(calls) == 2
+    assert calls[0][0][-1] == r'\password postgres'
+    assert calls[0][1]['data'] == (password + '\n' + password + '\n').encode()
+    assert calls[1][1]['data'] == (password + '\n').encode()
+
+
+@pytest.mark.parametrize('violation', ['weak', 'file-mismatch', 'dsn-mismatch', 'wrong-host'])
+def test_mismatched_saved_passwords_block_before_any_database_mutation(bundle, violation):
+    root, _ = bundle
+    raw, config, credentials, env = recovery.read_bundle(root)
+    if violation == 'weak': credentials['postgres'] = 'weak'
+    if violation == 'file-mismatch': env['postgres.env']['POSTGRES_PASSWORD'] = 'e' * 64
+    if violation == 'dsn-mismatch': env['init.env']['STEERARCO_ADMIN_DATABASE_URL'] = 'postgresql://postgres:' + 'e' * 64 + '@postgres/steerarco_live'
+    if violation == 'wrong-host': env['init.env']['STEERARCO_ADMIN_DATABASE_URL'] = 'postgresql://postgres:' + 'f' * 64 + '@other-host/steerarco_live'
+    with pytest.raises(recovery.RecoveryError, match='SAVED_ADMIN_CREDENTIALS_MUST_AGREE'):
+        recovery.saved_admin_password(credentials, env)
+
+
+def test_failed_password_verification_never_reports_success(monkeypatch):
+    calls = []
+    def command(*args, **kwargs):
+        calls.append(args)
+        return b'not-verified\n'
+    monkeypatch.setattr(recovery, 'checked_run', command)
+    with pytest.raises(recovery.RecoveryError, match='ADMIN_PASSWORD_VERIFICATION_FAILED'):
+        recovery.LocalDatabase('steerarco-live-fixture').sync_admin_password('f' * 64)
+    assert len(calls) == 2

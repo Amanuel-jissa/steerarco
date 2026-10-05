@@ -112,11 +112,15 @@ the existing local configuration lock). `--version` reports recovery format 1.
   newer edits are never overwritten by stale rollback. Multi-file replacement
   and database/file replacement are not a universal atomic transaction.
 
-If the administrator network password still differs from `postgres.env` and
-`init.env`, synchronize it through local `psql \\password postgres` using protected
-input; never put a plaintext password in SQL/command arguments. This procedure
-assumes the password repair has already passed its TCP `SELECT 1` verification.
-The helper neither regenerates secrets nor changes that password.
+The helper also checks that `credentials.json`, `postgres.env` and `init.env`
+agree on the saved strong administrator password and intended internal database.
+After protected backup and administrator confirmation, it synchronizes PostgreSQL
+using local `psql \password postgres` and verifies a TCP `SELECT 1`. Secret input
+travels through stdin inside the trusted administrator process; no plaintext
+password enters SQL, command arguments, returned diagnostics or agent access.
+It retains the existing saved password rather than generating new credentials.
+`SAVED_ADMIN_CREDENTIALS_MUST_AGREE` blocks mismatched files before mutation;
+`ADMIN_PASSWORD_VERIFICATION_FAILED` requires inspection before restart.
 
 The initializer now refuses a mismatched bootstrap tenant on a nonempty database
 before runtime-role password provisioning. Deliberate additional tenant creation

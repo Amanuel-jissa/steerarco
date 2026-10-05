@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 from uuid import UUID, uuid4
+from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'backend'))
@@ -138,6 +139,21 @@ class LocalDatabase:
             if stream.read(5) != b'PGDMP':
                 raise RecoveryError('DATABASE_BACKUP_INVALID')
 
+    def sync_admin_password(self, password):
+        # psql encrypts the password before ALTER ROLE. No plaintext SQL, argv,
+        # docker environment flag or returned diagnostic contains the secret.
+        checked_run(['docker', 'exec', '-i', '-u', 'postgres', self.container,
+            'psql', '-X', '-q', '-U', 'postgres', '-d', 'steerarco_live',
+            '-v', 'ON_ERROR_STOP=1', '-c', r'\password postgres'],
+            data=(password + '\n' + password + '\n').encode())
+        result = checked_run(['docker', 'exec', '-i', '-u', 'postgres', self.container,
+            'sh', '-c', 'IFS= read -r STEERARCO_REPAIR_PASSWORD; '
+            'export PGPASSWORD="$STEERARCO_REPAIR_PASSWORD"; '
+            'exec psql -X -q -w -h 127.0.0.1 -U postgres -d steerarco_live -A -t -c "SELECT 1"'],
+            data=(password + '\n').encode())
+        if result.strip() != b'1':
+            raise RecoveryError('ADMIN_PASSWORD_VERIFICATION_FAILED')
+
     def retained_keys(self):
         for service in ('api', 'connected-broker'):
             try:
@@ -164,6 +180,18 @@ def read_bundle(root):
     environments = {name: GOOGLE['read_environment'](raw[name])
                     for name in names if name.endswith('.env')}
     return raw, config, credentials, environments
+
+
+def saved_admin_password(credentials, environments):
+    password = credentials.get('postgres', '')
+    dsn = urlsplit(environments['init.env'].get('STEERARCO_ADMIN_DATABASE_URL', ''))
+    if (not re.fullmatch(r'[A-Za-z0-9_-]{32,256}', password)
+            or environments['postgres.env'].get('POSTGRES_PASSWORD') != password
+            or unquote(dsn.password or '') != password
+            or dsn.scheme not in ('postgres', 'postgresql') or dsn.hostname != 'postgres'
+            or dsn.username != 'postgres' or dsn.path != '/steerarco_live'):
+        raise RecoveryError('SAVED_ADMIN_CREDENTIALS_MUST_AGREE')
+    return password
 
 
 def recovery_config(snapshot, supplied):
@@ -294,6 +322,7 @@ def restore_files(root, before, after):
 def run(root, database, *, apply=False, prompt=input):
     with GOOGLE['configuration_lock'](root):
         raw, supplied, credentials, env = read_bundle(root)
+        password = saved_admin_password(credentials, env)
         database.check_host()
         snapshot = database.snapshot()
         config = recovery_config(snapshot, supplied)
@@ -317,6 +346,7 @@ def run(root, database, *, apply=False, prompt=input):
         print('Configured Google login already bound:', binding_exists)
         print('Existing provider connectors enabled:', config['live_connectors'])
         print('Stored permissions, policies, spent budgets and held budgets will be retained.')
+        print('Administrator network password will match the existing protected configuration.')
         if not apply:
             print('Inspection complete. No database or configuration changes made.')
             return
@@ -339,6 +369,7 @@ def run(root, database, *, apply=False, prompt=input):
         binding = None if binding_exists else new_google_binding(config, api, prompt=prompt)
         assert_bundle_unchanged(root, raw)
         database.assert_unchanged(snapshot, binding)
+        database.sync_admin_password(password)
         restore_files(root, raw, prepare_files(raw, config, credentials, key))
         # Readback checks prove identity restoration, not external execution.
         current = database.snapshot()

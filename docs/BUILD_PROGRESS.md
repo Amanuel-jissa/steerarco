@@ -718,7 +718,7 @@ first-run provisioning; old bindings remain immutable. The helper refuses ambigu
 fixture tenants, account mismatch, unreadable historical credentials and stale state.
 Lost keys remain a required protected backup input, not something code can regenerate.
 
-Verification: 628 unit tests PASS (45 new recovery cases, 583 prior cases). Five
+Verification: 634 unit tests PASS (51 new recovery cases, 583 prior cases). Five
 real PostgreSQL integration cases added and collected. Local execution BLOCKED:
 workspace volume 32 GiB full; Docker cannot create an isolated PostgreSQL container
 (`no space left on device`). Existing containers/volumes were not reset or removed.
@@ -726,3 +726,11 @@ Google browser/account recovery, macOS runtime and provider resumption NOT_RUN.
 The earlier AMD64 workflow integration failure remains unresolved; it is not reported
 as a passing baseline. Reproducible local fixture evidence is under
 [docs/evidence/live-recovery](evidence/live-recovery/results.json).
+
+Recovery follow-up: synchronize the existing saved PostgreSQL administrator
+password through protected `psql \password` input and verify TCP login inside the
+same recovery command. Reject disagreement among saved password files before any
+mutation. Unit cases verify that secrets never enter argv/Docker env flags/output,
+that failed verification is not reported as success, and that wrong host/password
+configuration blocks. No new administrator secret is generated. GitHub fixture
+qualification is queued; its status is recorded separately from local passes.
