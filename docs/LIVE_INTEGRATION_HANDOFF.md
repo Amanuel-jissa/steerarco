@@ -209,3 +209,22 @@ use [the local recovery procedure](LIVE_RECOVERY.md). It preserves stored author
 and accounting, verifies historical encryption keys, and requires independent signed
 Google verification and explicit local administrator confirmation for a new login
 alias. Do not regenerate tenant identities or delete volumes to repair a mismatch.
+
+### Localhost operator session compatibility
+
+Google callbacks and protected token login share a cookie builder. A validated
+Google HTTP loopback origin permits the standalone local browser session without
+Secure so Safari can retain it; HTTPS/default settings require Secure. HttpOnly,
+host-only scope, SameSite=Strict, expiry, server-side identity verification,
+current membership and CSRF remain enforced. No request header changes the
+transport decision. The configured loopback gateway must stay on the trusted
+operator host; external deployment requires HTTPS. A missing session after a
+Google return is now visible in the front panel instead of a silent login loop.
+
+See the existing-installation update steps in
+[Google quickstart](GOOGLE_QUICKSTART.md#safari-returns-to-sign-in-on-localhost)
+and [versioned evidence](evidence/operator-session/results.json). No migration,
+tenant recreation, permission change, approval change or budget reset is needed.
+Browser fixtures run the production HTTP callback, real browser cookie storage
+and application frontend with synthetic Google/identity transports. They count
+as local/CI protocol checks, not live Google or native macOS Safari qualification.

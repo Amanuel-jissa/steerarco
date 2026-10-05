@@ -118,3 +118,17 @@ readiness or authorizes a production deployment.
 ## Existing installation recovery
 
 `tests/unit/test_live_recovery.py` covers preserved tenant/scope/configuration, full historical credential decryption, explicit confirmations, independent Google verification flow, wrong-account/fixture/ambiguity denials, protected backups, and concurrent/partial file-write safety. `tests/integration/test_live_recovery.py` asserts actual PostgreSQL binding immutability/identity resolution and preserved budgets/rows, stale-state refusal, restart mismatch refusal and quoted input safety. Current qualification and blocked checks are recorded in [recovery evidence](evidence/live-recovery/results.json); see [operator recovery](LIVE_RECOVERY.md).
+
+### Operator callback/session transport
+
+`tests/unit/test_operator_session_cookie.py` exercises the production HTTP
+callback and protected token login with real cookie-jar restoration, plus default/
+HTTPS Secure behavior and forwarding-header spoof resistance. The dedicated
+`tests/browser/operator-session.config.ts` runs existing onboarding fixtures and
+a real production-handler callback through Chromium/WebKit cookie storage and
+the built frontend; identity/provider transports are explicitly synthetic. It
+checks restoration/reload, HttpOnly/Strict attributes, CSRF rejection and the
+visible loss-of-session error. Run `npm run build --prefix client`, then
+`client/node_modules/.bin/playwright test --config tests/browser/operator-session.config.ts`.
+See [evidence](evidence/operator-session/results.json) for actual platform/status
+records. Real Google and native Mac Safari remain a separate operator smoke check.

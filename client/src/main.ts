@@ -284,7 +284,7 @@ async function boot():Promise<void>{
       await loadTenant();
       if(googleResult==='login')feedback='Google operator session established for this tenant. Connect services and pair your agent to continue.';
       if(googleResult==='connected')feedback='Google service connected with your chosen restrictions. Task confirmation and exact approval remain required.';
-    }catch(ex){identity=undefined;if(!(ex instanceof Error&&ex.message==='UNAUTHENTICATED'))throw ex;}
+    }catch(ex){identity=undefined;if(!(ex instanceof Error&&ex.message==='UNAUTHENTICATED'))throw ex;if(googleResult==='login'||googleResult==='connected')throw Error('The operator session could not be restored after Google returned. Open the configured server address and start a fresh sign-in.');}
   }catch(ex){error=errorText(ex instanceof Error?ex.message:String(ex));}
   busy=false;render();
 }

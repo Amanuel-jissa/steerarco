@@ -1,0 +1,20 @@
+
+Running 11 tests using 1 worker
+
+(node:3546031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3546031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/browser/google-onboarding.spec.ts:204:1 › fixture Google operator sign-in starts a browser flow without a pasted JWT (1.2s)
+  ✓   2 [chromium] › tests/browser/google-onboarding.spec.ts:229:1 › fixture live session restores tenant authority without repeating operator login (636ms)
+  ✓   3 [chromium] › tests/browser/google-onboarding.spec.ts:251:1 › fixture Google login callback restores the session and removes the callback marker (710ms)
+  ✓   4 [chromium] › tests/browser/google-onboarding.spec.ts:271:1 › fixture Google connected callback restores the services view without granting task approval (812ms)
+  ✓   5 [chromium] › tests/browser/google-onboarding.spec.ts:308:3 › fixture gmail connection uses designated bounded restrictions without provider credentials (1.6s)
+  ✓   6 [chromium] › tests/browser/google-onboarding.spec.ts:308:3 › fixture google_calendar connection uses designated bounded restrictions without provider credentials (1.5s)
+  ✓   7 [chromium] › tests/browser/google-onboarding.spec.ts:373:1 › fixture Google reconnect binds the existing connection and its current revision (1.1s)
+  ✓   8 [chromium] › tests/browser/google-onboarding.spec.ts:405:1 › fixture unavailable Google login explains configuration and keeps advanced identity login usable (974ms)
+  ✓   9 [chromium] › tests/browser/google-onboarding.spec.ts:435:1 › fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details (868ms)
+  ✓  10 [chromium] › tests/browser/google-onboarding.spec.ts:463:1 › fixture agent type selects own-account login instructions independently of pairing (884ms)
+  ✓  11 [chromium] › tests/browser/operator-session.test.ts:5:1 › operator callback establishes a browser session and preserves approval boundaries (1.8s)
+
+  11 passed (14.6s)

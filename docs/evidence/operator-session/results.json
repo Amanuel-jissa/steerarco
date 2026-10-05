@@ -1,0 +1,82 @@
+{
+  "baseline_commit": "ec4690fceb4449cdcd72545129b9b73ac415fa64",
+  "branch": "codex/steerarco-agent-extensibility",
+  "source_sha256": {
+    "backend/steerarco/api.py": "379996efa275c55350e311da1d796e5c733fdeaabd2c912f5d0899bce347200d",
+    "backend/steerarco/google_oauth.py": "1db024d59624202821d96e120593213f01bdf78a3210bdf3057cfe890aae64bb",
+    "client/src/main.ts": "6a6cabb9ac175720f84a281fe52eaf3a5db6eca22b85ed52ff9be32c47947ee3",
+    "tests/unit/test_operator_session_cookie.py": "9fecc0a44ca55dd7468a3c13a64061b362f75cbb65da0cf2a8c7e2410439bdac",
+    "tests/browser/operator_session_fixture.py": "520a78848aae5059162072d21572f37cfaf3ff2cd35fdfed45e14c4aafe306ea",
+    "tests/browser/operator-session.config.ts": "23195c018eadff3934c5c4534d33d9d81270de961c6869309359a2444c3da99a",
+    "tests/browser/operator-session.test.ts": "e20f7e3fc503d5f6eab679ae4443a156f72b212921d2201a6213a63d99d9789f",
+    "tests/browser/google-onboarding.spec.ts": "4051775ee3606ba29b946a96db6aceeb6f6ae7baee60a689ff0dc377b2b956a3",
+    ".github/workflows/operator-session.yml": "f6012f4d1f16a0db87fd4ac454b44fdf3b55358cabe1d52d7d7aff9cc790d368",
+    "requirements.lock": "ad7b38832499b08d41f71b2e2bb985ad0eaba23d37e332bcedc7e6c8553bd214",
+    "requirements-test.lock": "c2ca34fd848f7d5b58a9f82ee8f43dd4aa23c662de6b8cc06d3254624d83a436",
+    "client/package-lock.json": "32f92d6a78f583438722e6de34d470289d8559d58ff3c8f345408056dc754e99"
+  },
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "packages": {
+    "pytest": "8.4.2",
+    "psycopg": "3.2.13",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0"
+  },
+  "node": "v24.19.0",
+  "frontend": {
+    "playwright": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  },
+  "chromium": "Chromium 151.0.7922.173 built on Debian GNU/Linux 13 (trixie)",
+  "checks": {
+    "baseline_real_http_cookie_restoration": {
+      "status": "REPRODUCED",
+      "expected_failures": 2,
+      "log": "baseline.log",
+      "note": "Original API from baseline commit, synthetic Google/identity transports; actual HTTP and cookie jar return 401 after both login paths."
+    },
+    "focused_session_and_google_security": {
+      "status": "PASS",
+      "passed": 51,
+      "log": "focused.log",
+      "junit": "focused.xml"
+    },
+    "unit_regression": {
+      "status": "PASS",
+      "passed": 643,
+      "log": "unit.log",
+      "junit": "unit.xml"
+    },
+    "frontend_build": {
+      "status": "PASS",
+      "log": "frontend.log"
+    },
+    "chromium_callback_and_onboarding": {
+      "status": "PASS",
+      "passed": 11,
+      "log": "browser.log",
+      "report": "browser-results.json",
+      "transport": "Production Handler/GoogleOAuth and built frontend; actual cookies, synthetic Google page/identity/exchange; no provider effects."
+    },
+    "webkit_callback_and_onboarding": {
+      "status": "NOT_RUN",
+      "reason": "No local WebKit installation. Dedicated locked-dependency GitHub Actions workflow runs both browser engines."
+    },
+    "postgres_integration_for_patch": {
+      "status": "NOT_RUN",
+      "reason": "No database algorithms/migrations changed. Existing independent permission/revocation coverage retained; local Docker startup blocked by full workspace disk."
+    },
+    "native_macos_safari_google": {
+      "status": "NOT_RUN",
+      "reason": "User reports Safari at localhost sign-in loop; patched real Google/native Safari run requires updating designated local installation."
+    },
+    "live_provider_effects": {
+      "status": "NOT_RUN",
+      "reason": "Not part of this session-cookie repair; no authorized live provider credentials/resources used."
+    }
+  },
+  "migration": "None. Retain current protected configuration and Compose/database volumes; rebuild/recreate API and start a fresh Google sign-in.",
+  "boundaries": "Validated Google HTTP loopback cookie transport only; HttpOnly/host-only/SameSite=Strict/expiry/CSRF/current identity checks retained; HTTPS/default Secure preserved; no request-header cookie downgrade; no authority/approval/accounting changes."
+}

@@ -122,7 +122,9 @@ route. Do not repurpose the fixture worker or give it live credentials.
 
 OIDC accepts RS256 tokens from one configured HTTPS issuer/JWKS URL and audience.
 `POST /v1/auth/login` accepts `{token}` through the operator UI and returns a
-secure HTTP-only session plus CSRF token. JWT role, email and tenant claims grant
+HttpOnly, host-only, SameSite=Strict session plus CSRF token. HTTPS sessions
+retain Secure; the validated Google HTTP loopback profile uses the documented
+[localhost cookie exception](GOOGLE_QUICKSTART.md#safari-returns-to-sign-in-on-localhost). JWT role, email and tenant claims grant
 no permissions: the verified issuer/subject must have an administratively
 provisioned immutable binding and current HUMAN membership. Sessions expire no
 later than the verified token and are rechecked against current membership.

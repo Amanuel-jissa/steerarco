@@ -734,3 +734,44 @@ mutation. Unit cases verify that secrets never enter argv/Docker env flags/outpu
 that failed verification is not reported as success, and that wrong host/password
 configuration blocks. No new administrator secret is generated. GitHub fixture
 qualification is queued; its status is recorded separately from local passes.
+
+## Safari localhost operator session repair — 2026-10-05
+
+Baseline: branch HEAD `ec4690fceb4449cdcd72545129b9b73ac415fa64`. The operator
+reports successful retained-installation startup followed by Google sign-in
+returning to the first page in Safari at `http://localhost:18020`. Inspection
+found unconditional Secure session cookies on both callback and token-login
+responses, inconsistent with the documented HTTP loopback profile and Safari's
+behavior. A real HTTP/cookie-jar regression against the original API reproduced
+401 on session restoration after both login paths. Prior browser fixtures mocked
+session endpoints and did not exercise the callback's Set-Cookie behavior.
+
+Sequence: reproduce actual HTTP failure; derive session transport attributes from
+existing validated GoogleConfig; share the builder between login paths; show a
+visible missing-session error; exercise real callback/cookie storage and preserved
+CSRF gates through the frontend; add Chromium/WebKit fixture CI; update setup,
+boundary/specification and evidence; push only the requested branch. The original
+dirty workspace and retained Docker databases/volumes are untouched. An isolated
+RAM checkout is used because the shared workspace filesystem is full.
+
+No migration or core authority/ledger/scheduler/validator algorithm change is
+required. Local cookie transport changes do not grant identity, role, task or
+provider authority. HTTPS and missing Google configuration retain Secure;
+loopback cookies remain HttpOnly, host-only, SameSite=Strict and short-lived.
+Deployment must retain the trusted local-host/agent separation and loopback
+port binding. Existing approvals, memberships, revocations, connection secrets,
+restrictions and budgets remain authoritative. See
+[evidence](evidence/operator-session/results.json) for tested source hashes,
+package/platform versions, regression results and remaining qualification.
+
+Local verification completed: 643 unit tests pass; 51 focused session/Google
+security cases pass; pinned client TypeScript/Vite build passes; all eleven
+Chromium onboarding/callback fixtures pass. The real HTTP baseline reproducer
+fails both session restoration paths with 401 as expected. The initial local
+build was blocked by Vite writing through a dependency symlink into the full
+workspace; a RAM copy of the same locked dependency versions resolved it. An
+initial browser assertion expected text on a removed tenant element; it was
+corrected to assert no tenant identity is shown after cookie loss. Final raw
+logs/JUnit/browser reports and exact source hashes are committed with evidence.
+WebKit requires the dedicated CI engine run. Actual Google/native macOS Safari
+qualification is NOT_RUN until the operator updates and signs in locally.

@@ -236,3 +236,47 @@ use [the local recovery procedure](LIVE_RECOVERY.md). It preserves stored author
 and accounting, verifies historical encryption keys, and requires independent signed
 Google verification and explicit local administrator confirmation for a new login
 alias. Do not regenerate tenant identities or delete volumes to repair a mismatch.
+
+## Safari returns to sign-in on localhost
+
+Some Safari versions reject a `Secure` session cookie received over
+`http://localhost`. Earlier code set `Secure` unconditionally after the Google
+callback, so Google could succeed while the browser returned without a session.
+The operator host does not need a pasted identity token to repair this.
+
+The API now derives cookie transport settings from the protected, validated
+Google public origin. HTTP is accepted only for `localhost`, `127.0.0.1` and `::1`;
+these local cookies retain HttpOnly, host-only scope, SameSite=Strict, Path=/ and
+a bounded lifetime. HTTPS origins and missing Google configuration retain Secure.
+Request Host, Origin and forwarding headers cannot select this exception.
+Keep the standalone gateway bound to loopback, use the exact configured origin
+and keep external agents outside the trusted operator host boundary. A remotely
+accessible deployment requires HTTPS and Secure cookies. Do not disable Safari's
+privacy/security controls or change confirmed authority to repair sign-in.
+
+For an existing recovered installation, pull the branch and rebuild the API,
+keeping its current configuration and project. This example selects the retained
+installation used in the recovery walkthrough:
+
+```sh
+cd /Users/perfectoid/Downloads/steerarco-live-checkout
+git pull --ff-only origin codex/steerarco-agent-extensibility
+export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google-ready"
+export STEERARCO_LIVE_PROJECT=steerarco-live-google-ready
+export STEERARCO_LIVE_PORT=18020
+scripts/live-compose.sh build api
+scripts/live-compose.sh up -d --no-deps --force-recreate --wait --wait-timeout 120 api
+```
+
+Open a new tab at <http://localhost:18020> and start **Sign in with Google**
+again. API restart cancels old sessions and pending flows; do not refresh an old
+Google callback. Repeated failure to restore a session now produces a visible
+error. Report that fixed error and the browser/version, without callback queries,
+cookies, tokens or secrets. Existing data, identities, permissions, task approvals,
+accounting and connection restrictions are retained; no migration or new setup
+configuration is required.
+
+Browser references: [MDN cookie transport guidance](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
+and [WebKit's localhost Secure-cookie issue](https://bugs.webkit.org/show_bug.cgi?id=232088).
+[Session evidence](evidence/operator-session/results.json) distinguishes local HTTP
+fixture verification, browser-engine CI and actual macOS/Google qualification.

@@ -60,6 +60,12 @@ class GoogleConfig:
         return cls(*values)
 
     @property
+    def secure_cookies(self):
+        # GoogleConfig accepts HTTP only for explicit loopback origins.
+        # Some Safari versions reject Secure cookies over the local HTTP URL.
+        return urlsplit(self.public_url).scheme == "https"
+
+    @property
     def redirect_uri(self):
         return self.public_url + CALLBACK
 
@@ -152,7 +158,7 @@ class GoogleOAuth:
                 raise ContractError('GOOGLE_FLOW_LIMIT')
             self.flows[hashlib.sha256(state.encode()).hexdigest()] = flow
         url = self.config.authorization(state, verifier, nonce if flow['purpose'] == 'login' else None, scopes, offline=offline)
-        secure = '; Secure' if self.config.public_url.startswith('https://') else ''
+        secure = '; Secure' if self.config.secure_cookies else ''
         cookie = f'{FLOW_COOKIE}={browser}; HttpOnly; SameSite=Lax; Path={CALLBACK}; Max-Age=600{secure}'
         return {'authorization_url': url}, cookie
 

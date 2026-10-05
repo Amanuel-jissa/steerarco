@@ -1,0 +1,87 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_callback_cookie_restores_operator_over_local_http ____________
+
+local_http = (<steerarco.api.Application object at 0x7fce405b4110>, <steerarco.google_oauth.GoogleOAuth object at 0x7fce3e751460>, ...ode': 'NONLIVE-CODE', 'code_verifier': 'filoAfAHVzbXUmVOSWoyWzFbH7OksPUSb2DT9gX5ie0', ...})], 'http://127.0.0.1:34275')
+
+    def test_callback_cookie_restores_operator_over_local_http(local_http):
+        app, oauth, calls, origin = local_http
+        params, query, flow_cookie = callback_inputs(oauth.login_start({}, CONFIG.public_url))
+        app.authentication.expected_nonce = params['nonce'][0]
+        jar = CookieJar()  # Enforces Secure on HTTPS, like Safari's HTTP localhost behavior.
+        browser = build_opener(ProxyHandler({}), HTTPCookieProcessor(jar))
+        with browser.open(Request(origin + '/v1/auth/google/callback?' + query,
+                                  headers={'Cookie': flow_cookie}), timeout=5) as response:
+            assert response.geturl() == origin + '/?google=login'
+>       with browser.open(origin + '/v1/local/session', timeout=5) as response:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_operator_session_cookie.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPDefaultErrorHandler object at 0x7fce3e752f00>
+req = <urllib.request.Request object at 0x7fce3fbb3980>
+fp = <http.client.HTTPResponse object at 0x7fce402e3c70>, code = 401
+msg = 'Unauthorized', hdrs = <http.client.HTTPMessage object at 0x7fce3e7ecc50>
+
+    def http_error_default(self, req, fp, code, msg, hdrs):
+>       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: HTTPError
+____________ test_local_token_login_uses_same_browser_cookie_policy ____________
+
+local_http = (<steerarco.api.Application object at 0x7fce3e751d60>, <steerarco.google_oauth.GoogleOAuth object at 0x7fce3e7eeae0>, [], 'http://127.0.0.1:46345')
+
+    def test_local_token_login_uses_same_browser_cookie_policy(local_http):
+        _, _, _, origin = local_http
+        jar = CookieJar()
+        browser = build_opener(ProxyHandler({}), HTTPCookieProcessor(jar))
+        request = Request(origin + '/v1/auth/login', data=json.dumps({'token': 'NONLIVE-ID-TOKEN'}).encode(),
+                          headers={'Content-Type': 'application/json'})
+        with browser.open(request, timeout=5) as response:
+            login = json.load(response)
+>       with browser.open(origin + '/v1/local/session', timeout=5) as response:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_operator_session_cookie.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <urllib.request.HTTPDefaultErrorHandler object at 0x7fce3e7edb80>
+req = <urllib.request.Request object at 0x7fce3e7ee150>
+fp = <http.client.HTTPResponse object at 0x7fce3e7ee3b0>, code = 401
+msg = 'Unauthorized', hdrs = <http.client.HTTPMessage object at 0x7fce3e7ee9c0>
+
+    def http_error_default(self, req, fp, code, msg, hdrs):
+>       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: HTTPError
+=========================== short test summary info ============================
+FAILED tests/unit/test_operator_session_cookie.py::test_callback_cookie_restores_operator_over_local_http
+FAILED tests/unit/test_operator_session_cookie.py::test_local_token_login_uses_same_browser_cookie_policy
+2 failed in 1.40s

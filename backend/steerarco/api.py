@@ -97,6 +97,12 @@ class Application:
         if record['expires']<datetime.now(timezone.utc).timestamp():raise ContractError('UNAUTHENTICATED')
         if self.mode=='live-tenant':self.authentication.current(record)
         return record
+    def session_cookie(self,session):
+        # Use validated deployment configuration, never Host/Origin/forwarded headers.
+        # An absent Google configuration retains the secure production default.
+        config=self.google.config
+        secure="; Secure" if config is None or config.secure_cookies else ""
+        return f"steerarco_session={session}{secure}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600"
     def login(self,p):
         if self.mode!='local-fixture':raise ContractError('UNAUTHENTICATED')
         if set(p)!= {'operator_key','tenant'} or p['tenant'] not in ('a','b') or not isinstance(p['operator_key'],str) or not hmac.compare_digest(p['operator_key'],self.operator_key):raise ContractError('UNAUTHENTICATED')
@@ -366,7 +372,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(303);self.send_header('Location',location);self.send_header('Content-Length','0')
                 self.send_header('Cache-Control','no-store');self.send_header('Referrer-Policy','no-referrer')
                 self.send_header('Set-Cookie','steerarco_google_flow=; HttpOnly; SameSite=Lax; Path=/v1/auth/google/callback; Max-Age=0')
-                if session:self.send_header('Set-Cookie',f'steerarco_session={session}; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600')
+                if session:self.send_header('Set-Cookie',self.server.app.session_cookie(session))
                 self.end_headers();return
             if self.path=='/v1/local/identities':
                 if self.server.app.mode!='local-fixture':raise ContractError('NOT_FOUND')
@@ -395,7 +401,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/v1/local/login':
                 result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
             if self.path=='/v1/auth/login':
-                result,session=self.server.app.oidc_login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
+                result,session=self.server.app.oidc_login(p);return self.respond(200,result,{'Set-Cookie':self.server.app.session_cookie(session)})
             if self.path in ('/v1/enrollment/device','/v1/enrollment/redeem'):
                 return self.respond(200,self.server.app.enrollment.public(self.path[3:],p))
             identity=self.server.app.authenticate(self.headers)
