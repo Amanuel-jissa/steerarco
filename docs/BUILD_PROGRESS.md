@@ -775,3 +775,16 @@ corrected to assert no tenant identity is shown after cookie loss. Final raw
 logs/JUnit/browser reports and exact source hashes are committed with evidence.
 WebKit requires the dedicated CI engine run. Actual Google/native macOS Safari
 qualification is NOT_RUN until the operator updates and signs in locally.
+
+The dedicated [operator-session CI run](https://github.com/Amanuel-jissa/steerarco/actions/runs/37372732998)
+completed successfully for executable commit
+`d060591d86feb063a7bc68f12412ee830a2192e0`: 643 unit tests and the client build
+pass, followed by 22 browser cases (11 Chromium, 11 WebKit) on Ubuntu24.04 ARM64.
+Pinned engines are Chromium141.0.7390.37/build1194 and WebKit26.0/build2215
+with Playwright1.56.1, Python3.12.12 and Node24.11.1. Extracted timestamped
+CI test/build logs and workflow/artifact identity are recorded alongside local
+evidence. Diagnostic-log trailing whitespace is normalized for review; lines
+and outcomes are retained. Native Safari on the designated Mac with actual
+Google remains NOT_RUN until the operator updates and completes sign-in.
+Only the specified branch is pushed; main remains
+`bf8decfe11829322e94f019938e90bf5c476fa7b`. No production deployment occurred.

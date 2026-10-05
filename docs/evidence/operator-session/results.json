@@ -35,7 +35,8 @@
       "status": "REPRODUCED",
       "expected_failures": 2,
       "log": "baseline.log",
-      "note": "Original API from baseline commit, synthetic Google/identity transports; actual HTTP and cookie jar return 401 after both login paths."
+      "note": "Original API from baseline commit, synthetic Google/identity transports; actual HTTP and cookie jar return 401 after both login paths.",
+      "format": "Trailing whitespace normalized for review; all diagnostic lines retained."
     },
     "focused_session_and_google_security": {
       "status": "PASS",
@@ -61,8 +62,13 @@
       "transport": "Production Handler/GoogleOAuth and built frontend; actual cookies, synthetic Google page/identity/exchange; no provider effects."
     },
     "webkit_callback_and_onboarding": {
-      "status": "NOT_RUN",
-      "reason": "No local WebKit installation. Dedicated locked-dependency GitHub Actions workflow runs both browser engines."
+      "status": "PASS",
+      "passed": 11,
+      "source_commit": "d060591d86feb063a7bc68f12412ee830a2192e0",
+      "platform": "Ubuntu 24.04 ARM64",
+      "engine": "26.0 / Playwright build 2215",
+      "log": "ci-arm64.log",
+      "qualification": "Browser-engine HTTP/UI fixture verification; no real Google or native Mac qualification."
     },
     "postgres_integration_for_patch": {
       "status": "NOT_RUN",
@@ -78,5 +84,25 @@
     }
   },
   "migration": "None. Retain current protected configuration and Compose/database volumes; rebuild/recreate API and start a fresh Google sign-in.",
-  "boundaries": "Validated Google HTTP loopback cookie transport only; HttpOnly/host-only/SameSite=Strict/expiry/CSRF/current identity checks retained; HTTPS/default Secure preserved; no request-header cookie downgrade; no authority/approval/accounting changes."
+  "boundaries": "Validated Google HTTP loopback cookie transport only; HttpOnly/host-only/SameSite=Strict/expiry/CSRF/current identity checks retained; HTTPS/default Secure preserved; no request-header cookie downgrade; no authority/approval/accounting changes.",
+  "ci": {
+    "workflow_run": 37372732998,
+    "job_id": 111973645899,
+    "source_commit": "d060591d86feb063a7bc68f12412ee830a2192e0",
+    "status": "PASS",
+    "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37372732998",
+    "platform": "Ubuntu 24.04 ARM64",
+    "python": "3.12.12",
+    "node": "24.11.1",
+    "engines": {
+      "chromium": "141.0.7390.37 / Playwright build 1194",
+      "webkit": "26.0 / Playwright build 2215"
+    },
+    "unit_passed": 643,
+    "browser_passed": 22,
+    "browser_cases_per_engine": 11,
+    "log": "ci-arm64.log",
+    "log_format": "Test/build sections extracted from decoded job log; dependency installation omitted; trailing whitespace normalized.",
+    "artifact_id": 11370863390
+  }
 }

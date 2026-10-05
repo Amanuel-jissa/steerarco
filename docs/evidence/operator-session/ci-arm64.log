@@ -1,0 +1,80 @@
+2026-10-05T20:56:23.4340906Z ##[group]Run mkdir -p .runtime/operator-session-evidence
+2026-10-05T20:56:23.4341550Z ;1mmkdir -p .runtime/operator-session-evidencem
+2026-10-05T20:56:23.4342580Z ;1mpython -m pytest tests/unit -q --junitxml=.runtime/operator-session-evidence/unit.xml | tee .runtime/operator-session-evidence/unit.logm
+2026-10-05T20:56:23.4343443Z ;1mnpm run build --prefix client | tee .runtime/operator-session-evidence/frontend.logm
+2026-10-05T20:56:23.4381680Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-05T20:56:23.4382045Z env:
+2026-10-05T20:56:23.4382597Z   PYTHONPATH: backend
+2026-10-05T20:56:23.4382952Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-05T20:56:23.4383277Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:56:23.4383751Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.12/arm64/lib/pkgconfig
+2026-10-05T20:56:23.4384202Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:56:23.4384738Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:56:23.4385185Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:56:23.4385587Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.12/arm64/lib
+2026-10-05T20:56:23.4385966Z ##[endgroup]
+2026-10-05T20:56:38.9236032Z ........................................................................ [ 11%]
+2026-10-05T20:56:40.2624667Z ........................................................................ [ 22%]
+2026-10-05T20:56:40.5989191Z ........................................................................ [ 33%]
+2026-10-05T20:56:45.3747667Z ........................................................................ [ 44%]
+2026-10-05T20:56:45.7747104Z ........................................................................ [ 55%]
+2026-10-05T20:56:49.7293012Z ........................................................................ [ 67%]
+2026-10-05T20:56:51.8148611Z ........................................................................ [ 78%]
+2026-10-05T20:56:52.0172619Z ........................................................................ [ 89%]
+2026-10-05T20:56:52.1687190Z ...................................................................      [100%]
+2026-10-05T20:56:52.1688526Z - generated xml file: /home/runner/work/steerarco/steerarco/.runtime/operator-session-evidence/unit.xml -
+2026-10-05T20:56:52.1689493Z 643 passed in 28.17s
+2026-10-05T20:56:52.3199723Z
+2026-10-05T20:56:52.3200843Z > steerarco-m1-client@0.1.0 build
+2026-10-05T20:56:52.3201710Z > tsc --noEmit && vite build
+2026-10-05T20:56:52.3202496Z
+2026-10-05T20:56:53.5291247Z mvite v7.3.6 mbuilding client environment for production...mm
+2026-10-05T20:56:53.5905029Z transforming...
+2026-10-05T20:56:53.7651486Z m✓m 8 modules transformed.
+2026-10-05T20:56:53.8043505Z rendering chunks...
+2026-10-05T20:56:53.8099213Z computing gzip size...
+2026-10-05T20:56:53.8133499Z dist/mmindex.html                 m  0.46 kBmm │ gzip:  0.29 kBm
+2026-10-05T20:56:53.8135002Z dist/massets/mmindex-BiojwbTy.css  m  6.77 kBmm │ gzip:  2.27 kBm
+2026-10-05T20:56:53.8136280Z dist/massets/mmindex-FvZreg12.js   m109.47 kBmm │ gzip: 29.80 kBm
+2026-10-05T20:56:53.8138026Z m✓ built in 258msm
+
+2026-10-05T20:58:23.5195437Z ##[group]Run client/node_modules/.bin/playwright test --config tests/browser/operator-session.config.ts | tee .runtime/operator-session-evidence/browser.log
+2026-10-05T20:58:23.5196554Z ;1mclient/node_modules/.bin/playwright test --config tests/browser/operator-session.config.ts | tee .runtime/operator-session-evidence/browser.logm
+2026-10-05T20:58:23.5232911Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-05T20:58:23.5233221Z env:
+2026-10-05T20:58:23.5233421Z   PYTHONPATH: backend
+2026-10-05T20:58:23.5233623Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-05T20:58:23.5233903Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:58:23.5234299Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.12/arm64/lib/pkgconfig
+2026-10-05T20:58:23.5234696Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:58:23.5235183Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:58:23.5235595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/arm64
+2026-10-05T20:58:23.5235962Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.12/arm64/lib
+2026-10-05T20:58:23.5236258Z ##[endgroup]
+2026-10-05T20:58:25.5349761Z
+2026-10-05T20:58:25.5350673Z Running 22 tests using 1 worker
+2026-10-05T20:58:25.5354296Z
+2026-10-05T20:58:29.9949988Z   ✓   1 [chromium] › tests/browser/google-onboarding.spec.ts:111:1 › fixture Google operator sign-in starts a browser flow without a pasted JWT (436ms)
+2026-10-05T20:58:30.2831677Z   ✓   2 [chromium] › tests/browser/google-onboarding.spec.ts:127:1 › fixture live session restores tenant authority without repeating operator login (272ms)
+2026-10-05T20:58:30.5959084Z   ✓   3 [chromium] › tests/browser/google-onboarding.spec.ts:141:1 › fixture Google login callback restores the session and removes the callback marker (290ms)
+2026-10-05T20:58:30.9119363Z   ✓   4 [chromium] › tests/browser/google-onboarding.spec.ts:153:1 › fixture Google connected callback restores the services view without granting task approval (304ms)
+2026-10-05T20:58:31.7465509Z   ✓   5 [chromium] › tests/browser/google-onboarding.spec.ts:171:3 › fixture gmail connection uses designated bounded restrictions without provider credentials (822ms)
+2026-10-05T20:58:32.5608397Z   ✓   6 [chromium] › tests/browser/google-onboarding.spec.ts:171:3 › fixture google_calendar connection uses designated bounded restrictions without provider credentials (803ms)
+2026-10-05T20:58:33.1075555Z   ✓   7 [chromium] › tests/browser/google-onboarding.spec.ts:211:1 › fixture Google reconnect binds the existing connection and its current revision (536ms)
+2026-10-05T20:58:33.4980165Z   ✓   8 [chromium] › tests/browser/google-onboarding.spec.ts:229:1 › fixture unavailable Google login explains configuration and keeps advanced identity login usable (379ms)
+2026-10-05T20:58:33.8898251Z   ✓   9 [chromium] › tests/browser/google-onboarding.spec.ts:246:1 › fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details (376ms)
+2026-10-05T20:58:34.2379208Z   ✓  10 [chromium] › tests/browser/google-onboarding.spec.ts:261:1 › fixture agent type selects own-account login instructions independently of pairing (340ms)
+2026-10-05T20:58:34.9333162Z   ✓  11 [chromium] › tests/browser/operator-session.test.ts:5:1 › operator callback establishes a browser session and preserves approval boundaries (675ms)
+2026-10-05T20:59:00.6006840Z   ✓  12 [webkit] › tests/browser/google-onboarding.spec.ts:111:1 › fixture Google operator sign-in starts a browser flow without a pasted JWT (22.8s)
+2026-10-05T20:59:01.4828671Z   ✓  13 [webkit] › tests/browser/google-onboarding.spec.ts:127:1 › fixture live session restores tenant authority without repeating operator login (864ms)
+2026-10-05T20:59:02.1957198Z   ✓  14 [webkit] › tests/browser/google-onboarding.spec.ts:141:1 › fixture Google login callback restores the session and removes the callback marker (689ms)
+2026-10-05T20:59:02.7815089Z   ✓  15 [webkit] › tests/browser/google-onboarding.spec.ts:153:1 › fixture Google connected callback restores the services view without granting task approval (571ms)
+2026-10-05T20:59:07.8187727Z   ✓  16 [webkit] › tests/browser/google-onboarding.spec.ts:171:3 › fixture gmail connection uses designated bounded restrictions without provider credentials (5.0s)
+2026-10-05T20:59:09.8825307Z   ✓  17 [webkit] › tests/browser/google-onboarding.spec.ts:171:3 › fixture google_calendar connection uses designated bounded restrictions without provider credentials (2.0s)
+2026-10-05T20:59:11.0953895Z   ✓  18 [webkit] › tests/browser/google-onboarding.spec.ts:211:1 › fixture Google reconnect binds the existing connection and its current revision (1.2s)
+2026-10-05T20:59:12.0258037Z   ✓  19 [webkit] › tests/browser/google-onboarding.spec.ts:229:1 › fixture unavailable Google login explains configuration and keeps advanced identity login usable (913ms)
+2026-10-05T20:59:12.8726804Z   ✓  20 [webkit] › tests/browser/google-onboarding.spec.ts:246:1 › fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details (831ms)
+2026-10-05T20:59:13.6189390Z   ✓  21 [webkit] › tests/browser/google-onboarding.spec.ts:261:1 › fixture agent type selects own-account login instructions independently of pairing (727ms)
+2026-10-05T20:59:15.0759115Z   ✓  22 [webkit] › tests/browser/operator-session.test.ts:5:1 › operator callback establishes a browser session and preserves approval boundaries (1.4s)
+2026-10-05T20:59:15.1303040Z
+2026-10-05T20:59:15.1308902Z   22 passed (50.8s)
