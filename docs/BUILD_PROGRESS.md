@@ -607,3 +607,22 @@ Delivery target: push the implementation plus documentation/evidence commits to
 `codex/steerarco-agent-extensibility` only, then verify the remote head. Do not
 change the base checkpoint or `main`. Future work starts from the handoff's
 concrete live-input and qualification list; do not repeat passed unchanged checks.
+
+## Google browser onboarding follow-up — 2026-10-05
+
+Fetched the requested branch and verified local HEAD and FETCH_HEAD both equal
+`3e5fb06af0d128c331d7b616d6350302e6637813`, the last pushed handoff. Working tree
+was clean. Baseline: 473 unit tests pass. An initial restricted-sandbox run could
+not open test loopback sockets; rerunning with network permission passed without
+source changes. No credentials or provider account details were requested.
+
+Authorized sequence: add server-side Google authorization-code browser flows
+and guided first-run identity setup; expose sign-in/consent and clearer agent
+pairing in the existing panel; verify protocol and governance with explicit
+fixtures; update setup/qualification documentation; commit and push only
+`codex/steerarco-agent-extensibility`. Gmail passwords cannot authorize the Gmail
+API; neither account passwords nor agent model-provider credentials will be
+collected. One-time OAuth application registration remains a self-hosted input.
+Task confirmation, exact approvals, original accounting, immutable identity
+bindings and existing agent security/configuration preservation remain intact.
+Real OAuth/provider/agent qualification remains NOT_RUN pending operator setup.

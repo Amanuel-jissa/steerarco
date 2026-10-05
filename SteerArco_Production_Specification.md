@@ -1385,6 +1385,22 @@ logs. The catalog must show supported actions, account identity, granted scopes,
 connection health and capability-specific qualification status. Connecting an
 account grants no task confirmation or operation approval.
 
+The Google Web OAuth client implements browser operator sign-in and separately
+restricted Gmail/Calendar consent. Configure the operator's own client ID/secret
+and fixed public origin once in protected API storage; Google handles account
+passwords on its own page. First-run verification establishes the actual Google
+subject before tenant provisioning. The callback requires existing immutable
+issuer/subject mapping and current HUMAN membership for sign-in; it never creates
+a tenant, operator, task or agent credential. Service consent requires current
+human session, CSRF, exact configured Origin and command identity, derives scopes
+from supported actions/readback, and reuses the existing versioned connection
+mutation. Browser-bound random state, S256 PKCE and sign-in OIDC nonce verification
+are mandatory. Pending flows are bounded, process-local, expire within ten minutes
+and are canceled by API restart; state is consumed before provider I/O and codes
+are never automatically retried. Redirect destinations remain fixed. This flow
+adds no database migration or provider proxy. Actual Google sign-in, consent and
+designated-account effect qualification remains NOT_RUN until observed.
+
 | Service | Authorized adapter scope | Required restriction/qualification |
 | --- | --- | --- |
 | Gmail | Bounded reads, drafts and exact approved sends | Designated test mailbox and recipients; bound MIME/content; API acceptance distinguished from delivery |
@@ -1436,6 +1452,13 @@ task proposals, permitted observations, bounded actions and status to existing
 governed interfaces. They expose no unrestricted provider proxy, operator
 approval endpoint or package installation authority. A skill or MCP installation
 alone establishes no enforcement.
+
+The pairing bridge supports the named Codex CLI/Claude Code and HTTP/SDK clients;
+it does not connect a ChatGPT website session or establish compatibility with
+arbitrary agent applications. Codex and Claude retain their native provider login
+outside SteerArco. No central model API key or provider password is collected by
+pairing; only the restricted governance identity is stored in its protected local
+credential file.
 
 Display registration, transport connection, per-root task authorization and
 verified isolation separately. The hosted fixed-root gateway remains bound to one

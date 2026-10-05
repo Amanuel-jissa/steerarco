@@ -49,12 +49,25 @@ reconciliation. Already-started remote effects may finish after revocation.
 | Gmail and Calendar | Narrow adapters and `service_workflow` package through the same governed connected execution path | Local protocol/governance checks; real designated-account effects NOT_RUN |
 | Codex CLI | Integrity-pinned bridge/config shape accepted by installed CLI; single root MCP and HTTP SDK | Local installer/pairing/MCP checks; actual governed CLI model execution NOT_RUN |
 | Claude Code | Config-preserving bridge and documented MCP entry | Local bridge/config tests; native CLI acceptance and live model execution NOT_RUN |
-| Live tenant identities | Fixed issuer/audience/JWKS RS256 verification, immutable issuer/subject mapping, current DB roles | RSA unit and real PostgreSQL authorization tests; external IdP test NOT_RUN |
+| Live tenant identities | Fixed issuer/audience/JWKS RS256 verification, Google browser sign-in, immutable issuer/subject mapping, current DB roles | Local authentication/browser protocol checks; actual Google/external IdP test NOT_RUN |
+| Google service consent | Official Web OAuth flow for action-derived Gmail/Calendar scopes, browser-bound state/PKCE, existing versioned connection mutation | Local callback/session/replay/authority checks; actual Google consent and designated-resource qualification NOT_RUN |
 | External agent isolation | Explicit boundaries documented; existing hosted fixed-root isolation preserved | Registration/skill installation does not verify the external host |
 
-Protected credential entry is implemented; automated OAuth consent redirects or
-GitHub App installation are not. Fine-grained GitHub PAT scopes cannot be
-generically introspected: the UI reports that limit. Gmail verified acceptance
+Google browser sign-in and Gmail/Calendar consent redirects are implemented.
+The API's own Web OAuth client secret is configured once in protected storage;
+Google account passwords remain on Google's page. First-run subject verification
+precedes tenant provisioning, and callback login requires an existing immutable
+operator mapping/current HUMAN membership. Connection consent uses current
+operator session/CSRF/Origin and preserves existing connection restrictions,
+credential histories and governed mutation. State is browser-bound, process-local,
+bounded, valid for ten minutes and single-use before provider I/O; API restart
+cancels pending flows and failed exchanges are not retried. This adds no database
+migration. See [Google quickstart](GOOGLE_QUICKSTART.md) and
+[the 26-path management contract](../contracts/live-integration-openapi.json).
+
+Protected credential entry remains available; automated GitHub OAuth redirects
+and GitHub App installation are not implemented. Fine-grained GitHub PAT scopes
+cannot be generically introspected: the UI reports that limit. Gmail verified acceptance
 does not mean delivery. GitHub PATCH lacks an atomic documented expected-version
 condition, so concurrent issue updates remain unqualified. Calendar updates use
 ETag/If-Match, exclude invitation/conference/recurring-event modifications and
@@ -136,8 +149,10 @@ and [AGENT_ONBOARDING.md](AGENT_ONBOARDING.md).
 
 The user will connect services and agents after independent implementation and
 local verification. Account details are not required to complete that work. No
-designated live accounts/resources or credentials were used here. Do not use the
-repository under development, schema examples or invented addresses as effect
+designated live accounts/resources or credentials were used here. Actual Google
+browser sign-in/consent and designated-account effects remain **NOT_RUN**; local
+OAuth transports and browser fixtures are implementation evidence only. Do not
+use the repository under development, schema examples or invented addresses as effect
 destinations. Live provider, actual Codex/Claude model, external IdP, native
 Mac/Windows, rate-limit/concurrency and participant/operator study checks remain
 **NOT_RUN** until the operator configures access and designates test resources.
@@ -145,6 +160,7 @@ Mac/Windows, rate-limit/concurrency and participant/operator study checks remain
 Required non-secret inputs: test sender and permitted recipients; calendar ID;
 test repository; server/issuer/audience/JWKS and tenant/operator/SERVICE IDs;
 installed agent/model versions; allowed model source fields/endpoints and budget;
+Google Web OAuth client ID and exact fixed application/setup redirect origins;
 secret environment names or protected file paths. Keep secret values outside chat,
 source, commands, prompts, evidence and logs. Each live run records exact source,
 configuration, package/adapter/model/platform versions, confirmed root, approvals,

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SteerArco live integration management",
-    "version": "1.0.0",
-    "description": "Implemented management extension, not live qualification. Credentials remain server-side; agent registration and connection never grant task authority. JSON bodies reject duplicate keys/unknown fields; integer quantities are canonical decimal strings. Size/time/current-authority semantics additionally enforced by runtime. Only explicitly designated test resources may be used for qualification."
+    "version": "1.1.0",
+    "description": "Implemented management extension, not live qualification. Credentials remain server-side; agent registration and connection never grant task authority. JSON bodies reject duplicate keys/unknown fields; integer quantities are canonical decimal strings. Size/time/current-authority semantics additionally enforced by runtime. Only explicitly designated test resources may be used for qualification. Google browser OAuth supports existing operator sign-in and human-only Gmail/Calendar connection grants; it never provisions tenant membership."
   },
   "servers": [
     {
@@ -12,6 +12,523 @@
     }
   ],
   "paths": {
+    "/auth/options": {
+      "get": {
+        "summary": "Inspect available operator sign-in methods",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Reports whether Google browser OAuth is configured in live-tenant mode.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthOptions"
+                }
+              }
+            }
+          }
+        },
+        "description": "Public non-secret availability only; does not expose client secrets, provision an operator or grant authority."
+      }
+    },
+    "/auth/google/start": {
+      "post": {
+        "summary": "Start Google sign-in for an existing operator",
+        "security": [],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Must exactly equal the API-only configured STEERARCO_PUBLIC_URL origin. No caller-selected return URL or redirect URI."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleLoginStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Navigate the browser to the official Google authorization URL.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Set-Cookie": {
+                "description": "HttpOnly SameSite=Lax browser binding, scoped to the callback and valid at most 600 seconds; Secure on HTTPS. Never return provider tokens.",
+                "schema": {
+                  "type": "string",
+                  "x-sensitive": true
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleAuthorization"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Public pre-login request with an empty JSON object and exact configured Origin. Creates bounded process-local, browser-bound, single-use state, S256 PKCE and an OIDC nonce. Existing immutable issuer/subject mapping and current HUMAN membership remain required. No operator or tenant is provisioned."
+      }
+    },
+    "/auth/google/callback": {
+      "get": {
+        "summary": "Consume the browser-bound Google OAuth callback once",
+        "security": [
+          {
+            "googleFlowCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "description": "Single-use random state must match the initiating browser cookie and an unexpired process-local record."
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "writeOnly": true,
+              "x-sensitive": true
+            },
+            "description": "Official provider authorization code, required on success. Exchanged exactly once with the retained S256 PKCE verifier; never copied into logs, evidence or final redirect."
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 16384
+            },
+            "description": "Provider denial consumes the matching flow and creates no session or connection."
+          },
+          {
+            "name": "iss",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "https://accounts.google.com"
+            },
+            "description": "If present, must be the fixed Google issuer."
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Fixed local application redirect after verified existing-operator sign-in or versioned connection mutation. Contains no provider credential.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "/?google=login",
+                    "/?google=connected"
+                  ]
+                },
+                "description": "Fixed application destinations; caller-supplied redirect destinations are unsupported."
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "const": "no-referrer"
+                }
+              },
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string",
+                  "x-sensitive": true
+                },
+                "description": "Clears the flow cookie; successful operator sign-in also issues the protected existing human session."
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Requires matching unexpired state and HttpOnly browser-binding cookie. State is consumed before provider I/O, including denial or failed exchange; there is no code-exchange retry. Operator sign-in verifies the OIDC nonce, fixed issuer/audience/JWKS and existing immutable current HUMAN binding. Connection grants revalidate the initiating operator session/current membership before the existing ServiceConnections mutation. Pending flows are bounded to 1024 records, expire after 600 seconds and are canceled on API restart. No provider proxy, tenant/operator provisioning, task approval or agent access is exposed."
+      }
+    },
+    "/connections/google/start": {
+      "post": {
+        "summary": "Start a restricted Gmail or Calendar connection grant",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Must exactly equal the API-only configured STEERARCO_PUBLIC_URL origin. No caller-selected return URL or redirect URI."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[!-~]+$"
+            },
+            "description": "Stable identity; changed content under the same key is rejected. Does not authorize another external dispatch."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoogleConnectionStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Navigate the current operator browser to the official Google authorization URL.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Set-Cookie": {
+                "description": "HttpOnly SameSite=Lax browser binding, scoped to the callback and valid at most 600 seconds; Secure on HTTPS. Never return provider tokens.",
+                "schema": {
+                  "type": "string",
+                  "x-sensitive": true
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoogleAuthorization"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Current entitled HUMAN cookie session, CSRF token, exact configured Origin and command key are required. Agent and bearer-only requests cannot start a browser connection grant. Requested scopes are derived from supported actions and trusted readback needs. Callback revalidates the bound session/current authority and uses the existing versioned connection mutation; the command key does not retry a consumed authorization code."
+      }
+    },
     "/services": {
       "get": {
         "summary": "Inspect implemented service catalog",
@@ -411,7 +928,7 @@
             }
           }
         },
-        "description": "Current HUMAN owner/admin, nonfixture live-tenant mode and explicit live-connectors policy required. Trusted provider identity/scopes are checked. No OAuth redirect client or standing task approval is created."
+        "description": "Current HUMAN owner/admin, nonfixture live-tenant mode and explicit live-connectors policy required. Trusted provider identity/scopes are checked. This protected-entry route creates no standing task approval. Browser Google consent uses /connections/google/start with the same restrictions and connection gates."
       }
     },
     "/connections/{connection_id}": {
@@ -3517,6 +4034,12 @@
         "scheme": "bearer",
         "bearerFormat": "sa_agent_*",
         "description": "Paired restricted agent identity; conveys no task authority and cannot call management mutations."
+      },
+      "googleFlowCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "steerarco_google_flow",
+        "description": "HttpOnly SameSite=Lax browser binding for one pending flow, callback-scoped, expires within 600 seconds. Matching single-use state and retained PKCE verifier are additionally required."
       }
     },
     "schemas": {
@@ -3588,7 +4111,7 @@
         "required": [
           "access_token"
         ],
-        "description": "Existing OAuth access token/application refresh configuration or GitHub protected token entry. No OAuth redirect or app-installation endpoint is implemented."
+        "description": "Advanced protected OAuth access/refresh credential entry or GitHub protected token entry. Browser Google consent is available through separate bounded routes; GitHub App installation is not implemented."
       },
       "ConnectionResources": {
         "type": "object",
@@ -4465,6 +4988,10 @@
               "type": "string",
               "format": "uri"
             }
+          },
+          "oauth_browser": {
+            "type": "boolean",
+            "description": "True only for Gmail/Google Calendar when the API Google browser OAuth client is configured in live-tenant mode. Does not imply live qualification."
           }
         },
         "required": [
@@ -4472,6 +4999,7 @@
           "name",
           "actions",
           "credential_entry",
+          "oauth_browser",
           "implemented",
           "live_qualified",
           "qualification",
@@ -5509,8 +6037,151 @@
           "entity_id",
           "current_revision"
         ]
+      },
+      "AuthOptions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "google": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "local-fixture",
+              "live-tenant"
+            ]
+          }
+        },
+        "required": [
+          "google",
+          "mode"
+        ]
+      },
+      "GoogleLoginStart": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Empty request. Passwords, provider tokens, tenant/subject claims and redirect overrides are rejected."
+      },
+      "GoogleAuthorization": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authorization_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://accounts\\.google\\.com/o/oauth2/v2/auth\\?",
+            "x-sensitive": true,
+            "description": "Official Google consent URL with one pending flow state and S256 PKCE challenge. Contains no reusable provider credential; do not cache or log it."
+          }
+        },
+        "required": [
+          "authorization_url"
+        ]
+      },
+      "GoogleConnectionStart": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "gmail"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/gmailRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              }
+            },
+            "required": [
+              "service",
+              "restrictions",
+              "designated_test"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "gmail"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/gmailRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              },
+              "connection_id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "expected_revision": {
+                "$ref": "#/components/schemas/UInt63"
+              }
+            },
+            "required": [
+              "service",
+              "restrictions",
+              "designated_test",
+              "connection_id",
+              "expected_revision"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "google_calendar"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/google_calendarRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              }
+            },
+            "required": [
+              "service",
+              "restrictions",
+              "designated_test"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "service": {
+                "const": "google_calendar"
+              },
+              "restrictions": {
+                "$ref": "#/components/schemas/google_calendarRestrictions"
+              },
+              "designated_test": {
+                "const": true
+              },
+              "connection_id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "expected_revision": {
+                "$ref": "#/components/schemas/UInt63"
+              }
+            },
+            "required": [
+              "service",
+              "restrictions",
+              "designated_test",
+              "connection_id",
+              "expected_revision"
+            ]
+          }
+        ],
+        "description": "Google only, exact designated resource/action restrictions. Reconnect requires both connection_id and expected_revision, retaining the same verified account. No credential, client secret, owner/tenant identity or provider scope override is accepted."
       }
     }
   },
-  "x-governance-boundary": "Existing task/contract/validation/approval/ledger kernel remains authoritative. No provider proxy, operator approval endpoint for agents, OAuth callback, budget reset or installation privilege is exposed. Live checks remain NOT_RUN until configured authorized inputs are supplied."
+  "x-governance-boundary": "Existing task/contract/validation/approval/ledger kernel remains authoritative. Google browser OAuth verifies existing current operator identity or invokes protected versioned connection mutation; it exposes no provider proxy, operator/tenant provisioning, agent approval, budget reset or installation privilege. Pending OAuth flows are process-local and canceled on restart. Live Google/provider checks remain NOT_RUN until configured authorized inputs are actually exercised."
 }

@@ -1,0 +1,182 @@
+# Google sign-in and account connections
+
+This guide prepares a new self-hosted test installation, signs in its human
+operator through Google, and connects designated Gmail/Calendar resources through
+browser consent. The operator identity uses Google's signed `sub` claim. No token
+copying, OAuth Playground, Google password entry or email-as-subject configuration
+is required.
+
+## Register the application once
+
+The trusted local operator needs a Google Cloud project and its OAuth **Web
+application** client. This registration is required by Google before an application
+can request browser consent; SteerArco cannot create credentials for your account.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create/select the
+   project. Enable **Gmail API** and **Google Calendar API** if you will connect
+   those services.
+2. Configure the application's branding and audience in **Google Auth Platform**.
+   For an external application in testing, add the designated operator and test
+   account addresses under **Test users**. A Workspace internal application must
+   follow that organization's administrator policy.
+3. Create an OAuth client with application type **Web application**. Register both
+   exact **Authorized redirect URIs**:
+
+   ```text
+   http://localhost:18025/callback
+   http://localhost:18020/v1/auth/google/callback
+   ```
+
+   Port 18025 is used only by the first-run local setup command; port 18020 is the
+   application callback for later sign-in and service consent. Google JavaScript
+   SDK origins are not needed for this server-side flow.
+4. Keep the client ID and client secret available to the trusted operator. The
+   setup command asks for the secret with hidden terminal entry. Enter the OAuth
+   **application secret**, not a Google account password. Do not put it in command
+   arguments, shell history, screenshots or an agent environment.
+
+Google may require consent-screen scope configuration, organization approval or
+verification for Gmail/Calendar grants. External testing refresh grants may expire
+after seven days; reconnect the designated account through the application when
+needed. This guide makes no production-provider qualification claim.
+
+## Prepare a fresh local installation
+
+Run these commands from the checkout on the **same computer as the browser**.
+Use Docker/Compose as described in [LIVE_RUNTIME.md](LIVE_RUNTIME.md). Choose a new
+configuration directory and Compose project together. The repository's retained
+startup-only projects have already provisioned placeholder identities; editing
+their bootstrap files cannot replace those immutable database bindings.
+
+```sh
+export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google"
+export STEERARCO_LIVE_PROJECT=steerarco-live-google
+export STEERARCO_LIVE_PORT=18020
+scripts/live-compose.sh init-config
+```
+
+Use another unused `live-*` directory and `steerarco-live*` project if these names
+have already been provisioned. Preserve existing installations and their history.
+The generator retains existing files and produces independent UUIDs, credentials,
+encryption keys and initial quota ceilings. Do not start the new project yet.
+
+The wizard needs **Python 3.12** and the existing runtime dependencies
+(`cryptography`, `psycopg`, `jsonschema`); it adds no OAuth library. Reuse the
+checkout's `.venv` if available. On the supported Linux runtime, create it only if
+missing and install the existing hash-locked requirements:
+
+```sh
+if [ ! -x .venv/bin/python ]; then
+  python3.12 -m venv .venv
+fi
+.venv/bin/python -m pip install --require-hashes -r requirements.lock
+```
+
+The runtime lock contains Linux wheel hashes. On a macOS operator host without an
+existing environment, Python 3.12 can install the repository's pinned package and
+platform dependencies with `.venv/bin/python -m pip install .`; retain applicable
+network proxy/CA policy. The wizard uses the same dependency versions declared in
+`pyproject.toml` and does not install anything itself.
+
+## Verify the operator before provisioning
+
+```sh
+PYTHONPATH=backend .venv/bin/python scripts/google-setup.py \
+  --config-dir "$STEERARCO_LIVE_CONFIG_DIR"
+```
+
+The wizard requires confirmation that this configuration has **never provisioned
+a tenant**, displays its current quota ceilings, and reviews provider connectors.
+Leaving the connector prompt empty keeps them disabled. To explicitly enable
+designated test connections before first provisioning, enter exactly:
+
+```text
+ENABLE DESIGNATED TEST CONNECTORS
+```
+
+Review the existing ceilings and internal client/contact scope anchors in
+`operator-config.json` before provisioning. The wizard preserves those values,
+all UUIDs, the SERVICE mapping, database/store/broker/challenge credentials and the
+connection-encryption key. It refuses any already configured operator binding or
+non-placeholder OIDC configuration. It does not connect to or edit the database.
+An existing tenant needs the established administrator process for authority
+changes; changing bootstrap JSON and restarting cannot broaden it.
+
+Enter your application's client ID and hidden client secret when asked. The
+wizard can alternatively read `STEERARCO_GOOGLE_CLIENT_ID` and
+`STEERARCO_GOOGLE_CLIENT_SECRET` from an operator-owned protected environment;
+never supply their values as CLI flags. Without hidden terminal input or a
+protected environment secret, setup stops before reading an echoed secret.
+
+Google opens in the local browser. Select the designated human operator. The
+wizard receives a one-use authorization code on IPv4 loopback, uses PKCE, and
+verifies the ID token's RS256 signature, exact Google issuer, your own client ID
+audience, expiry and nonce through `OIDCAuthentication` and Google's fixed HTTPS
+JWKS endpoint. It uses only the verified `sub`, and discards the transient tokens.
+No provider access/refresh token is stored by first-run identity setup.
+
+Keep this configuration on the trusted operator/server host. Agent workstations
+receive only the paired governance credential and bridge. A native agent running
+under the same OS account can potentially read that account's files: `0600` and
+Git ignore rules do not establish isolation from that process. Use separate
+server/agent accounts or hosts with enforced filesystem and network boundaries,
+or the existing hosted fixed-root profile, before claiming verified isolation.
+Provider credentials are never supplied through the bridge or model prompts.
+
+After successful verification, it writes the Google issuer/subject to
+`operator-config.json` and these settings to `api.env`:
+
+```text
+STEERARCO_GOOGLE_CLIENT_ID=<your registered Web client ID>
+STEERARCO_GOOGLE_CLIENT_SECRET=<protected application secret>
+STEERARCO_PUBLIC_URL=http://localhost:18020
+STEERARCO_OIDC_ISSUER=https://accounts.google.com
+STEERARCO_OIDC_AUDIENCE=<the same registered Web client ID>
+STEERARCO_OIDC_JWKS_URL=https://www.googleapis.com/oauth2/v3/certs
+```
+
+Unrelated `api.env` settings and comments are retained. Secret env files remain
+mode `0600` inside a `0700` directory. The non-secret operator configuration remains
+readable by the container initializer (`0644` inside that protected directory).
+The wizard locks setup, checks for concurrent operator edits, and stages file
+replacement. A write failure reports that protected files need review before
+provisioning; it never restores an old snapshot over a newer operator edit.
+
+If sign-in is declined, times out after four minutes, or fails verification, the
+existing configuration is retained. For a callback error, verify both registered
+URIs, run the command on the browser host, and ensure localhost port 18025 is
+available. A registered operator cannot be rebound by rerunning setup.
+
+## Start, sign in and connect services
+
+Keep the same `STEERARCO_LIVE_CONFIG_DIR` and `STEERARCO_LIVE_PROJECT` selected:
+
+```sh
+scripts/live-compose.sh config --quiet
+scripts/live-compose.sh build api
+scripts/live-compose.sh up -d --wait --wait-timeout 120
+```
+
+Open [http://localhost:18020](http://localhost:18020), select **Sign in with
+Google**, and use the operator verified during setup. Use this exact localhost
+origin so it matches the configured OAuth callback.
+
+In **Connected Services**, select Gmail or Google Calendar, choose allowed
+actions, enter exact designated accounts/calendars/recipients, and confirm the
+test designation. Select **Connect with Google** and approve the browser consent.
+The server requests scopes for those chosen actions and stores provider
+credentials encrypted through the existing connection lifecycle. Inspect the
+verified account, granted scopes, restrictions and health on return. Reconnect
+and revoke continue through that same lifecycle. Gmail sends require designated
+recipients; Calendar actions require designated calendar IDs.
+
+Connecting an account or pairing an agent grants no task, root, package or budget
+authority. Continue with **Connected Agents**, independently approve the displayed
+device fingerprint, publish the narrow **Scope & Rules**, and independently review
+the task/root/operations as described in [AGENT_ONBOARDING.md](AGENT_ONBOARDING.md)
+and [CONNECTED_WORKFLOWS.md](CONNECTED_WORKFLOWS.md). Provider write/send effects
+still require exact human review and original accounting admission.
+
+The tests in `tests/unit/test_google_setup.py` use local signed-token, HTTP and
+protected-file fixtures. They establish local flow/configuration behavior, not
+live Google, provider execution, installed-agent or production qualification.

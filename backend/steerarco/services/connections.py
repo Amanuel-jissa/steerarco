@@ -243,6 +243,8 @@ class ServiceConnections:
             self._read(identity, 'list')
             return {'services': [{'id': service, 'name': SERVICE_NAMES[service], 'actions': list(ACTIONS[service]),
                  'credential_entry': 'protected-server', 'implemented': True, 'live_qualified': False,
+                 'oauth_browser': service in ('gmail', 'google_calendar') and bool(
+                     getattr(self.app, 'google', None) and self.app.google.enabled()),
                  'qualification': 'NOT_LIVE_QUALIFIED', 'adapter_version': 'steerarco.service_adapter/1',
                  'docs': list(DOCS[service])} for service in SERVICE_NAMES]}
         if path == '/connections':

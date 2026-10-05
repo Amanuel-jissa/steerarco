@@ -37,6 +37,14 @@ and [scope rules](docs/SCOPE_RULES.md). Fixture identities cannot authorize live
 operations. Native agent/provider qualification remains separate from installing
 the bridge or passing simulated-provider tests.
 
+For Google operator sign-in and Gmail/Calendar browser consent, follow
+[Google quickstart](docs/GOOGLE_QUICKSTART.md). The first-run helper verifies the
+operator's Google subject before tenant provisioning and configures the operator's Web
+OAuth client once in protected API storage. Account passwords stay on Google's
+official page. Codex/Claude keep their native provider login; SteerArco pairs only
+a restricted governance identity. Actual Google sign-in/consent, designated-account
+effects and native agent/model qualification remain **NOT_RUN** until exercised.
+
 **Preserved baseline:** Phase 1 local M1 was accepted at executable source
 `86f4508`, with later native ARM64/amd64 compatibility verification. See its
 [handoff](docs/PHASE_1_HANDOFF.md), [gate report](docs/PHASE_1_GATE_REPORT.md),

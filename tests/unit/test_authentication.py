@@ -41,6 +41,20 @@ def test_claims_never_choose_authority(issuer):
     assert result == {'issuer': 'https://issuer.example', 'subject': 'operator', 'expires': 1200}
 
 
+@pytest.mark.parametrize('claims', [{}, {'nonce': 'wrong'}, {'nonce': 'expected', 'azp': 'wrong'},
+                                   {'nonce': 'expected', 'aud': ['steerarco', 'other']}])
+def test_browser_oidc_requires_nonce_and_authorized_party(issuer, claims):
+    verifier, token = issuer
+    with pytest.raises(ContractError, match='UNAUTHENTICATED'):
+        verifier.verify(token(claims), nonce='expected')
+
+
+def test_browser_oidc_verified_nonce_cannot_grant_role(issuer):
+    verifier, token = issuer
+    claims = verifier.verify(token({'nonce': 'expected', 'azp': 'steerarco', 'roles': ['admin']}), nonce='expected')
+    assert set(claims) == {'issuer', 'subject', 'expires'}
+
+
 @pytest.mark.parametrize('changes', [
     {'iss': 'https://evil.example'}, {'aud': 'another-api'}, {'sub': ''},
     {'exp': 1000}, {'exp': True}, {'exp': '1200'}, {'exp': 100000},

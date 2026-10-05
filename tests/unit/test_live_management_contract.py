@@ -22,10 +22,51 @@ def test_openapi_components_are_valid_and_paths_are_actual_closed_management_sur
     assert SPEC['openapi'] == '3.1.0'
     for schema in SCHEMAS.values():
         jsonschema.Draft202012Validator.check_schema(schema)
-    assert len(SPEC['paths']) == 22
+    assert len(SPEC['paths']) == 26
     assert '/enrollment/artifact' in SPEC['paths']
     assert '/connections/{connection_id}/revoke' in SPEC['paths']
-    assert not any('oauth/callback' in path or 'proxy' in path or 'approve-task' in path for path in SPEC['paths'])
+    assert '/auth/google/callback' in SPEC['paths']
+    assert not any('proxy' in path or 'approve-task' in path or 'provision' in path for path in SPEC['paths'])
+
+
+def test_google_browser_surface_does_not_grant_management_or_redirect_authority():
+    assert SPEC['paths']['/auth/options']['get']['security'] == []
+    validator('AuthOptions').validate({'google': False, 'mode': 'local-fixture'})
+    validator('GoogleLoginStart').validate({})
+    for value in ({'password': 'forbidden'}, {'token': 'forbidden'}, {'tenant_id': str(uuid4())},
+                  {'redirect_uri': 'https://untrusted.example.invalid/'}):
+        with pytest.raises(jsonschema.ValidationError):
+            validator('GoogleLoginStart').validate(value)
+    start = SPEC['paths']['/auth/google/start']['post']
+    assert start['security'] == []
+    assert any(field['name'] == 'Origin' and field['required'] for field in start['parameters'])
+    connection = SPEC['paths']['/connections/google/start']['post']
+    assert connection['security'] == [{'humanSession': [], 'csrf': []}]
+    assert {field['name'] for field in connection['parameters'] if field['required']} == {'Origin', 'Idempotency-Key'}
+    callback = SPEC['paths']['/auth/google/callback']['get']
+    assert callback['security'] == [{'googleFlowCookie': []}]
+    assert callback['responses']['303']['headers']['Location']['schema']['enum'] == ['/?google=login', '/?google=connected']
+    assert 'application/json' not in callback['responses']['303'].get('content', {})
+
+
+@pytest.mark.parametrize('service,action,resources', [
+    ('gmail', 'gmail.messages.send', {'recipients': ['designated@example.invalid']}),
+    ('google_calendar', 'google_calendar.events.create', {'calendars': ['designated-calendar']}),
+])
+def test_google_connection_start_accepts_reconnect_pair_but_rejects_secret_and_authority_injection(service, action, resources):
+    value = {'service': service, 'restrictions': {'actions': [action], 'resources': resources}, 'designated_test': True}
+    validator('GoogleConnectionStart').validate(value)
+    restrictions(service, value['restrictions'], 'verified-test-account')
+    validator('GoogleConnectionStart').validate({**value, 'connection_id': str(uuid4()), 'expected_revision': '1'})
+    for field, forged in [('credential', {'access_token': 'forbidden'}), ('client_secret', 'forbidden'),
+                          ('owner_id', str(uuid4())), ('scopes', ['all']), ('approval', True),
+                          ('connection_id', str(uuid4())), ('expected_revision', '1')]:
+        with pytest.raises(jsonschema.ValidationError):
+            validator('GoogleConnectionStart').validate({**value, field: forged})
+    with pytest.raises(jsonschema.ValidationError):
+        validator('GoogleConnectionStart').validate({**value, 'designated_test': False})
+    with pytest.raises(jsonschema.ValidationError):
+        validator('GoogleConnectionStart').validate({**value, 'service': 'github'})
 
 
 @pytest.mark.parametrize('amount', ['0', '1', '50', '9223372036854775807'])

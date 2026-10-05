@@ -7,6 +7,15 @@ Operators still accept and confirm each task, and exact effect review remains
 independent. Agent registration, recent authenticated connection, per-task
 authorization and verified isolation are separate states in the dashboard.
 
+For a Google-backed test installation, complete [Google quickstart](GOOGLE_QUICKSTART.md)
+and browser sign-in as the existing human operator before creating a pairing
+command. Codex CLI and Claude Code still use their own native provider login on
+the agent workstation. SteerArco collects no central Codex/Claude model API key or
+provider password; its installer stores only the restricted governance identity
+file. Supported agent integrations are the named CLIs and HTTP/SDK clients;
+ChatGPT website sessions and arbitrary agent applications are not supported by
+this pairing flow.
+
 ## One-command walkthrough
 
 1. Authenticate as a tenant HUMAN owner/admin. Select **Connected Agents**, an

@@ -14,6 +14,21 @@ images and restricted roles. Placeholder env files are under `examples/live/`.
 Use authenticated HTTPS ingress for remote operator/agent access. The original
 fixture composition and its credentials/volumes remain separate.
 
+For Google browser sign-in and Gmail/Calendar consent, start with
+[Google quickstart](GOOGLE_QUICKSTART.md). Its first-run helper verifies the real
+Google subject before tenant provisioning and configures the operator's own Web
+application OAuth client once in protected API storage:
+
+```sh
+PYTHONPATH=backend .venv/bin/python scripts/google-setup.py \
+  --config-dir .local/live-google
+```
+
+Register the exact runtime redirect
+`http://localhost:18020/v1/auth/google/callback` and first-run verification redirect
+`http://localhost:18025/callback` on that Google client. Google handles account
+passwords on its official page; SteerArco accepts no Google or app password.
+
 ## Database and identities
 
 Use PostgreSQL 18 and the locked Python dependencies. Back up the database,
@@ -75,6 +90,15 @@ are provisioned through the existing database administration boundary.
 | Model bridge | Existing fixed-root model endpoint/model/key configuration | Exact model disclosure policy and original root admission/accounting |
 | Agent/MCP | Restricted enrolled identity file, server URL and one confirmed root | No provider/database/store/operator secret |
 
+Google browser OAuth additionally requires API-only protected
+`STEERARCO_GOOGLE_CLIENT_ID`, `STEERARCO_GOOGLE_CLIENT_SECRET` and
+`STEERARCO_PUBLIC_URL`. The public URL is the exact application origin without a
+path or trailing slash; remote origins require HTTPS. For Google operator login,
+set the OIDC issuer to `https://accounts.google.com`, audience to that client ID
+and JWKS URL to `https://www.googleapis.com/oauth2/v3/certs`. Service consent and
+operator login are separate flows; neither provisions tenant membership. The
+Google variables are never passed to an agent or model client.
+
 The connection key is a base64-encoded random 32-byte AES-GCM key. The challenge
 secret and broker token must be strong independent secrets. The SERVICE actor
 mapping is a protected JSON object `{ "<tenant UUID>": "<SERVICE UUID>" }`.
@@ -103,14 +127,23 @@ no permissions: the verified issuer/subject must have an administratively
 provisioned immutable binding and current HUMAN membership. Sessions expire no
 later than the verified token and are rechecked against current membership.
 Fixture login/identities and fixture task-draft endpoints cannot authorize live
-operations. This implements token verification and local role mapping, not an
-OIDC authorization-code/browser consent client.
+operations. Configured Google browser sign-in uses
+`POST /v1/auth/google/start` and the fixed `/v1/auth/google/callback`; the same
+verified issuer/subject mapping and current membership checks remain authoritative.
+Login uses state, a browser cookie, S256 PKCE and OIDC nonce verification. Browser
+flow state expires after ten minutes, is consumed before provider exchange and
+is canceled on API restart; failed exchanges require a new flow. No callback
+creates an operator, tenant, task or agent access. Other configured OIDC providers
+continue to use protected token login.
 
 ## Complete the governed slice
 
-1. Sign in to the configured test tenant. Open **Connected Services**, obtain a
-   narrow provider token through the official provider workflow and enter it
-   through protected credential entry. Select only designated test resources.
+1. Sign in to the configured test tenant. Open **Connected Services**, select
+   Gmail/Calendar and narrow actions/designated resources, then use Google's
+   official browser consent. GitHub uses protected official-token entry. Google
+   connection start requires the current operator session, CSRF, exact configured
+   Origin and idempotency key; callback rechecks current authority and uses the
+   existing versioned connection mutation. Select only designated test resources.
    Inspect verified account identity, granted scopes, restrictions and health.
 2. Open **Connected Agents**, select Codex CLI, Claude Code or HTTP, copy the
    integrity-pinned installation command, then independently approve the displayed

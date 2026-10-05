@@ -62,9 +62,14 @@ def test_agent_gateway_denies_operator_tools_proxy_and_traversal_without_any_ups
 
         with server(Gateway) as port:
             for path in ("/v1/operator/approve", "/v1/tasks", "/health", "/v1/agent/../operator",
+                         "/v1/auth/options", "/v1/auth/google/start", "/v1/auth/google/callback?state=forged",
+                         "/v1/connections/google/start",
                          "/v1/agent/%2e%2e/operator", "/v1/agent/tasks?url=http://writer",
                          "http://writer:8092/", "//writer:8092/", "/v1/agent/tasks%0d%0a"):
                 assert request(port, path)[0] == 403
+            for path in ("/v1/auth/google/start", "/v1/connections/google/start"):
+                assert request(port, path, method="POST", body=b'{}',
+                               headers={"Content-Type": "application/json", "Cookie": "operator=forged"})[0] == 403
             assert request(port, "writer:8092", method="CONNECT")[0] == 501
             assert request(port, ROOT_PATH + "/segments", method="POST", headers={"Content-Length": "524289"})[0] == 413
             assert request(port, ROOT_PATH + "/segments", method="POST", headers={"Transfer-Encoding": "chunked"})[0] == 400

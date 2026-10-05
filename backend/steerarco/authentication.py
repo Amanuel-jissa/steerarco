@@ -78,7 +78,7 @@ class OIDCAuthentication:
             raise ContractError('UNAUTHENTICATED')
         return _json(raw)
 
-    def verify(self, token):
+    def verify(self, token, *, nonce=None):
         try:
             if not isinstance(token, str) or len(token) > 32768:
                 raise ContractError('UNAUTHENTICATED')
@@ -113,6 +113,13 @@ class OIDCAuthentication:
                     (audience == self.audience or isinstance(audience, list) and self.audience in audience)
                     or not isinstance(claims.get('sub'), str) or not 1 <= len(claims['sub']) <= 512):
                 raise ContractError('UNAUTHENTICATED')
+            if nonce is not None:
+                import hmac
+                actual = claims.get('nonce')
+                if (not isinstance(actual, str) or not hmac.compare_digest(actual, nonce)
+                        or claims.get('azp', self.audience) != self.audience
+                        or isinstance(audience, list) and len(audience) > 1 and 'azp' not in claims):
+                    raise ContractError('UNAUTHENTICATED')
             if (type(claims.get('exp')) not in (int, float) or not now < claims['exp'] <= now + 86400
                     or ('nbf' in claims and (type(claims['nbf']) not in (int, float) or claims['nbf'] > now))
                     or ('iat' in claims and (type(claims['iat']) not in (int, float) or claims['iat'] > now + 30))):

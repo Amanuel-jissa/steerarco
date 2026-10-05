@@ -28,7 +28,9 @@ export function extensionApi<T>(path: string, init: RequestInit = {}): Promise<T
 export function extensionCommand<T>(path: string, payload: Record<string, unknown>): Promise<T> {
   return extensionApi<T>(path, {method: 'POST', headers: {'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID()}, body: JSON.stringify(payload)});
 }
-export interface Service { id: string; name: string; actions: string[]; implemented: boolean; live_qualified: boolean; credential_entry: string; docs: string[] }
+export interface AuthOptions { google: boolean; mode: string }
+export interface BrowserAuthorization { authorization_url: string }
+export interface Service { id: string; name: string; actions: string[]; implemented: boolean; live_qualified: boolean; credential_entry: string; oauth_browser: boolean; docs: string[] }
 export interface Restrictions { actions: string[]; resources: { repositories: string[]; calendars: string[]; recipients: string[]; accounts: string[] } }
 export interface Connection { connection_id: string; service: string; owner_id: string; revision: string; state: string; account: {id: string; display_name: string}; scopes: string[]; actions: string[]; restrictions: Restrictions; health: unknown; qualification: string; updated_at: string; provider_revocation?: string }
 export interface ConnectedAgent { agent_id: string; name: string; agent_type: string; status: string; revision: string; owner_id: string; last_seen_at: string | null; registration: string; connection: string; task_authorization: string; isolation: string }

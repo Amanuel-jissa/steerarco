@@ -32,15 +32,20 @@ through a URL in the user interface. The provider token-introspection URL stays
 inside the trusted HTTPS transport and is never emitted in application logs or
 evidence. Production ingress/proxy logging must also redact that request.
 
-The screen accepts a previously obtained Google OAuth access token (plus optional
-refresh token/client credentials), or a GitHub OAuth token or fine-grained PAT.
-This is protected credential entry; it is not an implemented OAuth consent-page
-or GitHub App installation flow. Obtain the token through the provider's official
-account/application workflow and request the narrowest scopes appropriate to
-explicitly designated test resources. Google identity and scopes are verified
-using the provider's token-info and profile/user-info endpoints. GitHub `/user`
-verifies identity. Provider-reported classic OAuth scopes are displayed; a
-fine-grained PAT does not have a general scope-introspection API, so its scopes
+For Gmail and Google Calendar, the screen opens Google's official browser consent
+flow when the API's own OAuth client is configured. The operator selects supported
+actions and explicitly designated resources before consent; requested scopes are
+derived from those actions and trusted readback needs. Account passwords are
+entered only on Google's own page. SteerArco never requests a Google password or
+app password. The OAuth client secret is configured once in protected API storage,
+not supplied by each connected user or agent.
+
+Protected credential entry remains available for existing controlled integrations
+and GitHub OAuth tokens or fine-grained PATs. Automated GitHub OAuth redirects and
+GitHub App installation are not implemented. Google identity and scopes are
+verified using the provider's token-info and profile/user-info endpoints. GitHub
+`/user` verifies identity. Provider-reported classic OAuth scopes are displayed;
+a fine-grained PAT does not have a general scope-introspection API, so its scopes
 are `[]` with `grant_source: unavailable` and a resource qualification requirement.
 An empty reported scope list is not a grant of unrestricted access.
 
@@ -56,117 +61,90 @@ without controlled re-encryption makes existing and reconciliation credentials
 unreadable. Automated key rotation and cloud KMS integration are production
 milestones; do not replace the key casually.
 
-## First Google OAuth configuration after implementation
+## First Google browser OAuth configuration
 
-No provider credentials or test resources are needed for local implementation
-and protocol checks. Keep live checks `NOT_RUN` until an operator deliberately
-configures the following inputs. There is no public deployment assumption and no
-SteerArco OAuth callback/consent-page implementation hidden behind protected
-entry.
-
-1. In the [Google Cloud console](https://console.cloud.google.com/), create/select
-   the operator's designated test project and enable **Gmail API** and/or
-   **Google Calendar API**. In Google Auth Platform, configure branding, audience,
-   data access and an OAuth client. For an external app in testing, explicitly
-   add the designated Google test accounts as test users. Follow the current
-   [official OAuth web-server guide](https://developers.google.com/identity/protocols/oauth2/web-server)
-   for the selected client type and approved callback URI. Production publishing,
-   verification and restricted-scope review are separate provider requirements.
-2. Choose the least provider scope set supported by the shipped verifier:
-   Gmail read is `https://www.googleapis.com/auth/gmail.readonly`; draft support
-   additionally uses `https://www.googleapis.com/auth/gmail.compose`; approved
-   sends additionally use `https://www.googleapis.com/auth/gmail.send` (compose
-   can also grant sends). Calendar read uses
-   `https://www.googleapis.com/auth/calendar.events.readonly`; create/update uses
-   `https://www.googleapis.com/auth/calendar.events`, plus `openid` and `email`
-   for verified account identity. Add only the scopes corresponding to the
-   configured connection actions. A Gmail send-only token cannot satisfy the
-   independent readback verifier. Do not request full mailbox/calendar scopes
-   merely to make configuration simpler.
-3. Complete consent using the designated test account through the operator's
-   OAuth client. Request offline access if refresh is required; an existing
-   consent may require provider reconfirmation to issue a refresh token. For a
-   manual official workflow, [Google OAuth Playground](https://developers.google.com/oauthplayground/)
-   can use **your own OAuth credentials** and its documented redirect URI; register
-   that exact URI on the matching client, configure offline access and select
-   the exact scopes above. The Playground is Google tooling, not a SteerArco
-   redirect handler. Do not use a mismatched client or copy another person's
-   grant. Obtain the authorization code and exchange it at the fixed official
-   token endpoint. Keep authorization codes and reusable secrets out of command
-   arguments/history and logs.
-4. The following optional local exchange writes an owner-only credential file.
-   It accepts secrets without echoing them and does not print provider tokens.
-   The registered redirect URI must exactly match the earlier authorization
-   request. The client type determines whether a client secret is required.
+Follow [Google quickstart](GOOGLE_QUICKSTART.md) for the first-run helper:
 
 ```sh
-umask 077
-mkdir -p .local
-cat > .local/steerarco-google-oauth.py <<'PYCODE'
-import getpass, json, os, pathlib, urllib.parse, urllib.request
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-client_id = input('OAuth client ID: ').strip()
-client_secret = getpass.getpass('OAuth client secret (if required): ')
-code = getpass.getpass('Single-use authorization code: ')
-redirect_uri = input('Exact registered redirect URI: ').strip()
-form = {'client_id': client_id, 'code': code, 'redirect_uri': redirect_uri,
-        'grant_type': 'authorization_code'}
-if client_secret:
-    form['client_secret'] = client_secret
-request = urllib.request.Request('https://oauth2.googleapis.com/token',
-    data=urllib.parse.urlencode(form).encode(), method='POST',
-    headers={'Content-Type': 'application/x-www-form-urlencoded'})
-with urllib.request.build_opener(NoRedirect).open(request, timeout=15) as response:
-    raw = response.read(16385)
-    if response.status != 200 or len(raw) > 16384:
-        raise SystemExit('Token exchange was not verified')
-    issued = json.loads(raw)
-credential = {'access_token': issued['access_token'], 'client_id': client_id}
-if client_secret:
-    credential['client_secret'] = client_secret
-if issued.get('refresh_token'):
-    credential['refresh_token'] = issued['refresh_token']
-directory = pathlib.Path('.local')
-directory.mkdir(mode=0o700, exist_ok=True)
-path = directory / 'google-connection-credentials.json'
-fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-with os.fdopen(fd, 'w') as target:
-    json.dump(credential, target)
-    target.flush()
-    os.fsync(target.fileno())
-print('Credentials saved in protected .local/google-connection-credentials.json')
-PYCODE
-python3 .local/steerarco-google-oauth.py
+PYTHONPATH=backend .venv/bin/python scripts/google-setup.py \
+  --config-dir .local/live-google
 ```
 
-5. Enter those values only in the authenticated operator's protected connection
-   form. Designate the actual test calendar and/or test recipients before any
-   task is confirmed. Verify the displayed account, provider-reported scopes,
-   supported actions and connection restrictions. Scope-limited Gmail and
-   Calendar connections remain separate metadata records even when one grant
-   contains both scope sets. Sharing a grant can couple provider revocation;
-   inspect the displayed deferred-grant state. Do not expose the credential file
-   to an external/hosted agent or send its contents in a model conversation.
-6. Use the first-run operator walkthrough and bounded live qualification harness
-   only after selecting concrete test resources, model endpoint/model and exact
-   task review. Inspect durable evidence and provider resources. A successful
-   connection/identity query is not verified live task execution or email
-   delivery.
+Create a **Web application** OAuth client in the operator's designated Google
+Cloud test project, enable the Gmail API and/or Google Calendar API, configure
+Google Auth Platform and add the intended test users for an external testing app.
+Register both exact redirect URIs: `http://localhost:18020/v1/auth/google/callback`
+for the running API and `http://localhost:18025/callback` for first-run subject
+verification. The helper verifies the chosen Google `sub` before provisioning the
+tenant's immutable operator binding; an email address typed into configuration is
+not identity evidence. No provider credentials or resources are needed for local
+protocol tests; actual Google sign-in, consent and designated-account effect
+qualification remain `NOT_RUN` until exercised.
+
+The API alone receives protected `STEERARCO_GOOGLE_CLIENT_ID`,
+`STEERARCO_GOOGLE_CLIENT_SECRET` and fixed `STEERARCO_PUBLIC_URL` configuration.
+The public URL is an exact origin without a path, query, fragment or trailing
+slash. Use HTTPS for remote access; HTTP is allowed only for explicit loopback
+setup. Google operator sign-in also requires the fixed Google issuer
+`https://accounts.google.com`, audience equal to that client ID and JWKS URL
+`https://www.googleapis.com/oauth2/v3/certs`. The browser callback authenticates
+only an existing immutable issuer/subject mapping with current HUMAN membership.
+It never creates a tenant, operator, task authority or agent credential.
+
+After signing in, select Gmail or Calendar in **Connected Services**, enter narrow
+actions and actual designated recipients or calendar IDs, then choose the Google
+connection button. Read consent on Google's page and inspect the returned verified
+account, scopes, action restrictions and health. Scope-limited Gmail and Calendar
+connections stay separate records even when a provider grant is shared. Sharing a
+grant can couple revocation; inspect deferred-grant state before revoking.
+
+Gmail reads use `https://www.googleapis.com/auth/gmail.readonly`; draft support
+also requests `https://www.googleapis.com/auth/gmail.compose`, and send support
+requests `https://www.googleapis.com/auth/gmail.send` when compose is not needed.
+Read permission is always required for trusted send/draft readback. Calendar
+reads request `https://www.googleapis.com/auth/calendar.events.readonly`; supported
+create/update actions request `https://www.googleapis.com/auth/calendar.events`.
+Operator sign-in uses only `openid` and `email`. Service consent cannot broaden
+server restrictions or authorize any task.
+
+Each start requires the exact configured Origin and creates an HttpOnly,
+SameSite=Lax callback-scoped browser cookie, random state and S256 PKCE. Operator
+sign-in also verifies an OIDC nonce. Connection start additionally requires the
+current HUMAN session, CSRF token and idempotency key; the callback rechecks that
+bound session and current authority before calling the existing connection
+mutation. Pending flows are process-local, bounded to 1024, expire after ten
+minutes and are canceled by API restart. A matched callback consumes the state
+before provider I/O, including denial or failed exchange. Start a new flow after
+such a failure; authorization codes are never automatically retried. Successful
+callbacks redirect only to fixed local application destinations and reveal no
+provider token.
+
+A successful identity or connection check is not verified task execution or mail
+delivery. Run [bounded smoke tests](LIVE_SMOKE_TESTS.md) only after concrete test
+resources and exact human task/effect review are in place.
 
 For GitHub, issue a fine-grained token in the official
 [token settings](https://github.com/settings/personal-access-tokens/new), select
-only the explicitly designated test repository, and grant the supported Issues
+only the explicitly designated test repository, and grant supported Issues
 read/write and required Metadata read access. Enter it through protected entry;
-confirm the verified account and exact repository/action restrictions. Do not
-use the source repository as an effect destination merely because this task
-permits editing its branch. Fine-grained permission qualification remains
-pending until the designated-resource test has actually run.
+confirm the verified account and exact repository/action restrictions. The source
+repository is not an effect destination merely because branch editing is allowed.
+Designated-resource GitHub permission qualification remains `NOT_RUN` until run.
 
 ## Narrow restrictions and API
 
-`GET /v1/services` lists only implemented adapters. `GET /v1/connections` and
+`GET /v1/services` lists only implemented adapters. Its `oauth_browser` flag is
+true for Gmail/Calendar only when browser OAuth is configured in live-tenant mode.
+`GET /v1/auth/options` publicly reports `{google, mode}` without secrets.
+`POST /v1/auth/google/start` accepts only `{}` and the fixed configured Origin;
+`GET /v1/auth/google/callback` consumes the browser-bound provider result.
+`POST /v1/connections/google/start` requires a current human cookie session, CSRF,
+Origin and idempotency key with `{service, restrictions, designated_test: true}`.
+Google browser reconnect adds both `connection_id` and `expected_revision` and
+retains the same verified account. These routes accept no password, provider token,
+client-secret, identity or redirect override. Their published shapes are in
+[the management contract](../contracts/live-integration-openapi.json).
+`GET /v1/connections` and
 `GET /v1/connections/{id}` return safe metadata;
 `GET /v1/connections/{id}/history` returns immutable metadata history.
 
@@ -205,8 +183,9 @@ Refresh checks current identity/health. When refresh credentials are supplied,
 it may rotate the token through the official Google endpoint. A durable refresh
 admission is recorded before network I/O. A lost/invalid refresh response leaves
 `REFRESH_UNCERTAIN`, blocks forward use and is not retried by repeating its
-command key. Reconnect through protected entry to recover. GitHub PAT lifetime
-changes require issuing a new token and reconnecting; a health refresh does not
+command key. Reconnect through a new Google consent flow or protected entry to
+recover. GitHub PAT lifetime changes require issuing a new token and reconnecting;
+a health refresh does not
 claim to extend a PAT.
 
 Local disconnection/revocation immediately blocks subsequent admission/dispatch

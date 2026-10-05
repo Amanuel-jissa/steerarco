@@ -42,11 +42,19 @@ class Application:
             self.authentication=OIDCAuthentication.from_environment(db)
         self.db=db;self.store=store;self.operator_key=operator_key;self.secret=(challenge_secret or operator_key).encode();self.recovery=recovery
         self.sessions={};self.session_lock=threading.Lock();self.command_locks=[threading.RLock() for _ in range(256)]
+        from .google_oauth import GoogleOAuth, GoogleConfig
+        self._google=GoogleOAuth(self,GoogleConfig.from_environment())
         from .governed import GovernedAPI
         self.governed=GovernedAPI(self)
         if os.environ.get('STEERARCO_CONNECTED_BROKER_URL'):
             from .connected_dispatch import ConnectorDispatch
             self.connected_dispatch=ConnectorDispatch(os.environ['STEERARCO_CONNECTED_BROKER_URL'],os.environ['STEERARCO_CONNECTED_BROKER_TOKEN'])
+    @property
+    def google(self):
+        if not hasattr(self,'_google'):
+            from .google_oauth import GoogleOAuth, GoogleConfig
+            self._google=GoogleOAuth(self,GoogleConfig.from_environment())
+        return self._google
     @property
     def services(self):
         if not hasattr(self,'_services'):
@@ -342,6 +350,7 @@ class Handler(BaseHTTPRequestHandler):
     def respond(self,status,value,headers=None):
         body=canonical(value);self.send_response(status)
         self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Referrer-Policy','no-referrer')
         for k,v in (headers or {}).items():self.send_header(k,v)
         self.end_headers();self.wfile.write(body)
     def error(self,exc):
@@ -351,6 +360,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             if self.path=='/health':return self.respond(200,{'status':'ok','mode':self.server.app.mode})
+            if self.path=='/v1/auth/options':return self.respond(200,self.server.app.google.options())
+            if self.path.startswith('/v1/auth/google/callback?'):
+                location,session=self.server.app.google.callback(self.path.split('?',1)[1],self.headers.get('Cookie',''))
+                self.send_response(303);self.send_header('Location',location);self.send_header('Content-Length','0')
+                self.send_header('Cache-Control','no-store');self.send_header('Referrer-Policy','no-referrer')
+                self.send_header('Set-Cookie','steerarco_google_flow=; HttpOnly; SameSite=Lax; Path=/v1/auth/google/callback; Max-Age=0')
+                if session:self.send_header('Set-Cookie',f'steerarco_session={session}; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600')
+                self.end_headers();return
             if self.path=='/v1/local/identities':
                 if self.server.app.mode!='local-fixture':raise ContractError('NOT_FOUND')
                 return self.respond(200,{'identities':[i for i in fixtures.identities() if i['kind']=='AGENT'],'tenants':['a','b']})
@@ -372,6 +389,9 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=1_000_000:raise ContractError('INVALID_SCHEMA')
             p=strict_loads(self.rfile.read(length))
             if not isinstance(p,dict):raise ContractError('INVALID_SCHEMA')
+            if self.path=='/v1/auth/google/start':
+                result,cookie=self.server.app.google.login_start(p,self.headers.get('Origin',''))
+                return self.respond(200,result,{'Set-Cookie':cookie})
             if self.path=='/v1/local/login':
                 result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
             if self.path=='/v1/auth/login':
@@ -380,6 +400,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(200,self.server.app.enrollment.public(self.path[3:],p))
             identity=self.server.app.authenticate(self.headers)
             if identity['kind']=='HUMAN' and 'csrf' in identity and not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),identity['csrf']):raise ContractError('CSRF_REQUIRED')
+            if self.path=='/v1/connections/google/start':
+                result,cookie=self.server.app.google.connection_start(identity,self.headers.get('Idempotency-Key',''),p,self.headers.get('Origin',''))
+                return self.respond(200,result,{'Set-Cookie':cookie})
             if not self.path.startswith('/v1/'):raise ContractError('NOT_FOUND')
             result=self.server.app.mutate(identity,self.path[3:],self.headers.get('Idempotency-Key',''),p);self.respond(202,result)
         except Exception as exc:self.error(exc)
