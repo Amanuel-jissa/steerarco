@@ -1571,3 +1571,20 @@ Current implementation evidence and resumption inputs belong in
 `docs/SCOPE_RULES.md`, `docs/AGENT_ONBOARDING.md` and `docs/AGENT_BOUNDARY.md`.
 Requirements above extend the existing R/T/E/G families and B07–B14 tickets; they
 do not retrospectively change historical acceptance or declare production ready.
+
+### Local administrator recovery of an existing installation
+
+A standalone restart on a nonempty database must reject bootstrap identity mismatch
+before provisioning another tenant or rotating runtime-role passwords. Recovery
+must select existing tenant/principal/SERVICE/scope records, retain current policies,
+revocations and all root/ancestor/tenant accounting, and verify historical credential
+keys before changing local configuration. Authenticated ciphertext cannot supply
+its lost decryption key. Missing keys require protected backup/secret-store recovery.
+A trusted local database administrator may explicitly append a verified identity
+login alias to an existing human owner after fresh issuer/audience/signature/nonce
+verification and exact administrator confirmation. No immutable old binding may be
+rewritten, no role/entitlement/task authority may be broadened by bootstrap JSON,
+and no agent or public operator/tool endpoint may perform this recovery. Backup,
+concurrent-state checks and conditional file replacement precede/restrict recovery;
+partial file/database outcomes require review rather than blind rollback/retry.
+This operation does not authorize task effects or establish provider qualification.

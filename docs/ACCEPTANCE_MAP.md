@@ -114,3 +114,7 @@ comparison additionally requires pinned versions and an authorized equivalent
 environment; without it the comparison is NOT_RUN. Missing operators cannot be
 replaced by synthetic comprehension results. No table above declares production
 readiness or authorizes a production deployment.
+
+## Existing installation recovery
+
+`tests/unit/test_live_recovery.py` covers preserved tenant/scope/configuration, full historical credential decryption, explicit confirmations, independent Google verification flow, wrong-account/fixture/ambiguity denials, protected backups, and concurrent/partial file-write safety. `tests/integration/test_live_recovery.py` asserts actual PostgreSQL binding immutability/identity resolution and preserved budgets/rows, stale-state refusal, restart mismatch refusal and quoted input safety. Current qualification and blocked checks are recorded in [recovery evidence](evidence/live-recovery/results.json); see [operator recovery](LIVE_RECOVERY.md).

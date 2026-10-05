@@ -91,3 +91,11 @@ Stage package-aware front-panel/diagram graphical polish, controlled matched ben
 **5. Make the release decision evidence-based.** Produce a current G01–G10 PASS/FAIL/NOT_RUN report tied to the release commit, migrations, package/adapter/configuration digests and deployment environment. Required NOT_RUN or failed gates block the associated real-data capability and production readiness. Distinguish safety-gate clearance for an authorized pilot from complete first-release approval; the pilot cannot waive safety gates. A complete first release requires B01–B14 and all applicable release evidence. Do not promise rollback of sent email or generic exactly-once external execution. “Universal” remains an approved-interface compatibility claim; it is not evidence that arbitrary PDDL/tool declarations are correct or that external unmanaged execution is controlled.
 
 **6. Deliver the repository and release handoff.** Commit reviewable code and documentation. Verify fresh-checkout setup, migrations/upgrade, CI and the complete application at the release candidate. Deliver deployment configuration, runbooks, backup/recovery evidence, connector reports, benchmarks, pilot results or blockers and a requirement-to-evidence map. Write `docs/RELEASE_REPORT.md` and update `docs/BUILD_PROGRESS.md` with the release commit, actual verification commands/results, remaining risks, explicit owner decisions and exact deployment/resumption actions. Separate implemented, tested, qualified, deployment-blocked and owner-approved capabilities. If gates or owner evidence remain missing, report the precise status, such as implementation complete with release qualification blocked; do not declare production-ready. Start now by verifying the inherited application and closing the next unmet B13–B14 dependency. Do not finish with a plan alone.
+
+### Existing-installation recovery gate for Phases 2 and 3
+
+Retain the local-only recovery boundary in docs/LIVE_RECOVERY.md. Qualify the five
+real PostgreSQL recovery tests, signed Google alias flow and macOS recovery before
+claiming that workflow live-tested. Never replace immutable identity bindings,
+regenerate historical credential keys, create a second tenant on routine restart,
+or reset budgets to make onboarding pass. Keep failed/blocked baseline checks visible.

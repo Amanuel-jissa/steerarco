@@ -201,3 +201,11 @@ retries preserve prior recovery protection. See
 [evidence](evidence/google-onboarding/README.md) and its source manifest. Actual
 Google sign-in/consent/effects and native-agent/model checks remain NOT_RUN.
 No database migration or existing identity/budget reset is required.
+
+## Existing-installation recovery
+
+For a retained database whose bootstrap configuration no longer matches its tenant,
+use [the local recovery procedure](LIVE_RECOVERY.md). It preserves stored authority
+and accounting, verifies historical encryption keys, and requires independent signed
+Google verification and explicit local administrator confirmation for a new login
+alias. Do not regenerate tenant identities or delete volumes to repair a mismatch.

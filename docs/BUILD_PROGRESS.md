@@ -690,3 +690,39 @@ helper/doc patch. Real Google error classification, actual account enrollment an
 macOS execution remain **NOT_RUN** by the implementation environment until the
 operator retries the updated helper. No new tenant or database reset is needed
 for a failed exchange in the retained never-provisioned configuration.
+
+## 2026-10-05 — existing-installation recovery (baseline bfb71cd8b91a553acfa8d83e9ec5c7a3b5fb7709)
+
+The configured Mac installation retained one tenant but its newly prepared bootstrap
+UUIDs matched neither that tenant nor its operator binding. Its current saved
+configuration files agreed on passwords; the retained PostgreSQL administrator
+password first needed protected local repair. Creating another folder cannot
+recover the original identities or historical credential encryption key.
+
+Sequence: inspect the current initializer/OIDC immutable bindings and protected
+configuration interfaces; add a trusted local recovery command; preserve bootstrap
+scope/roles/quotas from existing rows and verify every historical ciphertext with
+the existing CredentialBox; require explicit administrator consent and signed Google
+verification before appending any new owner login; stage protected backup/conditional
+file replacement; block mismatched standalone restarts before role provisioning;
+run unit regression and add real PostgreSQL preservation/race tests; document the
+Mac recovery procedure and honest qualification limits; push only the requested branch.
+
+Implementation: scripts/live-recover.py format 1 and docs/LIVE_RECOVERY.md. No core
+authority, ledger, scheduler, validator, provider adapter or applied migration changed.
+This CLI requires local database administrator access and stopped applications,
+is never available to agents through HTTP/MCP, creates no tenant/membership/task,
+and keeps existing exact approvals, policies, spent/held budgets and uncertainty.
+A new Google login alias is an explicit administrator authority action, not automatic
+first-run provisioning; old bindings remain immutable. The helper refuses ambiguity,
+fixture tenants, account mismatch, unreadable historical credentials and stale state.
+Lost keys remain a required protected backup input, not something code can regenerate.
+
+Verification: 628 unit tests PASS (45 new recovery cases, 583 prior cases). Five
+real PostgreSQL integration cases added and collected. Local execution BLOCKED:
+workspace volume 32 GiB full; Docker cannot create an isolated PostgreSQL container
+(`no space left on device`). Existing containers/volumes were not reset or removed.
+Google browser/account recovery, macOS runtime and provider resumption NOT_RUN.
+The earlier AMD64 workflow integration failure remains unresolved; it is not reported
+as a passing baseline. Reproducible local fixture evidence is under
+[docs/evidence/live-recovery](evidence/live-recovery/results.json).

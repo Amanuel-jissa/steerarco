@@ -228,3 +228,11 @@ An HTTPS GET to Google's token endpoint may return HTTP404 because GET is not a
 token exchange; that proves a response for the probe, not correct OAuth credentials
 or a successful authorization-code POST. Keep secret input in the wizard's hidden
 prompt or protected environment. Share only the fixed terminal error code.
+
+## Existing-installation recovery
+
+For a retained database whose bootstrap configuration no longer matches its tenant,
+use [the local recovery procedure](LIVE_RECOVERY.md). It preserves stored authority
+and accounting, verifies historical encryption keys, and requires independent signed
+Google verification and explicit local administrator confirmation for a new login
+alias. Do not regenerate tenant identities or delete volumes to repair a mismatch.

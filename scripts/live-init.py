@@ -85,6 +85,19 @@ def provision(conn, config):
     print('Non-fixture tenant/operator/SERVICE identity provisioned; no tasks, packages or provider effects authorized.')
 
 
+def require_matching_installation(conn, config):
+    """A standalone restart cannot silently provision a second tenant."""
+    if (not isinstance(config, dict) or not isinstance(config.get('tenant_id'), str)):
+        raise ValueError('INVALID_OPERATOR_CONFIGURATION')
+    UUID(config['tenant_id'])
+    existing, matching = conn.execute(
+        'SELECT EXISTS(SELECT FROM steerarco.tenants), '
+        'EXISTS(SELECT FROM steerarco.tenants WHERE tenant_id=%s)',
+        (config['tenant_id'],)).fetchone()
+    if existing and not matching:
+        raise ValueError('EXISTING_INSTALLATION_CONFIG_MISMATCH_USE_LIVE_RECOVERY')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--operator-config', type=Path, help='Explicit non-secret tenant/identity/quota JSON')
@@ -92,9 +105,12 @@ def main():
     if os.environ.get('STEERARCO_MODE') != 'live-tenant':raise SystemExit('live-tenant mode required')
     with psycopg.connect(os.environ['STEERARCO_ADMIN_DATABASE_URL'], autocommit=True) as conn:
         apply_migrations(conn, ROOT/'db')
+        config = strict_loads(args.operator_config.read_bytes()) if args.operator_config else None
+        if config is not None:
+            require_matching_installation(conn, config)
         provision_logins(conn, json.loads(os.environ.get('STEERARCO_INIT_CREDENTIALS_JSON', '{}')))
         if args.operator_config:
-            provision(conn, strict_loads(args.operator_config.read_bytes()))
+            provision(conn, config)
 
 
 if __name__ == '__main__':main()

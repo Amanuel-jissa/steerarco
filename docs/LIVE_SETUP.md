@@ -192,3 +192,11 @@ remain explicit release gates in [the integration handoff](LIVE_INTEGRATION_HAND
 After pairing and independent task confirmation, use the staged
 [bounded smoke tests](LIVE_SMOKE_TESTS.md) to review and execute designated actions.
 No live credential is required for the local implementation and test suites.
+
+## Existing-installation recovery
+
+For a retained database whose bootstrap configuration no longer matches its tenant,
+use [the local recovery procedure](LIVE_RECOVERY.md). It preserves stored authority
+and accounting, verifies historical encryption keys, and requires independent signed
+Google verification and explicit local administrator confirmation for a new login
+alias. Do not regenerate tenant identities or delete volumes to repair a mismatch.

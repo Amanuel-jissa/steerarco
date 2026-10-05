@@ -1,0 +1,46 @@
+{
+  "source_baseline": "bfb71cd8b91a553acfa8d83e9ec5c7a3b5fb7709",
+  "helper_version": 1,
+  "local_unit": {
+    "status": "PASS",
+    "tests": 628,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "postgres_local": {
+    "status": "BLOCKED",
+    "reason": "32 GiB workspace full; isolated Docker creation failed with no space left on device"
+  },
+  "postgres_integration": {
+    "status": "NOT_RUN",
+    "tests_collected": 5,
+    "workflow": ".github/workflows/live-recovery.yml"
+  },
+  "google_browser": "NOT_RUN",
+  "user_macos_recovery": "NOT_RUN",
+  "provider_resumption": "NOT_RUN",
+  "migration": "No applied migration edited; no new schema migration required",
+  "limitations": [
+    "Requires trusted local database administrator access and stopped applications",
+    "One non-fixture tenant and unambiguous existing bootstrap owner/service/scope only",
+    "Unrecoverable historical encryption keys require a protected original backup",
+    "New Google login aliases require fresh signed verification and explicit administrator confirmation",
+    "No database/file atomicity or external rollback guarantee; uncertainty/reconciliation retained"
+  ],
+  "artifacts": {
+    "scripts/live-recover.py": "ee50a3b2448ef8c00101e6ee640f31604861e95c26b280d2472716414683b6b6",
+    "scripts/live-init.py": "b5d05de35910fedd0e4980971c3f7e4b356ee2c3710901b2bbe82ca19f1bc1a5",
+    "tests/unit/test_live_recovery.py": "d8a13116fcd12f09b4759aa26b1fc4a286d0d620cead754f6679303844292a6f",
+    "tests/integration/test_live_recovery.py": "80e8d500e630736a7974b76520c9ea40edeb56d1137a1fcabf4edec7aba97cac"
+  },
+  "ci_pending": true,
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "packages": {
+    "psycopg": "3.2.13",
+    "cryptography": "50.0.2",
+    "pytest": "8.4.2",
+    "jsonschema": "4.26.0"
+  }
+}
