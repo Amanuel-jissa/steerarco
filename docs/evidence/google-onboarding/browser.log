@@ -1,0 +1,166 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 25 tests using 1 worker
+
+(node:756053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:756053) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 ../tests/browser/google-onboarding.spec.ts:204:1 › fixture Google operator sign-in starts a browser flow without a pasted JWT (3.0s)
+  ✓   2 ../tests/browser/google-onboarding.spec.ts:229:1 › fixture live session restores tenant authority without repeating operator login (1.6s)
+  ✓   3 ../tests/browser/google-onboarding.spec.ts:251:1 › fixture Google login callback restores the session and removes the callback marker (1.6s)
+  ✓   4 ../tests/browser/google-onboarding.spec.ts:271:1 › fixture Google connected callback restores the services view without granting task approval (1.5s)
+  ✓   5 ../tests/browser/google-onboarding.spec.ts:308:3 › fixture gmail connection uses designated bounded restrictions without provider credentials (3.4s)
+  ✓   6 ../tests/browser/google-onboarding.spec.ts:308:3 › fixture google_calendar connection uses designated bounded restrictions without provider credentials (3.1s)
+  ✓   7 ../tests/browser/google-onboarding.spec.ts:373:1 › fixture Google reconnect binds the existing connection and its current revision (1.6s)
+  ✓   8 ../tests/browser/google-onboarding.spec.ts:405:1 › fixture unavailable Google login explains configuration and keeps advanced identity login usable (2.1s)
+  ✓   9 ../tests/browser/google-onboarding.spec.ts:435:1 › fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details (1.7s)
+  ✓  10 ../tests/browser/google-onboarding.spec.ts:463:1 › fixture agent type selects own-account login instructions independently of pairing (1.7s)
+  ✓  11 ../tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (4.0s)
+  ✓  12 ../tests/browser/live-integration.spec.ts:127:1 › service catalog is honest and fixture identity cannot register live credentials (2.9s)
+  ✓  13 ../tests/browser/live-integration.spec.ts:167:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (4.7s)
+  ✓  14 ../tests/browser/live-integration.spec.ts:204:1 › management views remain readable at a narrow viewport (2.4s)
+  ✘  15 ../tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (16.4s)
+(node:762887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 ../tests/browser/live-integration.spec.ts:399:1 › connected review rejects changed provider request bytes, headers and commitments (1.1s)
+  ✓  17 ../tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (1.1s)
+  ✓  18 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (10.5s)
+  ✓  19 ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (15.0s)
+  ✘  20 ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (15.5s)
+(node:767344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:767344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  21 ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (15.8s)
+(node:768808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:768808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  22 ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (6.7s)
+  ✓  23 ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (3.7s)
+  ✓  24 ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (5.0s)
+  ✓  25 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (37.5s)
+
+
+  1) ../tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('status')
+    Expected substring: [32m"Governed action proposal processed"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for getByRole('status')[22m
+
+
+      155 |     await page.locator('#package-action').selectOption('report.prepare');
+      156 |     await page.getByRole('button',{name:'Submit governed action proposal',exact:true}).click();
+    > 157 |     await expect(page.getByRole('status')).toContainText('Governed action proposal processed');
+          |                                            ^
+      158 |   }
+      159 |   await expect(page.getByTestId('operation-state')).toHaveText(completedResume?'SUCCEEDED':'WAITING_REVIEW');
+      160 |   const before=await get(page,`/local/tasks/${root}`);
+        at /workspace/steerarco/tests/browser/live-integration.spec.ts:157:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/live-integration-report-pa-75978-e-the-original-durable-root/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByTestId('recovery-state')
+    Expected: [32m"PREPARED"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 10000ms[22m
+    [2m  - waiting for getByTestId('recovery-state')[22m
+
+
+      143 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();
+      144 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();
+    > 145 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');
+          |                                                    ^
+      146 |   await expect(page.getByTestId('proposed-content')).not.toBeEmpty();
+      147 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();
+      148 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');
+        at /workspace/steerarco/tests/browser/m1.spec.ts:145:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-snapshot-overwrite-a-199c7-consumes-original-hold-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByTestId('recovery-state')
+    Expected: [32m"PREPARED"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 10000ms[22m
+    [2m  - waiting for getByTestId('recovery-state')[22m
+
+
+      160 |   await page.getByRole('tab', { name: 'Recovery', exact: true }).click();
+      161 |   await page.getByRole('button', { name: 'Prepare verified snapshot', exact: true }).click();
+    > 162 |   await expect(page.getByTestId('recovery-state')).toHaveText('PREPARED');
+          |                                                    ^
+      163 |   await page.getByRole('button', { name: 'Approve exact overwrite', exact: true }).click();
+      164 |   await expect(page.getByTestId('recovery-state')).toHaveText('ACTIVE');
+      165 |   await page.getByRole('button', { name: 'Create newer human edit', exact: true }).click();
+        at /workspace/steerarco/tests/browser/m1.spec.ts:162:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-newer-human-edit-sur-f4b52-ith-protected-pins-and-hold/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    ../tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root 
+    ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once 
+    ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold 
+  22 passed (2.8m)

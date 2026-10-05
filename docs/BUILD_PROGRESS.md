@@ -626,3 +626,29 @@ collected. One-time OAuth application registration remains a self-hosted input.
 Task confirmation, exact approvals, original accounting, immutable identity
 bindings and existing agent security/configuration preservation remain intact.
 Real OAuth/provider/agent qualification remains NOT_RUN pending operator setup.
+
+## Google onboarding implementation and local checks — 2026-10-05
+
+Executable commit `f8b6295f755745b213ecde603896385f4a3b9edd` adds Google browser sign-in/consent,
+protected first-run verified-sub setup and clearer Codex/Claude/HTTP pairing. No
+database migration or core authority/ledger/validator/scheduler/recovery algorithm
+change. Google passwords and agent model-provider keys are not collected. Server
+credentials are excluded from bridge/model data; native same-OS-account agents
+still require documented independent host filesystem/network isolation.
+
+558 unit, 154 disk-backed PostgreSQL18 integration and ten OAuth browser fixtures
+pass with zero skips. Reference20/Node6/conformance55, client build, 136-file source
+equality and Linux process probes pass; expanded hosted OAuth denials also pass.
+A fresh complete 25-check browser rerun is BLOCKED by disk capacity. Stateful
+runs retain report/snapshot obligations and correctly reject replacement setup;
+raw failures/reasons are in docs/evidence/google-onboarding. Real Google/OIDC/
+provider/native-agent/LLM/Mac qualification remains NOT_RUN pending configured
+access/designated resources. No failed test is relabeled PASS.
+
+Only regenerable compilation/build caches and two unused task intermediate
+images were removed. Database histories/volumes were preserved. Failed fresh
+fixture attempts were stopped. Delivery uses an isolated temporary RAM Git checkout
+because the workspace cannot allocate Git staging/new evidence. Next: rerun the
+fresh browser suite with free disk, configure the operator's own Google Web client
+once, and complete consent plus independently reviewed bounded smoke tests.
+Push only the specified branch; no main merge or production deployment.

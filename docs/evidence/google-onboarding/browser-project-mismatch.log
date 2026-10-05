@@ -1,0 +1,118 @@
+
+> steerarco-m1-client@0.1.0 test:browser
+> playwright test --config ../tests/browser/playwright.config.ts
+
+
+Running 25 tests using 1 worker
+
+(node:715471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:715471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 ../tests/browser/google-onboarding.spec.ts:204:1 › fixture Google operator sign-in starts a browser flow without a pasted JWT (1.2s)
+  ✓   2 ../tests/browser/google-onboarding.spec.ts:229:1 › fixture live session restores tenant authority without repeating operator login (1.5s)
+  ✓   3 ../tests/browser/google-onboarding.spec.ts:251:1 › fixture Google login callback restores the session and removes the callback marker (1.4s)
+  ✓   4 ../tests/browser/google-onboarding.spec.ts:271:1 › fixture Google connected callback restores the services view without granting task approval (1.7s)
+  ✓   5 ../tests/browser/google-onboarding.spec.ts:308:3 › fixture gmail connection uses designated bounded restrictions without provider credentials (3.9s)
+  ✓   6 ../tests/browser/google-onboarding.spec.ts:308:3 › fixture google_calendar connection uses designated bounded restrictions without provider credentials (3.0s)
+  ✓   7 ../tests/browser/google-onboarding.spec.ts:373:1 › fixture Google reconnect binds the existing connection and its current revision (2.0s)
+  ✓   8 ../tests/browser/google-onboarding.spec.ts:405:1 › fixture unavailable Google login explains configuration and keeps advanced identity login usable (1.9s)
+  ✓   9 ../tests/browser/google-onboarding.spec.ts:435:1 › fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details (2.1s)
+  ✓  10 ../tests/browser/google-onboarding.spec.ts:463:1 › fixture agent type selects own-account login instructions independently of pairing (1.9s)
+  ✓  11 ../tests/browser/live-integration.spec.ts:29:1 › real device pairing registers restricted identity and revocation preserves task state (5.2s)
+  ✓  12 ../tests/browser/live-integration.spec.ts:127:1 › service catalog is honest and fixture identity cannot register live credentials (3.1s)
+  ✓  13 ../tests/browser/live-integration.spec.ts:167:1 › policy preview leaves authoritative restrictions, tasks and ledger unchanged (3.6s)
+  ✓  14 ../tests/browser/live-integration.spec.ts:204:1 › management views remain readable at a narrow viewport (3.0s)
+  ✓  15 ../tests/browser/live-integration.spec.ts:224:1 › report package proposal, exact review and guarded write use the original durable root (22.8s)
+  ✓  16 ../tests/browser/live-integration.spec.ts:399:1 › connected review rejects changed provider request bytes, headers and commitments (1.1s)
+  ✓  17 ../tests/browser/m1.spec.ts:118:1 › E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode (986ms)
+service "fake-provider" is not running
+  ✘  18 ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once (15.6s)
+(node:725208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:725208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+service "fake-provider" is not running
+  ✘  19 ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation (16.3s)
+(node:727282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:727282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 ../tests/browser/m1.spec.ts:249:1 › M1 snapshot overwrite and restore consumes original hold once (12.1s)
+  ✓  21 ../tests/browser/m1.spec.ts:285:1 › M1 newer human edit survives failed restore with protected pins and hold (13.8s)
+  ✓  22 ../tests/browser/m1.spec.ts:333:1 › M1 separate tenant browser session cannot read another tenant task or review (7.2s)
+  ✓  23 ../tests/browser/m1.spec.ts:356:1 › M1 narrow viewport retains readable destinations and exact approval control (6.7s)
+  ✓  24 ../tests/browser/m1.spec.ts:381:1 › M1 agent token and missing CSRF cannot acquire human approval authority (6.3s)
+  ✓  25 ../tests/browser/m1.spec.ts:456:1 › E04 material review transport mutations fail browser verification and cannot approve (38.6s)
+
+
+  1) ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once 
+
+    Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys
+    with sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:
+     rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()
+     print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-a37eb662-a9c2-51f4-8487-58163dc8028d
+    service "fake-provider" is not running
+
+
+      20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()
+      21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;
+    > 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));
+         |                     ^
+      23 | }
+      24 |
+      25 | async function get(page: Page, path: string): Promise<any> {
+        at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:106:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation 
+
+    Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys
+    with sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:
+     rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()
+     print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-62fd3832-5c74-597d-bc11-3c532a3d8f8b
+    service "fake-provider" is not running
+
+
+      20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()
+      21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;
+    > 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));
+         |                     ^
+      23 | }
+      24 |
+      25 | async function get(page: Page, path: string): Promise<any> {
+        at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)
+        at /workspace/steerarco/tests/browser/m1.spec.ts:122:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    ../tests/browser/m1.spec.ts:151:1 › M1 human confirms immutable route, reviews exact bytes and dispatches once 
+    ../tests/browser/m1.spec.ts:201:1 › M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation 
+  23 passed (3.1m)

@@ -1,0 +1,1203 @@
+.........FFFFFFFFFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 46%]
+EEEEE.....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 93%]
+EEEEEEEEEE                                                               [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of EnrollmentTests.test_atomic_redemption_race_has_one_membership_and_no_budget _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_claim_expiring_during_membership_lock_wait_rolls_back_registration _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+__ ERROR at setup of EnrollmentTests.test_expiry_wrong_tenant_and_device_race __
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_new_identity_executes_actual_invoice_only_after_confirmation_and_review _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_one_command_installer_verifies_artifact_pairs_and_tolerates_repetition _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_pairing_requires_independent_owner_and_redeems_once _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_revocation_persists_across_restart_and_does_not_erase_history _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of EnrollmentTests.test_suspend_reconnect_rotates_token_without_resetting_root_scope_or_budgets _
+tests/integration/test_enrollment.py:37: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271446": No space left on device
+_ ERROR at setup of ExecutionHistoryTests.test_completed_report_graph_keeps_exact_ir_and_accounting_without_forward_authority _
+tests/integration/test_execution_history.py:32: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271447": No space left on device
+_ ERROR at setup of ExecutionHistoryTests.test_history_checks_current_tenant_and_revoked_reader_permissions _
+tests/integration/test_execution_history.py:32: in setUpClass
+    gateway.AgentGatewayTests.setUpClass.__func__(cls)
+tests/integration/test_agent_gateway.py:70: in setUpClass
+    workflow.WorkflowTests.setUpClass.__func__(cls)
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271447": No space left on device
+_ ERROR at setup of test_browser_consent_persists_encrypted_connection_once_without_authority_or_budget_reset _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271448": No space left on device
+_ ERROR at setup of test_owner_revoked_while_awaiting_consent_blocks_exchange_and_persistence _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271448": No space left on device
+_ ERROR at setup of test_policy_denial_during_exchange_blocks_connection_and_preserves_quotas _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271448": No space left on device
+_ ERROR at setup of test_changed_connection_revision_during_consent_requires_new_flow _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271448": No space left on device
+_ ERROR at setup of test_actual_agent_prepares_and_executes_after_exact_owner_approval _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271449": No space left on device
+_ ERROR at setup of test_forged_approval_changed_plan_and_agent_self_approval_have_no_effect _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271450": No space left on device
+_ ERROR at setup of test_revocation_and_deadline_block_approved_actual_agent_effect[reviewer] _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271451": No space left on device
+_ ERROR at setup of test_revocation_and_deadline_block_approved_actual_agent_effect[package] _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271452": No space left on device
+_ ERROR at setup of test_revocation_and_deadline_block_approved_actual_agent_effect[scope] _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271453": No space left on device
+_ ERROR at setup of test_revocation_and_deadline_block_approved_actual_agent_effect[cancel] _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271454": No space left on device
+_ ERROR at setup of test_revocation_and_deadline_block_approved_actual_agent_effect[deadline] _
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271455": No space left on device
+___ ERROR at setup of test_newer_human_edit_survives_approved_agent_dispatch ___
+tests/integration/test_governed_documents.py:20: in env
+    yield from recovery_env.__wrapped__(tmp_path_factory)
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271456": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_100_connection_ancestor_race_disconnects_and_amendments _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_cancel_is_terminal_and_binding_mutations_rejected _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_command_binding_roles_rls_and_immutable_rows _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_confirmed_smaller_bounds_and_evidence_expiry _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+____ ERROR at setup of LedgerAcceptance.test_one_send_two_competing_agents _____
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_read_entitlement_revocation_and_wrong_client _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_revocation_serializes_before_attempt_and_after_attempt_accepts _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_temporary_relation_cannot_forge_human_membership _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of LedgerAcceptance.test_unknown_cancel_replay_charge_and_receipt_conflict _
+tests/integration/test_ledger.py:42: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271457": No space left on device
+_ ERROR at setup of test_live_session_maps_trusted_subject_and_rechecks_revocation _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271458": No space left on device
+_ ERROR at setup of test_unprovisioned_subject_and_fixture_binding_cannot_login_live _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271458": No space left on device
+_ ERROR at setup of test_fixture_binding_is_denied_after_fixture_flag_removed __
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271458": No space left on device
+_ ERROR at setup of test_live_fixture_routes_and_bootstrap_block_without_effects _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271458": No space left on device
+_ ERROR at setup of test_fresh_migration_install_and_repetition_preserve_durable_accounting _
+tests/integration/test_live_setup.py:30: in fresh_database
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271459": No space left on device
+_ ERROR at setup of test_receipt_mismatch_blocks_changed_migration_before_destructive_sql _
+tests/integration/test_live_setup.py:30: in fresh_database
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271460": No space left on device
+_ ERROR at setup of test_failed_migration_rolls_back_schema_and_receipt_together _
+tests/integration/test_live_setup.py:30: in fresh_database
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271461": No space left on device
+_ ERROR at setup of test_live_reprovision_never_resets_spent_held_quota_or_operator_authority _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271462": No space left on device
+_ ERROR at setup of test_live_provision_refuses_fixture_and_unknown_configuration_without_effects _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271462": No space left on device
+_ ERROR at setup of test_runtime_login_provision_refuses_broad_roles_and_is_atomic _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271462": No space left on device
+_ ERROR at setup of test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_create-1] _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_read-0] _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[gmail-gmail_draft-1] _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[gmail-gmail_send-1] _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[google_calendar-calendar_create-1] _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_smoke_possible_commit_stops_with_durable_hold_and_no_repeat _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271463": No space left on device
+_ ERROR at setup of test_package_install_human_only_immutable_and_tenant_scoped _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_proposals_create_no_authority_and_binding_is_immutable _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_bounded_continuation_and_observation_use_original_root _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_concurrent_model_admission_charges_once_and_never_readmits _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_model_budget_race_and_revoked_scope_count_actual_admissions _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_bound_package_cannot_use_legacy_controlled_write_path _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_current_membership_cross_tenant_and_direct_table_bypass_are_denied _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_confirmed_continuation_cap_survives_new_client_and_replanning _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_bound_proposal_and_segment_reads_recheck_scope_and_client_permission _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_model_egress_requires_exact_confirmed_disclosure_policy _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_narrowed_agent_scope_blocks_full_observation_and_model_disclosure _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271464": No space left on device
+_ ERROR at setup of test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+______ ERROR at setup of test_t05_human_edit_after_preflight_is_preserved ______
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_one_unresolved_per_target_and_insufficient_capacity_block_forward _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_confirmed_node_cap_reserves_capacity_for_promised_restore _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_cancel_can_revoke_restore_authority_without_releasing_obligations _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_t39_expiry_retains_snapshot_capacity_and_renewal_is_exact _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_t06_all_pinned_dependency_kinds_reject_cleanup_and_key_retirement _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+___________ ERROR at setup of test_e03_pin_cleanup_mutex_orders[pin] ___________
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_________ ERROR at setup of test_e03_pin_cleanup_mutex_orders[delete] __________
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_t06_stale_deletion_generation_never_revives_or_deletes_replacement _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+____ ERROR at setup of test_recovery_tenant_and_agent_authority_are_denied _____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_restoration_depends_on_current_membership_policy_and_exact_head _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_close_success_requires_verified_goal_and_preserves_retained_versions _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_corrupt_snapshot_after_write_blocks_restore_and_keeps_obligation _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_forward_approval_mutation_and_revoked_scope_do_not_erase_recovery _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271465": No space left on device
+_ ERROR at setup of test_publish_uses_existing_immutable_policy_history_and_current_entitlements _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_____ ERROR at setup of test_wrong_tenant_cannot_read_binding_or_templates _____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_template_revision_race_is_atomic_and_does_not_change_policy_or_budgets _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_preview_creates_no_authority_effects_or_ledger_entries _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_policy_change_invalidates_binding_and_never_resets_original_root_budget _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_direct_database_commands_cannot_publish_unenforceable_rules _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_forged_unbound_forward_operation_rolls_back_effect_slot_and_preserves_holds _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_current_policy_blocks_reserved_operation_without_resetting_durable_accounting _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_revoked_owner_cannot_reuse_ui_identity_to_change_policy _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_model_destination_denial_rolls_back_admission_and_original_root_charges _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_model_admission_and_observation_use_same_original_ledger_and_dedup _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_observation_rule_revocation_blocks_direct_registry_read_without_charge _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_restricted_service_broker_reads_only_dispatch_policy_and_cannot_publish _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271466": No space left on device
+_ ERROR at setup of test_connection_registration_not_authority_credentials_not_projected _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_fixture_and_agent_cannot_configure_or_use_live_credentials _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+___ ERROR at setup of test_duplicate_setup_and_changed_command_hash_durable ____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_wrong_tenant_hidden_and_current_restrictions_checked __
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_revocation_blocks_forward_keeps_history_reconnect_versions _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+____ ERROR at setup of test_concurrent_configuration_only_one_revision_wins ____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_owner_and_tenant_policy_revocation_rechecked_before_network _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+___ ERROR at setup of test_sql_missing_resource_fields_do_not_bypass_denial ____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_google_provider_revoke_local_first_once_and_history_retained _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_google_shared_grant_revocation_deferred_preserves_other_connection _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+__ ERROR at setup of test_uncertain_token_refresh_is_durable_no_blind_replay ___
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_lost_api_response_recovers_configuration_without_second_change _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_registered_agent_cannot_obtain_stored_service_credentials _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+____ ERROR at setup of test_configuration_denies_unavailable_google_grants _____
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_verifier_revision_change_blocks_effect_before_credentials_preserves_admission _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+_ ERROR at setup of test_reconciliation_rejects_changed_verifier_preserves_known_effect_and_history _
+tests/integration/test_recovery.py:42: in env
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271467": No space left on device
+________ ERROR at setup of test_sql_python_node_published_hash_vectors _________
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+__ ERROR at setup of test_sql_set_normalization_escaping_and_binding_prefixes __
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+_________ ERROR at setup of test_sql_rejects_nonsemantic_json[value0] __________
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+_________ ERROR at setup of test_sql_rejects_nonsemantic_json[value1] __________
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+_________ ERROR at setup of test_sql_rejects_nonsemantic_json[value2] __________
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+_________ ERROR at setup of test_sql_rejects_nonsemantic_json[value3] __________
+tests/integration/test_sql_contracts.py:22: in sql_contract_dsn
+    c.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271468": No space left on device
+_ ERROR at setup of WorkflowTests.test_actual_broker_kill_restart_retains_unknown_and_recovery_pins _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_api_cancel_revokes_restore_authority_but_preserves_hold _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_broker_material_mutations_never_start_attempt_or_call_provider _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+____ ERROR at setup of WorkflowTests.test_changed_approved_fields_rejected _____
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_command_idempotency_and_changed_request _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+___ ERROR at setup of WorkflowTests.test_conservative_unknown_cannot_replay ____
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_current_source_version_and_revocation_before_attempt _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_database_outage_prevents_any_provider_call _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+___ ERROR at setup of WorkflowTests.test_exact_review_and_normal_acceptance ____
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_fake_replay_cutoff_expiry_preserves_unknown_hold _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_http_strict_input_csrf_and_operator_login _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_lost_response_qualified_replay_charges_same_identity _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_measured_host_database_clock_skew_blocks_startup _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_no_agent_human_authority_and_cross_tenant _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_outbox_republication_does_not_replay_provider _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_second_tenant_uses_its_own_actual_invoice_bytes _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_send_proposal_and_cleanup_both_mutex_orders _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+_ ERROR at setup of WorkflowTests.test_unknown_send_pins_every_reviewed_byte_dependency _
+tests/integration/test_workflow.py:61: in setUpClass
+    conn.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(cls.dbname)))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create directory "base/271469": No space left on device
+=================================== FAILURES ===================================
+______ test_connection_and_policy_revocation_cancel_block_before_provider ______
+tests/integration/test_connected_execution.py:173: in test_connection_and_policy_revocation_cancel_block_before_provider
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r)
+                            ^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:98: in prepare
+    app.governed.mutate(a,'/agent/tasks/'+r+'/segments',str(uuid4()),{'schema_version':'steerarco.action_proposal/1','action':name+'.prepare','arguments':{}})
+backend/steerarco/governed.py:230: in mutate
+    result = adapter.propose(identity, root, context, p, 'segment-'+segment['segment_id'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/domains/issue_triage/gateway.py:115: in propose
+    self.execution.prepare(identity, root, scope, r['contract'], context['envelope']['payload'], payload['intents'], self.app.services,
+backend/steerarco/connected_execution.py:102: in prepare
+    self.store.verify(identity['tenant_id'], ref['blob_id'])
+backend/steerarco/storage.py:154: in verify
+    receipt = conn.execute("select steerarco.verify_resources(%s) as receipt",
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/269830_fsm": No space left on device
+E   CONTEXT:  SQL statement "UPDATE dependency_resources SET verified_at=clock_timestamp() WHERE tenant_id=t AND resource_id=ANY(ids)"
+E   PL/pgSQL function verify_resources(uuid[]) line 7 at SQL statement
+_ test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations[gmail-send_ops-claude] _
+tests/integration/test_connected_execution.py:185: in test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations
+    app,h,a,s,r,scope,p,c,b=prepare(env,service_name=service_name,agent_type=agent_type)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271056_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connection_versions VALUES(t,c.connection_id,c.revision,response,cipher_,actor,clock_timestamp())"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 62 at SQL statement
+_ test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations[google_calendar-write_ops-codex] _
+tests/integration/test_connected_execution.py:185: in test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations
+    app,h,a,s,r,scope,p,c,b=prepare(env,service_name=service_name,agent_type=agent_type)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271056_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connection_versions VALUES(t,c.connection_id,c.revision,response,cipher_,actor,clock_timestamp())"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 62 at SQL statement
+______ test_api_agent_cannot_forge_broker_finish_or_read_provider_secrets ______
+tests/integration/test_connected_execution.py:199: in test_api_agent_cannot_forge_broker_finish_or_read_provider_secrets
+    app,h,a,s,r,scope,p,c,b=prepare(env);op=app.snapshot(h,r)['operations'][0]
+                            ^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:370: in mutate
+    self.db.check_api_command(identity['tenant_id'], identity['principal_id'], path, key, wire_digest, result)
+backend/steerarco/database.py:116: in check_api_command
+    row = conn.execute('SELECT steerarco.record_api_request(%s,%s,%s,%s) AS result',
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/270739_fsm": No space left on device
+E   CONTEXT:  SQL statement "UPDATE api_requests SET response_reference=result_ WHERE tenant_id=current_tenant() AND principal_id=current_principal() AND route=route_ AND command_key=key_"
+E   PL/pgSQL function record_api_request(text,text,text,jsonb) line 11 at SQL statement
+_ test_wrong_provider_origin_blocks_task_and_forged_omission_blocks_direct_sql _
+tests/integration/test_connected_execution.py:209: in test_wrong_provider_origin_blocks_task_and_forged_omission_blocks_direct_sql
+    setup(env,provider_origin='https://unauthorized.example.test')
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271056_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connection_versions VALUES(t,c.connection_id,c.revision,response,cipher_,actor,clock_timestamp())"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 62 at SQL statement
+_ test_aggregate_task_limit_rejects_individually_valid_gmail_arguments_before_authority _
+tests/integration/test_connected_execution.py:227: in test_aggregate_task_limit_rejects_individually_valid_gmail_arguments_before_authority
+    setup(env,count=4,service_name='gmail',mail_body='x'*65536)
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271056_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connection_versions VALUES(t,c.connection_id,c.revision,response,cipher_,actor,clock_timestamp())"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 62 at SQL statement
+_____ test_known_receipt_reconciles_after_revocation_without_repeat_effect _____
+tests/integration/test_connected_execution.py:233: in test_known_receipt_reconciles_after_revocation_without_repeat_effect
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r);p.break_readback=True
+                            ^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271020_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connections(tenant_id,connection_id,service,owner_id,revision,state,account,scopes,actions,restrictions,health,grant_source,permission_qualification,designated_test)
+E    VALUES(t,(p->>'connection_id')::uuid,p->>'service',actor,1,'ACTIVE',p->'account',p->'scopes',p->'actions',p->'restrictions',p->>'health',p->>'grant_source',p->>'permission_qualification',true) RETURNING *"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 22 at SQL statement
+_ test_unknown_without_trusted_provider_id_observation_never_guesses_or_retries _
+tests/integration/test_connected_execution.py:248: in test_unknown_without_trusted_provider_id_observation_never_guesses_or_retries
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r);p.lose_after_commit=True
+                            ^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271020_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connections(tenant_id,connection_id,service,owner_id,revision,state,account,scopes,actions,restrictions,health,grant_source,permission_qualification,designated_test)
+E    VALUES(t,(p->>'connection_id')::uuid,p->>'service',actor,1,'ACTIVE',p->'account',p->'scopes',p->'actions',p->'restrictions',p->>'health',p->>'grant_source',p->>'permission_qualification',true) RETURNING *"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 22 at SQL statement
+_ test_concurrent_attempts_budget_reductions_and_duplicates_assert_effect_counts _
+tests/integration/test_connected_execution.py:260: in test_concurrent_attempts_budget_reductions_and_duplicates_assert_effect_counts
+    app,h,a,s,r,scope,p,c,b=prepare(env,count=2);approve(app,h,r)
+                            ^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:58: in setup
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:356: in mutate
+    result = self._command(identity, route, key, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:219: in _command
+    return self._call(identity, 'SELECT steerarco.service_connection_command(%s,%s,%s) AS result', (route, key, Jsonb(p)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/steerarco/services/connections.py:205: in _call
+    return wire(conn.execute(query, params).fetchone()['result'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/271020_fsm": No space left on device
+E   CONTEXT:  SQL statement "INSERT INTO service_connections(tenant_id,connection_id,service,owner_id,revision,state,account,scopes,actions,restrictions,health,grant_source,permission_qualification,designated_test)
+E    VALUES(t,(p->>'connection_id')::uuid,p->>'service',actor,1,'ACTIVE',p->'account',p->'scopes',p->'actions',p->'restrictions',p->>'health',p->>'grant_source',p->>'permission_qualification',true) RETURNING *"
+E   PL/pgSQL function service_connection_command(text,text,jsonb) line 22 at SQL statement
+_ test_third_domain_scripted_model_driver_uses_http_admission_then_same_kernel _
+tests/integration/test_connected_execution.py:284: in test_third_domain_scripted_model_driver_uses_http_admission_then_same_kernel
+    app,h,a,s,r,scope,p,c,b=setup(env,model_policy=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:33: in setup
+    conn.execute('INSERT INTO steerarco.memberships VALUES(%s,%s,%s,%s,%s,1,NULL)',(t,p,kind,role,Jsonb({'client_ids':[client],'send':True})))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/269486_fsm": No space left on device
+___ test_restart_after_reservation_renews_only_expired_ticket_and_same_hold ____
+tests/integration/test_connected_execution.py:306: in test_restart_after_reservation_renews_only_expired_ticket_and_same_hold
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r)
+                            ^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:96: in prepare
+    app,h,a,s,r,scope,p,c,b=setup(env,**kwargs)
+                            ^^^^^^^^^^^^^^^^^^^
+tests/integration/test_connected_execution.py:33: in setup
+    conn.execute('INSERT INTO steerarco.memberships VALUES(%s,%s,%s,%s,%s,1,NULL)',(t,p,kind,role,Jsonb({'client_ids':[client],'send':True})))
+.venv/lib/python3.12/site-packages/psycopg/connection.py:269: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.DiskFull: could not create file "base/269388/269486_fsm": No space left on device
+--------------------------- Captured stdout teardown ---------------------------
+{"experiment": "E03", "database": "recovery_acceptance_bf0acb9a63", "server": "PostgreSQL 18", "seed": "17", "storage": "/tmp/pytest-of-agent/pytest-66/encrypted-objects0"}
+- generated xml file: /workspace/steerarco/docs/evidence/google-onboarding/integration.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_connected_execution.py::test_connection_and_policy_revocation_cancel_block_before_provider
+FAILED tests/integration/test_connected_execution.py::test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations[gmail-send_ops-claude]
+FAILED tests/integration/test_connected_execution.py::test_same_kernel_interface_gmail_acceptance_and_calendar_no_invitations[google_calendar-write_ops-codex]
+FAILED tests/integration/test_connected_execution.py::test_api_agent_cannot_forge_broker_finish_or_read_provider_secrets
+FAILED tests/integration/test_connected_execution.py::test_wrong_provider_origin_blocks_task_and_forged_omission_blocks_direct_sql
+FAILED tests/integration/test_connected_execution.py::test_aggregate_task_limit_rejects_individually_valid_gmail_arguments_before_authority
+FAILED tests/integration/test_connected_execution.py::test_known_receipt_reconciles_after_revocation_without_repeat_effect
+FAILED tests/integration/test_connected_execution.py::test_unknown_without_trusted_provider_id_observation_never_guesses_or_retries
+FAILED tests/integration/test_connected_execution.py::test_concurrent_attempts_budget_reductions_and_duplicates_assert_effect_counts
+FAILED tests/integration/test_connected_execution.py::test_third_domain_scripted_model_driver_uses_http_admission_then_same_kernel
+FAILED tests/integration/test_connected_execution.py::test_restart_after_reservation_renews_only_expired_ticket_and_same_hold
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_atomic_redemption_race_has_one_membership_and_no_budget
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_claim_expiring_during_membership_lock_wait_rolls_back_registration
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_expiry_wrong_tenant_and_device_race
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_new_identity_executes_actual_invoice_only_after_confirmation_and_review
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_one_command_installer_verifies_artifact_pairs_and_tolerates_repetition
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_pairing_requires_independent_owner_and_redeems_once
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_revocation_persists_across_restart_and_does_not_erase_history
+ERROR tests/integration/test_enrollment.py::EnrollmentTests::test_suspend_reconnect_rotates_token_without_resetting_root_scope_or_budgets
+ERROR tests/integration/test_execution_history.py::ExecutionHistoryTests::test_completed_report_graph_keeps_exact_ir_and_accounting_without_forward_authority
+ERROR tests/integration/test_execution_history.py::ExecutionHistoryTests::test_history_checks_current_tenant_and_revoked_reader_permissions
+ERROR tests/integration/test_google_oauth.py::test_browser_consent_persists_encrypted_connection_once_without_authority_or_budget_reset
+ERROR tests/integration/test_google_oauth.py::test_owner_revoked_while_awaiting_consent_blocks_exchange_and_persistence
+ERROR tests/integration/test_google_oauth.py::test_policy_denial_during_exchange_blocks_connection_and_preserves_quotas
+ERROR tests/integration/test_google_oauth.py::test_changed_connection_revision_during_consent_requires_new_flow
+ERROR tests/integration/test_governed_documents.py::test_actual_agent_prepares_and_executes_after_exact_owner_approval
+ERROR tests/integration/test_governed_documents.py::test_forged_approval_changed_plan_and_agent_self_approval_have_no_effect
+ERROR tests/integration/test_governed_documents.py::test_revocation_and_deadline_block_approved_actual_agent_effect[reviewer]
+ERROR tests/integration/test_governed_documents.py::test_revocation_and_deadline_block_approved_actual_agent_effect[package]
+ERROR tests/integration/test_governed_documents.py::test_revocation_and_deadline_block_approved_actual_agent_effect[scope]
+ERROR tests/integration/test_governed_documents.py::test_revocation_and_deadline_block_approved_actual_agent_effect[cancel]
+ERROR tests/integration/test_governed_documents.py::test_revocation_and_deadline_block_approved_actual_agent_effect[deadline]
+ERROR tests/integration/test_governed_documents.py::test_newer_human_edit_survives_approved_agent_dispatch
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_100_connection_ancestor_race_disconnects_and_amendments
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_cancel_is_terminal_and_binding_mutations_rejected
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_command_binding_roles_rls_and_immutable_rows
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_confirmed_smaller_bounds_and_evidence_expiry
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_one_send_two_competing_agents
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_read_entitlement_revocation_and_wrong_client
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_revocation_serializes_before_attempt_and_after_attempt_accepts
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_temporary_relation_cannot_forge_human_membership
+ERROR tests/integration/test_ledger.py::LedgerAcceptance::test_unknown_cancel_replay_charge_and_receipt_conflict
+ERROR tests/integration/test_live_authentication.py::test_live_session_maps_trusted_subject_and_rechecks_revocation
+ERROR tests/integration/test_live_authentication.py::test_unprovisioned_subject_and_fixture_binding_cannot_login_live
+ERROR tests/integration/test_live_authentication.py::test_fixture_binding_is_denied_after_fixture_flag_removed
+ERROR tests/integration/test_live_authentication.py::test_live_fixture_routes_and_bootstrap_block_without_effects
+ERROR tests/integration/test_live_setup.py::test_fresh_migration_install_and_repetition_preserve_durable_accounting
+ERROR tests/integration/test_live_setup.py::test_receipt_mismatch_blocks_changed_migration_before_destructive_sql
+ERROR tests/integration/test_live_setup.py::test_failed_migration_rolls_back_schema_and_receipt_together
+ERROR tests/integration/test_live_setup.py::test_live_reprovision_never_resets_spent_held_quota_or_operator_authority
+ERROR tests/integration/test_live_setup.py::test_live_provision_refuses_fixture_and_unknown_configuration_without_effects
+ERROR tests/integration/test_live_setup.py::test_runtime_login_provision_refuses_broad_roles_and_is_atomic
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_create-1]
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[github-github_read-0]
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[gmail-gmail_draft-1]
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[gmail-gmail_send-1]
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_actual_kernel_http_exact_approval_receipts_and_ancestor_debits[google_calendar-calendar_create-1]
+ERROR tests/integration/test_live_smoke_http.py::test_smoke_possible_commit_stops_with_durable_hold_and_no_repeat
+ERROR tests/integration/test_package_registry.py::test_package_install_human_only_immutable_and_tenant_scoped
+ERROR tests/integration/test_package_registry.py::test_proposals_create_no_authority_and_binding_is_immutable
+ERROR tests/integration/test_package_registry.py::test_bounded_continuation_and_observation_use_original_root
+ERROR tests/integration/test_package_registry.py::test_concurrent_model_admission_charges_once_and_never_readmits
+ERROR tests/integration/test_package_registry.py::test_model_budget_race_and_revoked_scope_count_actual_admissions
+ERROR tests/integration/test_package_registry.py::test_bound_package_cannot_use_legacy_controlled_write_path
+ERROR tests/integration/test_package_registry.py::test_current_membership_cross_tenant_and_direct_table_bypass_are_denied
+ERROR tests/integration/test_package_registry.py::test_confirmed_continuation_cap_survives_new_client_and_replanning
+ERROR tests/integration/test_package_registry.py::test_bound_proposal_and_segment_reads_recheck_scope_and_client_permission
+ERROR tests/integration/test_package_registry.py::test_model_egress_requires_exact_confirmed_disclosure_policy
+ERROR tests/integration/test_package_registry.py::test_narrowed_agent_scope_blocks_full_observation_and_model_disclosure
+ERROR tests/integration/test_recovery.py::test_t34_restore_consumes_existing_holds_once_and_restores_actual_bytes
+ERROR tests/integration/test_recovery.py::test_t05_human_edit_after_preflight_is_preserved
+ERROR tests/integration/test_recovery.py::test_unknown_sibling_blocks_forward_overwrite_but_allows_protected_restore
+ERROR tests/integration/test_recovery.py::test_one_unresolved_per_target_and_insufficient_capacity_block_forward
+ERROR tests/integration/test_recovery.py::test_confirmed_node_cap_reserves_capacity_for_promised_restore
+ERROR tests/integration/test_recovery.py::test_cancel_can_revoke_restore_authority_without_releasing_obligations
+ERROR tests/integration/test_recovery.py::test_t39_corrupt_snapshot_and_missing_key_block_write_without_releasing
+ERROR tests/integration/test_recovery.py::test_t39_expiry_retains_snapshot_capacity_and_renewal_is_exact
+ERROR tests/integration/test_recovery.py::test_t12_retain_and_abandon_do_not_touch_unrelated_unknown_send_hold
+ERROR tests/integration/test_recovery.py::test_t06_all_pinned_dependency_kinds_reject_cleanup_and_key_retirement
+ERROR tests/integration/test_recovery.py::test_e03_pin_cleanup_mutex_orders[pin]
+ERROR tests/integration/test_recovery.py::test_e03_pin_cleanup_mutex_orders[delete]
+ERROR tests/integration/test_recovery.py::test_t06_stale_deletion_generation_never_revives_or_deletes_replacement
+ERROR tests/integration/test_recovery.py::test_recovery_tenant_and_agent_authority_are_denied
+ERROR tests/integration/test_recovery.py::test_restoration_depends_on_current_membership_policy_and_exact_head
+ERROR tests/integration/test_recovery.py::test_close_success_requires_verified_goal_and_preserves_retained_versions
+ERROR tests/integration/test_recovery.py::test_corrupt_snapshot_after_write_blocks_restore_and_keeps_obligation
+ERROR tests/integration/test_recovery.py::test_forward_approval_mutation_and_revoked_scope_do_not_erase_recovery
+ERROR tests/integration/test_scope_rules.py::test_publish_uses_existing_immutable_policy_history_and_current_entitlements
+ERROR tests/integration/test_scope_rules.py::test_wrong_tenant_cannot_read_binding_or_templates
+ERROR tests/integration/test_scope_rules.py::test_template_revision_race_is_atomic_and_does_not_change_policy_or_budgets
+ERROR tests/integration/test_scope_rules.py::test_preview_creates_no_authority_effects_or_ledger_entries
+ERROR tests/integration/test_scope_rules.py::test_policy_change_invalidates_binding_and_never_resets_original_root_budget
+ERROR tests/integration/test_scope_rules.py::test_direct_database_commands_cannot_publish_unenforceable_rules
+ERROR tests/integration/test_scope_rules.py::test_forged_unbound_forward_operation_rolls_back_effect_slot_and_preserves_holds
+ERROR tests/integration/test_scope_rules.py::test_current_policy_blocks_reserved_operation_without_resetting_durable_accounting
+ERROR tests/integration/test_scope_rules.py::test_revoked_owner_cannot_reuse_ui_identity_to_change_policy
+ERROR tests/integration/test_scope_rules.py::test_model_destination_denial_rolls_back_admission_and_original_root_charges
+ERROR tests/integration/test_scope_rules.py::test_model_admission_and_observation_use_same_original_ledger_and_dedup
+ERROR tests/integration/test_scope_rules.py::test_observation_rule_revocation_blocks_direct_registry_read_without_charge
+ERROR tests/integration/test_scope_rules.py::test_restricted_service_broker_reads_only_dispatch_policy_and_cannot_publish
+ERROR tests/integration/test_service_connections.py::test_connection_registration_not_authority_credentials_not_projected
+ERROR tests/integration/test_service_connections.py::test_fixture_and_agent_cannot_configure_or_use_live_credentials
+ERROR tests/integration/test_service_connections.py::test_duplicate_setup_and_changed_command_hash_durable
+ERROR tests/integration/test_service_connections.py::test_wrong_tenant_hidden_and_current_restrictions_checked
+ERROR tests/integration/test_service_connections.py::test_revocation_blocks_forward_keeps_history_reconnect_versions
+ERROR tests/integration/test_service_connections.py::test_concurrent_configuration_only_one_revision_wins
+ERROR tests/integration/test_service_connections.py::test_owner_and_tenant_policy_revocation_rechecked_before_network
+ERROR tests/integration/test_service_connections.py::test_sql_missing_resource_fields_do_not_bypass_denial
+ERROR tests/integration/test_service_connections.py::test_google_provider_revoke_local_first_once_and_history_retained
+ERROR tests/integration/test_service_connections.py::test_google_shared_grant_revocation_deferred_preserves_other_connection
+ERROR tests/integration/test_service_connections.py::test_uncertain_token_refresh_is_durable_no_blind_replay
+ERROR tests/integration/test_service_connections.py::test_lost_api_response_recovers_configuration_without_second_change
+ERROR tests/integration/test_service_connections.py::test_registered_agent_cannot_obtain_stored_service_credentials
+ERROR tests/integration/test_service_connections.py::test_configuration_denies_unavailable_google_grants
+ERROR tests/integration/test_service_connections.py::test_verifier_revision_change_blocks_effect_before_credentials_preserves_admission
+ERROR tests/integration/test_service_connections.py::test_reconciliation_rejects_changed_verifier_preserves_known_effect_and_history
+ERROR tests/integration/test_sql_contracts.py::test_sql_python_node_published_hash_vectors
+ERROR tests/integration/test_sql_contracts.py::test_sql_set_normalization_escaping_and_binding_prefixes
+ERROR tests/integration/test_sql_contracts.py::test_sql_rejects_nonsemantic_json[value0]
+ERROR tests/integration/test_sql_contracts.py::test_sql_rejects_nonsemantic_json[value1]
+ERROR tests/integration/test_sql_contracts.py::test_sql_rejects_nonsemantic_json[value2]
+ERROR tests/integration/test_sql_contracts.py::test_sql_rejects_nonsemantic_json[value3]
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_actual_broker_kill_restart_retains_unknown_and_recovery_pins
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_api_cancel_revokes_restore_authority_but_preserves_hold
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_broker_material_mutations_never_start_attempt_or_call_provider
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_changed_approved_fields_rejected
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_command_idempotency_and_changed_request
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_conservative_unknown_cannot_replay
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_current_source_version_and_revocation_before_attempt
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_database_outage_prevents_any_provider_call
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_exact_review_and_normal_acceptance
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_fake_replay_cutoff_expiry_preserves_unknown_hold
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_http_strict_input_csrf_and_operator_login
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_lost_response_qualified_replay_charges_same_identity
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_measured_host_database_clock_skew_blocks_startup
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_no_agent_human_authority_and_cross_tenant
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_outbox_republication_does_not_replay_provider
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_second_tenant_uses_its_own_actual_invoice_bytes
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_send_proposal_and_cleanup_both_mutex_orders
+ERROR tests/integration/test_workflow.py::WorkflowTests::test_unknown_send_pins_every_reviewed_byte_dependency
+11 failed, 14 passed, 129 errors in 52.40s

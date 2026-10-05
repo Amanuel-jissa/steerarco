@@ -1,0 +1,1108 @@
+{
+  "config": {
+    "configFile": "/workspace/steerarco/tests/browser/playwright.config.ts",
+    "rootDir": "/workspace/steerarco/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/steerarco/reports/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/steerarco/.runtime/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/steerarco/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "google-onboarding.spec.ts",
+      "file": "google-onboarding.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "fixture Google operator sign-in starts a browser flow without a pasted JWT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1169,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:30.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-fe72d492f6bb3028c1a8",
+          "file": "google-onboarding.spec.ts",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "fixture live session restores tenant authority without repeating operator login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:31.834Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-09a72e05f2cd1ba1ea24",
+          "file": "google-onboarding.spec.ts",
+          "line": 229,
+          "column": 1
+        },
+        {
+          "title": "fixture Google login callback restores the session and removes the callback marker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:33.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-04fe7b6aab0221226e42",
+          "file": "google-onboarding.spec.ts",
+          "line": 251,
+          "column": 1
+        },
+        {
+          "title": "fixture Google connected callback restores the services view without granting task approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1657,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:34.746Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-48db521f8e6a96f3180a",
+          "file": "google-onboarding.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "fixture gmail connection uses designated bounded restrictions without provider credentials",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:36.466Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-774782f9f226423846b7",
+          "file": "google-onboarding.spec.ts",
+          "line": 308,
+          "column": 3
+        },
+        {
+          "title": "fixture google_calendar connection uses designated bounded restrictions without provider credentials",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:40.449Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-28e452c5a0f821db16fd",
+          "file": "google-onboarding.spec.ts",
+          "line": 308,
+          "column": 3
+        },
+        {
+          "title": "fixture Google reconnect binds the existing connection and its current revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:43.427Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-7c9d68a8c816281358de",
+          "file": "google-onboarding.spec.ts",
+          "line": 373,
+          "column": 1
+        },
+        {
+          "title": "fixture unavailable Google login explains configuration and keeps advanced identity login usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:45.422Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-9aee89638cc885eeea4c",
+          "file": "google-onboarding.spec.ts",
+          "line": 405,
+          "column": 1
+        },
+        {
+          "title": "fixture service catalog disables unconfigured Google and keeps manual credentials in advanced details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:47.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-ee6f72bee6076a4a2a70",
+          "file": "google-onboarding.spec.ts",
+          "line": 435,
+          "column": 1
+        },
+        {
+          "title": "fixture agent type selects own-account login instructions independently of pairing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1881,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:49.450Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1b74a656561360d738e-38ac39af67eb9d9ea665",
+          "file": "google-onboarding.spec.ts",
+          "line": 463,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "live-integration.spec.ts",
+      "file": "live-integration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real device pairing registers restricted identity and revocation preserves task state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5241,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:51.410Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-372be781cf584094a11b",
+          "file": "live-integration.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "service catalog is honest and fixture identity cannot register live credentials",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:56.703Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-5648e0fb47c2d2efd821",
+          "file": "live-integration.spec.ts",
+          "line": 127,
+          "column": 1
+        },
+        {
+          "title": "policy preview leaves authoritative restrictions, tasks and ledger unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:17:59.812Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-3214d294bd4df2b7e516",
+          "file": "live-integration.spec.ts",
+          "line": 167,
+          "column": 1
+        },
+        {
+          "title": "management views remain readable at a narrow viewport",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2975,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:03.447Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-483a2c21ceccda826962",
+          "file": "live-integration.spec.ts",
+          "line": 204,
+          "column": 1
+        },
+        {
+          "title": "report package proposal, exact review and guarded write use the original durable root",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22781,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:06.445Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-bf9c279adb8442306cfd",
+          "file": "live-integration.spec.ts",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "connected review rejects changed provider request bytes, headers and commitments",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:29.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "edf6bd7e30c38e402ef8-7300101818e20c0f6124",
+          "file": "live-integration.spec.ts",
+          "line": 399,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "m1.spec.ts",
+      "file": "m1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E04 browser strict canonical profile matches Python/Node vectors, large integers and Unicode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:30.412Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-c50b202e8243dd1f78a0",
+          "file": "m1.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "M1 human confirms immutable route, reviews exact bytes and dispatches once",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15578,
+                  "error": {
+                    "message": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-a37eb662-a9c2-51f4-8487-58163dc8028d\nservice \"fake-provider\" is not running\n",
+                    "stack": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-a37eb662-a9c2-51f4-8487-58163dc8028d\nservice \"fake-provider\" is not running\n\n    at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:106:20",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                      "column": 21,
+                      "line": 22
+                    },
+                    "snippet": "  20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n  21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;\n> 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));\n     |                     ^\n  23 | }\n  24 |\n  25 | async function get(page: Page, path: string): Promise<any> {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                        "column": 21,
+                        "line": 22
+                      },
+                      "message": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-a37eb662-a9c2-51f4-8487-58163dc8028d\nservice \"fake-provider\" is not running\n\n\n  20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n  21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;\n> 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));\n     |                     ^\n  23 | }\n  24 |\n  25 | async function get(page: Page, path: string): Promise<any> {\n    at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:106:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "service \"fake-provider\" is not running\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:31.420Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-human-confirms-immut-17329-t-bytes-and-dispatches-once/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                    "column": 21,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-06b45c0bb0bd8c34f9e3",
+          "file": "m1.spec.ts",
+          "line": 151,
+          "column": 1
+        },
+        {
+          "title": "M1 accepted effect with lost response shows UNKNOWN hold and qualified replay settles same operation",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16253,
+                  "error": {
+                    "message": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-62fd3832-5c74-597d-bc11-3c532a3d8f8b\nservice \"fake-provider\" is not running\n",
+                    "stack": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-62fd3832-5c74-597d-bc11-3c532a3d8f8b\nservice \"fake-provider\" is not running\n\n    at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:122:10",
+                    "location": {
+                      "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                      "column": 21,
+                      "line": 22
+                    },
+                    "snippet": "  20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n  21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;\n> 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));\n     |                     ^\n  23 | }\n  24 |\n  25 | async function get(page: Page, path: string): Promise<any> {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                        "column": 21,
+                        "line": 22
+                      },
+                      "message": "Error: Command failed: /workspace/steerarco/scripts/dev-compose.sh exec -T fake-provider python -c import base64,json,os,sqlite3,sys\nwith sqlite3.connect(os.environ['FAKE_PROVIDER_DB']) as db:\n rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None})) sa1-99da97d6-dc99-5438-ab1c-6ca99eba6d69-62fd3832-5c74-597d-bc11-3c532a3d8f8b\nservice \"fake-provider\" is not running\n\n\n  20 |  rows=db.execute('SELECT body,calls,request_digest FROM effects WHERE provider_key=?',(sys.argv[1],)).fetchall()\n  21 |  print(json.dumps({'effect_count':str(len(rows)),'request_base64':base64.b64encode(rows[0][0]).decode() if rows else None,'calls':str(rows[0][1]) if rows else '0','request_digest':rows[0][2] if rows else None}))`;\n> 22 |   return JSON.parse(execFileSync(resolve(repository, 'scripts/dev-compose.sh'), ['exec', '-T', 'fake-provider', 'python', '-c', script, providerKey], {cwd:repository,encoding:'utf8'}));\n     |                     ^\n  23 | }\n  24 |\n  25 | async function get(page: Page, path: string): Promise<any> {\n    at providerEvidence (/workspace/steerarco/tests/browser/m1.spec.ts:22:21)\n    at /workspace/steerarco/tests/browser/m1.spec.ts:122:10"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "service \"fake-provider\" is not running\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:18:48.548Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/steerarco/.runtime/browser-artifacts/m1-M1-accepted-effect-with-870df-play-settles-same-operation/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/steerarco/tests/browser/m1.spec.ts",
+                    "column": 21,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-80420db74955d1728010",
+          "file": "m1.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "M1 snapshot overwrite and restore consumes original hold once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:19:07.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-b5336070e880b50da159",
+          "file": "m1.spec.ts",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "M1 newer human edit survives failed restore with protected pins and hold",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:19:19.972Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-ae987d3d2c3aa4e0334a",
+          "file": "m1.spec.ts",
+          "line": 285,
+          "column": 1
+        },
+        {
+          "title": "M1 separate tenant browser session cannot read another tenant task or review",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:19:33.847Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-9da8b4fb2c0313018cba",
+          "file": "m1.spec.ts",
+          "line": 333,
+          "column": 1
+        },
+        {
+          "title": "M1 narrow viewport retains readable destinations and exact approval control",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6678,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:19:41.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-4ee4c004abf713be6557",
+          "file": "m1.spec.ts",
+          "line": 356,
+          "column": 1
+        },
+        {
+          "title": "M1 agent token and missing CSRF cannot acquire human approval authority",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-05T12:19:47.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-d0a20336c53c6040e9e4",
+          "file": "m1.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "E04 material review transport mutations fail browser verification and cannot approve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "transport-negative-cases",
+                  "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "recipient",
+                      "duration": 2385
+                    },
+                    {
+                      "title": "cc",
+                      "duration": 2361
+                    },
+                    {
+                      "title": "bcc",
+                      "duration": 1343
+                    },
+                    {
+                      "title": "sender",
+                      "duration": 2218
+                    },
+                    {
+                      "title": "subject",
+                      "duration": 2255
+                    },
+                    {
+                      "title": "body",
+                      "duration": 1210
+                    },
+                    {
+                      "title": "attachment_filename",
+                      "duration": 2220
+                    },
+                    {
+                      "title": "attachment_bytes",
+                      "duration": 2213
+                    },
+                    {
+                      "title": "attachment_version",
+                      "duration": 1265
+                    },
+                    {
+                      "title": "attachment_size",
+                      "duration": 2304
+                    },
+                    {
+                      "title": "html",
+                      "duration": 2327
+                    },
+                    {
+                      "title": "request_bytes",
+                      "duration": 1521
+                    },
+                    {
+                      "title": "binding_digest",
+                      "duration": 2244
+                    },
+                    {
+                      "title": "operation_identity",
+                      "duration": 2155
+                    },
+                    {
+                      "title": "adapter_config",
+                      "duration": 1278
+                    },
+                    {
+                      "title": "action_version",
+                      "duration": 2231
+                    }
+                  ],
+                  "startTime": "2026-10-05T12:19:54.116Z",
+                  "annotations": [
+                    {
+                      "type": "transport-negative-cases",
+                      "description": "recipient, cc, bcc, sender, subject, body, attachment_filename, attachment_bytes, attachment_version, attachment_size, html, request_bytes, binding_digest, operation_identity, adapter_config, action_version"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c39409c6e78644cb110-5c4170dcc092cf3b3e43",
+          "file": "m1.spec.ts",
+          "line": 456,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-05T12:17:29.264Z",
+    "duration": 183608.647,
+    "expected": 23,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

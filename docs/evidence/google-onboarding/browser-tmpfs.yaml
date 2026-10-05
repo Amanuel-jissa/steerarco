@@ -1,0 +1,23 @@
+# Disposable browser fixture only. Existing disk-backed projects are retained.
+# This proves UI/kernel protocol behavior, not persistence after power loss.
+services:
+  postgres:
+    volumes:
+      - type: tmpfs
+        target: /var/lib/postgresql
+        tmpfs:
+          size: 536870912
+  writer:
+    volumes:
+      - type: tmpfs
+        target: /data
+        tmpfs:
+          size: 67108864
+          mode: 0777
+  fake-provider:
+    volumes:
+      - type: tmpfs
+        target: /data
+        tmpfs:
+          size: 33554432
+          mode: 0777

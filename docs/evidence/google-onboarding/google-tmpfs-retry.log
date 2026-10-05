@@ -1,0 +1,4 @@
+ Container steerarco-google-final-fake-provider-1  Recreate
+ Container steerarco-google-final-postgres-1  Recreate
+ Container steerarco-google-final-postgres-1  Error response from daemon: symlink /usr/share/postgresql/18/man/man7/ALTER_DEFAULT_PRIVILEGES.7.gz /var/lib/docker/vfs/dir/eef2d42a413a382d5223a97c1949f63b004d63910e2b98075109249bc578305d-init/etc/alternatives/ALTER_DEFAULT_PRIVILEGES.7.gz: no space left on device
+Error response from daemon: symlink /usr/share/postgresql/18/man/man7/ALTER_DEFAULT_PRIVILEGES.7.gz /var/lib/docker/vfs/dir/eef2d42a413a382d5223a97c1949f63b004d63910e2b98075109249bc578305d-init/etc/alternatives/ALTER_DEFAULT_PRIVILEGES.7.gz: no space left on device

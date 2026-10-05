@@ -191,3 +191,13 @@ budgets, exact approvals, unresolved-operation holds and evidence retention.
 Recovery remains conditional on the current document head and separately
 confirmed original restoration authority. An application rollback or disconnect
 must never erase uncertainty or overwrite a newer edit.
+
+## Google follow-up verification
+
+Current follow-up: 558 unit, 154 PostgreSQL18 integration, ten OAuth browser
+fixtures, client/reference checks, source equality and Linux process isolation
+pass. Fresh full 25-check browser validation is BLOCKED by disk capacity; stateful
+retries preserve prior recovery protection. See
+[evidence](evidence/google-onboarding/README.md) and its source manifest. Actual
+Google sign-in/consent/effects and native-agent/model checks remain NOT_RUN.
+No database migration or existing identity/budget reset is required.
