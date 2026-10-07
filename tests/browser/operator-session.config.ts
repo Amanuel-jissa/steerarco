@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from '../../client/node_modules/@playwright/test/index.mjs';
 
 export default defineConfig({
-  testDir: '.', testMatch: ['operator-session.test.ts', 'google-onboarding.spec.ts'], workers: 1,
+  testDir: '.', testMatch: ['operator-session.test.ts', 'operator-session-review.test.ts', 'google-onboarding.spec.ts'], workers: 1,
   timeout: 30_000, expect: { timeout: 10_000 },
   reporter: [['list'], ['json', { outputFile: resolve(import.meta.dirname, '../../reports/operator-session-browser.json') }]],
   outputDir: resolve(import.meta.dirname, '../../.runtime/operator-session-browser'),

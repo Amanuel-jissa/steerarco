@@ -200,7 +200,15 @@ function bind(): void {
   listen('start',()=>void perform(()=>command(`/tasks/${rootId}/start`,{plan_digest:task!.plan_digest},task!.revision),'Dispatch command recorded. Refresh to read the worker outcome.'));
   listen('cancel',()=>void perform(()=>command(`/tasks/${rootId}/cancel`,{recovery_choice:'CONTINUE_VALID_RESTORE',reason:'Human cancelled forward work'},task!.revision),'Cancellation recorded; uncertain effects and recovery remain visible.'));
   document.getElementById('package-action-form')?.addEventListener('submit',event=>{event.preventDefault();const actionName=(document.getElementById('package-action') as HTMLSelectElement).value;const raw=(document.getElementById('package-arguments') as HTMLTextAreaElement).value;void action(async()=>{const argumentsValue=strictParse(raw);if(!argumentsValue||typeof argumentsValue!=='object'||Array.isArray(argumentsValue))throw Error('INVALID_TYPED_ARGUMENTS');await extensionCommand(`/agent/tasks/${rootId}/segments`,{schema_version:'steerarco.action_proposal/1',action:actionName,arguments:argumentsValue});await refresh();feedback='Governed action proposal processed. Inspect its durable status and exact review.';});});
-  listen('load-package-review',()=>void action(async()=>{packageReview=await extensionApi<Record<string,unknown>>(`/agent/tasks/${rootId}/review`);packageVerified=await verifyPackageReview(packageReview,task,rootId,graph);reviewChecked=false;tab='review';feedback='Exact package review loaded. Inspect every action and argument.';}));
+  listen('load-package-review',()=>void action(async()=>{
+    // External agents prepare operations independently of this browser snapshot.
+    // Invalidate prior consent before refreshing; failed reads must stay blocked.
+    packageReview=null;packageVerified=false;reviewChecked=false;
+    await refresh();
+    packageReview=await extensionApi<Record<string,unknown>>(`/agent/tasks/${rootId}/review`);
+    packageVerified=await verifyPackageReview(packageReview,task,rootId,graph);
+    tab='review';feedback='Exact package review loaded. Inspect every action and argument.';
+  }));
   document.getElementById('package-review-check')?.addEventListener('change',event=>{reviewChecked=(event.target as HTMLInputElement).checked;const approve=document.querySelector<HTMLButtonElement>('#approve-package');if(approve)approve.disabled=!human()||!reviewChecked||!packageVerified||!pendingPackageReview()||busy;});
   listen('approve-package',()=>void action(async()=>{if(!packageVerified||!reviewChecked||!human()||!pendingPackageReview())throw Error('REVIEW_COMMITMENT_REQUIRED');const exact=packageReview!;const parameters=Array.isArray(exact.reviews)?{reviews:exact.reviews.map(raw=>{const row=rec(raw);return {operation_id:row.operation_id,binding_digest:row.binding_digest,challenge:row.challenge};})}:{binding_digest:exact.binding_digest,challenge:exact.challenge,plan_digest:exact.plan_digest};await extensionCommand(`/agent/tasks/${rootId}/approve`,parameters);await refresh();feedback='Exact package operations approved. Current dispatch gates still apply.';}));
   listen('replay',()=>void perform(()=>command(`/local/operations/${op()!.operation_id}/replay`,{},task!.revision),'Same-operation replay requested.'));

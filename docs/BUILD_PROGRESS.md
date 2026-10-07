@@ -838,3 +838,38 @@ bf8decfe11829322e94f019938e90bf5c476fa7b. No production deployment occurred.
 Existing registrations use the updated checkout binder without replacing their
 pinned MCP archive. Actual native macOS/model/Gmail qualification remains NOT_RUN
 here until the operator executes the retained task through the local server.
+
+## Exact review freshness correction (2026-10-07)
+
+Baseline: branch HEAD `9cd1833728fbaaa394e5ce72590486c5535862d8`.
+The external Codex draft smoke test reported a browser review verification
+failure. Source inspection identified a stale-state path: inspection read the
+new review while verification used operations loaded before agent preparation.
+
+Sequence: reproduce the state transition in synthetic browser transports;
+clear old review/consent and refresh task/run/graph before review verification;
+verify changed-content and failed-read blocks; run locked unit, client-build and
+Chromium/WebKit browser checks in the existing operator-session CI workflow;
+record evidence and hand off the retained-root recovery steps.
+
+The implementation changes only the review-loading UI sequence. All immutable
+commitment checks and existing authority/accounting algorithms remain intact.
+Three browser regressions assert refresh after outside-browser preparation,
+tamper rejection and clearing prior consent on a failed fresh read.
+No migrations or new enrollment/root are required. See
+[exact review guide](EXACT_REVIEW_FIX.md).
+
+Managed local execution: **BLOCKED** (environment provisioning failed).
+Credential-free GitHub CI: **PENDING** at this executable checkpoint.
+Actual Gmail API, Codex/model and native macOS Safari checks: **NOT_RUN** here.
+Only the authorized extensibility branch is updated; no merge or deployment.
+
+The operator subsequently reported successful exact approval/dispatch of the
+retained live root followed by trusted `FAILED_NO_EFFECT` / Gmail HTTP401.
+That report is a separate credential problem, not evidence of successful live
+draft qualification. The inspected code refreshes Google credentials through
+**Refresh health** or browser reconnection, not implicitly during dispatch.
+The guide records narrow credential repair, revision rebinding/new human
+confirmation for a separate explicit smoke test, and retention of the old
+terminal root/charged hierarchical accounting. No provider token is requested
+in chat and no live request is performed by this implementation environment.
