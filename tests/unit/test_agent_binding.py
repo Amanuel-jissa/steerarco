@@ -127,6 +127,15 @@ class AgentBindingTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), original)
             self.assertEqual(sorted(path.parent.glob('.steerarco-backup-*')), backups)
 
+    def test_idempotent_bind_still_requires_managed_markers(self):
+        root = str(uuid4())
+        with self.fixture(root=root) as (path, record, _, _):
+            text = path.read_text().replace(onboard.END, '')
+            onboard.private_write(path, text.encode())
+            with self.assertRaisesRegex(ValueError, 'CONFIGURATION_CHANGED'):
+                onboard.bind_config(record, root)
+            self.assertEqual(path.read_text(), text)
+
     def test_changed_command_blocks_without_any_file_effect(self):
         with self.fixture() as (path, record, record_path, _):
             text = path.read_text().replace(json.dumps(record['spec']['command']), '"operator-changed"')

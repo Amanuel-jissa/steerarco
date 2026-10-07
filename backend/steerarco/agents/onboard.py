@@ -243,13 +243,14 @@ def bind_config(record, root):
     if not isinstance(current, dict) or any(current.get(key) != value for key, value in expected.items()):
         raise ValueError('CONFIGURATION_CHANGED')
     updated = _bound_spec(record['spec'], root)
-    if current['args'] == updated['args']:
-        return dict(record, spec=updated)
+    unchanged = current['args'] == updated['args']
     if record['agent_type'] == 'codex':
         changed = _codex_bound_bytes(original, current, updated['args'])
     else:
         parsed['mcpServers']['steerarco']['args'] = updated['args']
         changed = (json.dumps(parsed, ensure_ascii=False, indent=2) + '\n').encode()
+    if unchanged:
+        return dict(record, spec=updated)
     backup = path.parent / ('.steerarco-backup-' + hashlib.sha256(original).hexdigest())
     if not backup.exists():
         private_write(backup, original)

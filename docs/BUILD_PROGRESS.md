@@ -818,7 +818,7 @@ an interrupted two-file update blocks rather than silently adopting the mismatch
 Local execution is BLOCKED: the managed shell's sandbox fails before launching
 with a read-only bubblewrap runtime; a later shell request was cancelled.
 No local result is claimed. The new GitHub Agent root binding workflow runs the
-17 added file/zipapp tests and existing unit/MCP regression with locked dependency
+18 added file/zipapp tests and existing unit/MCP regression with locked dependency
 versions on Python3.12.12/Ubuntu24.04 ARM64. CI status is pending at this executable
 checkpoint and will be recorded separately after completion.
 Mac/native-agent/provider qualification remains NOT_RUN here. The operator can
