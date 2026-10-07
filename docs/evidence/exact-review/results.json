@@ -1,0 +1,126 @@
+{
+  "schema_version": "steerarco.verification_evidence/1",
+  "source_commit": "2a81047f9e8168bfef965c69bdfa3657fa921bf7",
+  "branch": "codex/steerarco-agent-extensibility",
+  "baseline_commit": "9cd1833728fbaaa394e5ce72590486c5535862d8",
+  "main_unchanged": "bf8decfe11829322e94f019938e90bf5c476fa7b",
+  "recorded_at_utc": "2026-10-07 20:14:29 UTC",
+  "change": "Refresh task/run/graph before loading externally prepared exact reviews; discard prior consent before fresh reads.",
+  "tested_platform": {
+    "os": "Ubuntu 24.04",
+    "architecture": "ARM64",
+    "python": "3.12.12",
+    "node": "24.11.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37 / Playwright 1194",
+    "webkit": "26.0 / Playwright 2215"
+  },
+  "source_blobs": [
+    {
+      "path": "client/src/main.ts",
+      "git_blob_sha": "963a345a65900c494bbac99362dded1e2f8b596e"
+    },
+    {
+      "path": "tests/browser/operator-session-review.test.ts",
+      "git_blob_sha": "230ae29783c67637cf9924d7d7fee63efba15f94"
+    },
+    {
+      "path": "tests/browser/operator-session.config.ts",
+      "git_blob_sha": "e20f879d98100e4a6db29be045a3435aeb3a586e"
+    }
+  ],
+  "workflow": {
+    "id": 37679830127,
+    "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37679830127",
+    "conclusion": "success",
+    "job_id": 112992666382,
+    "artifacts": [
+      {
+        "id": 11508014018,
+        "name": "operator-session-fixtures-arm64",
+        "size_in_bytes": 19504,
+        "url": "https://api.github.com/repos/Amanuel-jissa/steerarco/actions/artifacts/11508014018",
+        "archive_download_url": "https://api.github.com/repos/Amanuel-jissa/steerarco/actions/artifacts/11508014018/zip",
+        "expired": false,
+        "created_at": "2026-10-07T20:12:09Z",
+        "expires_at": "2027-01-05T20:09:02Z",
+        "updated_at": "2026-10-07T20:12:09Z",
+        "digest": "sha256:0ac0c8fa4593e7e5e628461994a495fa5c7fb9d2ee2c86ec001a60b37a0e6946",
+        "workflow_run": {
+          "id": 37679830127,
+          "repository_id": 1401683472,
+          "head_repository_id": 1401683472,
+          "head_branch": "codex/steerarco-agent-extensibility",
+          "head_sha": "2a81047f9e8168bfef965c69bdfa3657fa921bf7"
+        }
+      }
+    ]
+  },
+  "checks": {
+    "unit": {
+      "status": "PASS",
+      "passed": 661,
+      "failed": 0
+    },
+    "client_build": {
+      "status": "PASS"
+    },
+    "browser": {
+      "status": "PASS",
+      "passed": 28,
+      "failed": 0,
+      "new_regressions_per_engine": 3,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    },
+    "managed_environment": {
+      "status": "BLOCKED",
+      "reason": "Execution environment provisioning failed."
+    },
+    "live_gmail": {
+      "status": "NOT_RUN",
+      "note": "The implementation environment performed no Gmail API requests. The operator reported a separate real draft HTTP401 NO_EFFECT; this is not successful adapter qualification."
+    },
+    "native_codex_model": {
+      "status": "NOT_RUN"
+    },
+    "native_macos_safari": {
+      "status": "NOT_RUN"
+    }
+  },
+  "fixture_boundary": "Production browser UI and HTTP session handler with synthetic identity and task/review GET transports. No model/provider requests or approval/dispatch mutations; test ledgers are synthetic and not durable database accounting.",
+  "broader_ci": {
+    "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37679830161",
+    "arm64": {
+      "status": "BLOCKED",
+      "reason": "Build startup requested Docker Bake fs.read access to /etc/ssl/certs/ca-certificates.crt before any application tests.",
+      "job_id": 112992667193
+    },
+    "amd64": {
+      "status": "IN_PROGRESS_AT_EVIDENCE_CAPTURE"
+    },
+    "note": "The targeted UI verification passed; no new full-stack acceptance result is claimed."
+  },
+  "result_lines": [
+    "2026-10-07T20:10:05.4104997Z 661 passed in 28.94s",
+    "2026-10-07T20:10:06.7280450Z \u001b[36mvite v7.3.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m",
+    "2026-10-07T20:10:07.0119919Z \u001b[32m✓ built in 260ms\u001b[39m",
+    "2026-10-07T20:11:37.3355175Z   ✓  11 [chromium] › tests/browser/operator-session-review.test.ts:272:1 › exact review refreshes operations prepared outside the browser and requires human consent (785ms)",
+    "2026-10-07T20:11:38.1068387Z   ✓  12 [chromium] › tests/browser/operator-session-review.test.ts:294:1 › refreshing before exact review still rejects altered content and preserves approval block (763ms)",
+    "2026-10-07T20:11:39.0886482Z   ✓  13 [chromium] › tests/browser/operator-session-review.test.ts:312:1 › a failed fresh task read clears prior checked consent and cannot retain an enabled approval (969ms)",
+    "2026-10-07T20:12:03.6960230Z   ✓  25 [webkit] › tests/browser/operator-session-review.test.ts:272:1 › exact review refreshes operations prepared outside the browser and requires human consent (1.5s)",
+    "2026-10-07T20:12:05.1396575Z   ✓  26 [webkit] › tests/browser/operator-session-review.test.ts:294:1 › refreshing before exact review still rejects altered content and preserves approval block (1.4s)",
+    "2026-10-07T20:12:07.0047871Z   ✓  27 [webkit] › tests/browser/operator-session-review.test.ts:312:1 › a failed fresh task read clears prior checked consent and cannot retain an enabled approval (1.9s)",
+    "2026-10-07T20:12:08.4914072Z   28 passed (41.0s)"
+  ],
+  "remaining_requirements": [
+    "Refresh or reconnect the selected Gmail connection on the operator host; preserve narrow restrictions and old terminal accounting.",
+    "Use the repaired connection revision with a separately confirmed/approved draft-only smoke test.",
+    "Record actual agent/model/native-platform versions and verify the resulting provider draft and durable ledger.",
+    "Resolve the broader ARM64 Docker Bake startup permission issue before claiming full fresh-stack acceptance."
+  ]
+}

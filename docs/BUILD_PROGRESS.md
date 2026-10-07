@@ -873,3 +873,22 @@ The guide records narrow credential repair, revision rebinding/new human
 confirmation for a separate explicit smoke test, and retention of the old
 terminal root/charged hierarchical accounting. No provider token is requested
 in chat and no live request is performed by this implementation environment.
+
+Verification completed for executable commit `2a81047f9e8168bfef965c69bdfa3657fa921bf7`:
+[Operator browser session CI](https://github.com/Amanuel-jissa/steerarco/actions/runs/37679830127)
+passed **661 unit tests, client build and 28 Chromium/WebKit tests**, including
+all three new cases in each engine. Exact source blobs, platform/dependency
+versions, timestamped result lines and the downloadable artifact SHA256 are in
+[verification evidence](evidence/exact-review/results.json).
+No live Gmail/Codex/native Safari success is claimed. The operator's reported
+HTTP401 terminal result is preserved as a failed authentication smoke test.
+
+The separate broader [Phase 1 workflow](https://github.com/Amanuel-jissa/steerarco/actions/runs/37679830161)
+cannot be called a new full-stack pass: ARM64 startup stopped before application
+tests because Docker Bake requested CA-file filesystem read access; AMD64 was
+still running when this evidence was captured. This runner/build blocker is
+separate from the targeted browser build/tests and is left explicit.
+A package `WAITING_REVIEW` fallback label can persist after a terminal failure;
+durable operation state/lifecycle/outcome remain authoritative. Correcting that
+label is staged as a separate display improvement, not a retry authorization.
+Main remains `bf8decfe11829322e94f019938e90bf5c476fa7b`; no production deployment.

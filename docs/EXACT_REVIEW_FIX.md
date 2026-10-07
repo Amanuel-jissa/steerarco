@@ -81,7 +81,15 @@ runs unit regression and these browser tests on Ubuntu 24.04 ARM64 in Chromium
 and WebKit. WebKit coverage is not native macOS Safari qualification.
 
 Execution in the managed local environment is **BLOCKED** because provisioning
-failed. CI results will be recorded after the branch workflow completes.
+failed. [Credential-free CI](https://github.com/Amanuel-jissa/steerarco/actions/runs/37679830127)
+for executable commit `2a81047f9e8168bfef965c69bdfa3657fa921bf7` passed:
+**661 unit tests, the client build and 28 browser tests** in Chromium
+141.0.7390.37 (Playwright 1194) and WebKit 26.0 (Playwright 2215), including
+three new cases per engine. [Pinned evidence](evidence/exact-review/results.json)
+records source blobs, versions and the downloadable CI artifact digest.
+The separately triggered full-stack workflow is not a successful acceptance
+result: ARM64 startup is blocked by a Docker Bake CA-file read permission request;
+AMD64 was still running at evidence capture.
 Real Gmail API, Codex/model and native Safari qualification for this fix are
 **NOT_RUN** by the implementation environment. The operator's retained live
 smoke test supplies those observations without equating fixtures with live use.
@@ -123,3 +131,10 @@ adapter's bounded multi-request envelope. Two `attempt_calls` do not prove that
 two drafts or two independent durable attempts occurred. Verify actual effects
 with the trusted result and provider resource, and distinguish reserved bounds
 from measured provider calls.
+
+The reported `workflow_status: WAITING_REVIEW` is a coarse package projection
+that can remain after failure. It does not reopen a `FAILED_NO_EFFECT` operation.
+For the reported run, `lifecycle: QUIESCENT`, `outcome: FAILED` and the immutable
+operation/evidence identify the terminal result. Correcting that terminal-status
+label is a separate remaining display improvement; do not reapprove or redispatch
+based on the label.
