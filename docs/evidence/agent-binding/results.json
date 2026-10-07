@@ -1,0 +1,57 @@
+{
+  "schema_version": "steerarco.agent_binding_evidence/1",
+  "executed_at": "2026-10-07T12:55:43Z",
+  "baseline_commit": "ca849b560e1d2fa36a8db1eb3a8af25c59fbf211",
+  "tested_commit": "b42c8c620184c7193a97db756f62af758e6256f8",
+  "target_branch": "codex/steerarco-agent-extensibility",
+  "scope": "Credential-free configuration and governed MCP regression only; no live provider or model calls.",
+  "test_execution": {
+    "status": "PASS",
+    "command": "PYTHONPATH=backend python -m pytest tests/unit -q --junitxml=.runtime/agent-binding-evidence/unit.xml",
+    "passed": 661,
+    "failed": 0,
+    "skipped": 0,
+    "new_binding_tests": 18,
+    "duration_seconds": 32.02,
+    "workflow_run_id": 37624435397,
+    "workflow_url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37624435397",
+    "job_id": 112802478650,
+    "artifact_id": 11483332171,
+    "artifact_name": "agent-binding-fixtures-arm64",
+    "artifact_zip_sha256": "1b0be49c8b6453a8b098b9916b349ee8e22cf335d077ddc15d08c9e83de790be",
+    "artifact_url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37624435397/artifacts/11483332171"
+  },
+  "versions": {
+    "python": "3.12.12",
+    "platform": "Linux-6.17.0-1022-azure-aarch64-with-glibc2.39",
+    "bridge": "0.3.1",
+    "artifact": "0.3.1",
+    "archive_sha256": "8a040a2ff0a3224a40e569e835a3b8316b1b09d3162dd6ad2174373485b30861",
+    "pytest": "8.4.2",
+    "dependencies": "Hash-verified requirements.lock and requirements-test.lock"
+  },
+  "source_sha256": {
+    "backend/steerarco/agents/onboard.py": "543bcabe9a1ce1f1f89a3e3394eb31de37e16922625d0391b4fe2b41f872b56a",
+    "tests/unit/test_agent_binding.py": "f77a03e4dde348786f0043dc2f4305a03e832a39cfdae51a7f1666cf4b4733bb"
+  },
+  "claims": {
+    "configuration_file_effects": "PASS",
+    "native_tool_settings_preservation": "PASS",
+    "fixed_root_mcp_regression": "PASS",
+    "versioned_zipapp_existing_registration": "PASS",
+    "repeated_binding_and_conditional_conflict_checks": "PASS",
+    "local_cloud_execution": "BLOCKED: sandbox runtime failed before shell launch; subsequent shell request cancelled.",
+    "native_macos": "NOT_RUN",
+    "native_codex_or_claude_model": "NOT_RUN",
+    "live_gmail_api": "NOT_RUN",
+    "external_agent_isolation": "NOT_RUN",
+    "new_full_stack_qualification": "No new qualification claim; automatically triggered Phase 1 run is separate."
+  },
+  "migration": "No database migration or reenrollment. Existing installations use the updated checkout binder with their existing protected credential path and root; pinned MCP archive remains unchanged.",
+  "limitations": [
+    "Configuration and installation metadata are separate files. Interrupted updates fail closed and require operator inspection.",
+    "Independent configuration writers ignoring the setup lock can race after the final comparison. No cross-writer transaction guarantee is claimed.",
+    "Uninstall remains strict and refuses native settings outside the saved record's ownership.",
+    "The implementation environment did not execute real Gmail or native Mac/model tests."
+  ]
+}

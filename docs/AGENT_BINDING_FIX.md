@@ -108,3 +108,7 @@ Official Codex documentation checked 2026-10-07:
 per-tool approval_mode and output_token_limit, enabled_tools and disabled_tools.
 Those preferences are preserved; they do not replace SteerArco's independent
 server-side exact effect approval.
+
+Verification recorded: [CI run](https://github.com/Amanuel-jissa/steerarco/actions/runs/37624435397) for source b42c8c620184c7193a97db756f62af758e6256f8 passes all 661 unit tests, including 18 new binding cases. See
+[versioned evidence](evidence/agent-binding/results.json) for source/archive hashes,
+platform versions and qualification limits.

@@ -1,0 +1,9 @@
+2026-10-07T12:55:37.5544631Z 661 passed in 32.02s
+2026-10-07T12:55:38.1880953Z Python: 3.12.12
+2026-10-07T12:55:38.1894211Z Platform: Linux-6.17.0-1022-azure-aarch64-with-glibc2.39
+2026-10-07T12:55:38.1894786Z Bridge / artifact: 0.3.1 0.3.1
+2026-10-07T12:55:38.1895549Z Artifact SHA256: 8a040a2ff0a3224a40e569e835a3b8316b1b09d3162dd6ad2174373485b30861
+2026-10-07T12:55:38.1896488Z backend/steerarco/agents/onboard.py 543bcabe9a1ce1f1f89a3e3394eb31de37e16922625d0391b4fe2b41f872b56a
+2026-10-07T12:55:38.1897411Z tests/unit/test_agent_binding.py f77a03e4dde348786f0043dc2f4305a03e832a39cfdae51a7f1666cf4b4733bb
+2026-10-07T12:55:38.8981007Z SHA256 digest of uploaded artifact zip is 1b0be49c8b6453a8b098b9916b349ee8e22cf335d077ddc15d08c9e83de790be
+2026-10-07T12:55:39.1745672Z Artifact agent-binding-fixtures-arm64 has been successfully uploaded! Final size is 14720 bytes. Artifact ID is 11483332171

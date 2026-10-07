@@ -824,3 +824,17 @@ checkpoint and will be recorded separately after completion.
 Mac/native-agent/provider qualification remains NOT_RUN here. The operator can
 use the same registration and task through the updated checkout binder; no
 server restart, new enrollment, new task or database reset is necessary.
+
+Final credential-free CI verification: [Agent root binding run](https://github.com/Amanuel-jissa/steerarco/actions/runs/37624435397)
+for executable commit b42c8c620184c7193a97db756f62af758e6256f8 completed successfully.
+**661 unit tests pass with zero failures/skips**, including 18 new configuration,
+zipapp, repetition and conflict/race cases. Python3.12.12 and Linux ARM64 platform,
+new bridge/archive integrity pin and exact source hashes are recorded in
+[agent-binding evidence](evidence/agent-binding/results.json), with timestamped
+CI result/identity lines and the downloadable JUnit/log artifact. The automatically
+triggered broader Phase 1 workflow is separate; no new full-stack result is claimed.
+Only the authorized branch is updated; main remains
+bf8decfe11829322e94f019938e90bf5c476fa7b. No production deployment occurred.
+Existing registrations use the updated checkout binder without replacing their
+pinned MCP archive. Actual native macOS/model/Gmail qualification remains NOT_RUN
+here until the operator executes the retained task through the local server.
