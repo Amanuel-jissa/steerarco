@@ -81,7 +81,11 @@ python3 /absolute/path/to/pinned-artifact.pyz bind \
 ```
 
 The binding command updates only the managed MCP entry and preserves other
-configuration. Restart the agent. The process now exposes only
+configuration.
+Version 0.3.1 changes only the managed arguments and preserves native per-tool
+settings added after pairing. Existing 0.3.0 installations should use the
+[updated checkout binder](AGENT_BINDING_FIX.md) with the same credential and root;
+do not rewrite an integrity-pinned archive or remove tool approval settings. Restart the agent. The process now exposes only
 `steerarco_status`, `steerarco_observations` and `steerarco_submit_action` for
 that fixed root. Tools cannot supply another root or enroll another agent. Root
 configuration alone never grants confirmation or effect approval. Neither MCP
@@ -158,7 +162,7 @@ tasks and migration files remain compatible. Stop writers before applying schema
 changes according to the existing startup/migration procedure. Do not drop the
 tables to uninstall: durable history and pending reconciliation must survive.
 
-The bridge artifact version is `0.3.0`; its exact source-dependent SHA-256 appears
+The bridge artifact version is `0.3.1`; its exact source-dependent SHA-256 appears
 in each generated command and the artifact metadata. The archive contains only
 the existing HTTP client and bridge/installer modules, without server credentials,
 provider adapters or administration code. Every changed archive gets a different

@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import sys
@@ -19,7 +21,7 @@ from uuid import UUID
 from .client import GovernanceError, NoRedirect, endpoint_url, json_object
 
 MAX_BYTES = 1_048_576
-VERSION = '0.3.0'
+VERSION = '0.3.1'
 START = '# BEGIN STEERARCO MANAGED MCP v1'
 END = '# END STEERARCO MANAGED MCP v1'
 
@@ -155,6 +157,108 @@ def uninstall_config(record):
     private_write(path, changed)
 
 
+
+def _bound_spec(spec, root):
+    updated = dict(spec)
+    arguments = spec.get('args')
+    if (not isinstance(spec.get('command'), str) or not isinstance(arguments, list)
+            or any(not isinstance(value, str) for value in arguments)
+            or arguments.count('--root') > 1):
+        raise ValueError('CONFIGURATION_CHANGED')
+    updated['args'] = list(arguments)
+    if '--root' in arguments:
+        position = arguments.index('--root')
+        if position + 1 == len(arguments):
+            raise ValueError('CONFIGURATION_CHANGED')
+        UUID(arguments[position + 1])
+        updated['args'][position + 1] = root
+    else:
+        updated['args'] += ['--root', root]
+    return updated
+
+
+def _codex_bound_bytes(original, current, arguments):
+    """Replace only the managed args value, retaining native per-tool settings."""
+    text = original.decode()
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError('CONFIGURATION_CHANGED')
+    begin = text.index(START) + len(START)
+    end = text.index(END)
+    if end < begin:
+        raise ValueError('CONFIGURATION_CHANGED')
+    block = text[begin:end]
+    headers = list(re.finditer(r'(?m)^[ \t]*\[mcp_servers\.steerarco\][ \t]*(?:#.*)?$', block))
+    assignments = list(re.finditer(r'(?m)^[ \t]*args[ \t]*=[ \t]*', block))
+    if len(headers) != 1 or len(assignments) != 1 or assignments[0].start() < headers[0].end():
+        raise ValueError('CONFIGURATION_CHANGED')
+    between = block[headers[0].end():assignments[0].start()]
+    if re.search(r'(?m)^[ \t]*\[', between):
+        raise ValueError('CONFIGURATION_CHANGED')
+    start = begin + assignments[0].end()
+    # tomllib identifies the complete array even with multiline values, comments
+    # or a closing bracket inside a quoted path. No arbitrary TOML is serialized.
+    stop = None
+    for offset, character in enumerate(text[start:begin + len(block)]):
+        if character != ']':
+            continue
+        try:
+            value = tomllib.loads('args = ' + text[start:start + offset + 1])
+        except tomllib.TOMLDecodeError:
+            continue
+        if value == {'args': current['args']}:
+            stop = start + offset + 1
+            break
+    if stop is None:
+        raise ValueError('CONFIGURATION_CHANGED')
+    changed = (text[:start] + json.dumps(arguments) + text[stop:]).encode()
+    expected = copy.deepcopy(tomllib.loads(text))
+    expected['mcp_servers']['steerarco']['args'] = arguments
+    if tomllib.loads(changed.decode()) != expected:
+        raise ValueError('CONFIGURATION_CHANGED')
+    return changed
+
+
+def bind_config(record, root):
+    """Bind a new process root without uninstalling or adopting native settings."""
+    root = str(UUID(root))
+    path = Path(record['path'])
+    if path.is_symlink():
+        raise ValueError('SYMLINK_DENIED')
+    original = path.read_bytes()
+    if len(original) > MAX_BYTES:
+        raise ValueError('CONFIGURATION_LIMIT')
+    if record['agent_type'] == 'codex':
+        parsed = tomllib.loads(original.decode())
+        current = parsed.get('mcp_servers', {}).get('steerarco')
+    elif record['agent_type'] == 'claude':
+        parsed = json_object(original)
+        current = parsed.get('mcpServers', {}).get('steerarco')
+    else:
+        raise ValueError('UNSUPPORTED_AGENT_TYPE')
+    expected = dict(record['spec'])
+    if record['agent_type'] == 'claude':
+        expected['type'] = 'stdio'
+    # Installed fields, especially interpreter, credential path and old root,
+    # must still match. Newly added native settings stay outside our ownership.
+    if not isinstance(current, dict) or any(current.get(key) != value for key, value in expected.items()):
+        raise ValueError('CONFIGURATION_CHANGED')
+    updated = _bound_spec(record['spec'], root)
+    if current['args'] == updated['args']:
+        return dict(record, spec=updated)
+    if record['agent_type'] == 'codex':
+        changed = _codex_bound_bytes(original, current, updated['args'])
+    else:
+        parsed['mcpServers']['steerarco']['args'] = updated['args']
+        changed = (json.dumps(parsed, ensure_ascii=False, indent=2) + '\n').encode()
+    backup = path.parent / ('.steerarco-backup-' + hashlib.sha256(original).hexdigest())
+    if not backup.exists():
+        private_write(backup, original)
+    if path.read_bytes() != original:
+        raise ValueError('CONFIGURATION_CHANGED')
+    private_write(path, changed)
+    return dict(record, spec=updated)
+
+
 def pair(args, home):
     server = endpoint_url(args.server)
     claim_hash = hashlib.sha256(args.claim.encode()).hexdigest()
@@ -232,18 +336,16 @@ def main(argv=None):
             (directory/'pairing.json').unlink(missing_ok=True)
             print('Local integration removed. Revoke the agent in the operator dashboard to revoke remote access.')
         elif args.mode == 'bind':
-            record = json_object(record_path.read_bytes())
-            root = str(UUID(args.root))
-            updated = dict(record['spec'])
-            updated['args'] = list(updated['args'])
-            if '--root' in updated['args']:
-                position = updated['args'].index('--root')
-                updated['args'][position+1] = root
-            else:
-                updated['args'] += ['--root', root]
-            uninstall_config(record)
-            installed = install_config(record['agent_type'], updated)
-            private_write(record_path, json.dumps(installed).encode())
+            with (directory/'setup.lock').open('a') as lock:
+                os.chmod(directory/'setup.lock', 0o600)
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                original_record = record_path.read_bytes()
+                record = json_object(original_record)
+                root = str(UUID(args.root))
+                installed = bind_config(record, root)
+                if record_path.read_bytes() != original_record:
+                    raise ValueError('CONFIGURATION_CHANGED')
+                private_write(record_path, json.dumps(installed).encode())
             print('MCP process pinned to root '+root+'. Server confirmation and authority remain required.')
     except (GovernanceError, ValueError, OSError) as exc:
         # Never echo a provider token, claim, payload, traceback or HTTP body.

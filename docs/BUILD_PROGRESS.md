@@ -788,3 +788,39 @@ and outcomes are retained. Native Safari on the designated Mac with actual
 Google remains NOT_RUN until the operator updates and completes sign-in.
 Only the specified branch is pushed; main remains
 `bf8decfe11829322e94f019938e90bf5c476fa7b`. No production deployment occurred.
+
+## Native tool settings and fixed-root binding — 2026-10-07
+
+Baseline: latest authorized branch HEAD
+ca849b560e1d2fa36a8db1eb3a8af25c59fbf211.
+The operator's read-only diagnostic reports exactly one managed marker pair,
+matching installed command/args, and tools as the only changed field.
+Current official Codex documentation confirms per-tool settings in that table.
+The 0.3.0 binder compared the entire entry then uninstalled/reinstalled it; its
+installer serializes only command/args. Adopting native settings into the old
+record could therefore discard them. No repository AGENTS.md applies.
+
+Sequence: inspect current installer/record/marker preservation and official
+configuration docs; replace uninstall/reinstall binding with conditional in-place
+argument replacement; retain strict installed-field and uninstall checks; add
+actual configuration-effect, conflict/race, repetition and versioned zipapp tests;
+bump bridge/artifact/project to compatible 0.3.1; document existing-registration
+migration; run dedicated credential-free CI; push only the authorized branch.
+
+No core authority, ledger, validator, scheduler, provider adapter, accounting
+representation or applied migration changes. Pairing/credentials/history/budgets
+and exact task/effect approvals remain unchanged. A new process stays pinned to
+one root; tools cannot select another. Native approval/security settings and
+unrelated configuration survive the edit. Newer detected configuration/record
+writes are not overwritten. Configuration and metadata remain separate files;
+an interrupted two-file update blocks rather than silently adopting the mismatch.
+
+Local execution is BLOCKED: the managed shell's sandbox fails before launching
+with a read-only bubblewrap runtime; a later shell request was cancelled.
+No local result is claimed. The new GitHub Agent root binding workflow runs the
+17 added file/zipapp tests and existing unit/MCP regression with locked dependency
+versions on Python3.12.12/Ubuntu24.04 ARM64. CI status is pending at this executable
+checkpoint and will be recorded separately after completion.
+Mac/native-agent/provider qualification remains NOT_RUN here. The operator can
+use the same registration and task through the updated checkout binder; no
+server restart, new enrollment, new task or database reset is necessary.

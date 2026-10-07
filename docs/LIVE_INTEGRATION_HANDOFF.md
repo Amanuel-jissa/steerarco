@@ -133,7 +133,7 @@ Local host: Linux x86_64, Python3.12.14, Node24.19.0, npm11.9.0,
 PostgreSQL18.0; container bases remain the existing digest-pinned Python3.12.12,
 Node24.11.1 and PostgreSQL18.0. Client locks pin TypeScript5.9.3, Vite7.3.6 and
 Playwright1.56.1; browser checks use Chromium151.0.7922.173. The enrolled zipapp
-is version0.3.0 with its exact source-dependent integrity digest supplied by the
+is version0.3.1 with its exact source-dependent integrity digest supplied by the
 authenticated server. Package and adapter digests come from the runtime registry
 and exact frozen execution manifest, never a model description.
 
@@ -228,3 +228,14 @@ tenant recreation, permission change, approval change or budget reset is needed.
 Browser fixtures run the production HTTP callback, real browser cookie storage
 and application frontend with synthetic Google/identity transports. They count
 as local/CI protocol checks, not live Google or native macOS Safari qualification.
+
+## Native agent root-binding compatibility — 2026-10-07
+
+Bridge/binder 0.3.1 preserves native tool settings when changing the process's
+fixed root. Existing registrations and pinned MCP archives remain usable through
+the updated checkout binder; no schema migration, task recreation or accounting
+reset is required. Invocation conflicts and newer detected changes still block;
+uninstall does not adopt/remove operator-added settings. See
+[repair and migration guide](AGENT_BINDING_FIX.md) and the dedicated credential-free
+Agent root binding CI workflow. Real native macOS/model/provider qualification
+remains NOT_RUN by the implementation environment until run by the operator.
