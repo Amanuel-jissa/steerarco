@@ -453,7 +453,7 @@ class ServiceConnections:
             return fallback
         try:
             current = self._read(identity, 'get', connection_id)
-            if (str(current['revision']) == str(expected_revision)
+            if (int(current['revision']) <= int(expected_revision)
                     or current.get('state') != 'ACTIVE' or current.get('health') != 'HEALTHY'
                     or any(current.get(field) != historical_metadata.get(field)
                            for field in ('tenant_id', 'connection_id', 'service', 'owner_id'))

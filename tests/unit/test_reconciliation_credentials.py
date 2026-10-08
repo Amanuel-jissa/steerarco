@@ -111,7 +111,7 @@ def test_renewed_same_grant_verifies_original_effect_without_repeating_write(sce
     ('state', 'REVOKED'), ('state', 'DISCONNECTED'),
     ('health', 'REFRESH_UNCERTAIN'), ('health', 'FAILED'),
     ('scopes', ['https://www.googleapis.com/auth/gmail.modify']),
-    ('revision', '1'),
+    ('revision', '1'), ('revision', '0'),
 ])
 def test_changed_identity_grant_or_health_cannot_borrow_new_credentials(scenario, field, value):
     s = scenario
