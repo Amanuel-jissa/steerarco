@@ -426,5 +426,51 @@ class ServiceConnections:
         # approved adapter source is available again.
         if self.decorate(context['metadata'])['config_digest'] != context['adapter_config_digest']:
             raise ContractError('APPROVED_ADAPTER_CONFIG_CHANGED')
-        credential = self.credentials(identity, connection_id, expected_revision, reconciliation_operation=operation_id)
-        return self.adapter(context['service']).reconcile(action, args, credential, operation_id, provider_id=context['provider_id'])
+        historical = self.credentials(identity, connection_id, expected_revision, reconciliation_operation=operation_id)
+        credential, credential_revision = self._reconciliation_credentials(
+            identity, connection_id, action, args, context['metadata'], historical, expected_revision)
+        outcome = self.adapter(context['service']).reconcile(
+            action, args, credential, operation_id, provider_id=context['provider_id'])
+        from dataclasses import replace
+        return replace(outcome, evidence={**outcome.evidence,
+            'historical_connection_revision': str(expected_revision),
+            'credential_revision_used': str(credential_revision)})
+
+    def _reconciliation_credentials(self, identity, connection_id, action, args,
+                                    historical_metadata, historical, expected_revision):
+        """Observe one admitted operation with a proven renewal of its grant.
+
+        This does not refresh tokens, alter immutable versions/bindings, admit a
+        forward action or perform provider I/O. Google credentials can renew only
+        through operator connection management. An already verified, active newer
+        version may supply its access token when account/owner/scopes, OAuth client
+        and refresh token prove continuity. Rotation/reconnection without that
+        proof stays on the historical credential and may remain uncertain.
+        """
+        fallback = (historical, str(expected_revision))
+        if (historical_metadata['service'] not in ('gmail', 'google_calendar')
+                or not historical.get('client_id') or not historical.get('refresh_token')):
+            return fallback
+        try:
+            current = self._read(identity, 'get', connection_id)
+            if (str(current['revision']) == str(expected_revision)
+                    or current.get('state') != 'ACTIVE' or current.get('health') != 'HEALTHY'
+                    or any(current.get(field) != historical_metadata.get(field)
+                           for field in ('tenant_id', 'connection_id', 'service', 'owner_id'))
+                    or current['account']['id'] != historical_metadata['account']['id']
+                    or set(current['scopes']) != set(historical_metadata['scopes'])):
+                return fallback
+            # A newer grant cannot bypass current owner/resource/action gates.
+            # Disconnection/revocation still permits the original historical
+            # observation; it never permits borrowing newer credentials.
+            self.preflight(identity, connection_id, action, args,
+                           expected_revision=current['revision'])
+            candidate = self.credentials(identity, connection_id, current['revision'])
+        except (ContractError, KernelError):
+            return fallback
+        for field in ('client_id', 'refresh_token'):
+            value = candidate.get(field)
+            if (not isinstance(value, str) or not value
+                    or not hmac.compare_digest(historical[field].encode(), value.encode())):
+                return fallback
+        return candidate, str(current['revision'])

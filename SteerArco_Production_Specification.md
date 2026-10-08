@@ -1588,3 +1588,18 @@ and no agent or public operator/tool endpoint may perform this recovery. Backup,
 concurrent-state checks and conditional file replacement precede/restrict recovery;
 partial file/database outcomes require review rather than blind rollback/retry.
 This operation does not authorize task effects or establish provider qualification.
+
+### Same-grant credentials for reconciliation of started operations
+
+A trusted broker may observe an already-started connected operation with a newer
+operator-renewed Google access token only when tenant, connection, service, owner,
+account and provider scope set remain identical, current connection gates allow
+the bound action/resources, and protected OAuth client ID/refresh-token equality
+proves grant continuity. Keep original authority/configuration/content/source
+digests and provider attribution immutable. Record the historical connection and
+used credential revisions in trusted evidence. This permits no forward dispatch,
+automatic refresh/write retry, approval carry-over, budget reset or credential
+history rewriting. Rotated/different grants without qualified continuity proof
+remain uncertain. Reconciliation remains bounded/deduplicated/metered through the
+existing root/ancestor ledger and must preserve newer cancellation or restoration
+state. Diagnostic flags and eligibility previews cannot supply outcome evidence.

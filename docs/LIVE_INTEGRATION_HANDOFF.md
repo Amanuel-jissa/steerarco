@@ -239,3 +239,15 @@ uninstall does not adopt/remove operator-added settings. See
 [repair and migration guide](AGENT_BINDING_FIX.md) and the dedicated credential-free
 Agent root binding CI workflow. Real native macOS/model/provider qualification
 remains NOT_RUN by the implementation environment until run by the operator.
+
+## Retained Gmail readback renewal — 2026-10-08
+
+The protected observer can use an operator-renewed token for the same verified
+Google OAuth grant while retaining immutable historical task/configuration/content
+bindings. No adapter source, package reference, SQL migration, MCP tool or root
+identity changes. The operator-only broker-container helper inspects eligibility
+without provider I/O, then performs one original-kernel-metered reconciliation.
+See [recovery, migration and remaining requirements](GMAIL_READBACK_RECOVERY.md).
+Different/rotated grants and missing continuity proof remain blocked for renewal;
+unknown effects and holds survive. Fixture/real-PG CI and actual live qualification
+are reported separately in the build progress and versioned evidence.

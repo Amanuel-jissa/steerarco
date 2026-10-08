@@ -24,7 +24,7 @@ from tests.unit.test_service_adapters import MemoryProvider, response
 from tests.unit.test_scope_policy import policy
 
 
-def setup(env, *, count=1, service_name='github', agent_type='codex', model_policy=False, provider_origin=None, mail_body=None, github_read=False):
+def setup(env, *, count=1, service_name='github', agent_type='codex', model_policy=False, provider_origin=None, mail_body=None, github_read=False, gmail_action='gmail.messages.send', connection_credential=None):
     t,h,a,s,client,contact=[str(uuid4()) for _ in range(6)]
     with psycopg.connect(env['owner']) as conn:
         conn.execute('INSERT INTO steerarco.tenants(tenant_id,policy_epoch) VALUES(%s,1)',(t,))
@@ -41,7 +41,7 @@ def setup(env, *, count=1, service_name='github', agent_type='codex', model_poli
     def transport(method,url,headers,body,timeout,max_bytes):
         if 'oauth2.googleapis.com/tokeninfo' in url:
             scopes=' '.join('https://www.googleapis.com/auth/'+s for s in ('gmail.readonly','gmail.send','gmail.compose','calendar.events','calendar.events.readonly'))+' openid email'
-            return response({'scope':scopes})
+            return response({'scope':scopes, **({'aud':connection_credential['client_id']} if connection_credential and connection_credential.get('client_id') else {})})
         return provider(method,url,headers,body,timeout,max_bytes)
     adapter=adapter_for(service_name,transport=transport)
     app=Application(env['db'],env['store'],'test-key',mode='live-tenant',challenge_secret='test-secret',authentication=SimpleNamespace())
@@ -55,7 +55,7 @@ def setup(env, *, count=1, service_name='github', agent_type='codex', model_poli
     key=base64.b64encode(bytes(range(32))).decode()
     app._services=ServiceConnections(app,adapter_factory=lambda _:adapter,credential_key=key)
     resources={'repositories':['designated/test']} if service_name=='github' else {'recipients':['designated@example.test']} if service_name=='gmail' else {'calendars':['designated@example.test']}
-    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':{'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
+    conn=app.services.mutate(human,'/connections',str(uuid4()),{'service':service_name,'credential':connection_credential or {'access_token':'secret-provider-token'},'restrictions':{'actions':list(adapter.actions),'resources':resources},'designated_test':True})
     implementation=issue_triage if service_name=='github' else service_workflow
     package_name=implementation.manifest()['name']
     rules=policy();rules.update(agents=[a],connections=[conn['connection_id']],packages=[package_name],actions=list(adapter.actions),accounts=[conn['account']['id']],repositories=['designated/test'],calendars=['designated@example.test'],recipients=['designated@example.test'],required_approval=[],prohibited_actions=[],budgets={'read_calls':'20','write_ops':'4','send_ops':'4','attempt_calls':'12','app_egress_bytes':'1048576'})
@@ -70,7 +70,7 @@ def setup(env, *, count=1, service_name='github', agent_type='codex', model_poli
     if github_read:intents[0]={'action':'github.repositories.get','arguments':{'repository':'designated/test'}}
     if service_name=='github':payload={'schema_version':'steerarco.issue_triage.task/1','client_id':client,'contact_id':contact,'connection_id':conn['connection_id'],'connection_revision':'1','repository':'designated/test','intents':intents}
     else:
-        action='gmail.messages.send' if service_name=='gmail' else 'google_calendar.events.create'
+        action=gmail_action if service_name=='gmail' else 'google_calendar.events.create'
         args={'recipients':['designated@example.test'],'subject':'Approved email','body':mail_body if mail_body is not None else 'Approved content\n'} if service_name=='gmail' else {'calendar_id':'designated@example.test','title':'Approved meeting','description':'Explicit test calendar','start':'2026-10-10T10:00:00Z','end':'2026-10-10T10:30:00Z'}
         payload={'schema_version':'steerarco.service_workflow.task/1','client_id':client,'contact_id':contact,'connection_id':conn['connection_id'],'connection_revision':'1','service':service_name,'resources':{'calendars':resources.get('calendars',[]),'recipients':resources.get('recipients',[])},'intents':[{'action':action,'arguments':args} for _ in range(count)]}
     envelope={'schema_version':'steerarco.task_envelope/1','package':ref,'payload':payload}

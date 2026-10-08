@@ -132,3 +132,19 @@ visible loss-of-session error. Run `npm run build --prefix client`, then
 `client/node_modules/.bin/playwright test --config tests/browser/operator-session.config.ts`.
 See [evidence](evidence/operator-session/results.json) for actual platform/status
 records. Real Google and native Mac Safari remain a separate operator smoke check.
+
+## Credential renewal for an uncertain connected operation
+
+`tests/unit/test_reconciliation_credentials.py` asserts one existing fixture
+effect, unchanged content/verifier binding, same-grant renewal, identity/client/
+scope/refresh-token mismatch, current restriction and race denial and no automatic
+refresh/write retry. `tests/unit/test_reconcile_connected_cli.py` covers fixed
+root/tenant/state checks, metadata-only inspection and redacted diagnostics.
+`tests/integration/test_reconciliation_credentials.py` uses real PostgreSQL18
+roles and immutable rows to assert accepted draft/read401/renew/readback, same
+operation/approval/attempt, original ancestor debit/hold settlement, deduplication,
+revocation, recipient restriction and preservation of newer cancellation.
+The dedicated credential-reconciliation workflow also runs existing unit and
+connected/service integration regression on both architectures.
+Provider/model/native-agent qualification remains NOT_RUN by the implementation
+environment; reported Gmail creation/read401 does not satisfy verified completion.

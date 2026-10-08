@@ -892,3 +892,43 @@ A package `WAITING_REVIEW` fallback label can persist after a terminal failure;
 durable operation state/lifecycle/outcome remain authoritative. Correcting that
 label is staged as a separate display improvement, not a retry authorization.
 Main remains `bf8decfe11829322e94f019938e90bf5c476fa7b`; no production deployment.
+
+## Retained Gmail readback credential renewal — 2026-10-08
+
+Baseline: authorized branch HEAD `e6fc63202214058a5594d59fa2ddb204f27f842c`.
+No repository AGENTS.md applies. Reviewed Phase1/domain/connected handoffs, current
+production specification/prompts, service/credential/source-binding contracts,
+real-PG regression fixtures and existing operator recovery documentation.
+
+The operator reported one actual self-addressed Gmail draft, an UNKNOWN accepted
+receipt with a durable draft ID, failed readback HTTP401, and an unchanged held
+write across original ancestor budgets. Two metered read-only reconciliations
+failed. These are operator-reported partial live observations, not qualification
+of successful verification. Access-token expiry/revocation was not independently
+distinguished. Source inspection shows historical reconciliation ignored a later
+operator-renewed token because credentials remain immutable by connection version.
+
+Sequence: preserve unknown effect/hold/operation; allow only a proven same-grant
+Google credential renewal for one already-admitted read; retain exact adapter source,
+resource/content binding and current connection gates; add an operator-only
+inspect/reconcile helper with redacted diagnostics; exercise actual fixture effects
+and PostgreSQL immutable records/ancestor accounting; record versioned CI evidence;
+push only the specified branch and give the retained-root recovery procedure.
+
+Changes touch connection credential selection and operator diagnostics, not core
+authority, ledger, scheduler, validator, SQL migrations, adapter verifier source,
+package contracts, MCP endpoints or agent artifacts. Immutable historical credential
+rows remain intact. Client/refresh-token equality proves renewal continuity;
+identity/scopes, newer ACTIVE/HEALTHY state and current owner/resource/action gates
+are checked. Reconnected/rotated grants without continuity proof stay uncertain.
+Successful trusted evidence records original and used credential revisions.
+No OAuth refresh or provider write is issued by reconciliation. All observations
+keep the original bounded admission/deduplication/accounting and cancellation rules.
+
+Managed local execution: BLOCKED (runtime pending, no usable executor tools).
+Credential-free GitHub CI: PENDING at this implementation checkpoint; the dedicated
+workflow runs all unit tests and targeted real-PG connected/service/renewal regressions
+on Python3.12.12/PostgreSQL18 Ubuntu24.04 AMD64 and ARM64 with locked dependencies.
+Actual Google, native Mac/Codex and current-model qualification: NOT_RUN here.
+See [retained-root guide](GMAIL_READBACK_RECOVERY.md). No schema/data/configuration
+reset or new task/enrollment is required. No merge or production deployment.

@@ -99,3 +99,15 @@ real PostgreSQL recovery tests, signed Google alias flow and macOS recovery befo
 claiming that workflow live-tested. Never replace immutable identity bindings,
 regenerate historical credential keys, create a second tenant on routine restart,
 or reset budgets to make onboarding pass. Keep failed/blocked baseline checks visible.
+
+### Retained connected-operation credential qualification
+
+Phases2/3 must retain and qualify the same-grant readback path in
+docs/GMAIL_READBACK_RECOVERY.md. Verify original immutable operation/approval/source
+and ancestor accounting under expired tokens, explicit operator renewal, mismatched
+grants/scopes/accounts, revocation, cancellation and restart. Never use an agent
+credential claim or a new connection as proof of authority for an old unknown effect.
+Record exact historical/observer credential revisions. Keep refresh-token rotation,
+broader reauthorization, forward-task token lifecycle and actual Google/native-agent
+qualification explicit until separately implemented and tested; synthetic transport
+results cannot establish live qualification.

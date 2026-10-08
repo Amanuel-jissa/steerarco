@@ -320,3 +320,16 @@ checks. Live Gmail/Calendar/GitHub effect, delivery, rate-limit/concurrency and
 platform qualification are **NOT_RUN**, because explicitly designated test
 accounts/resources and credentials were not supplied. Do not reuse schema
 placeholders or the repository under development as test effect destinations.
+
+## Same-grant renewal for a retained observation
+
+An expired immutable-version access token cannot verify an accepted effect.
+After explicit operator Refresh health, Google reconciliation may use a newer
+ACTIVE/HEALTHY version only when tenant/connection/service/owner/account and provider
+scopes match, current connection gates pass, and protected client ID/refresh token
+prove the same grant. The original source/configuration, operation, request and
+provider-ID/content verifier remain pinned. No automatic OAuth refresh/write retry,
+credential-version rewrite or accounting reset is permitted. Successful evidence
+records `historical_connection_revision` and `credential_revision_used`.
+A rotated/different grant, changed verifier or unavailable proof leaves uncertainty.
+See [operator procedure and qualification limits](GMAIL_READBACK_RECOVERY.md).
