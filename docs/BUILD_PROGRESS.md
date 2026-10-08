@@ -932,3 +932,24 @@ on Python3.12.12/PostgreSQL18 Ubuntu24.04 AMD64 and ARM64 with locked dependenci
 Actual Google, native Mac/Codex and current-model qualification: NOT_RUN here.
 See [retained-root guide](GMAIL_READBACK_RECOVERY.md). No schema/data/configuration
 reset or new task/enrollment is required. No merge or production deployment.
+
+Final targeted verification: executable commit `2c0e38371019220901ee6d6ffbc2e5cc47c3e2cb`,
+[Connected credential reconciliation CI](https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586344), passes **699 unit
+tests and 36 real PostgreSQL18 integration tests on each of AMD64 and ARM64**
+with zero failures/skips. The final guard rejects an equal/older credential
+version explicitly. Python3.12.12, Ubuntu24.04.5, locked psycopg3.2.13/
+cryptography50.0.2/pytest8.4.2, source Git blobs, source-SHA256 manifest location,
+JUnit/log artifacts and archive digests are recorded in
+[evidence](evidence/credential-reconciliation/results.json).
+The actual retained-operation tests assert one fixture draft and original
+immutable bindings/credential rows/attempt, shared ancestor debits and hold
+settlement, deduplication and preservation of a newer cancellation.
+
+The broader [Phase1 workflow](https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586312)
+is BLOCKED before application tests by the previously recorded Docker Bake
+CA-file read-entitlement request. No fresh full-stack pass is claimed.
+Managed local execution remains BLOCKED; actual Google renewal/readback and
+Mac/Codex/model qualification remain NOT_RUN in this environment. The operator
+must run the retained-root guide; an eligible credential preview cannot supply
+outcome evidence. Main remains `bf8decfe11829322e94f019938e90bf5c476fa7b`.
+Only the authorized branch is pushed; no merge or production deployment.

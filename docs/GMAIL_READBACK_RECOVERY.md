@@ -131,3 +131,8 @@ provider/agent production qualification remain explicit release work.
 
 Official OAuth reference:
 <https://developers.google.com/identity/protocols/oauth2/web-server#offline>.
+
+Recorded targeted result: executable `2c0e38371019220901ee6d6ffbc2e5cc47c3e2cb`, [CI](https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586344):
+699 unit and 36 PostgreSQL18 integration cases pass on each of AMD64/ARM64.
+This is credential-free fixture verification; real retained-draft qualification
+remains NOT_RUN by this implementation environment.

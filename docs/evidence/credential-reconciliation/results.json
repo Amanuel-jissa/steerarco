@@ -1,0 +1,148 @@
+{
+  "date_utc": "2026-10-08",
+  "repository": "Amanuel-jissa/steerarco",
+  "branch": "codex/steerarco-agent-extensibility",
+  "baseline_commit": "e6fc63202214058a5594d59fa2ddb204f27f842c",
+  "implementation_commits": [
+    "31b4bb8f1cd1cf31ed3e7e5a2000d1fb67920582",
+    "2c0e38371019220901ee6d6ffbc2e5cc47c3e2cb"
+  ],
+  "tested_commit": "2c0e38371019220901ee6d6ffbc2e5cc47c3e2cb",
+  "main_commit_unchanged": "bf8decfe11829322e94f019938e90bf5c476fa7b",
+  "source_git_blob_sha1": {
+    ".github/workflows/credential-reconciliation.yml": "4751eb095217935908a9108e60d01232588dc25b",
+    "backend/steerarco/services/adapters.py": "6715c83f72e220db32214bee6320430fe48a3ea6",
+    "backend/steerarco/services/connections.py": "0e45765ddb8542c3856813e543468a143fe46e5c",
+    "pyproject.toml": "1557badd87d42874784e85638cdad2197d652e3e",
+    "requirements-test.lock": "7992821ca82e08c1e66a63294f5dfb2685470c77",
+    "requirements.lock": "c2d1972f5db3ae5bf95f470cacd24225470dfee1",
+    "scripts/reconcile-connected.py": "4e4d272241e9ab26245432c6fa97967bffaabf20",
+    "tests/integration/test_connected_execution.py": "303f639be74a3ca704dcd04908a17c2b8457dfd4",
+    "tests/integration/test_reconciliation_credentials.py": "365114f7cb36065ed16a86a5a83dec66a028b644",
+    "tests/unit/test_reconcile_connected_cli.py": "12eb1a3f5a681f9fdbb2a4b0069e8c6686017eb4",
+    "tests/unit/test_reconciliation_credentials.py": "c9522f0cdd19ae70c99493f37b0f9905acf6ca95"
+  },
+  "approved_adapter_source_unchanged": {
+    "baseline_blob": "6715c83f72e220db32214bee6320430fe48a3ea6",
+    "tested_blob": "6715c83f72e220db32214bee6320430fe48a3ea6",
+    "matched": true
+  },
+  "ci": {
+    "id": 37845586344,
+    "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586344",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-10-08T21:16:21Z",
+    "updated_at": "2026-10-08T21:18:57Z",
+    "platforms": [
+      {
+        "arch": "amd64",
+        "runner_os": "Ubuntu 24.04.5",
+        "python": "3.12.12",
+        "postgresql": "18 (pinned 18.0 image; real fixture asserts major 18)",
+        "psycopg": "3.2.13",
+        "cryptography": "50.0.2",
+        "pytest": "8.4.2",
+        "job_id": 113545513513,
+        "job_conclusion": "success",
+        "unit": {
+          "passed": 699,
+          "failed": 0,
+          "skipped": 0
+        },
+        "targeted_integration": {
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0,
+          "new_renewal_cases": 5
+        },
+        "artifact": {
+          "id": 11580385201,
+          "name": "credential-reconciliation-amd64",
+          "sha256": "62ee732d33b50995d1a99261ccba6fc576bab0ac518b037cf444cde1197e77e9",
+          "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586344/artifacts/11580385201",
+          "contains": [
+            "unit.xml",
+            "integration.xml",
+            "unit.log",
+            "integration.log",
+            "versions.json"
+          ]
+        }
+      },
+      {
+        "arch": "arm64",
+        "runner_os": "Ubuntu 24.04.5",
+        "python": "3.12.12",
+        "postgresql": "18 (pinned 18.0 image; real fixture asserts major 18)",
+        "psycopg": "3.2.13",
+        "cryptography": "50.0.2",
+        "pytest": "8.4.2",
+        "job_id": 113545513852,
+        "job_conclusion": "success",
+        "unit": {
+          "passed": 699,
+          "failed": 0,
+          "skipped": 0
+        },
+        "targeted_integration": {
+          "passed": 36,
+          "failed": 0,
+          "skipped": 0,
+          "new_renewal_cases": 5
+        },
+        "artifact": {
+          "id": 11579716793,
+          "name": "credential-reconciliation-arm64",
+          "sha256": "a4d29eac49c4268b8d5058517d0b25a9da7bd5fdbad95986c15fd09782c96e51",
+          "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586344/artifacts/11579716793",
+          "contains": [
+            "unit.xml",
+            "integration.xml",
+            "unit.log",
+            "integration.log",
+            "versions.json"
+          ]
+        }
+      }
+    ]
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements.lock -r requirements-test.lock",
+    "PYTHONPATH=backend python -m pytest tests/unit -q",
+    "PYTHONPATH=backend python -m pytest tests/integration/test_reconciliation_credentials.py tests/integration/test_connected_execution.py tests/integration/test_service_connections.py -q"
+  ],
+  "boundary": {
+    "provider_transport": "MemoryProvider and explicit OAuth response fixtures only",
+    "actual_effect_assertions": "One fixture draft, unchanged immutable operation/approval/credential rows, real original ancestor write/hold settlement, read charges, no second provider POST, newer cancellation retained.",
+    "package": "service_workflow/1 unchanged",
+    "adapter": "Gmail v1 adapter version 1; source unchanged",
+    "agent_bridge": "0.3.1 unchanged",
+    "native_agent_model_versions": "NOT_PROVIDED; NOT_RUN in this environment"
+  },
+  "local_workspace_execution": {
+    "status": "BLOCKED",
+    "reason": "Managed runtime pending; no usable executor tools"
+  },
+  "full_stack_ci": {
+    "status": "BLOCKED",
+    "run_id": 37845586312,
+    "url": "https://github.com/Amanuel-jissa/steerarco/actions/runs/37845586312",
+    "observed_failure": "Docker Bake refuses requested CA-file read entitlement for /etc/ssl/certs/ca-certificates.crt before application tests; a prior baseline run records the same blocker.",
+    "no_new_full_stack_pass_claimed": true
+  },
+  "live_qualification": {
+    "google_refresh_and_retained_readback": "NOT_RUN",
+    "native_mac_codex_model": "NOT_RUN",
+    "operator_report": "One visible designated Gmail draft, accepted UNKNOWN receipt, readback HTTP401; verified completion still pending.",
+    "credentials_available_to_implementation_environment": false
+  },
+  "migration": "No SQL or identity/data/budget reset. Pull the same branch, rebuild shared image, recreate API and connected-broker only; preserve configuration, key, database, store, old root and approvals.",
+  "remaining_requirements": [
+    "Operator must verify the retained real draft after explicit same-grant Refresh health.",
+    "New/rotated grants without continuity proof require separately designed reconciliation reauthorization.",
+    "Forward-task token lifecycle still obeys exact current connection revisions and has no automatic refresh.",
+    "Resolve the separate full-stack Docker Bake CA-read startup blocker and qualify startup.",
+    "Complete live adapter/native-agent/model and production secret-store/backup/isolation qualification."
+  ]
+}

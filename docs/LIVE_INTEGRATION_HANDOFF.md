@@ -251,3 +251,8 @@ See [recovery, migration and remaining requirements](GMAIL_READBACK_RECOVERY.md)
 Different/rotated grants and missing continuity proof remain blocked for renewal;
 unknown effects and holds survive. Fixture/real-PG CI and actual live qualification
 are reported separately in the build progress and versioned evidence.
+
+Final targeted evidence: [credential reconciliation](evidence/credential-reconciliation/results.json)
+binds the executable commit to 699 unit/36 real-PG integration passes on both
+architectures. Actual Google/native Mac/Codex qualification remains NOT_RUN here;
+the separate full-stack CA-file startup blocker remains explicit.
