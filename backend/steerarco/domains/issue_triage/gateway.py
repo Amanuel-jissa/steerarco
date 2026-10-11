@@ -3,7 +3,7 @@ from ...contracts import ContractError, semantic_digest
 from ...database import wire
 from ...connected_execution import ConnectedExecution, validate_operation
 from ...domains.common import child_id
-from ...tool_gateway import human, lifecycle_status
+from ...tool_gateway import UNRESOLVED_STATES, attempt_in_flight, human, lifecycle_status
 from . import validate_payload, validate_intents
 
 
@@ -74,7 +74,9 @@ class IssueTriageAdapter:
         # failed (no-effect) or uncertain action fell through to WAITING_REVIEW,
         # telling the operator to review something that could never run again.
         if states and completed == len(states): fallback = 'SUCCEEDED'
-        elif any(state in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT') for state in states): fallback = 'UNCERTAIN'
+        elif any(o['state'] in UNRESOLVED_STATES for o in ops):
+            unresolved = [o for o in ops if o['state'] in UNRESOLVED_STATES]
+            fallback = 'IN_FLIGHT' if all(attempt_in_flight(o) for o in unresolved) else 'UNCERTAIN'
         elif any(state in ('FAILED_NO_EFFECT', 'CANCELLED_NO_ATTEMPT') for state in states):
             fallback = 'PARTIAL_FAILURE' if completed else 'FAILED_NO_EFFECT'
         elif completed: fallback = 'PARTIAL_COMPLETION'
