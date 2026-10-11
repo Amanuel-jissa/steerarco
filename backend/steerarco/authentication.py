@@ -61,7 +61,13 @@ class OIDCAuthentication:
         self.db, self.issuer, self.audience, self.jwks_url = db, issuer, audience, jwks_url
         self.fetch, self.clock = fetch or self._fetch, clock
         self.lock = threading.Lock()
-        self.keys, self.expires = {}, 0
+        self.keys, self.expires, self.fetched = {}, 0, None
+
+    # An unknown key ID may mean the issuer rotated keys, so it can trigger a
+    # refresh -- but at most once per interval. Otherwise any unauthenticated
+    # request with a random `kid` forced a synchronous JWKS download while holding
+    # the verification lock, serializing all logins behind the issuer.
+    UNKNOWN_KID_REFRESH_SECONDS = 30
 
     @classmethod
     def from_environment(cls, db):
@@ -91,7 +97,12 @@ class OIDCAuthentication:
                 raise ContractError('UNAUTHENTICATED')
             now = self.clock()
             with self.lock:
-                if now >= self.expires or header['kid'] not in self.keys:
+                stale = now >= self.expires
+                unknown = header['kid'] not in self.keys
+                if unknown and not stale and self.fetched is not None and now - self.fetched < self.UNKNOWN_KID_REFRESH_SECONDS:
+                    raise ContractError('UNAUTHENTICATED')
+                if stale or unknown:
+                    self.fetched = now
                     document = self.fetch()
                     if not isinstance(document, dict) or not isinstance(document.get('keys'), list) or len(document['keys']) > 64:
                         raise ContractError('UNAUTHENTICATED')

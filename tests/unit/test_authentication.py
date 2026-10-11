@@ -119,3 +119,35 @@ def test_authentication_and_session_recheck_reject_known_fixture_tenant_even_if_
         auth.authenticate('fixture-token')
     with pytest.raises(ContractError, match='UNAUTHENTICATED'):
         auth.current({**identity, '_issuer': auth.issuer, '_subject': 'fixture', 'expires': 1200})
+
+
+def test_unknown_key_ids_cannot_force_repeated_jwks_downloads():
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    public = key.public_key().public_numbers()
+    jwks = {'keys': [{'kid': 'current', 'kty': 'RSA', 'alg': 'RS256', 'use': 'sig',
+                      'n': enc(public.n.to_bytes(256, 'big')), 'e': enc(public.e.to_bytes(3, 'big'))}]}
+    now, fetches = [1000], []
+
+    def fetch():
+        fetches.append(now[0])
+        return jwks
+    verifier = OIDCAuthentication(None, 'https://issuer.example', 'steerarco',
+                                  'https://issuer.example/keys', fetch=fetch, clock=lambda: now[0])
+
+    def token(kid):
+        first = enc(json.dumps({'alg': 'RS256', 'kid': kid}).encode())
+        second = enc(json.dumps({'iss': 'https://issuer.example', 'aud': 'steerarco', 'sub': 'operator',
+                                 'exp': now[0] + 100}).encode())
+        body = (first + '.' + second).encode()
+        return body.decode() + '.' + enc(key.sign(body, padding.PKCS1v15(), hashes.SHA256()))
+    assert verifier.verify(token('current'))['subject'] == 'operator'
+    for attempt in range(50):
+        with pytest.raises(ContractError, match='UNAUTHENTICATED'):
+            verifier.verify(token('random-%d' % attempt))
+    assert fetches == [1000]  # One download for the real key; random kids are throttled.
+    now[0] += 31  # A genuinely rotated key can still be discovered after the interval.
+    with pytest.raises(ContractError, match='UNAUTHENTICATED'):
+        verifier.verify(token('rotated'))
+    assert fetches == [1000, 1031]
+    now[0] += 300  # Cache expiry always refreshes.
+    assert verifier.verify(token('current'))['subject'] == 'operator' and len(fetches) == 3

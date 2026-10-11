@@ -9,6 +9,8 @@ HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authoriz
 
 
 class Gateway(BaseHTTPRequestHandler):
+    timeout = 30  # A stalled or trickling client cannot hold a thread forever.
+
     def log_message(self, *_):
         pass
 
@@ -16,7 +18,11 @@ class Gateway(BaseHTTPRequestHandler):
         if not self.path.startswith("/") or self.path.startswith("//"):
             self.send_error(400)
             return
-        length = int(self.headers.get("Content-Length", "0"))
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self.send_error(400)
+            return
         if length < 0 or length > 2_000_000 or "Transfer-Encoding" in self.headers:
             self.send_error(413)
             return

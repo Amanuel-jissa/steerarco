@@ -107,16 +107,43 @@ class Application:
         if self.mode!='local-fixture':raise ContractError('UNAUTHENTICATED')
         if set(p)!= {'operator_key','tenant'} or p['tenant'] not in ('a','b') or not isinstance(p['operator_key'],str) or not hmac.compare_digest(p['operator_key'],self.operator_key):raise ContractError('UNAUTHENTICATED')
         identity=next(i for i in fixtures.identities() if i['token']==f'local-human-{p["tenant"]}');identity.pop('token')
-        session=secrets.token_urlsafe(32);csrf=secrets.token_urlsafe(32)
-        with self.session_lock:self.sessions[session]={**identity,'csrf':csrf,'expires':datetime.now(timezone.utc).timestamp()+3600}
+        csrf=secrets.token_urlsafe(32)
+        session=self._new_session({**identity,'csrf':csrf,'expires':datetime.now(timezone.utc).timestamp()+3600})
         return {'identity':identity,'csrf':csrf},session
     def oidc_login(self,p):
         if self.mode!='live-tenant' or set(p)!={'token'}:raise ContractError('UNAUTHENTICATED')
         identity=self.authentication.authenticate(p['token'])
-        session=secrets.token_urlsafe(32);csrf=secrets.token_urlsafe(32)
-        with self.session_lock:self.sessions[session]={**identity,'csrf':csrf,'expires':min(identity['expires'],datetime.now(timezone.utc).timestamp()+3600)}
+        csrf=secrets.token_urlsafe(32)
+        session=self._new_session({**identity,'csrf':csrf,'expires':min(identity['expires'],datetime.now(timezone.utc).timestamp()+3600)})
         return {'identity':{k:identity[k] for k in ('name','tenant_id','principal_id','kind')},'csrf':csrf,'mode':self.mode},session
+    MAX_SESSIONS=10_000
+    def _new_session(self,record):
+        # Process-local sessions were never removed, so the map grew with every
+        # login for the life of the process. Expired records are dropped here; at
+        # the cap the sessions closest to expiry are evicted (they must re-login).
+        session=secrets.token_urlsafe(32);now=datetime.now(timezone.utc).timestamp()
+        with self.session_lock:
+            for key in [k for k,v in self.sessions.items() if v['expires']<now]:del self.sessions[key]
+            while len(self.sessions)>=self.MAX_SESSIONS:del self.sessions[min(self.sessions,key=lambda k:self.sessions[k]['expires'])]
+            self.sessions[session]=record
+        return session
+    def logout(self,headers):
+        """End the caller's browser session; requires the session's own CSRF token."""
+        cookies=SimpleCookie();cookies.load(headers.get('Cookie',''))
+        session=cookies.get('steerarco_session')
+        with self.session_lock:record=self.sessions.get(session.value if session else '')
+        if record is None or not hmac.compare_digest(headers.get('X-CSRF-Token',''),record['csrf']):raise ContractError('UNAUTHENTICATED')
+        with self.session_lock:self.sessions.pop(session.value,None)
     def snapshot(self,identity,root=None):return self.db.snapshot(identity['tenant_id'],identity['principal_id'],root)
+    def existing_root(self,identity,root):
+        # A resumable create checks one deterministic root. This used to load a full
+        # snapshot of every table for the whole tenant, so each new task cost grew
+        # with the tenant's entire history.
+        from .database import KernelError
+        try:return self.root(identity,root)[0]
+        except (ContractError,KernelError) as exc:
+            if exc.code!='NOT_FOUND':raise
+            return None
     def root(self,identity,root):
         state=self.snapshot(identity,root)
         item=next((r for r in state['roots'] if r['root_id']==root),None)
@@ -253,7 +280,7 @@ class Application:
             if params['template']!='invoice.send_current' or set(params['slots'])-{'fault','profile'}:raise ContractError('UNSUPPORTED_TASK')
             if params['slots'].get('fault','accept') not in ('accept','drop_response','delay_response') or params['slots'].get('profile','qualified_fake') not in ('qualified_fake','conservative_fake'):raise ContractError('INVALID_SCHEMA')
             root=str(uuid5(UUID(actor),'draft:'+key));c=fixtures.contract(tenant,actor,root)
-            existing=next((r for r in self.snapshot(identity)['roots'] if r['root_id']==root),None)
+            existing=self.existing_root(identity,root)
             if existing:c=existing['contract']
             # Local fixture fault/profile are stored as contract-independent draft metadata,
             # immutable and included in the command digest and later connector binding.
@@ -352,6 +379,10 @@ class Application:
         raise ContractError('UNSUPPORTED_COMMAND')
 
 class Handler(BaseHTTPRequestHandler):
+    # Bound how long one connection may take to send its request. Without it a
+    # client that opens a connection and trickles (or never sends) its body ties
+    # up a server thread indefinitely.
+    timeout=30
     def log_message(self,fmt,*args):pass
     def respond(self,status,value,headers=None):
         body=canonical(value);self.send_response(status)
@@ -360,7 +391,11 @@ class Handler(BaseHTTPRequestHandler):
         for k,v in (headers or {}).items():self.send_header(k,v)
         self.end_headers();self.wfile.write(body)
     def error(self,exc):
-        code=getattr(exc,'code',str(exc).split('\n')[0]);code=code if re.fullmatch('[A-Z_]{2,100}',code) else 'AUTHORITY_UNAVAILABLE'
+        # Some exceptions carry a non-string `code` (e.g. urllib's HTTPError.code is
+        # an int); never let the error handler itself fail and drop the response.
+        code=getattr(exc,'code',None)
+        if not isinstance(code,str):code=str(exc).split('\n')[0]
+        code=code if re.fullmatch('[A-Z_]{2,100}',code) else 'AUTHORITY_UNAVAILABLE'
         status=401 if code=='UNAUTHENTICATED' else 403 if code in ('POLICY_DENIED','CSRF_REQUIRED') else 404 if code=='NOT_FOUND' else 422 if code in ('INVALID_SCHEMA','UNSUPPORTED_COMMAND','UNSUPPORTED_TASK') else 409
         self.respond(status,{'schema_version':'steerarco.error/1','request_id':str(uuid4()),'code':code,'message':code.replace('_',' ').lower(),'retryable':False,'entity_id':None,'current_revision':None})
     def do_GET(self):
@@ -385,7 +420,11 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/' or not path.is_file():path=root/'index.html'
                 if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():raise ContractError('NOT_FOUND')
                 import mimetypes
-                body=path.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(path.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+                body=path.read_bytes();self.send_response(200);self.send_header('Content-Type',mimetypes.guess_type(path.name)[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(body)))
+                # The operator UI approves irreversible effects: never allow framing.
+                self.send_header('X-Frame-Options','DENY');self.send_header('Content-Security-Policy',"frame-ancestors 'none'")
+                self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer')
+                self.end_headers();self.wfile.write(body);return
             identity=self.server.app.authenticate(self.headers);self.respond(200,self.server.app.read(identity,self.path[3:]))
         except Exception as exc:self.error(exc)
     def do_POST(self):
@@ -402,6 +441,10 @@ class Handler(BaseHTTPRequestHandler):
                 result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
             if self.path=='/v1/auth/login':
                 result,session=self.server.app.oidc_login(p);return self.respond(200,result,{'Set-Cookie':self.server.app.session_cookie(session)})
+            if self.path=='/v1/auth/logout':
+                if p!={}:raise ContractError('INVALID_SCHEMA')
+                self.server.app.logout(self.headers)
+                return self.respond(200,{'status':'SIGNED_OUT'},{'Set-Cookie':'steerarco_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})
             if self.path in ('/v1/enrollment/device','/v1/enrollment/redeem'):
                 return self.respond(200,self.server.app.enrollment.public(self.path[3:],p))
             identity=self.server.app.authenticate(self.headers)

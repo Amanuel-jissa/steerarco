@@ -366,6 +366,76 @@
         "description": "Requires matching unexpired state and HttpOnly browser-binding cookie. State is consumed before provider I/O, including denial or failed exchange; there is no code-exchange retry. Operator sign-in verifies the OIDC nonce, fixed issuer/audience/JWKS and existing immutable current HUMAN binding. Connection grants revalidate the initiating operator session/current membership before the existing ServiceConnections mutation. Pending flows are bounded to 1024 records, expire after 600 seconds and are canceled on API restart. No provider proxy, tenant/operator provisioning, task approval or agent access is exposed."
       }
     },
+    "/auth/logout": {
+      "post": {
+        "summary": "End the current operator browser session",
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "maxProperties": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The process-local session is removed and its cookie expired.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              },
+              "Set-Cookie": {
+                "description": "Expires steerarco_session (Max-Age=0).",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "SIGNED_OUT"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current session, or a missing/mismatched CSRF token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Revokes only the caller's own session. Grants nothing, cancels no task and keeps every approval, hold and audit record."
+      }
+    },
     "/connections/google/start": {
       "post": {
         "summary": "Start a restricted Gmail or Calendar connection grant",
