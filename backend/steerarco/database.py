@@ -139,13 +139,20 @@ class Database:
             'eligible_operations': '''SELECT operation_id,state,replay_requested FROM steerarco.operations
                 WHERE state IN ('ATTEMPT_STARTED','DISPATCH_COMMITTED')
                 OR (state='OUTCOME_UNKNOWN' AND replay_requested) ORDER BY root_id,operation_id''',
+            # Connected attempts whose lease expired at least `entity_id` seconds
+            # ago. Only the kernel 'recover' route changes their state.
+            'expired_connected_leases': '''SELECT operation_id,fence FROM steerarco.operations
+                WHERE state='ATTEMPT_STARTED' AND manifest->>'schema_version'='steerarco.connected_action/1'
+                AND lease_expires_at <= clock_timestamp() - make_interval(secs => %s::double precision)
+                ORDER BY lease_expires_at,operation_id LIMIT 100''',
         }
         if kind not in queries:
             raise ValueError('Unsupported read index')
         with self.connection(tenant_id, principal_id) as conn:
             if not conn.execute('SELECT steerarco.can_read() AS allowed').fetchone()['allowed']:
                 raise KernelError('POLICY_DENIED')
-            return wire(conn.execute(queries[kind], (entity_id,) if kind in ('operation','review') else ()).fetchall())
+            parameterized = kind in ('operation', 'review', 'expired_connected_leases')
+            return wire(conn.execute(queries[kind], (entity_id,) if parameterized else ()).fetchall())
 
     def snapshot(self, tenant_id: str, principal_id: str, root_id: str | None = None) -> dict[str, Any]:
         """Single repeatable read snapshot; no UI inference from partial event streams."""

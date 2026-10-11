@@ -359,3 +359,30 @@ def test_workflow_label_tracks_approval_and_uncertainty(env):
     p.lose_after_commit=True
     execute(app,a,r)
     assert app.governed.status(h,r)['workflow_status']=='UNCERTAIN' and len(p.effects)==1
+
+
+def test_orphaned_attempt_lease_is_recovered_to_unknown_without_resend(env):
+    """A broker crash after attempt admission left ATTEMPT_STARTED forever in the
+    live composition (audit finding I05). The sweeper applies the kernel's fenced
+    recovery only to leases expired well past any in-flight request."""
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r)
+    app.connected_dispatch=lambda *_:None
+    execute(app,a,r)
+    op=app.snapshot(h,r)['operations'][0]
+    assert op['state']=='DISPATCH_COMMITTED'
+    # Simulate the crash: the attempt is admitted and charged, then the process dies.
+    b.execution.command(s,'attempt',str(uuid4()),{'operation_id':op['operation_id'],'worker_id':str(uuid4()),'expected_fence':str(op['fence'])})
+    assert b.recover_expired(s)==[]  # Lease still live.
+    sqlrun(env,"UPDATE steerarco.operations SET lease_expires_at=clock_timestamp()-interval '30 seconds' WHERE operation_id=%s",(op['operation_id'],))
+    assert b.recover_expired(s)==[]  # Expired, but within the in-flight grace window.
+    sqlrun(env,"UPDATE steerarco.operations SET lease_expires_at=clock_timestamp()-interval '10 minutes' WHERE operation_id=%s",(op['operation_id'],))
+    b._inflight.add(op['operation_id'])
+    assert b.recover_expired(s)==[]  # This process is still working on it.
+    b._inflight.clear()
+    assert b.recover_expired(s)==[op['operation_id']]
+    snap=app.snapshot(h,r);after=snap['operations'][0]
+    assert after['state']=='OUTCOME_UNKNOWN' and int(after['fence'])==int(op['fence'])+2
+    assert 'UNCERTAIN_EFFECT' in snap['roots'][0]['health_flags']
+    assert ledger(env,scope,'write_ops')['held']==1  # Holds survive uncertainty.
+    assert p.effects==[] and not any(call['method'] in ('POST','PATCH') for call in p.calls)
+    assert b.recover_expired(s)==[]  # Idempotent.
