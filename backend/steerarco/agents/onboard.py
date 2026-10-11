@@ -21,7 +21,7 @@ from uuid import UUID
 from .client import GovernanceError, NoRedirect, endpoint_url, json_object
 
 MAX_BYTES = 1_048_576
-VERSION = '0.3.1'
+VERSION = '0.3.2'
 START = '# BEGIN STEERARCO MANAGED MCP v1'
 END = '# END STEERARCO MANAGED MCP v1'
 
@@ -171,8 +171,12 @@ def _bound_spec(spec, root):
         if position + 1 == len(arguments):
             raise ValueError('CONFIGURATION_CHANGED')
         UUID(arguments[position + 1])
-        updated['args'][position + 1] = root
-    else:
+        if root is None:
+            # Unbind: back to the proposal-only tools for the next task.
+            del updated['args'][position:position + 2]
+        else:
+            updated['args'][position + 1] = root
+    elif root is not None:
         updated['args'] += ['--root', root]
     return updated
 
@@ -219,8 +223,8 @@ def _codex_bound_bytes(original, current, arguments):
 
 
 def bind_config(record, root):
-    """Bind a new process root without uninstalling or adopting native settings."""
-    root = str(UUID(root))
+    """Bind a new process root (or None to unbind) without adopting native settings."""
+    root = str(UUID(root)) if root is not None else None
     path = Path(record['path'])
     if path.is_symlink():
         raise ValueError('SYMLINK_DENIED')
@@ -317,6 +321,8 @@ def main(argv=None):
     binding = modes.add_parser('bind')
     binding.add_argument('--credential-file', type=Path, required=True)
     binding.add_argument('--root', required=True)
+    unbinding = modes.add_parser('unbind', help='Return the managed MCP entry to proposal-only tools')
+    unbinding.add_argument('--credential-file', type=Path, required=True)
     modes.add_parser('mcp', add_help=False)
     args, rest = parser.parse_known_args(argv)
     if args.mode == 'mcp':
@@ -336,18 +342,21 @@ def main(argv=None):
             args.credential_file.unlink(missing_ok=True)
             (directory/'pairing.json').unlink(missing_ok=True)
             print('Local integration removed. Revoke the agent in the operator dashboard to revoke remote access.')
-        elif args.mode == 'bind':
+        elif args.mode in ('bind', 'unbind'):
             with (directory/'setup.lock').open('a') as lock:
                 os.chmod(directory/'setup.lock', 0o600)
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 original_record = record_path.read_bytes()
                 record = json_object(original_record)
-                root = str(UUID(args.root))
+                root = str(UUID(args.root)) if args.mode == 'bind' else None
                 installed = bind_config(record, root)
                 if record_path.read_bytes() != original_record:
                     raise ValueError('CONFIGURATION_CHANGED')
                 private_write(record_path, json.dumps(installed).encode())
-            print('MCP process pinned to root '+root+'. Server confirmation and authority remain required.')
+            if root:
+                print('MCP process pinned to root '+root+'. Server confirmation and authority remain required.')
+            else:
+                print('MCP process unbound: only package listing and task proposal tools remain. Restart the agent.')
     except (GovernanceError, ValueError, OSError) as exc:
         # Never echo a provider token, claim, payload, traceback or HTTP body.
         print('BLOCKED: '+(exc.code if isinstance(exc, GovernanceError) else type(exc).__name__+': '+str(exc)[:120]), file=sys.stderr)

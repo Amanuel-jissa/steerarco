@@ -5,6 +5,7 @@ state. Every concrete segment is independently validated before the existing
 SQL authority, ledger and effect machinery can dispatch it.
 """
 from __future__ import annotations
+from datetime import datetime, timezone
 from typing import Protocol
 from .contracts import ContractError, canonical, semantic_digest, validate_record
 from .pddl import import_pddl
@@ -40,12 +41,42 @@ def human(identity):
         raise ContractError('HUMAN_APPROVAL_REQUIRED')
 
 
+UNRESOLVED_STATES = ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT')
+
+
+def attempt_in_flight(op, now=None):
+    """An attempt whose lease is still live is running, not uncertain.
+
+    Once the lease expires without a receipt the effect is genuinely
+    uncertain (the sweepers then record OUTCOME_UNKNOWN), so an expired,
+    missing or unreadable lease is never reported as in flight.
+    """
+    if op.get('state') != 'ATTEMPT_STARTED':
+        return False
+    expires = op.get('lease_expires_at')
+    if isinstance(expires, str):
+        try:
+            expires = datetime.fromisoformat(expires.replace('Z', '+00:00'))
+        except ValueError:
+            return False
+    if not isinstance(expires, datetime) or expires.tzinfo is None:
+        return False
+    return expires > (now or datetime.now(timezone.utc))
+
+
 def lifecycle_status(root, snapshot, fallback):
-    """Domain projections cannot hide a stopped root or unresolved effects."""
-    if ('UNCERTAIN_EFFECT' in root.get('health_flags', []) or any(
-            op['state'] in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT')
-            for op in snapshot['operations'])):
+    """Domain projections cannot hide a stopped root or unresolved effects.
+
+    A dispatch that is still running under a live lease is IN_FLIGHT. It used
+    to be reported as UNCERTAIN, so agents (and the SDK's wait helper) stopped
+    and reported an uncertain outcome for work that then succeeded normally.
+    """
+    unresolved = [op for op in snapshot['operations'] if op['state'] in UNRESOLVED_STATES]
+    if ('UNCERTAIN_EFFECT' in root.get('health_flags', [])
+            or any(not attempt_in_flight(op) for op in unresolved)):
         return 'UNCERTAIN'
+    if unresolved:
+        return 'IN_FLIGHT'
     if root['outcome'] == 'CANCELLED' or root['lifecycle'] == 'STOP_REQUESTED':
         return 'CANCELLED'
     if root['outcome'] == 'FAILED':

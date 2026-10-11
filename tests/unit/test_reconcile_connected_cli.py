@@ -24,7 +24,8 @@ def cli(monkeypatch):
     monkeypatch.setenv('STEERARCO_MODE', 'live-tenant')
     monkeypatch.setenv('STEERARCO_CONNECTED_SERVICE_ACTORS', json.dumps({TENANT: PRINCIPAL}))
     monkeypatch.setenv('STEERARCO_CONNECTED_BROKER_DSN', 'fixture-only-dsn')
-    state = SimpleNamespace(root=ROOT, state='OUTCOME_UNKNOWN', calls=[], constructors=0)
+    state = SimpleNamespace(root=ROOT, state='OUTCOME_UNKNOWN', calls=[], constructors=0,
+                            lease_expired=True, recoveries=[])
     class DB:
         def read_index(self, tenant, principal, kind, operation):
             assert (tenant, principal, kind, operation) == (TENANT, PRINCIPAL, 'operation', OP)
@@ -37,6 +38,10 @@ def cli(monkeypatch):
     class Broker:
         def __init__(self, *args):
             state.constructors += 1
+        def recover_expired(self, identity):
+            state.recoveries.append(identity)
+            if state.state == 'ATTEMPT_STARTED' and state.lease_expired:
+                state.state = 'OUTCOME_UNKNOWN'
         def reconcile(self, identity, operation, key):
             state.calls.append((identity, operation, key))
             return {'state': 'OUTCOME_UNKNOWN'}
@@ -147,3 +152,19 @@ def test_diagnostic_flags_do_not_dump_mail_or_credentials(cli):
     changed = {**MAIL, 'body': 'Different content'}
     data['message']['raw'] = GmailAdapter()._mail(changed, OP)
     assert not module.gmail_checks(data, MAIL, OP, 'trusted-draft')['body_matches']
+
+
+def test_orphaned_attempt_is_recovered_before_one_bounded_observation(cli):
+    module, state = cli
+    state.state = 'ATTEMPT_STARTED'
+    result = module.reconcile(ROOT, OP, 'orphaned-attempt')
+    assert state.recoveries == [{'tenant_id': TENANT, 'principal_id': PRINCIPAL, 'kind': 'SERVICE'}]
+    assert result['observation_requested'] and len(state.calls) == 1
+
+
+def test_live_attempt_lease_is_not_observed(cli):
+    module, state = cli
+    state.state, state.lease_expired = 'ATTEMPT_STARTED', False
+    with pytest.raises(ContractError, match='ATTEMPT_LEASE_ACTIVE'):
+        module.reconcile(ROOT, OP, 'live-lease')
+    assert not state.calls

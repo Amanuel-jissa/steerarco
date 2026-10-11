@@ -146,7 +146,18 @@ provider origin, resources, permission and prepared costs in the policy footprin
 omitting these fields cannot evade destination or account restrictions. A possible commitment followed by
 response loss becomes `OUTCOME_UNKNOWN`, retains the logical effect hold and
 cannot automatically retry. A restart cannot acquire a second write attempt.
-Lease expiry uses retained kernel recovery and preserves uncertainty.
+Lease expiry uses retained kernel recovery and preserves uncertainty. The
+connected broker runs that recovery itself: every 15 seconds it marks
+`ATTEMPT_STARTED` operations whose lease expired more than 120 seconds ago (and
+that it is not currently dispatching) `OUTCOME_UNKNOWN`, keeping holds and pins.
+The operator reconciliation tool applies the same recovery to an orphaned attempt
+before its single observation; a still-live lease returns `ATTEMPT_LEASE_ACTIVE`.
+
+A failure before the mutating request leaves the broker -- an update's preflight
+read error, an authority/connection change detected after admission, or an
+unreadable credential -- is a known no-effect outcome (`FAILED_NO_EFFECT`, with
+`primary_request_sent: false` in the receipt evidence). The admitted attempt's
+charges stay spent; the logical effect hold is released.
 
 A restart between reservation and commit resumes the same operation and held
 accounting. An expired unused ticket can be replaced after current authority and

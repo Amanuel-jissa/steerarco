@@ -159,7 +159,9 @@ scripts/live-compose.sh up -d --wait --wait-timeout 120
 
 Open [http://localhost:18020](http://localhost:18020), select **Sign in with
 Google**, and use the operator verified during setup. Use this exact localhost
-origin so it matches the configured OAuth callback.
+origin so it matches the configured OAuth callback. **Sign out** (beside
+**Refresh state**) ends that server-side session immediately; sessions otherwise
+expire after one hour or when the API restarts.
 
 In **Connected Services**, select Gmail or Google Calendar, choose allowed
 actions, enter exact designated accounts/calendars/recipients, and confirm the

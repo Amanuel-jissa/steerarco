@@ -254,6 +254,59 @@ class AgentBindingTests(unittest.TestCase):
             self.assertEqual(credential.read_bytes(), b'not-credential-json')
             self.assertEqual(record_path.stat().st_mode & 0o777, 0o600)
 
+    def test_unbind_restores_proposal_args_and_preserves_native_settings(self):
+        for agent_type in ('codex', 'claude'):
+            with self.subTest(agent_type=agent_type), self.fixture(agent_type) as (path, record, _, credential):
+                if agent_type == 'codex':
+                    self.add_tools(path)
+                unbound_args = list(record['spec']['args'])
+                bound = onboard.bind_config(record, str(uuid4()))
+                native = path.read_text()
+                released = onboard.bind_config(bound, None)
+                self.assertEqual(released['spec']['args'], unbound_args)
+                self.assertNotIn('--root', released['spec']['args'])
+                if agent_type == 'codex':
+                    entry = tomllib.loads(path.read_text())['mcp_servers']['steerarco']
+                    self.assertEqual(entry['tools'], tomllib.loads(native)['mcp_servers']['steerarco']['tools'])
+                    self.assertIn('[mcp_servers.other]', path.read_text())
+                else:
+                    document = json.loads(path.read_text())
+                    entry = document['mcpServers']['steerarco']
+                    self.assertEqual(document['theme'], 'dark')
+                    self.assertIn('other', document['mcpServers'])
+                self.assertEqual(entry['args'], unbound_args)
+                # Unbinding twice is a no-op, and a later bind works again.
+                before = path.read_bytes()
+                self.assertEqual(onboard.bind_config(released, None), released)
+                self.assertEqual(path.read_bytes(), before)
+                again = onboard.bind_config(released, str(uuid4()))
+                self.assertEqual(again['spec']['args'].count('--root'), 1)
+                self.assertEqual(credential.read_bytes(), b'{"token":"fixture-never-used"}')
+
+    def test_unbind_refuses_changed_root_without_file_effect(self):
+        with self.fixture(root=str(uuid4())) as (path, record, _, _):
+            text = path.read_text().replace(record['spec']['args'][-1], str(uuid4()))
+            onboard.private_write(path, text.encode())
+            with self.assertRaisesRegex(ValueError, 'CONFIGURATION_CHANGED'):
+                onboard.bind_config(record, None)
+            self.assertEqual(path.read_text(), text)
+
+    def test_versioned_zipapp_unbind_returns_to_proposal_tools(self):
+        with self.fixture() as (path, record, record_path, credential):
+            artifact = credential.parent / 'binder.pyz'
+            onboard.private_write(artifact, Enrollment(None).artifact_bytes())
+            run = lambda *extra: subprocess.run([sys.executable, str(artifact), *extra,
+                '--credential-file', str(credential)], capture_output=True, text=True, timeout=15)
+            bound = run('bind', '--root', str(uuid4()))
+            self.assertEqual(bound.returncode, 0, bound.stderr)
+            result = run('unbind')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('MCP process unbound', result.stdout)
+            saved = json.loads(record_path.read_text())
+            entry = tomllib.loads(path.read_text())['mcp_servers']['steerarco']
+            self.assertEqual(entry['args'], record['spec']['args'])
+            self.assertEqual(saved['spec']['args'], record['spec']['args'])
+
     def test_cli_record_race_is_reported_and_newer_metadata_is_preserved(self):
         with self.fixture() as (_, record, record_path, credential):
             newer = json.dumps(dict(record, operator_note='newer')).encode()

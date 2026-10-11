@@ -20,6 +20,7 @@ if [ ! -r "$STEERARCO_CA_BUNDLE" ]; then
   printf 'Set STEERARCO_CA_BUNDLE to a readable combined PEM trust bundle; TLS verification is required.\n' >&2
   exit 1
 fi
+scripts/stage-build-ca.sh
 if [ "${1:-}" = init-config ]; then
   # A local configuration generator needs only the pinned Python base, no host
   # Python/dependencies and no network. It never prints generated credentials.

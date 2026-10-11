@@ -162,7 +162,7 @@ class GovernedAPI:
             implementation = resolve(envelope['package']['name'], envelope['package']['version'])
             root = str(uuid5(UUID(proposal['proposal_id']), 'accepted-root'))
             scope = child_id(root, 'scope')
-            previous = next((r for r in self.app.snapshot(identity)['roots'] if r['root_id'] == root), None)
+            previous = self.app.existing_root(identity, root)
             c = previous['contract'] if previous else implementation.contract(tenant, actor, root, envelope['payload'])
             adapter = implementation.build_gateway(self.app)
             rule_proposals = self.scope_proposals(identity, implementation, adapter, envelope['payload'], c,

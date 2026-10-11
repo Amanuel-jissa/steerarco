@@ -151,4 +151,6 @@ volumes:
   rendered-fixtures:
 secrets:
   proxy_ca:
-    file: ${STEERARCO_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}
+    # Staged inside the project by scripts/stage-build-ca.sh: Buildx Bake denies
+    # non-interactive reads of build secrets outside the working directory.
+    file: ./.runtime/build-ca.pem

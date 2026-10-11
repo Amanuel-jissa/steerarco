@@ -13,4 +13,5 @@ if [ ! -r "$STEERARCO_CA_BUNDLE" ]; then
   printf 'Cannot read the build CA bundle: %s\nSet STEERARCO_CA_BUNDLE to a PEM certificate bundle. TLS verification is required.\n' "$STEERARCO_CA_BUNDLE" >&2
   exit 1
 fi
+scripts/stage-build-ca.sh
 exec scripts/dev-docker.sh compose "$@"

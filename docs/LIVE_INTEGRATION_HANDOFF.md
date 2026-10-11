@@ -63,7 +63,7 @@ credential histories and governed mutation. State is browser-bound, process-loca
 bounded, valid for ten minutes and single-use before provider I/O; API restart
 cancels pending flows and failed exchanges are not retried. This adds no database
 migration. See [Google quickstart](GOOGLE_QUICKSTART.md) and
-[the 26-path management contract](../contracts/live-integration-openapi.json).
+[the management contract](../contracts/live-integration-openapi.json) (27 paths since `/auth/logout` was added).
 
 Protected credential entry remains available; automated GitHub OAuth redirects
 and GitHub App installation are not implemented. Fine-grained GitHub PAT scopes

@@ -284,17 +284,20 @@ def test_verifier_revision_change_blocks_effect_before_credentials_preserves_adm
     result = execute(app, agent, root)
     snapshot = app.snapshot(human, root)
     current = snapshot['operations'][0]
-    assert result['status'] == 'UNCERTAIN' and provider.effects == []
+    # The changed verifier is detected before credentials or any provider request,
+    # so the admitted attempt is a known no-effect outcome. (It was previously left
+    # OUTCOME_UNKNOWN, holding the write forever with nothing to reconcile.)
+    assert result['status'] == 'BLOCKED' and provider.effects == []
     assert current['operation_id'] == original['operation_id']
     assert current['binding_digest'] == original['binding_digest']
-    assert current['state'] == 'OUTCOME_UNKNOWN' and len(snapshot['attempts']) == 1
-    assert snapshot['receipts'][0]['evidence']['reason'] == 'APPROVED_ADAPTER_CONFIG_CHANGED'
-    assert ledger(env, scope, 'write_ops')['held'] == 1
+    assert current['state'] == 'FAILED_NO_EFFECT' and len(snapshot['attempts']) == 1
+    evidence = snapshot['receipts'][0]['evidence']['verified']
+    assert evidence['reason'] == 'APPROVED_ADAPTER_CONFIG_CHANGED' and evidence['primary_request_sent'] is False
+    assert ledger(env, scope, 'write_ops')['held'] == 0
     assert ledger(env, scope, 'write_ops')['spent'] == 0
     assert ledger(env, scope, 'attempt_calls')['spent'] == 2
     rebuilt = ConnectedBroker(broker.db, env['store'], broker.connections)
-    with pytest.raises(ContractError, match='OUTCOME_UNKNOWN'):
-        rebuilt.dispatch(service, current['operation_id'])
+    assert rebuilt.dispatch(service, current['operation_id'])['state'] == 'FAILED_NO_EFFECT'
     assert provider.effects == [] and len(app.snapshot(human, root)['attempts']) == 1
 
 

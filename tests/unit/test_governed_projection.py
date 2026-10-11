@@ -6,7 +6,9 @@ import pytest
 from steerarco.contracts import ContractError
 from steerarco.domains import invoice
 from steerarco.domains.invoice.gateway import InvoiceAdapter
-from steerarco.tool_gateway import lifecycle_status, require_compiled_equivalence
+from datetime import datetime, timedelta, timezone
+
+from steerarco.tool_gateway import attempt_in_flight, lifecycle_status, require_compiled_equivalence
 from test_execution_validation import prepared
 
 
@@ -58,6 +60,43 @@ def test_equivalence_does_not_rename_immutable_operation_slot():
 def test_domain_status_cannot_hide_root_state(lifecycle, outcome, fallback, expected):
     root = {'lifecycle': lifecycle, 'outcome': outcome, 'health_flags': []}
     assert lifecycle_status(root, {'operations': []}, fallback) == expected
+
+
+def _lease(seconds):
+    moment = datetime.now(timezone.utc) + timedelta(seconds=seconds)
+    return moment.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+
+
+def test_live_attempt_is_in_flight_and_expired_or_unleased_attempt_is_uncertain():
+    root = {'lifecycle': 'CONFIRMED', 'outcome': 'UNDECIDED', 'health_flags': []}
+    live = {'state': 'ATTEMPT_STARTED', 'lease_expires_at': _lease(10)}
+    assert attempt_in_flight(live)
+    assert lifecycle_status(root, {'operations': [live]}, 'UNCERTAIN') == 'IN_FLIGHT'
+    for stale in ({'state': 'ATTEMPT_STARTED', 'lease_expires_at': _lease(-1)},
+                  {'state': 'ATTEMPT_STARTED', 'lease_expires_at': None},
+                  {'state': 'ATTEMPT_STARTED', 'lease_expires_at': 'not-a-time'},
+                  {'state': 'ATTEMPT_STARTED'},
+                  {'state': 'OUTCOME_UNKNOWN', 'lease_expires_at': _lease(10)}):
+        assert not attempt_in_flight(stale)
+        assert lifecycle_status(root, {'operations': [stale]}, 'READY') == 'UNCERTAIN'
+    # One genuinely uncertain effect outranks another that is still running.
+    mixed = [live, {'state': 'OUTCOME_UNKNOWN'}]
+    assert lifecycle_status(root, {'operations': mixed}, 'READY') == 'UNCERTAIN'
+    # A recorded uncertain effect is never hidden by a live lease.
+    root['health_flags'] = ['UNCERTAIN_EFFECT']
+    assert lifecycle_status(root, {'operations': [live]}, 'READY') == 'UNCERTAIN'
+
+
+def test_invoice_dispatch_in_progress_is_not_reported_uncertain():
+    root = {'lifecycle': 'RUNNING', 'outcome': 'UNDECIDED', 'health_flags': []}
+    op = {'slot_name': 'invoice-send-primary', 'operation_id': 'op', 'state': 'ATTEMPT_STARTED',
+          'lease_expires_at': _lease(10)}
+    class App:
+        def root(self, identity, root_id):
+            return root, {'operations': [op], 'approvals': [{'operation_id': 'op'}]}
+    assert InvoiceAdapter(App()).status({}, 'root', {})['status'] == 'IN_FLIGHT'
+    op['lease_expires_at'] = _lease(-5)
+    assert InvoiceAdapter(App()).status({}, 'root', {})['status'] == 'UNCERTAIN'
 
 
 def test_cancelled_root_still_reports_uncertain_effect():

@@ -54,6 +54,9 @@ jobs:
           echo "CHROMIUM_PATH=$browser_path" >> "$GITHUB_ENV"
       - name: Run phase checks
         run: python scripts/acceptance.py --stack
+      - name: Surface failed acceptance checks as annotations
+        if: failure()
+        run: python scripts/ci-annotate-failures.py docs/evidence/phase1-run
       - name: Exercise common agent workflows and hosted boundary
         run: |
           python scripts/demo-extensibility.py --approve-fixtures --output .runtime/extensibility-demo.json

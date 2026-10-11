@@ -69,7 +69,7 @@ class Database:
         after = datetime.now(timezone.utc)
         if not 180000 <= int(info['version']) < 190000 or info['fsync'] != 'on' or info['synchronous_commit'] not in ('on', 'remote_apply'):
             raise KernelError('AUTHORITY_UNAVAILABLE')
-        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity','011_cancel_recovery_choice','012_security_search_path','013_validation_ready_guard','014_domain_packages','015_delegated_documents','016_service_connections','017_agent_enrollment','018_scope_rules','019_connected_execution','020_live_authentication','021_execution_history'} <= installed:
+        if not {'002_kernel','003_recovery','004_kernel_hardening','005_read_projections','006_contract_digests','007_binding_pins','008_recovery_sequencing','009_fixed_execution','010_api_command_identity','011_cancel_recovery_choice','012_security_search_path','013_validation_ready_guard','014_domain_packages','015_delegated_documents','016_service_connections','017_agent_enrollment','018_scope_rules','019_connected_execution','020_live_authentication','021_execution_history','022_settlement_storage_hardening'} <= installed:
             raise KernelError('SCHEMA_VERSION_MISMATCH')
         if not before.timestamp()-2 <= info['server_time'].timestamp() <= after.timestamp()+2:
             raise KernelError('CLOCK_SKEW')
@@ -139,13 +139,20 @@ class Database:
             'eligible_operations': '''SELECT operation_id,state,replay_requested FROM steerarco.operations
                 WHERE state IN ('ATTEMPT_STARTED','DISPATCH_COMMITTED')
                 OR (state='OUTCOME_UNKNOWN' AND replay_requested) ORDER BY root_id,operation_id''',
+            # Connected attempts whose lease expired at least `entity_id` seconds
+            # ago. Only the kernel 'recover' route changes their state.
+            'expired_connected_leases': '''SELECT operation_id,fence FROM steerarco.operations
+                WHERE state='ATTEMPT_STARTED' AND manifest->>'schema_version'='steerarco.connected_action/1'
+                AND lease_expires_at <= clock_timestamp() - make_interval(secs => %s::double precision)
+                ORDER BY lease_expires_at,operation_id LIMIT 100''',
         }
         if kind not in queries:
             raise ValueError('Unsupported read index')
         with self.connection(tenant_id, principal_id) as conn:
             if not conn.execute('SELECT steerarco.can_read() AS allowed').fetchone()['allowed']:
                 raise KernelError('POLICY_DENIED')
-            return wire(conn.execute(queries[kind], (entity_id,) if kind in ('operation','review') else ()).fetchall())
+            parameterized = kind in ('operation', 'review', 'expired_connected_leases')
+            return wire(conn.execute(queries[kind], (entity_id,) if parameterized else ()).fetchall())
 
     def snapshot(self, tenant_id: str, principal_id: str, root_id: str | None = None) -> dict[str, Any]:
         """Single repeatable read snapshot; no UI inference from partial event streams."""

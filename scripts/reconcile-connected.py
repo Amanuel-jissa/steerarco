@@ -104,6 +104,16 @@ def reconcile(root_id, operation_id, key=None, tenant_id=None, *, inspect=False)
                     credential_revision is not None
                     and credential_revision != str(manifest['connection_revision'])),
                 'observation_requested': False}
+    if operation['state'] == 'ATTEMPT_STARTED':
+        # An orphaned attempt (broker crash or lost finish) must first become
+        # OUTCOME_UNKNOWN through the kernel's fenced lease recovery. Only a lease
+        # expired well beyond any in-flight request is eligible; nothing is resent.
+        sweeper = ConnectedBroker(database, HTTPStore(), ServiceConnections(SimpleNamespace(db=database, mode='live-tenant')))
+        sweeper.recover_expired(identity)
+        snapshot = database.snapshot(tenant_id, identity['principal_id'], root_id)
+        operation = next(value for value in snapshot['operations'] if value['operation_id'] == operation_id)
+        if operation['state'] == 'ATTEMPT_STARTED':
+            raise ContractError('ATTEMPT_LEASE_ACTIVE')
     if operation['state'] == 'SUCCEEDED':
         return {'root_id': root_id, 'operation_id': operation_id,
                 'state': 'SUCCEEDED', 'observation_requested': False}

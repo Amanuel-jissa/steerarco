@@ -93,6 +93,18 @@ mode exposes provider proxying, evidence writers, approvals, package installatio
 operator enrollment or broad shell execution. Untrusted document instructions
 remain data. The existing hosted fixed-root gateway is unchanged.
 
+A bound process cannot propose another task. To start the next task with the
+same enrollment, return the managed entry to proposal mode and restart the agent:
+
+```bash
+python3 /absolute/path/to/pinned-artifact.pyz unbind \
+  --credential-file /absolute/path/to/credential.json
+```
+
+`unbind` (bridge/artifact 0.3.2) removes only the managed `--root` argument; the
+same checks as `bind` apply, native settings are preserved and a backup of the
+previous file is kept. After the new task is confirmed, `bind` it as above.
+
 The existing kernel checks tenant membership, original root authority,
 confirmation, scope ancestry, package revisions and exact operation approval.
 Explicit HUMAN delegation adds only that root's client entitlement for enrolled
@@ -162,7 +174,7 @@ tasks and migration files remain compatible. Stop writers before applying schema
 changes according to the existing startup/migration procedure. Do not drop the
 tables to uninstall: durable history and pending reconciliation must survive.
 
-The bridge artifact version is `0.3.1`; its exact source-dependent SHA-256 appears
+The bridge artifact version is `0.3.2`; its exact source-dependent SHA-256 appears
 in each generated command and the artifact metadata. The archive contains only
 the existing HTTP client and bridge/installer modules, without server credentials,
 provider adapters or administration code. Every changed archive gets a different

@@ -13,6 +13,8 @@ independent JavaScript client. The invoice compatibility path retains its origin
 contracts. Report updates reuse controlled-document snapshots and conditional
 restoration; a newer human edit is preserved.
 
+The latest [production hardening pass](docs/PRODUCTION_HARDENING.md) lists fixes,
+deployment steps and the product decisions still open.
 Current changes, executed evidence, limitations and next steps are recorded in the
 [live integration handoff](docs/LIVE_INTEGRATION_HANDOFF.md) and preserved
 [package extension handoff](docs/AGENT_EXTENSIBILITY_HANDOFF.md). Connected Services,

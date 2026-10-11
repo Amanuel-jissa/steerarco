@@ -6,6 +6,7 @@ Unknown commitment is held durably and is never blindly retried.
 """
 from __future__ import annotations
 import hashlib
+import threading
 from uuid import uuid4
 import psycopg
 from psycopg.types.json import Jsonb
@@ -121,13 +122,68 @@ class ConnectedExecution:
 
 class ConnectedBroker:
     """Restricted server process; constructor takes its independent broker DSN."""
+    # Attempt leases last 15 s; an update can legitimately spend up to three
+    # 15 s provider requests. Only leases expired well beyond that are orphaned.
+    LEASE_RECOVERY_GRACE_SECONDS = 120
+
     def __init__(self, database, store, connections, *, scope_rules=None):
         self.execution = ConnectedExecution(database, store)
         self.db = self.execution.db
         self.connections, self.rules = connections, scope_rules
         self.worker_id = str(uuid4())
+        self._inflight, self._inflight_lock = set(), threading.Lock()
+
+    def recover_expired(self, identity, grace_seconds=None):
+        """Mark orphaned connected attempts OUTCOME_UNKNOWN; never resend.
+
+        A broker crash (or a failed finish) between attempt admission and its
+        receipt left the operation ATTEMPT_STARTED forever: the live composition
+        had no lease sweeper, and the operator reconciliation tool only accepts
+        OUTCOME_UNKNOWN. The kernel 'recover' route already performs exactly the
+        conservative transition (fence bump, holds kept, UNCERTAIN_EFFECT flag);
+        this loop invokes it. A late trusted receipt still settles the attempt.
+        """
+        if identity.get('kind') != 'SERVICE': raise ContractError('TRUSTED_BROKER_REQUIRED')
+        grace = self.LEASE_RECOVERY_GRACE_SECONDS if grace_seconds is None else grace_seconds
+        recovered = []
+        for row in self.db.read_index(identity['tenant_id'], identity['principal_id'], 'expired_connected_leases', str(grace)):
+            with self._inflight_lock:
+                if row['operation_id'] in self._inflight: continue
+            try:
+                result = self.execution.command(identity, 'recover', 'lease-recover-'+row['operation_id']+'-'+str(row['fence']),
+                                                {'operation_id': row['operation_id']})
+            except (KernelError, ContractError):
+                continue  # A concurrent finish/recover won; nothing is resent.
+            if result.get('state') == 'OUTCOME_UNKNOWN': recovered.append(row['operation_id'])
+        return recovered
+
+    def sweep_forever(self, identities, interval=15.0, stop=None):
+        """Background lease sweeper for the long-running broker process."""
+        import time
+        while stop is None or not stop.is_set():
+            for identity in identities:
+                try:
+                    recovered = self.recover_expired(identity)
+                    if recovered:
+                        print('connected lease recovery: '+str(len(recovered))+' operation(s) marked OUTCOME_UNKNOWN', flush=True)
+                except Exception as exc:
+                    # Never log DSNs, provider data or exception text.
+                    print('connected lease recovery blocked: '+type(exc).__name__, flush=True)
+            if stop is not None:
+                stop.wait(interval)
+            else:
+                time.sleep(interval)
 
     def dispatch(self, identity, operation_id):
+        with self._inflight_lock:
+            self._inflight.add(operation_id)
+        try:
+            return self._dispatch(identity, operation_id)
+        finally:
+            with self._inflight_lock:
+                self._inflight.discard(operation_id)
+
+    def _dispatch(self, identity, operation_id):
         if identity.get('kind') != 'SERVICE': raise ContractError('TRUSTED_BROKER_REQUIRED')
         rows = self.db.read_index(identity['tenant_id'], identity['principal_id'], 'operation', operation_id)
         if not rows: raise ContractError('NOT_FOUND')
@@ -204,6 +260,10 @@ def main():
     app.services = ServiceConnections(app)
     app.scope_rules = ScopeRules(app)
     broker = ConnectedBroker(database, HTTPStore(), app.services, scope_rules=app.scope_rules)
+    service_identities = [{'tenant_id': tenant, 'principal_id': principal, 'kind': 'SERVICE'}
+                          for tenant, principal in actors.items()]
+    threading.Thread(target=broker.sweep_forever, args=(service_identities,), daemon=True,
+                     name='connected-lease-recovery').start()
     class Handler(JSONHandler):
         def do_GET(self):
             if self.path == '/health': return self.respond(200, {'status': 'ok', 'execution': 'kernel-governed'})

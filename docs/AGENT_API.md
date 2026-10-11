@@ -101,7 +101,9 @@ separately. See [PDDL](PDDL.md) for the lower-level compiler/search API.
 
 Agents prepare, return `WAITING_REVIEW`, then resume the approved action. Approval
 and execution remain distinct. Poll durable status after dispatch: an accepted
-proposal is not an observed outcome. `UNCERTAIN` retains durable accounting;
+proposal is not an observed outcome. `IN_FLIGHT` means an attempt is running
+under a live lease: keep polling (`wait_for_review` does). `UNCERTAIN` means the
+outcome is unknown and retains durable accounting;
 never generate a fresh operation or new root to retry it. Qualified mail replay
 uses the retained M1 same-operation path with current approval and charged attempts.
 No automatic generic retry is provided. Controlled document restoration uses the

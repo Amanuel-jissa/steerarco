@@ -102,6 +102,22 @@ def test_unsupported_or_unavailable_engine_stops_before_credentials_or_build(lau
     assert not any("run" in call["args"] or "build" in call["args"] for call in calls)
 
 
+def test_build_ca_is_staged_inside_project_for_noninteractive_bake(launcher):
+    # Buildx Bake (0.37.2+) asks for an fs.read entitlement for build secrets
+    # outside the working directory; CI cannot answer, so the bundle is copied in.
+    run, checkout = launcher
+    result, calls = run("dev-compose.sh", "build", "api", FAKE_HOST="Linux", FAKE_PLATFORM="linux/x86_64")
+    assert result.returncode == 0, result.stderr
+    staged = checkout / ".runtime" / "build-ca.pem"
+    assert staged.read_text() == "test fixture; never used for network access"
+    assert calls[-1]["args"][-3:] == ["compose", "build", "api"]
+    compose = (ROOT / "compose.yaml").read_text()
+    live = (ROOT / "compose.live.yaml").read_text()
+    assert "file: ./.runtime/build-ca.pem" in compose and "file: ./.runtime/build-ca.pem" in live
+    # Runtime trust (not a Bake input) still uses the operator's own bundle.
+    assert "runtime_ca:\n    file: ${STEERARCO_CA_BUNDLE" in live
+
+
 def test_missing_explicit_ca_fails_without_disabling_tls(launcher):
     run, _ = launcher
     result, calls = run("dev-compose.sh", "build", STEERARCO_CA_BUNDLE="/missing/ca.pem")

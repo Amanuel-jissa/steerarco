@@ -18,7 +18,7 @@ from .agents.client import endpoint_url
 from .contracts import ContractError
 from .database import wire
 
-ARTIFACT_VERSION = '0.3.1'
+ARTIFACT_VERSION = '0.3.2'
 AGENT_TYPES = ('codex', 'claude', 'http')
 
 
