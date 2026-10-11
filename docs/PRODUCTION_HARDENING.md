@@ -13,8 +13,8 @@ Node 22, using the locked dependencies:
 
 | Check | Before | After |
 | --- | --- | --- |
-| Python unit | 699 pass | 721 pass |
-| PostgreSQL 18 integration | 164 pass | 172 pass |
+| Python unit | 699 pass | 724 pass |
+| PostgreSQL 18 integration | 164 pass | 173 pass |
 | M1 + live-integration browser workflows (Chromium) | 13 of 15 pass* | 15 of 15 pass* |
 | Operator-session + Google onboarding browser fixtures (Chromium) | 14 pass | 14 pass |
 | Reference checks / hash vectors / client conformance | 20 / 6 / 55 pass | unchanged |
@@ -42,6 +42,7 @@ registry access), so it is verified by GitHub Actions instead (below).
 | Sessions | The in-memory session map was never pruned; there was no way to sign out. | Expired sessions are pruned and the map is capped; `POST /v1/auth/logout` and a **Sign out** button end the session. |
 | OIDC | Tokens with random key IDs forced a JWKS download per request under a global lock. | Unknown-kid refreshes are limited to one per 30 s. |
 | HTTP | No read timeout (stalled clients held threads); malformed `Content-Length` dropped ingress connections; an int `code` crashed the error handler; the approval UI could be framed. | 30 s handler timeouts, 400 for bad lengths, robust error codes, `X-Frame-Options: DENY` and `frame-ancestors 'none'`. |
+| Agent binding | `bind` was one-way: a bound Codex/Claude MCP process exposes only the bound tools, so the same enrollment could never propose a second task. | Bridge/artifact 0.3.2 adds `unbind --credential-file`, which removes only the managed `--root` argument under the same checks as `bind`. |
 | Performance | Accepting a proposal or retrying a draft loaded every table for the whole tenant; the worker's 4 Hz polls and per-operation lookups had no indexes. | Root-scoped lookup; migration 022 adds the missing indexes. |
 
 ## Deploying this branch
@@ -58,20 +59,22 @@ registry access), so it is verified by GitHub Actions instead (below).
 3. Restart the janitor and connected broker so the collector and lease sweeper
    start.
 
-## Decisions still needed before real customers
+## Product decisions (2026-10-11) — not yet implemented
 
-- **Tenant quotas are lifetime totals.** `tenant_quotas.spent` never resets and
-  there is no tool to raise `approved`; with the documented example ceilings a
-  live tenant stops after roughly 100 provider calls. Choose periodic quotas
-  (e.g. monthly windows) or an audited administrative raise.
-- **Storage quota vs. retained history.** GC now removes abandoned bytes, but
-  completed-task evidence (pinned invoice bytes, versions, payloads) is kept
-  forever against a fixed 64 MiB default. Decide a retention policy and a
-  per-tenant quota setting.
-- **Package versions are tied to source digests.** Any edit inside a domain
+- **Tenant budgets reset weekly.** Today `tenant_quotas.spent` is a lifetime
+  total; with the documented example ceilings a live tenant stops after roughly
+  100 provider calls. Implement weekly windows (spent resets at the window
+  boundary; in-flight holds stay charged to the window they were reserved in).
+- **Finished-task evidence is kept for 2 weeks.** Today completed-task evidence
+  (pinned invoice bytes, versions, payloads) is kept forever against a fixed
+  64 MiB default. Set retention to 14 days after the root reaches a terminal
+  state; the janitor's collector then reclaims it.
+- **Released package versions are frozen.** Today any edit inside a domain
   package directory changes `package_digest` and breaks in-flight tasks bound
-  to the old digest. Freeze released versions and add a new version for each
-  change, keeping old versions resolvable.
+  to the old digest. Freeze released versions, ship each change as a new
+  version, and keep old versions resolvable until their tasks finish.
+
+## Decisions still needed before real customers
 - **Database connections are not pooled.** Each transaction opens a new SCRAM
   connection (about 10 ms; a trivial `/v1/tasks` read takes about 23 ms), and the
   threaded servers have no concurrency bound, so a burst can exhaust
