@@ -94,21 +94,53 @@ class FileStore:
         decoder = b"steerarco AES-256-GCM/1: nonce[12] || ciphertext || tag[16]; AAD tenant UUID || blob UUID"
         physical = {"BLOB": encrypted, "KEY_VERSION": key, "VERSION_METADATA": manifest,
                     "DECODER_PACKAGE": decoder}
-        records = []
-        for kind, contents in physical.items():
-            self._write(tenant, gens[kind], contents)
-            logical = data if kind == "BLOB" else contents
-            records.append({"resource_id": ids[kind], "kind": kind,
-                            "storage_generation": gens[kind], "storage_locator": gens[kind],
-                            "digest": _sha(logical), "byte_length": str(len(logical)),
-                            "dependencies": [ids[k] for k in ids if k != "BLOB"] if kind == "BLOB" else []})
-        # Read-decrypt check is mandatory before asserting verified_at in PostgreSQL.
-        if AESGCM(self._path(tenant, gens["KEY_VERSION"]).read_bytes()).decrypt(
-                encrypted[:12], encrypted[12:], aad) != data:
-            raise StorageError("DECRYPT_VERIFICATION_FAILED")
-        self._register(tenant, records)
+        records, written = [], []
+        try:
+            for kind, contents in physical.items():
+                self._write(tenant, gens[kind], contents)
+                written.append(gens[kind])
+                logical = data if kind == "BLOB" else contents
+                records.append({"resource_id": ids[kind], "kind": kind,
+                                "storage_generation": gens[kind], "storage_locator": gens[kind],
+                                "digest": _sha(logical), "byte_length": str(len(logical)),
+                                "dependencies": [ids[k] for k in ids if k != "BLOB"] if kind == "BLOB" else []})
+            # Read-decrypt check is mandatory before asserting verified_at in PostgreSQL.
+            if AESGCM(self._path(tenant, gens["KEY_VERSION"]).read_bytes()).decrypt(
+                    encrypted[:12], encrypted[12:], aad) != data:
+                raise StorageError("DECRYPT_VERIFICATION_FAILED")
+        except BaseException:
+            # Nothing references these fresh, never-registered generations.
+            self._discard(tenant, written)
+            raise
+        try:
+            self._register(tenant, records)
+        except BaseException:
+            # Audit finding I07: a refused registration (e.g. STORAGE_QUOTA_EXCEEDED)
+            # left four orphaned files that no janitor job could ever find, so disk
+            # use kept growing while the quota reported full. Discard them only when
+            # the database proves the blob was never registered.
+            if self._unregistered(tenant, ids["BLOB"]):
+                self._discard(tenant, written)
+            raise
         return {"blob_id": ids["BLOB"], "storage_generation": gens["BLOB"], "sha256": _sha(data),
                 "byte_length": str(len(data)), "media_type": media_type}
+
+    def _discard(self, tenant, generations):
+        for generation in generations:
+            try:
+                self._path(tenant, generation).unlink(missing_ok=True)
+            except OSError:
+                pass
+
+    def _unregistered(self, tenant, blob_id):
+        """True only when PostgreSQL proves no registration exists for the blob."""
+        try:
+            self._records(tenant, blob_id)
+        except psycopg.errors.RaiseException as exc:
+            return exc.diag.message_primary == "NOT_FOUND"
+        except Exception:
+            return False
+        return False
 
     stage = register_bytes
 
@@ -246,10 +278,47 @@ def serve(root, dsn, token, host="0.0.0.0", port=8092):
     ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 
-def run_janitor(root, dsn, once=False):
-    """Delete only durable, fenced jobs; failures leave DELETING and retry safely."""
+def collect_garbage(dsn, batch=200):
+    """Schedule deletion of unreferenced, retention-expired resources (spec R25).
+
+    Candidates come from a janitor-only listing. mark_for_delete and its trigger
+    re-check retention, active pins and every retained reference under the
+    resource lock, so a concurrent pin or reference simply skips the candidate.
+    A BLOB goes first; its key/metadata/decoder become eligible once it is gone.
+    """
+    with psycopg.connect(dsn, row_factory=dict_row) as conn:
+        candidates = conn.execute("select * from steerarco.garbage_collection_candidates(%s)", (batch,)).fetchall()
+    marked = 0
+    if not candidates:
+        return marked
+    with psycopg.connect(dsn, autocommit=True) as conn:
+        for candidate in candidates:
+            try:
+                with conn.transaction():
+                    conn.execute("select set_config('steerarco.tenant_id',%s,true)", (str(candidate["tenant_id"]),))
+                    conn.execute("select steerarco.mark_for_delete(%s)", (candidate["resource_id"],))
+                marked += 1
+            except psycopg.Error:
+                continue
+    return marked
+
+
+def run_janitor(root, dsn, once=False, *, collect=False, collect_interval=60.0):
+    """Delete only durable, fenced jobs; failures leave DELETING and retry safely.
+
+    With collect=True the janitor also schedules garbage collection every
+    collect_interval seconds; completed deletions return their bytes to the
+    tenant's storage allocation.
+    """
     root = Path(root)
+    last_collection = None
     while True:
+        if collect and (last_collection is None or time.monotonic() - last_collection >= collect_interval):
+            last_collection = time.monotonic()
+            try:
+                collect_garbage(dsn)
+            except psycopg.Error:
+                pass  # Database unavailable; deletion jobs below fail closed too.
         with psycopg.connect(dsn, row_factory=dict_row) as conn:
             jobs = conn.execute("select * from steerarco.pending_deletions()").fetchall()
         for job in jobs:
@@ -280,12 +349,14 @@ def main():
     parser.add_argument("--root", default=os.environ.get("STEERARCO_STORE_ROOT", "/var/lib/steerarco/store"))
     parser.add_argument("--port", type=int, default=8092)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument("--no-collect", action="store_true",
+                        help="Only execute already scheduled deletions; do not schedule garbage collection.")
     args = parser.parse_args()
     dsn = os.environ["DATABASE_URL"]
     if args.mode == "serve":
         serve(args.root, dsn, os.environ.get("STEERARCO_STORE_TOKEN", ""), port=args.port)
     else:
-        run_janitor(args.root, dsn, args.once)
+        run_janitor(args.root, dsn, args.once, collect=not args.no_collect)
 
 
 if __name__ == "__main__":

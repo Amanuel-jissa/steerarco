@@ -135,6 +135,23 @@ class LedgerAcceptance(unittest.TestCase):
         self.assertEqual('1',next(b for b in state['budgets'] if b['dimension']=='send_ops')['held'])
         self.assert_code('BUDGET_EXCEEDED',lambda:self.cmd('amend_budget',{'root_id':root2,'scope_id':scope2,'dimension':'send_ops','approved':'0'}))
 
+    def test_late_receipt_after_cancellation_keeps_root_cancelled(self):
+        # Audit finding I03: a legacy finish used to overwrite a newer
+        # cancellation with SUCCEEDED/QUIESCENT (or FAILED/QUIESCENT). The effect
+        # itself is still recorded and spent; only the task intent is preserved.
+        for outcome,state,spent in (('ACCEPTED','SUCCEEDED','1'),('NO_EFFECT','FAILED_NO_EFFECT','0')):
+            root,scope,c=self.root();p=self.operation(root,scope,c);self.commit(p);a=self.attempt(p)
+            self.cmd('cancel',{'root_id':root,'expected_revision':'1'})
+            self.assertEqual(state,self.finish(p,a,outcome)['state'])
+            after=self.api.snapshot(self.t,self.h,root)
+            self.assertEqual(('STOP_REQUESTED','CANCELLED'),(after['roots'][0]['lifecycle'],after['roots'][0]['outcome']))
+            send=next(b for b in after['budgets'] if b['dimension']=='send_ops')
+            self.assertEqual((spent,'0'),(send['spent'],send['held']))
+        # An uncancelled root still records its success.
+        root,scope,c=self.root();p=self.operation(root,scope,c);self.commit(p);a=self.attempt(p)
+        self.finish(p,a,'ACCEPTED')
+        self.assertEqual('SUCCEEDED',self.api.snapshot(self.t,self.h,root)['roots'][0]['outcome'])
+
     def test_command_binding_roles_rls_and_immutable_rows(self):
         root,scope,c=self.root();p=self.operation(root,scope,c);key=str(uuid4());payload={'operation_id':p['operation_id'],'binding_digest':p['binding_digest']}
         r1=self.cmd('reserve',payload,key=key);r2=self.cmd('reserve',payload,key=key);self.assertEqual(r1,r2)
