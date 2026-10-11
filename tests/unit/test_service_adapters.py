@@ -670,3 +670,64 @@ def test_untrusted_callback_values_are_rejected_and_read_primary_checks_authorit
     result = adapter.execute('github.repositories.get', {'repository': ISSUE['repository']}, CREDENTIAL,
                              'read-callback', before_primary=lambda: callback_calls.append(True))
     assert result.state == 'VERIFIED' and callback_calls == [True] and len(provider.calls) == 1
+
+
+class PreflightFailure(MemoryProvider):
+    """The update's preflight GET fails before the mutating request is sent."""
+    def __init__(self, failure):
+        super().__init__()
+        self.failure = failure
+
+    def __call__(self, method, url, headers, body, timeout, max_bytes):
+        if method == 'GET' and not self.effects and self.failure is not None:
+            self.calls.append({'method': method, 'url': url, 'headers': headers.copy(), 'body': body})
+            if self.failure == 'transport':
+                raise OSError('connection reset')
+            return response(status=self.failure)
+        return super().__call__(method, url, headers, body, timeout, max_bytes)
+
+
+@pytest.mark.parametrize('failure', [500, 502, 503, 'transport'])
+@pytest.mark.parametrize('service,action,args', [
+    ('github', 'github.issues.update', {**ISSUE, 'issue_number': '1', 'expected_updated_at': '2026-10-04T10:00:00Z'}),
+    ('google_calendar', 'google_calendar.events.update', {**EVENT, 'event_id': 'event1', 'expected_etag': 'etag-1'})])
+def test_update_preflight_failure_is_known_no_effect_not_permanent_uncertainty(failure, service, action, args):
+    # Before this fix a 5xx/timeout on the read-only preflight made the write
+    # UNKNOWN. Nothing was sent, so reconciliation could never resolve it and the
+    # operation held its budget forever.
+    provider = PreflightFailure(failure)
+    outcome = adapter_for(service, provider).execute(action, args, CREDENTIAL, 'preflight-failure')
+    assert outcome.state == 'NO_EFFECT' and not provider.effects
+    assert [call['method'] for call in provider.calls] == ['GET']
+    assert outcome.evidence['primary_request_sent'] is False and outcome.evidence['retry_permitted'] is False
+
+
+def test_existing_pull_request_blocks_update_as_known_no_effect():
+    provider = MemoryProvider()
+    provider.issues['1'] = {'number': 1, 'updated_at': '2026-10-04T10:00:00Z', 'pull_request': {}}
+    args = {**ISSUE, 'issue_number': '1', 'expected_updated_at': '2026-10-04T10:00:00Z'}
+    outcome = GitHubAdapter(provider).execute('github.issues.update', args, CREDENTIAL, 'pr-update')
+    assert outcome.state == 'NO_EFFECT' and not provider.effects
+
+
+def test_failure_after_primary_write_stays_unknown():
+    provider = MemoryProvider()
+    provider.write_status = 503
+    args = {**ISSUE, 'issue_number': '1', 'expected_updated_at': '2026-10-04T10:00:00Z'}
+    provider.issues['1'] = {'number': 1, 'updated_at': '2026-10-04T10:00:00Z'}
+    outcome = GitHubAdapter(provider).execute('github.issues.update', args, CREDENTIAL, 'post-write')
+    assert outcome.state == 'UNKNOWN' and len(provider.effects) == 1
+    assert outcome.evidence['primary_request_sent'] is True
+
+
+def test_hostile_nested_response_after_write_is_contained_as_unknown():
+    deep = b'[' * 200000 + b']' * 200000
+
+    class Hostile(MemoryProvider):
+        def __call__(self, method, url, headers, body, timeout, max_bytes):
+            result = super().__call__(method, url, headers, body, timeout, max_bytes)
+            return HttpResponse(200, {}, deep[:max_bytes]) if method == 'POST' else result
+
+    provider = Hostile()
+    outcome = GitHubAdapter(provider).execute('github.issues.create', ISSUE, CREDENTIAL, 'hostile')
+    assert outcome.state == 'UNKNOWN' and len(provider.effects) == 1

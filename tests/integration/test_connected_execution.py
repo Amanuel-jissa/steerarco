@@ -318,3 +318,44 @@ def test_restart_after_reservation_renews_only_expired_ticket_and_same_hold(env)
     assert ledger(env,scope,'write_ops')['spent']==1 and ledger(env,scope,'write_ops')['held']==0
     tickets=rows(env,'SELECT state FROM steerarco.tickets WHERE tenant_id=%s AND operation_id=%s',(h['tenant_id'],op['operation_id']))
     assert sorted(t['state'] for t in tickets)==['CONSUMED','REVOKED']
+
+
+@pytest.mark.parametrize('failure', ['credential', 'connection_revoked_after_admission'])
+def test_admitted_attempt_refused_before_provider_io_settles_no_effect_not_unknown(env, failure):
+    """After admission/charge, a refusal before any provider request is a known
+    no-effect outcome. It used to become OUTCOME_UNKNOWN, which kept the write
+    hold forever because there was nothing a reconciliation could observe."""
+    app,h,a,s,r,scope,p,c,b=prepare(env);approve(app,h,r)
+    original=b.connections.credentials
+    if failure=='credential':
+        def refuse(*args,**kwargs):raise ContractError('CREDENTIAL_INTEGRITY_FAILED')
+        b.connections.credentials=refuse
+    else:
+        original_preflight=b.connections.preflight;calls={'n':0}
+        def preflight(*args,**kwargs):
+            # ConnectedBroker preflights once before admission; the second call is
+            # the post-admission recheck inside ServiceConnections.dispatch.
+            calls['n']+=1
+            if calls['n']==2:raise KernelError('CONNECTION_REVOKED')
+            return original_preflight(*args,**kwargs)
+        b.connections.preflight=preflight
+    try:result=execute(app,a,r)
+    finally:b.connections.credentials=original
+    snap=app.snapshot(h,r);op=snap['operations'][0]
+    assert p.effects==[] and not any(call['method'] in ('POST','PATCH') for call in p.calls)
+    assert op['state']=='FAILED_NO_EFFECT' and len(snap['attempts'])==1
+    assert snap['receipts'][0]['evidence']['verified']['primary_request_sent'] is False
+    assert ledger(env,scope,'write_ops')['held']==0 and ledger(env,scope,'write_ops')['spent']==0
+    assert snap['roots'][0]['outcome']=='FAILED' and 'UNCERTAIN_EFFECT' not in snap['roots'][0]['health_flags']
+    # The operator panel must not ask for another review of a terminal failure.
+    assert result['workflow_status']=='FAILED_NO_EFFECT' and result['status']=='BLOCKED'
+
+
+def test_workflow_label_tracks_approval_and_uncertainty(env):
+    app,h,a,s,r,scope,p,c,b=prepare(env)
+    assert app.governed.status(h,r)['workflow_status']=='WAITING_REVIEW'
+    approve(app,h,r)
+    assert app.governed.status(h,r)['workflow_status']=='APPROVED'
+    p.lose_after_commit=True
+    execute(app,a,r)
+    assert app.governed.status(h,r)['workflow_status']=='UNCERTAIN' and len(p.effects)==1

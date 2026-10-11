@@ -390,14 +390,23 @@ class ServiceConnections:
         UNKNOWN; callers retain the original operation/holds and never retry it
         blindly. Trusted outcome observations, not planned effects, settle it.
         """
-        metadata = self.preflight(identity, connection_id, action, args, expected_revision)
-        self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_dispatch(%s,%s,%s,%s,%s)) AS result',
-                   (connection_id, int(expected_revision), action, Jsonb(args), _uuid(operation_id)))
-        adapter = self.adapter(metadata['service'])
-        prepared = adapter.prepare_request(action, args, operation_id).to_dict()
-        self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_request_match(%s,%s,%s)) AS result',
-                   (operation_id, Jsonb(prepared), metadata['config_digest']))
-        credential = self.credentials(identity, connection_id, expected_revision)
+        from .adapters import ProviderError
+        try:
+            metadata = self.preflight(identity, connection_id, action, args, expected_revision)
+            self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_dispatch(%s,%s,%s,%s,%s)) AS result',
+                       (connection_id, int(expected_revision), action, Jsonb(args), _uuid(operation_id)))
+            adapter = self.adapter(metadata['service'])
+            prepared = adapter.prepare_request(action, args, operation_id).to_dict()
+            self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_request_match(%s,%s,%s)) AS result',
+                       (operation_id, Jsonb(prepared), metadata['config_digest']))
+            credential = self.credentials(identity, connection_id, expected_revision)
+        except Exception as exc:
+            # The attempt was admitted and charged, but current authority,
+            # connection state, the stored credential or the database refused it
+            # before any provider request: nothing in this block performs provider
+            # I/O. That is a known no-effect outcome; reporting it as UNKNOWN
+            # would hold budget forever with nothing to reconcile.
+            return self._not_sent(action, operation_id, exc)
         def before_primary():
             # An update's provider preflight GET is not standing authority to
             # mutate afterward. Recheck current task/policy/connection at the
@@ -407,7 +416,22 @@ class ServiceConnections:
             current = self.preflight(identity, connection_id, action, args, expected_revision)
             self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_request_match(%s,%s,%s)) AS result',
                        (operation_id, Jsonb(prepared), current['config_digest']))
-        return adapter.execute(action, args, credential, operation_id, before_primary=before_primary)
+        try:
+            return adapter.execute(action, args, credential, operation_id, before_primary=before_primary)
+        except ProviderError as exc:
+            # execute() classifies every failure after its pure argument and
+            # credential checks itself; only those pre-I/O checks can raise here.
+            return self._not_sent(action, operation_id, exc)
+
+    @staticmethod
+    def _not_sent(action, operation_id, exc):
+        from .adapters import Outcome
+        code = getattr(exc, 'code', None)
+        return Outcome('NO_EFFECT', evidence={
+            'schema_version': 'steerarco.provider_observation/1', 'observer': 'server_http',
+            'action': action, 'operation_id': operation_id,
+            'reason': code if isinstance(code, str) else 'DISPATCH_PRECONDITION_FAILED',
+            'primary_request_sent': False, 'retry_permitted': False})
 
     def reconcile(self, identity, connection_id, action, args, operation_id, expected_revision, provider_id=None):
         """Trusted read-only observer after separately charged kernel admission.

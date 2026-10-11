@@ -321,20 +321,34 @@ class ServiceAdapter:
         normalized = self.validate(action, args)
         write = action not in self.read_actions
         prepared = self.prepare_request(action, normalized, operation_id)
-        token = _PRIMARY_REQUEST.set({'adapter': self, 'request': prepared, 'write': write,
-                                     'sent': False, 'calls': 0, 'reads': 0, 'egress': 0,
-                                     'before_primary': before_primary})
+        binding = {'adapter': self, 'request': prepared, 'write': write,
+                   'sent': False, 'calls': 0, 'reads': 0, 'egress': 0,
+                   'before_primary': before_primary}
+        token = _PRIMARY_REQUEST.set(binding)
+
+        def failed(reason, *, definitive=False):
+            # Only the primary (mutating) request can create a provider effect.
+            # If it never left this process -- for example an update's preflight
+            # GET failed with a 5xx or timed out, or the existing resource was
+            # rejected -- the outcome is known: no effect. Calling that UNKNOWN
+            # kept the operation's holds forever, because reconciliation can
+            # never observe a write that was not sent.
+            sent = binding['sent']
+            state = 'UNKNOWN' if write and sent and not definitive else 'NO_EFFECT'
+            return Outcome(state, evidence=self._evidence(action, normalized, operation_id,
+                           reason=reason, retry_permitted=False, primary_request_sent=sent))
         try:
             return self._execute(action, normalized, credential, operation_id)
         except ProviderError as exc:
             definitive = (exc.status in {400, 401, 403, 404, 405, 409, 412, 422, 429}
                           or exc.code in ('PROVIDER_REQUEST_BINDING_MISMATCH', 'CURRENT_DISPATCH_AUTHORITY_DENIED'))
-            state = 'NO_EFFECT' if not write or definitive else 'UNKNOWN'
-            return Outcome(state, evidence=self._evidence(action, normalized, operation_id,
-                          reason=exc.code, retry_permitted=False))
+            return failed(exc.code, definitive=definitive)
         except (ValueError, TypeError, AttributeError, KeyError, UnicodeError):
-            return Outcome('UNKNOWN' if write else 'NO_EFFECT', evidence=self._evidence(
-                action, normalized, operation_id, reason='INVALID_PROVIDER_RESPONSE', retry_permitted=False))
+            return failed('INVALID_PROVIDER_RESPONSE')
+        except Exception:
+            # e.g. RecursionError while decoding a hostile, deeply nested body.
+            # Never let it escape: after a possible write it must stay UNKNOWN.
+            return failed('UNEXPECTED_PROVIDER_FAILURE')
         finally:
             _PRIMARY_REQUEST.reset(token)
 

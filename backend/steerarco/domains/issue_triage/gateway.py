@@ -69,9 +69,17 @@ class IssueTriageAdapter:
         r, s, ops = self._state(identity, root)
         states = [o['state'] for o in ops]
         completed = sum(state == 'SUCCEEDED' for state in states)
+        approved = {a['operation_id'] for a in s['approvals'] if a['decision'] == 'APPROVE'}
+        # Terminal and uncertain operation states take precedence. Previously a
+        # failed (no-effect) or uncertain action fell through to WAITING_REVIEW,
+        # telling the operator to review something that could never run again.
         if states and completed == len(states): fallback = 'SUCCEEDED'
+        elif any(state in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT') for state in states): fallback = 'UNCERTAIN'
+        elif any(state in ('FAILED_NO_EFFECT', 'CANCELLED_NO_ATTEMPT') for state in states):
+            fallback = 'PARTIAL_FAILURE' if completed else 'FAILED_NO_EFFECT'
         elif completed: fallback = 'PARTIAL_COMPLETION'
         elif any(state in ('RESERVED', 'DISPATCH_COMMITTED') for state in states): fallback = 'READY'
+        elif ops and all(o['operation_id'] in approved for o in ops): fallback = 'APPROVED'
         elif ops: fallback = 'WAITING_REVIEW'
         else: fallback = 'READY'
         return {'status': lifecycle_status(r, s, fallback), 'workflow_status': fallback,
