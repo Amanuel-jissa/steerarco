@@ -405,7 +405,10 @@ class ServiceConnections:
             # connection state, the stored credential or the database refused it
             # before any provider request: nothing in this block performs provider
             # I/O. That is a known no-effect outcome; reporting it as UNKNOWN
-            # would hold budget forever with nothing to reconcile.
+            # would hold budget forever with nothing to reconcile. Only the trusted
+            # SERVICE broker settles attempts; any other caller sees the refusal.
+            if identity.get('kind') != 'SERVICE':
+                raise
             return self._not_sent(action, operation_id, exc)
         def before_primary():
             # An update's provider preflight GET is not standing authority to
@@ -421,6 +424,8 @@ class ServiceConnections:
         except ProviderError as exc:
             # execute() classifies every failure after its pure argument and
             # credential checks itself; only those pre-I/O checks can raise here.
+            if identity.get('kind') != 'SERVICE':
+                raise
             return self._not_sent(action, operation_id, exc)
 
     @staticmethod
