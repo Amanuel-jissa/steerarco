@@ -13,7 +13,7 @@ Node 22, using the locked dependencies:
 
 | Check | Before | After |
 | --- | --- | --- |
-| Python unit | 699 pass | 726 pass |
+| Python unit | 699 pass | 729 pass |
 | PostgreSQL 18 integration | 164 pass | 173 pass |
 | M1 + live-integration browser workflows (Chromium) | 13 of 15 pass* | 15 of 15 pass* |
 | Operator-session + Google onboarding browser fixtures (Chromium) | 14 pass | 14 pass |
@@ -39,6 +39,7 @@ registry access), so it is verified by GitHub Actions instead (below).
 | Cancellation (I03) | A legacy finish overwrote a newer cancellation with `SUCCEEDED`/`FAILED`. | Migration 022: the root stays `STOP_REQUESTED`/`CANCELLED`; the effect and ledger settlement are still recorded. |
 | Storage (I02, I07, R25) | Deletions never returned bytes to `storage_quotas`; nothing scheduled deletions; refused staging left orphan files. | Migration 022 reclaims allocation on deletion; the janitor collects unreferenced, retention-expired resources every 60 s (`--no-collect` to disable); refused staging discards its files. |
 | Workflow label (I04) | Connected tasks showed `WAITING_REVIEW` after a failure or approval. | Labels now distinguish `APPROVED`, `UNCERTAIN`, `FAILED_NO_EFFECT` and `PARTIAL_FAILURE`. |
+| Gmail draft verification (live finding) | On a real Gmail account the draft was created exactly as approved, but SteerArco recorded `OUTCOME_UNKNOWN`: Gmail replaces a stored draft's Message-ID, and the readback required SteerArco's own Message-ID. Recipients, subject, body, Cc/Bcc and single-part checks all matched. | Drafts are attributed by the draft and message IDs returned for SteerArco's own create request (or the durable receipt) plus exact content; the Message-ID is still required for sent mail, which is not yet qualified live. The simulated Gmail in the walkthrough test now rewrites draft Message-IDs too. |
 | Agent status | An attempt still running under a live lease was reported `UNCERTAIN`, so agents and the SDK's `wait_for_review` stopped and reported an unknown outcome for work that then succeeded (seen as an intermittent CI failure on slower arm64 runners). | A live-lease attempt reports `IN_FLIGHT`; an expired, missing or unreadable lease, or a recorded uncertain effect, still reports `UNCERTAIN`. |
 | Sessions | The in-memory session map was never pruned; there was no way to sign out. | Expired sessions are pruned and the map is capped; `POST /v1/auth/logout` and a **Sign out** button end the session. |
 | OIDC | Tokens with random key IDs forced a JWKS download per request under a global lock. | Unknown-kid refreshes are limited to one per 30 s. |

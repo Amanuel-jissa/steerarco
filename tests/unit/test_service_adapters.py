@@ -585,6 +585,51 @@ def test_gmail_draft_message_identifier_must_match_when_primary_receipt_supplies
     assert outcome.state == 'UNKNOWN' and len(provider.effects) == 1
 
 
+def _replace_message_id(raw, value):
+    from email import policy as email_policy
+    from email.parser import BytesParser
+    message = BytesParser(policy=email_policy.default).parsebytes(base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)))
+    del message['Message-ID']
+    message['Message-ID'] = value
+    return base64.urlsafe_b64encode(message.as_bytes()).decode().rstrip('=')
+
+
+@pytest.mark.parametrize('action,expected', [('gmail.drafts.create', 'VERIFIED'), ('gmail.messages.send', 'UNKNOWN')])
+def test_gmail_rewritten_message_id_verifies_drafts_only(action, expected):
+    """Live Gmail replaced the Message-ID of a stored draft; content still matched."""
+    provider = MemoryProvider()
+    def transport(*args):
+        result = provider(*args)
+        if args[0] == 'GET' and provider.effects:
+            data = json.loads(result.body)
+            holder = data['message'] if 'message' in data else data
+            holder['raw'] = _replace_message_id(holder['raw'], '<CAgmail-assigned@mail.gmail.com>')
+            return response(data)
+        return result
+    adapter = GmailAdapter(transport)
+    outcome = adapter.execute(action, MAIL, CREDENTIAL, 'gmail-assigned-message-id')
+    assert outcome.state == expected and len(provider.effects) == 1
+    if expected == 'VERIFIED':
+        assert outcome.receipt == 'draft_saved'
+        reconciled = adapter.reconcile(action, MAIL, CREDENTIAL, 'gmail-assigned-message-id', provider_id=outcome.provider_id)
+        assert reconciled.state == 'VERIFIED' and len(provider.effects) == 1
+
+
+def test_gmail_draft_with_rewritten_message_id_still_requires_exact_content():
+    provider = MemoryProvider()
+    def transport(*args):
+        result = provider(*args)
+        if args[0] == 'GET' and provider.effects:
+            data = json.loads(result.body)
+            raw = _replace_message_id(data['message']['raw'], '<CAgmail-assigned@mail.gmail.com>')
+            text = base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)).replace(b'Subject: ', b'Subject: Changed ')
+            data['message']['raw'] = base64.urlsafe_b64encode(text).decode().rstrip('=')
+            return response(data)
+        return result
+    outcome = GmailAdapter(transport).execute('gmail.drafts.create', MAIL, CREDENTIAL, 'gmail-assigned-changed')
+    assert outcome.state == 'UNKNOWN' and len(provider.effects) == 1
+
+
 def test_exact_request_context_is_isolated_for_concurrent_use_of_one_adapter():
     provider = MemoryProvider()
     lock, barrier = threading.Lock(), threading.Barrier(2)

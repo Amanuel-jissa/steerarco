@@ -182,10 +182,15 @@ def test_changed_content_is_not_verified_with_a_renewed_token(scenario):
     assert len(s.provider.effects) == 1
 
 
-def test_different_operation_message_id_is_not_accepted(scenario):
+def test_draft_attribution_is_the_receipt_draft_id_plus_exact_content(scenario):
+    """Gmail replaces a stored draft's Message-ID (live run 2026-10-12), so a
+    draft is attributed by the draft ID from the durable receipt, and its
+    content must still match the approved arguments exactly."""
     s = scenario
-    s.provider.messages[s.context['provider_id']]['message']['raw'] = (
-        s.adapter._mail(MAIL, str(uuid4())))
+    stored = s.provider.messages[s.context['provider_id']]['message']
+    stored['raw'] = s.adapter._mail(MAIL, str(uuid4()))  # Gmail-assigned Message-ID
+    assert observe(s).state == 'VERIFIED'
+    stored['raw'] = s.adapter._mail({**MAIL, 'subject': MAIL['subject'] + ' (edited)'}, str(uuid4()))
     assert observe(s).state == 'UNKNOWN'
     assert len(s.provider.effects) == 1
 

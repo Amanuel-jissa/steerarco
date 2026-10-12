@@ -469,7 +469,15 @@ class GmailAdapter(GoogleAdapter):
         message.set_content(args['body'])
         return base64.urlsafe_b64encode(message.as_bytes()).decode().rstrip('=')
 
-    def _verify_mail(self, raw, args, operation_id):
+    def _verify_mail(self, raw, args, operation_id, *, draft=False):
+        """Readback must show exactly the approved message.
+
+        Gmail replaces the client Message-ID when it stores a draft (observed on
+        a live Gmail draft, 2026-10-12: every other check matched). A draft is
+        already bound to this operation by the draft and message identifiers
+        returned for our own authenticated create request (or retained in the
+        durable receipt), so the Message-ID is required only for sent mail.
+        """
         if not isinstance(raw, str) or len(raw) > 200000:
             raise ProviderError('OUTCOME_NOT_VERIFIED')
         try:
@@ -479,7 +487,8 @@ class GmailAdapter(GoogleAdapter):
             body = message.get_content()
             normalized = lambda value: value.replace('\r\n', '\n').replace('\r', '\n').rstrip('\n')
             valid = (sorted(recipients) == sorted(args['recipients']) and message['Subject'] == args['subject']
-                     and message['Message-ID'] == expected_id and not message.get('Cc') and not message.get('Bcc')
+                     and (draft or message['Message-ID'] == expected_id)
+                     and not message.get('Cc') and not message.get('Bcc')
                      and not message.is_multipart() and normalized(body) == normalized(args['body']))
         except Exception:
             valid = False
@@ -536,7 +545,7 @@ class GmailAdapter(GoogleAdapter):
             message = observed.get('message', {}) if draft else observed
             if observed.get('id') != identifier or (primary_message_id is not None and message.get('id') != primary_message_id):
                 raise ProviderError('OUTCOME_NOT_VERIFIED')
-            self._verify_mail(message.get('raw'), args, operation_id)
+            self._verify_mail(message.get('raw'), args, operation_id, draft=draft)
         except ProviderError:
             return Outcome('UNKNOWN', identifier, self._evidence(action, args, operation_id,
                            reason='READBACK_UNAVAILABLE_OR_CHANGED', retry_permitted=False,
@@ -554,7 +563,7 @@ class GmailAdapter(GoogleAdapter):
         if observed.get('id') != provider_id:
             raise ProviderError('OUTCOME_NOT_VERIFIED')
         message = observed.get('message', {}) if draft else observed
-        self._verify_mail(message.get('raw'), args, operation_id)
+        self._verify_mail(message.get('raw'), args, operation_id, draft=draft)
         return Outcome('VERIFIED', provider_id, self._evidence(action, args, operation_id,
                        reconciliation=True, content_verified=True, provider_accepted=True,
                        delivery_verified=False, retry_permitted=False), 'draft_saved' if draft else 'accepted')

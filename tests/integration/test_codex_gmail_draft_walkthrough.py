@@ -4,6 +4,8 @@ Gmail is a simulated transport (MemoryProvider); identities are local. This
 checks that the guide's exact policy, envelope, action names and approval order
 work with the kernel. It is not live Gmail, Codex or Google qualification.
 """
+from email import policy as email_policy
+from email.parser import BytesParser
 import base64
 from email import policy as email_policy
 from email.parser import BytesParser
@@ -93,7 +95,18 @@ def walkthrough(env, tmp_path):
     def transport(method, url, headers, body, timeout, max_bytes):
         if 'oauth2.googleapis.com/tokeninfo' in url:  # Scopes requested for a drafts-only connection.
             return response({'scope': 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose'})
-        return gmail(method, url, headers, body, timeout, max_bytes)
+        result = gmail(method, url, headers, body, timeout, max_bytes)
+        if method == 'GET' and '/drafts/' in url and gmail.effects:
+            # Real Gmail replaced the client Message-ID of the stored draft
+            # (live run, 2026-10-12); the simulation now does the same.
+            data = json.loads(result.body)
+            raw = data['message']['raw']
+            message = BytesParser(policy=email_policy.default).parsebytes(base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)))
+            del message['Message-ID']
+            message['Message-ID'] = '<CAgmail-assigned@mail.gmail.com>'
+            data['message']['raw'] = base64.urlsafe_b64encode(message.as_bytes()).decode().rstrip('=')
+            return response(data)
+        return result
     adapter = adapter_for('gmail', transport=transport)
     app = Application(env['db'], env['store'], 'test-key', mode='live-tenant', challenge_secret='test-secret',
                       authentication=SimpleNamespace())
