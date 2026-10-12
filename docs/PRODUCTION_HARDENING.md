@@ -29,6 +29,26 @@ they reuse one fixture document.
 The Compose stack itself cannot run in that environment (no Docker daemon or
 registry access), so it is verified by GitHub Actions instead (below).
 
+## Live qualification — Codex drafts a Gmail email (2026-10-12)
+
+Run by the operator on a MacBook Air (Docker Desktop, Codex CLI, Python 3.12)
+against a designated real Gmail account, following the Codex Gmail draft guide.
+
+| Run | Result |
+| --- | --- |
+| 1 | Draft created exactly as approved, but settled `OUTCOME_UNKNOWN`: Gmail replaced the draft's Message-ID, which the readback required. Reconciliation diagnostics: every other check matched. Retry was refused, nothing duplicated, nothing sent. Stays uncertain by design (a changed verifier may not settle older effects). |
+| 2 (after fix `9f308eb`) | `SUCCEEDED`; receipt `ACCEPTED`, `provider_outcome: VERIFIED`, `provider_receipt: draft_saved`, `content_verified: true`, `delivery_verified: false`. |
+
+Governance probes behaved as designed in both runs: wrong recipient refused
+(`RESOURCE_OUTSIDE_CONFIRMED_SCOPE`), dispatch before approval held at
+`WAITING_REVIEW`, `gmail.messages.send` refused, and a reused idempotency key
+with changed content refused (`COMMAND_HASH_MISMATCH`). Observations for the
+next round: Codex retried failed calls without being asked; pasted multi-line
+shell commands merged into single lines (`export` suffixes) and created a
+second, mismatched Compose project; sessions and Google access tokens expire
+after one hour with no refresh; Docker ran out of network address pools.
+`gmail.messages.send` remains unqualified live.
+
 ## Fixes
 
 | Area | Problem | Fix |
