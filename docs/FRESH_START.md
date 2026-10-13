@@ -80,7 +80,12 @@ Skip this part on a computer that never ran SteerArco.
    Pairing also replaces a leftover entry automatically, so this is optional.
 
 4. Delete the checkout folders you used before, for example
-   `~/steerarco-hardening-test`. Do **not** delete `~/steerarco-fresh`.
+   `~/steerarco-hardening-test`. Do **not** delete `~/steerarco-fresh`: Terminal A
+   is working inside it. This lists only the old folders:
+
+   ```sh
+   ls -d ~/*steerarco* ~/codex-steerarco-run 2>/dev/null | grep -v '/steerarco-fresh$'
+   ```
 5. Optional, for a completely fresh Google consent: remove the SteerArco app at
    [myaccount.google.com/connections](https://myaccount.google.com/connections).
 
@@ -280,6 +285,7 @@ scripts/live-compose.sh reset
 
 | You see | What it means | Do this |
 | --- | --- | --- |
+| `getcwd: cannot access parent directories: Operation not permitted` | The folder this Terminal window was in was moved to the Trash (often `~/steerarco-fresh` itself) | Open a new Terminal window. If `ls ~/steerarco-fresh` finds nothing, clone again (Part 1), then `cd ~/steerarco-fresh` and rerun the command |
 | `Docker is not answering` | Docker Desktop is closed, starting or stuck | Open Docker Desktop, wait for "Engine running", run the command again |
 | `Port 18020 is used by another Docker project` | An old SteerArco server is running | `scripts/live-compose.sh wipe-all` (Part 2), or `scripts/live-compose.sh doctor` for the exact stop command |
 | `Python 3.12 is required` | No Python 3.12 on this Mac | Install it from python.org and run **Install Certificates.command** |
