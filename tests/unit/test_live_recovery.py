@@ -16,6 +16,14 @@ recovery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recovery)
 
 
+@pytest.fixture(autouse=True)
+def _no_remembered_installation(tmp_path, monkeypatch):
+    """A developer's remembered live installation must not leak into these tests."""
+    monkeypatch.setattr(recovery, 'ROOT', tmp_path / 'checkout-without-remembered-settings')
+    for key in ('STEERARCO_LIVE_PROJECT', 'STEERARCO_LIVE_CONFIG_DIR', 'STEERARCO_LIVE_PORT'):
+        monkeypatch.delenv(key, raising=False)
+
+
 def uid():
     return str(uuid4())
 

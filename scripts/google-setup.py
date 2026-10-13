@@ -34,6 +34,7 @@ from uuid import UUID
 from steerarco.authentication import OIDCAuthentication
 from steerarco.contracts import strict_loads, uint63
 from steerarco.database import DIMENSIONS, fixture_ids
+from steerarco import live_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 ISSUER = 'https://accounts.google.com'
@@ -418,11 +419,19 @@ def write_configuration(root, config, operator_raw, api_raw, operator_mode, *, c
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config-dir', type=Path, default=Path(os.environ.get('STEERARCO_LIVE_CONFIG_DIR', ROOT / '.local/live')),
-                        help='Existing protected, never-provisioned live configuration directory')
+    parser.add_argument('--config-dir', type=Path, default=None,
+                        help='Existing protected, never-provisioned live configuration directory '
+                             '(default: the installation remembered by scripts/live-compose.sh)')
     args = parser.parse_args(argv)
     try:
-        if os.environ.get('STEERARCO_LIVE_PORT', '18020') != '18020':
+        try:
+            settings = live_settings.resolve(ROOT)
+        except live_settings.SettingsError as exc:
+            print('Google setup stopped: ' + exc.code + '. ' + exc.message)
+            return 1
+        if args.config_dir is None:
+            args.config_dir = Path(settings['STEERARCO_LIVE_CONFIG_DIR'])
+        if settings['STEERARCO_LIVE_PORT'] != '18020':
             raise SetupError('LOCAL_RUNTIME_PORT_18020_REQUIRED')
         with configuration_lock(args.config_dir):
             config, env, operator_raw, api_raw, operator_mode = first_run_configuration(args.config_dir)
@@ -447,7 +456,7 @@ def main(argv=None):
             write_configuration(args.config_dir, config, operator_raw, api_raw, operator_mode,
                                 client_id=client_id, client_secret=client_secret, subject=subject, enable_connectors=enable)
         print('Verified Google operator binding saved before provisioning. No database authority, tasks or budgets were changed.')
-        print('Next: scripts/live-compose.sh config --quiet; build api; then up -d --wait --wait-timeout 120 using the same selected configuration/project.')
+        print('Next: scripts/live-compose.sh build api, then scripts/live-compose.sh up -d --wait --wait-timeout 120')
         return 0
     except (EOFError, KeyboardInterrupt):
         print('Google setup cancelled. Configuration was not saved.')

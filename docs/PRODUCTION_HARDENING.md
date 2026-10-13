@@ -13,7 +13,7 @@ Node 22, using the locked dependencies:
 
 | Check | Before | After |
 | --- | --- | --- |
-| Python unit | 699 pass | 729 pass |
+| Python unit | 699 pass | 757 pass |
 | PostgreSQL 18 integration | 164 pass | 173 pass |
 | M1 + live-integration browser workflows (Chromium) | 13 of 15 pass* | 15 of 15 pass* |
 | Operator-session + Google onboarding browser fixtures (Chromium) | 14 pass | 14 pass |
@@ -60,6 +60,7 @@ after one hour with no refresh; Docker ran out of network address pools.
 | Storage (I02, I07, R25) | Deletions never returned bytes to `storage_quotas`; nothing scheduled deletions; refused staging left orphan files. | Migration 022 reclaims allocation on deletion; the janitor collects unreferenced, retention-expired resources every 60 s (`--no-collect` to disable); refused staging discards its files. |
 | Workflow label (I04) | Connected tasks showed `WAITING_REVIEW` after a failure or approval. | Labels now distinguish `APPROVED`, `UNCERTAIN`, `FAILED_NO_EFFECT` and `PARTIAL_FAILURE`. |
 | Gmail draft verification (live finding) | On a real Gmail account the draft was created exactly as approved, but SteerArco recorded `OUTCOME_UNKNOWN`: Gmail replaces a stored draft's Message-ID, and the readback required SteerArco's own Message-ID. Recipients, subject, body, Cc/Bcc and single-part checks all matched. | Drafts are attributed by the draft and message IDs returned for SteerArco's own create request (or the durable receipt) plus exact content; the Message-ID is still required for sent mail, which is not yet qualified live. The simulated Gmail in the walkthrough test now rewrites draft Message-IDs too. |
+| Live installation setup (live finding) | Every terminal needed four `STEERARCO_LIVE_*` exports. In the live test, pasted lines merged (`steerarco-live-codex-testexport`, port `18020export`), a second empty installation started with mismatched passwords, and port clashes and Docker network exhaustion had no diagnosis. | `init-config` and `remember` record the installation in `.local/live-install.env` (no secrets, parsed as data); later commands need no exports, and a disagreeing export is refused. New commands: `settings`, `doctor` (Docker, ports, network space, leftover projects, Python 3.12), `google-setup`, `reconcile`. Bash and Python resolve identically (tested, including Bash 3.2 compatibility mode). |
 | Agent status | An attempt still running under a live lease was reported `UNCERTAIN`, so agents and the SDK's `wait_for_review` stopped and reported an unknown outcome for work that then succeeded (seen as an intermittent CI failure on slower arm64 runners). | A live-lease attempt reports `IN_FLIGHT`; an expired, missing or unreadable lease, or a recorded uncertain effect, still reports `UNCERTAIN`. |
 | Sessions | The in-memory session map was never pruned; there was no way to sign out. | Expired sessions are pruned and the map is capped; `POST /v1/auth/logout` and a **Sign out** button end the session. |
 | OIDC | Tokens with random key IDs forced a JWKS download per request under a global lock. | Unknown-kid refreshes are limited to one per 30 s. |

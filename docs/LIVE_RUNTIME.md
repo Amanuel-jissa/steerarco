@@ -33,7 +33,7 @@ scripts/live-compose.sh up -d --wait --wait-timeout 120
 scripts/live-compose.sh ps
 ```
 
-The UI and `/health` are at `http://127.0.0.1:18020`. Set `STEERARCO_LIVE_PORT` for another loopback port. `STEERARCO_LIVE_PROJECT` defaults to `steerarco-live-test` and must begin with `steerarco-live`; `STEERARCO_LIVE_CONFIG_DIR` can select another protected configuration directory. The wrapper selects only this composition and retains the selected Docker runtime behavior from the existing helpers.
+The UI and `/health` are at `http://127.0.0.1:18020`. The project defaults to `steerarco-live-test` and must begin with `steerarco-live`; the settings folder defaults to `.local/live`. Choose others once with `init-config --project NAME --config-dir DIR [--port PORT]`. The choice is remembered in `.local/live-install.env` (no secrets, parsed as data), so later commands in any terminal need no `STEERARCO_LIVE_*` exports. For an installation created before this file existed, run `scripts/live-compose.sh remember --project NAME --config-dir DIR` once. An explicit `STEERARCO_LIVE_*` value that disagrees with the remembered installation is refused; open a new terminal or `unset` it. `scripts/live-compose.sh settings` shows the selection and `scripts/live-compose.sh doctor` checks Docker, ports, network address space and leftover projects. The wrapper selects only this composition and retains the selected Docker runtime behavior from the existing helpers.
 
 Use `config --quiet`; resolved `docker compose config` output can include env-file secrets. Do not paste that output, protected env files or Docker container environment inspection into evidence. `examples/live/*.env.example` document exact variable names with placeholders, not usable credentials.
 

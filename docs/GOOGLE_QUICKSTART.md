@@ -49,11 +49,17 @@ startup-only projects have already provisioned placeholder identities; editing
 their bootstrap files cannot replace those immutable database bindings.
 
 ```sh
-export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google"
-export STEERARCO_LIVE_PROJECT=steerarco-live-google
-export STEERARCO_LIVE_PORT=18020
-scripts/live-compose.sh init-config
+scripts/live-compose.sh doctor
+scripts/live-compose.sh init-config --project steerarco-live-google --config-dir .local/live-google
 ```
+
+`init-config` remembers the project, settings folder and port in
+`.local/live-install.env` (no secrets), so later commands in any Terminal window
+use the same installation without `export` lines. `scripts/live-compose.sh settings`
+shows which installation is selected. An older `export` that disagrees with the
+remembered installation is refused rather than starting a second, empty one.
+`doctor` checks Docker, the ports, Docker network space and leftover SteerArco
+projects, and prints the fix for each problem.
 
 Use another unused `live-*` directory and `steerarco-live*` project if these names
 have already been provisioned. Preserve existing installations and their history.
@@ -81,9 +87,11 @@ network proxy/CA policy. The wizard uses the same dependency versions declared i
 ## Verify the operator before provisioning
 
 ```sh
-PYTHONPATH=backend .venv/bin/python scripts/google-setup.py \
-  --config-dir "$STEERARCO_LIVE_CONFIG_DIR"
+scripts/live-compose.sh google-setup
 ```
+
+This runs `scripts/google-setup.py` with the `.venv` Python 3.12 and the remembered
+settings folder.
 
 The wizard requires confirmation that this configuration has **never provisioned
 a tenant**, displays its current quota ceilings, and reviews provider connectors.
@@ -149,7 +157,7 @@ available. A registered operator cannot be rebound by rerunning setup.
 
 ## Start, sign in and connect services
 
-Keep the same `STEERARCO_LIVE_CONFIG_DIR` and `STEERARCO_LIVE_PROJECT` selected:
+The remembered installation is selected automatically:
 
 ```sh
 scripts/live-compose.sh config --quiet
@@ -263,9 +271,7 @@ installation used in the recovery walkthrough:
 ```sh
 cd /Users/perfectoid/Downloads/steerarco-live-checkout
 git pull --ff-only origin codex/steerarco-agent-extensibility
-export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google-ready"
-export STEERARCO_LIVE_PROJECT=steerarco-live-google-ready
-export STEERARCO_LIVE_PORT=18020
+scripts/live-compose.sh remember --project steerarco-live-google-ready --config-dir .local/live-google-ready
 scripts/live-compose.sh build api
 scripts/live-compose.sh up -d --no-deps --force-recreate --wait --wait-timeout 120 api
 ```
