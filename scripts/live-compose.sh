@@ -247,6 +247,28 @@ find_setup_python() {
 
 # ---------------------------------------------------------------- doctor
 doctor_failures=0
+
+# Portable 20-second bound (macOS has no `timeout`): a stuck Docker Desktop must
+# produce a diagnosis, not a silent hang.
+docker_info() {
+  local output pid waited=0 status=0
+  output="$(mktemp "${TMPDIR:-/tmp}/steerarco-doctor.XXXXXX")"
+  scripts/dev-docker.sh info --format '{{.ServerVersion}} {{.OSType}}/{{.Architecture}}' >"$output" 2>/dev/null &
+  pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ "$waited" -ge "${STEERARCO_DOCTOR_TIMEOUT:-20}" ]; then
+      kill "$pid" 2>/dev/null || true
+      rm -f "$output"
+      return 124
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
+  wait "$pid" || status=$?
+  cat "$output"
+  rm -f "$output"
+  return "$status"
+}
 report() {
   local level="$1" message="$2" fix="${3:-}"
   printf '[%-4s] %s\n' "$level" "$message"
@@ -277,7 +299,9 @@ run_doctor() {
         'After init-config they are remembered automatically. For an existing installation run: scripts/live-compose.sh remember --project NAME --config-dir DIR'
     fi
     for key in STEERARCO_LIVE_PROJECT STEERARCO_LIVE_CONFIG_DIR; do
-      if looks_merged "${!key}"; then
+      source_name="source_$key"
+      # A remembered name was adopted deliberately; only typed values are suspect.
+      if [ "${!source_name}" = environment ] && looks_merged "${!key}"; then
         report WARN "$key ends in \"export\"" 'Two pasted lines may have run together. Check with scripts/live-compose.sh settings.'
       fi
     done
@@ -297,8 +321,15 @@ run_doctor() {
   if [ -r "$STEERARCO_CA_BUNDLE" ]; then report OK "TLS trust bundle readable ($STEERARCO_CA_BUNDLE)"
   else report FAIL "TLS trust bundle not readable ($STEERARCO_CA_BUNDLE)" 'Set STEERARCO_CA_BUNDLE to a readable PEM bundle (on a Mac: /etc/ssl/cert.pem).'; fi
 
-  if ! version="$(scripts/dev-docker.sh info --format '{{.ServerVersion}} {{.OSType}}/{{.Architecture}}' 2>/dev/null)"; then
+  printf '       Checking Docker (up to 20 seconds)...\n'
+  version="" docker_status=0
+  version="$(docker_info)" || docker_status=$?
+  if [ "$docker_status" = 124 ]; then
+    report FAIL 'Docker did not answer within 20 seconds' 'Docker Desktop may be starting, paused or stuck. Open it, wait for "Engine running" (or choose Restart), then run doctor again.'
+  elif [ "$docker_status" != 0 ] || [ -z "$version" ]; then
     report FAIL 'Docker engine is not reachable' 'Open Docker Desktop and wait until it says the engine is running, then run doctor again.'
+  fi
+  if [ "$docker_status" != 0 ] || [ -z "$version" ]; then
     printf '\n%s problem(s) found.\n' "$doctor_failures"
     return 1
   fi

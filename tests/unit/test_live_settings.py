@@ -119,6 +119,9 @@ with open(os.environ['FAKE_DOCKER_LOG'], 'a') as out:
 if args[:1] == ['info']:
     if os.environ.get('FAKE_OFFLINE'):
         sys.exit(1)
+    if os.environ.get('FAKE_HANG'):
+        import time
+        time.sleep(30)
     fmt = args[-1]
     print('28.4.0 linux/aarch64' if 'ServerVersion' in fmt else 'linux/aarch64')
 elif args[:1] == ['ps']:
@@ -295,6 +298,13 @@ def test_doctor_reports_port_holder_network_exhaustion_and_conflicts(launcher):
     assert conflict.returncode == 1 and 'differs from the remembered installation' in conflict.stdout
     offline, _ = run('doctor', FAKE_OFFLINE='1')
     assert offline.returncode == 1 and 'Open Docker Desktop' in offline.stdout
+    hung, _ = run('doctor', FAKE_HANG='1', STEERARCO_DOCTOR_TIMEOUT='2')
+    assert hung.returncode == 1 and 'did not answer within 20 seconds' in hung.stdout
+    # An adopted (remembered) name ending in "export" is not flagged again.
+    initialised(checkout / '.local/live-codex-testexport')
+    run('remember', '--project', 'steerarco-live-codex-testexport', '--config-dir', '.local/live-codex-testexport')
+    adopted, _ = run('doctor')
+    assert 'ends in "export"' not in adopted.stdout
 
 
 def test_reconcile_runs_inside_the_remembered_broker(launcher):
