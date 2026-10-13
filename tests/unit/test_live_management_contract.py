@@ -22,7 +22,7 @@ def test_openapi_components_are_valid_and_paths_are_actual_closed_management_sur
     assert SPEC['openapi'] == '3.1.0'
     for schema in SCHEMAS.values():
         jsonschema.Draft202012Validator.check_schema(schema)
-    assert len(SPEC['paths']) == 27
+    assert len(SPEC["paths"]) == 28
     assert SPEC['paths']['/auth/logout']['post']['security'] == [{'humanSession': [], 'csrf': []}]
     assert '/enrollment/artifact' in SPEC['paths']
     assert '/connections/{connection_id}/revoke' in SPEC['paths']

@@ -413,6 +413,37 @@ class GoogleAdapter(ServiceAdapter):
         _json(response)
         return {'provider_revoked': True}
 
+    def renew_access(self, credentials):
+        """Return (credentials with a fresh access token, lifetime in seconds).
+
+        Google access tokens expire after about an hour. The stored refresh
+        token of this exact grant obtains a new one for the server process only:
+        nothing is persisted, and the connection's revision, scopes and
+        restrictions are unchanged. This is connection maintenance at Google's
+        token endpoint, not a task effect; no task data is sent. Failures are
+        reported as one fixed code without provider bodies or credentials.
+        """
+        try:
+            values = {name: _text(credentials.get(name), name, 8192)
+                      for name in ('client_id', 'client_secret', 'refresh_token')}
+            body = urllib.parse.urlencode({**values, 'grant_type': 'refresh_token'}).encode()
+            response = self.transport('POST', 'https://oauth2.googleapis.com/token',
+                                      {'Accept': 'application/json',
+                                       'Content-Type': 'application/x-www-form-urlencoded'},
+                                      body, TIMEOUT_SECONDS, MAX_RESPONSE_BYTES)
+            if not isinstance(response, HttpResponse):
+                raise ProviderError('INVALID_PROVIDER_RESPONSE')
+            data = _json(response)
+            if not isinstance(data, dict) or str(data.get('token_type', 'Bearer')).lower() != 'bearer':
+                raise ProviderError('INVALID_PROVIDER_RESPONSE')
+            token = _text(data.get('access_token'), 'credentials', 8192)
+            lifetime = data.get('expires_in', 3600)
+            if type(lifetime) is not int:
+                lifetime = 3600
+        except Exception:
+            raise ProviderError('PROVIDER_TOKEN_RENEWAL_FAILED') from None
+        return {**credentials, 'access_token': token}, min(max(lifetime, 60), 86400)
+
 
 class GmailAdapter(GoogleAdapter):
     service = 'gmail'

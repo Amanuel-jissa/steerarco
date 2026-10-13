@@ -3804,6 +3804,144 @@
         "description": "Side-effect-free, current authenticated tenant read. Preview is never authorization or an approval; no budget is reset or provider contacted."
       }
     },
+    "/policies/suggestion/{agent_id}/{connection_id}": {
+      "get": {
+        "summary": "Draft narrow rules for one agent on one connection; nothing changes until a policy revision is saved",
+        "security": [
+          {
+            "humanSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authoritative current result. Registration, preview and connection are not task approval.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicySuggestion"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unauthenticated, forbidden, not found, stale/uncertain or invalid. No automatic mutating retry.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Sensitive and governance responses are no-store.",
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/templates": {
       "get": {
         "summary": "Inspect latest reusable restriction templates",
@@ -6250,6 +6388,26 @@
           }
         ],
         "description": "Google only, exact designated resource/action restrictions. Reconnect requires both connection_id and expected_revision, retaining the same verified account. No credential, client secret, owner/tenant identity or provider scope override is accepted."
+      },
+      "PolicySuggestion": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy",
+          "replaces_revision",
+          "replaces_existing"
+        ],
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/ScopeRules"
+          },
+          "replaces_revision": {
+            "$ref": "#/components/schemas/UInt63"
+          },
+          "replaces_existing": {
+            "type": "boolean"
+          }
+        }
       }
     }
   },

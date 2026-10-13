@@ -6,6 +6,19 @@ or allocate a second budget. The compiler narrows the existing `steerarco.task/1
 contract, and PostgreSQL remains authoritative for scopes, ancestor budgets,
 exact immutable approvals, operation identities and outcome evidence.
 
+## Quick setup
+
+`GET /v1/policies/suggestion/{agent_id}/{connection_id}` (owner/admin) returns
+a draft policy for one active agent on one active Gmail/Calendar connection,
+built from that connection's own restrictions: its allowed actions plus
+`task.observe`, its account, recipients or calendars, its provider destination,
+`read` plus the write/send permissions those actions need, and per-task ceilings
+(`read_calls` 10, `write_ops` 4 when writes are allowed, `send_ops` 1 when sends
+are allowed, `attempt_calls` 12, `app_egress_bytes` 262144). Nothing changes
+until the operator reviews it and publishes it with `POST /v1/policies`. The
+dashboard's **Quick setup** card fills the structured editor from this draft.
+Because rules apply to the whole tenant, saving it replaces earlier rules.
+
 ## Policy and template API
 
 All endpoints derive tenant and principal from authenticated server context.

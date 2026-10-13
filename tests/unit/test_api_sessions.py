@@ -112,3 +112,51 @@ def test_operator_ui_cannot_be_framed(server, tmp_path, monkeypatch):
     with build_opener(ProxyHandler({})).open(base + '/', timeout=5) as response:
         assert response.headers['X-Frame-Options'] == 'DENY'
         assert "frame-ancestors 'none'" in response.headers['Content-Security-Policy']
+
+
+def test_operator_sessions_last_a_working_day_and_end_when_idle(server):
+    from steerarco import api
+    app, base, _ = server
+    assert api.SESSION_SECONDS == 12 * 3600 and api.SESSION_IDLE_SECONDS == 4 * 3600
+    status, headers, _ = post(base, '/v1/local/login', {'operator_key': KEY, 'tenant': 'a'})
+    assert status == 200 and 'Max-Age=43200' in headers['Set-Cookie']
+    cookie = headers['Set-Cookie'].split(';', 1)[0]
+    record = app.sessions[cookie.split('=', 1)[1]]
+    assert 12 * 3600 - 60 < record['expires'] - time.time() <= 12 * 3600
+    # Activity slides the idle deadline, but never past the absolute expiry.
+    record['idle_until'] = time.time() + 5
+    app.authenticate({'Cookie': cookie})
+    assert record['idle_until'] - time.time() > 4 * 3600 - 60
+    record['expires'] = time.time() + 30
+    app.authenticate({'Cookie': cookie})
+    assert record['idle_until'] <= record['expires']
+    # An idle session ends and is removed from memory.
+    record['idle_until'] = time.time() - 1
+    with pytest.raises(Exception, match='UNAUTHENTICATED'):
+        app.authenticate({'Cookie': cookie})
+    assert cookie.split('=', 1)[1] not in app.sessions
+
+
+def test_google_session_is_not_limited_to_the_one_hour_id_token(monkeypatch):
+    from types import SimpleNamespace
+    checked = []
+    auth = SimpleNamespace(
+        authenticate=lambda token: {'tenant_id': 't', 'principal_id': 'p', 'kind': 'HUMAN', 'name': 'Operator',
+                                    'expires': time.time() + 60, '_issuer': 'i', '_subject': 's'},
+        current=lambda record: checked.append(record['principal_id']))
+    app = Application(Database('unused'), None, None, 'fixture-challenge', mode='live-tenant', authentication=auth)
+    _, session = app.oidc_login({'token': 'verified-elsewhere'})
+    record = app.sessions[session]
+    assert record['expires'] - time.time() > 11 * 3600
+    assert app.authenticate({'Cookie': 'steerarco_session=' + session})['principal_id'] == 'p'
+    assert checked == ['p']  # Membership is still re-resolved on each request.
+
+
+@pytest.mark.parametrize('hours,minutes,expected', [('', '', (43200, 14400)), ('2', '30', (7200, 1800)),
+                                                    ('999', '1', (86400, 900)), ('x', '-5', (43200, 900))])
+def test_session_lifetime_configuration_is_bounded(monkeypatch, hours, minutes, expected):
+    from steerarco import api
+    monkeypatch.setenv('STEERARCO_SESSION_HOURS', hours)
+    monkeypatch.setenv('STEERARCO_SESSION_IDLE_MINUTES', minutes)
+    assert (api._session_setting('STEERARCO_SESSION_HOURS', 12, 1, 24) * 3600,
+            api._session_setting('STEERARCO_SESSION_IDLE_MINUTES', 240, 15, 1440) * 60) == expected

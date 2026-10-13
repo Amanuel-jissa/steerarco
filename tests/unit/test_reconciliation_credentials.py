@@ -34,9 +34,18 @@ def scenario(monkeypatch):
     renewed = {**old, 'access_token': 'renewed-fixture-token'}
     credentials = {'1': old, '3': renewed}
     provider = MemoryProvider()
-    reads, decryptions, gates = [], [], []
+    reads, decryptions, gates, renewals = [], [], [], []
+    # Google's token endpoint. By default it refuses (for example a revoked
+    # grant) so the stored-token / proven-newer-version fallback is exercised;
+    # tests of in-memory renewal set renewal['grant'] = True.
+    renewal = {'grant': False}
 
     def transport(method, url, headers, body, timeout, max_bytes):
+        if url == 'https://oauth2.googleapis.com/token':
+            renewals.append({'method': method, 'headers': dict(headers), 'body': body})
+            if not renewal['grant']:
+                return response({'error': 'invalid_grant'}, status=400)
+            return response({'access_token': 'renewed-in-memory-token', 'expires_in': 3599, 'token_type': 'Bearer'})
         if method == 'GET' and '/drafts/' in url:
             reads.append(headers['Authorization'])
             if headers['Authorization'] == 'Bearer ' + old['access_token']:
@@ -78,7 +87,8 @@ def scenario(monkeypatch):
         services=services, identity=identity, operation=operation,
         historical=historical, current=current, credentials=credentials,
         context=context, adapter=adapter, provider=provider,
-        reads=reads, decryptions=decryptions, gates=gates)
+        reads=reads, decryptions=decryptions, gates=gates,
+        renewals=renewals, renewal=renewal)
 
 
 def observe(s):
@@ -203,9 +213,33 @@ def test_changed_verifier_still_blocks_before_either_credential(scenario, monkey
     assert s.decryptions == [] and len(s.provider.effects) == 1
 
 
-def test_renewal_never_performs_automatic_oauth_or_mutating_retries(scenario):
+def test_reconciliation_renews_its_own_grant_in_memory_without_mutating_retries(scenario):
+    """The historical grant's refresh token renews access for this read only:
+    no newer version is decrypted, nothing is persisted, and the original
+    write is never repeated. Google's token endpoint receives no task data."""
     s = scenario
-    s.adapter.refresh = lambda *args: pytest.fail('Reconciliation must not refresh')
-    assert observe(s).state == 'VERIFIED'
+    s.renewal['grant'] = True
+    s.adapter.refresh = lambda *args: pytest.fail('Reconciliation must not use the persisted refresh route')
+    result = observe(s)
+    assert result.state == 'VERIFIED' and result.evidence['access_renewed'] is True
+    assert result.evidence['credential_revision_used'] == '1'
+    assert s.decryptions == [('1', s.operation)] and s.gates == []
+    assert s.reads[-1] == 'Bearer renewed-in-memory-token'
+    assert len(s.renewals) == 1 and 'Authorization' not in s.renewals[0]['headers']
+    assert b'grant_type=refresh_token' in s.renewals[0]['body'] and b'Exact' not in s.renewals[0]['body']
+    assert all(call['method'] == 'GET' for call in s.provider.calls[1:])
+    assert len(s.provider.effects) == 1
+    for secret in ('renewed-in-memory-token', 'fixture-grant', 'fixture-client-secret'):
+        assert secret not in json.dumps(result.evidence)
+    # The renewed token is reused from memory for the next read of the same grant.
+    assert observe(s).state == 'VERIFIED' and len(s.renewals) == 1
+
+
+def test_refused_renewal_falls_back_without_mutating_retries(scenario):
+    s = scenario
+    s.adapter.refresh = lambda *args: pytest.fail('Reconciliation must not use the persisted refresh route')
+    result = observe(s)
+    assert result.state == 'VERIFIED' and result.evidence['access_renewed'] is False
+    assert len(s.renewals) == 1
     assert all(call['method'] == 'GET' for call in s.provider.calls[1:])
     assert len(s.provider.effects) == 1

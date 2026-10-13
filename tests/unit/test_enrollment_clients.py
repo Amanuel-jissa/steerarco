@@ -89,7 +89,9 @@ class EnrollmentClientTests(unittest.TestCase):
 
     def test_unbound_mcp_has_only_proposal_interfaces_and_bounded_jsonrpc(self):
         mcp = GovernedMCP(None)
-        self.assertEqual({t['name'] for t in mcp.tools()}, {'steerarco_packages', 'steerarco_propose_task', 'steerarco_proposal'})
+        self.assertEqual({t['name'] for t in mcp.tools()}, {'steerarco_context', 'steerarco_packages', 'steerarco_propose_task',
+                                                          'steerarco_proposal', 'steerarco_status', 'steerarco_observations',
+                                                          'steerarco_submit_action'})
         incoming = io.BytesIO(b'{"jsonrpc":"2.0","method":"notifications/initialized"}\n'+
                              b'{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n')
         output = io.BytesIO()

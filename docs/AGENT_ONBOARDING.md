@@ -22,10 +22,13 @@ this pairing flow.
    agent type/name, and the self-hosted server address. Use HTTPS except for an
    explicit localhost/loopback development server. No public SteerArco deployment
    is assumed. Select **Create pairing command**.
-2. Copy the generated command to the agent's workstation. Python 3.12 is required.
-   The command downloads the versioned stdlib zipapp from that server, bounds its
-   size and checks the exact SHA-256 supplied in the authenticated dashboard
-   before running it. It installs only the SteerArco bridge. It does not install
+2. Copy the generated command to the agent's workstation. Python 3.12 or newer
+   is required; the command runs under the newest of `python3.14`, `python3.13`,
+   `python3.12` or `python3` that is at least 3.12 (a bare `python3` is often an
+   older system or Anaconda interpreter) and explains how to install Python if
+   none is found. It downloads the versioned stdlib zipapp from that server,
+   bounds its size and checks the exact SHA-256 supplied in the authenticated
+   dashboard before running it. It installs only the SteerArco bridge. It does not install
    or fork Codex/Claude, change shell approval settings or disable their security
    controls.
 3. The bridge prints a device fingerprint. Compare this fingerprint with the
@@ -50,14 +53,20 @@ the operator is reviewing. Concurrent redemptions produce one agent membership.
 
 Repeating the same copied installer command resumes its private local pairing
 state or reuses the registered identity without creating a second agent. It
-refuses to overwrite an existing unrelated `steerarco` MCP entry and keeps a
-private backup of prior configuration. A lost command-creation response requires
+never changes a `steerarco` MCP entry that SteerArco did not write
+(`EXISTING_MCP_CONFIGURATION`). An entry it wrote earlier is replaced when that
+pairing's credential file no longer exists (for example after a wipe); a
+still-working earlier pairing is kept (`EXISTING_STEERARCO_PAIRING`) unless the
+same command is run again with `--replace` added at the end. Replacement rewrites
+only the managed `command`/`args` values, preserving native per-tool settings,
+and keeps a private backup of the prior configuration. Marker comments left by
+`codex mcp remove steerarco` are cleaned up. A lost command-creation response requires
 a **new** dashboard request/idempotency key: raw claims are deliberately not
 cached in the database. The prior unused claim expires. A lost redemption
 response is uncertain; do not blindly redeem again. An operator creates a new
 pairing/reconnection after inspecting the existing enrollment.
 
-## SDK and fixed-root MCP
+## SDK and MCP tools
 
 Use `GovernedClient(server_url, token)` from `steerarco.agents`, or the existing
 `sdk/javascript/client.mjs`, for task proposals, status, bounded observations and
@@ -65,14 +74,28 @@ registered package action proposals. The HTTP server authenticates the enrolled
 identity on every request. It never trusts tenant/principal values, approvals or
 evidence supplied by the client.
 
-An unbound MCP process exposes only:
+The MCP bridge (artifact 0.4.0) exposes, without any root binding:
 
-- `steerarco_packages`
-- `steerarco_propose_task`
-- `steerarco_proposal`
+- `steerarco_context` — what the operator currently allows this agent to do:
+  usable connections with their current revision, permitted actions, designated
+  recipients/calendars, per-task limits and a ready `envelope_template`
+  (`GET /v1/agent/context`). Read-only; it grants nothing.
+- `steerarco_packages`, `steerarco_propose_task`, `steerarco_proposal` — as
+  before. `idempotency_key` is optional: without one, an identical envelope maps
+  to the same proposal and any change makes a new one.
+- `steerarco_status`, `steerarco_observations`, `steerarco_submit_action` —
+  each takes the `root_id` that `steerarco_proposal` reports once the operator
+  has accepted the proposal.
 
-After the operator accepts a proposal, delegates its existing typed root scope
-and confirms the contract, configure a separate MCP process for that root:
+Errors return the fixed reason code first, then one plain-language next step.
+The server checks every call exactly as for the HTTP SDK: an agent can act only
+on roots delegated to it after acceptance, within the confirmed scope, current
+Scope & Rules, connection restrictions and budgets, and exact approval is still
+required for every write and send. The operator can also prepare and run an
+approved task from the dashboard.
+
+`bind`/`unbind` remain for the older fixed-root mode, in which one MCP process
+serves one root and its task tools take no `root_id`:
 
 ```bash
 python3 /absolute/path/to/pinned-artifact.pyz bind \
@@ -81,29 +104,11 @@ python3 /absolute/path/to/pinned-artifact.pyz bind \
 ```
 
 The binding command updates only the managed MCP entry and preserves other
-configuration.
-Version 0.3.1 changes only the managed arguments and preserves native per-tool
-settings added after pairing. Existing 0.3.0 installations should use the
-[updated checkout binder](AGENT_BINDING_FIX.md) with the same credential and root;
-do not rewrite an integrity-pinned archive or remove tool approval settings. Restart the agent. The process now exposes only
-`steerarco_status`, `steerarco_observations` and `steerarco_submit_action` for
-that fixed root. Tools cannot supply another root or enroll another agent. Root
-configuration alone never grants confirmation or effect approval. Neither MCP
-mode exposes provider proxying, evidence writers, approvals, package installation,
-operator enrollment or broad shell execution. Untrusted document instructions
-remain data. The existing hosted fixed-root gateway is unchanged.
-
-A bound process cannot propose another task. To start the next task with the
-same enrollment, return the managed entry to proposal mode and restart the agent:
-
-```bash
-python3 /absolute/path/to/pinned-artifact.pyz unbind \
-  --credential-file /absolute/path/to/credential.json
-```
-
-`unbind` (bridge/artifact 0.3.2) removes only the managed `--root` argument; the
-same checks as `bind` apply, native settings are preserved and a backup of the
-previous file is kept. After the new task is confirmed, `bind` it as above.
+configuration and native per-tool settings; `unbind` removes only the managed
+`--root` argument. Restart the agent after either. Neither MCP mode exposes
+provider proxying, evidence writers, approvals, package installation, operator
+enrollment or broad shell execution. Untrusted document instructions remain data.
+The existing hosted fixed-root gateway is unchanged.
 
 The existing kernel checks tenant membership, original root authority,
 confirmation, scope ancestry, package revisions and exact operation approval.
@@ -138,15 +143,13 @@ Remote access is revoked separately in Connected Agents. Uninstall leaves the
 integrity-pinned artifact and protected original configuration backup for audit;
 those files can be deleted after verifying they are no longer used.
 
-For Codex or Claude reconnection, stop the old MCP process and record its existing
-root UUID, then run the matching local uninstall command above **before** running
-the dashboard's new pairing command. A new claim creates a new protected
-credential path; the installer refuses to replace an existing MCP entry. If
-uninstall reports `CONFIGURATION_CHANGED`, inspect the newer operator changes
-and resolve the managed entry explicitly. Do not overwrite unrelated settings.
-Complete the new device fingerprint approval, bind the new credential to the
-same previously confirmed root using `bind`, and restart the agent. Reconnection
-does not recreate that task, reset its budgets or renew revoked task authority.
+For Codex or Claude reconnection, quit the agent and run the dashboard's new
+pairing command. If the earlier pairing's files were deleted it is replaced
+automatically; if it still works, run the same command again with `--replace`
+added at the end, then revoke the old agent in Connected Agents. A new claim
+creates a new protected credential path. Restart the agent afterwards.
+Reconnection does not recreate a task, reset its budgets or renew revoked task
+authority.
 
 ## Isolation and secrets
 
@@ -174,7 +177,7 @@ tasks and migration files remain compatible. Stop writers before applying schema
 changes according to the existing startup/migration procedure. Do not drop the
 tables to uninstall: durable history and pending reconciliation must survive.
 
-The bridge artifact version is `0.3.2`; its exact source-dependent SHA-256 appears
+The bridge artifact version is `0.4.0`; its exact source-dependent SHA-256 appears
 in each generated command and the artifact metadata. The archive contains only
 the existing HTTP client and bridge/installer modules, without server credentials,
 provider adapters or administration code. Every changed archive gets a different

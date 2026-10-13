@@ -19,7 +19,12 @@ export async function api<T>(path: string, init: RequestInit = {}, kernelRecord 
   const response = await fetch(`/v1${path}`, { ...init, credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf, 'Accept': 'application/json', ...(token ? { 'Authorization': `Bearer ${token}` } : {}), ...init.headers }, cache: 'no-store' });
   const raw = await response.text();
   const value = strictParse(raw) as Record<string, unknown>;
-  if (!response.ok) throw new Error(String(value.reason_code ?? value.code ?? value.detail ?? `Request failed (${response.status})`));
+  if (!response.ok) {
+    const error = new Error(String(value.reason_code ?? value.code ?? value.detail ?? `Request failed (${response.status})`)) as Error & { detail?: string };
+    // Rule refusals carry a fixed list of reasons after ': ' in message.
+    if (typeof value.message === 'string' && value.message.includes(': ')) error.detail = value.message.split(': ').slice(1).join(': ');
+    throw error;
+  }
   if (kernelRecord && typeof value.schema_version === 'string') validateRecord(value);
   return value as T;
 }
@@ -37,6 +42,8 @@ export interface ConnectedAgent { agent_id: string; name: string; agent_type: st
 export interface Enrollment { enrollment_id: string; revision?: string; expires_at: string; command?: string; artifact?: {version: string; integrity: string; sha256: string}; state: string; device_fingerprint?: string | null }
 export interface ScopePolicy { schema_version: 'steerarco.scope_rules/1'; name: string; agents: string[]; connections: string[]; packages: string[]; actions: string[]; accounts: string[]; repositories: string[]; calendars: string[]; document_ids: string[]; recipients: string[]; destinations: string[]; permissions: string[]; budgets: Record<string,string>; valid_from: string | null; valid_until: string | null; deadline: string | null; required_approval: string[]; prohibited_actions: string[] }
 export interface PolicyState { policy: ScopePolicy | null; revision: string; digest: string | null; server_time?: string }
+export interface PolicySuggestion { policy: ScopePolicy; replaces_revision: string; replaces_existing: boolean }
+export interface ProposalSummary { proposal_id: string; state: string; root_id: string | null; created_at: string | null; envelope_digest: string | null; proposer_id: string | null; proposer_name: string | null; package: string | null; service: string | null; connection_id: string | null; connection_revision: string | null; actions: string[]; recipients: string[]; subjects: string[] }
 export function command(path: string, parameters: Record<string, unknown>, revision: UInt = '1' as UInt, binding: string | null = null, challenge: string | null = null): Promise<CommandResult> {
   return api<CommandResult>(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ schema_version: 'steerarco.command/1', expected_revision: revision, binding_digest: binding, challenge, parameters }) });
 }

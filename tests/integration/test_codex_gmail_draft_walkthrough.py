@@ -64,9 +64,13 @@ class Bridge:
         return sorted(tool['name'] for tool in self.rpc('tools/list', {})['tools'])
 
     def call(self, name, arguments):
+        """('OK', result) or ('ERROR', reason code); the plain-language hint is in .last_error."""
         result = self.rpc('tools/call', {'name': name, 'arguments': arguments})
         text = result['content'][0]['text']
-        return ('ERROR', text) if result.get('isError') else ('OK', json.loads(text))
+        if result.get('isError'):
+            self.last_error = text
+            return ('ERROR', text.split(':', 1)[0].split(' (', 1)[0])
+        return ('OK', json.loads(text))
 
     def close(self):
         self.process.stdin.close()
@@ -187,10 +191,11 @@ def test_codex_gmail_draft_walkthrough_through_the_stdio_bridge(walkthrough):
     package = next(p for p in available if p['name'] == 'service_workflow')
     app.governed.mutate(human, '/agent/packages/install', str(uuid4()), {k: package[k] for k in ('name', 'version', 'digest')})
 
-    # Part 6a: unbound Codex sees only the three proposal tools and proposes the task.
+    # Part 6a: Codex (no root binding) proposes the task.
     unbound = Bridge(credential)
     try:
-        assert unbound.tools() == ['steerarco_packages', 'steerarco_proposal', 'steerarco_propose_task']
+        assert unbound.tools() == ['steerarco_context', 'steerarco_observations', 'steerarco_packages', 'steerarco_proposal',
+                                   'steerarco_propose_task', 'steerarco_status', 'steerarco_submit_action']
         state, listed = unbound.call('steerarco_packages', {})
         digest = next(p['digest'] for p in listed['packages'] if p['name'] == 'service_workflow')
         assert state == 'OK' and digest == package['digest']
@@ -213,7 +218,7 @@ def test_codex_gmail_draft_walkthrough_through_the_stdio_bridge(walkthrough):
         'schema_version': 'steerarco.command/1', 'expected_revision': '1', 'binding_digest': accepted['contract_digest'],
         'challenge': accepted['confirmation_challenge'], 'parameters': {'draft_digest': accepted['contract_digest']}})
 
-    # Part 6c: Codex restarted with its MCP entry bound to this one root.
+    # Part 6c: the older fixed-root mode (an MCP entry bound with --root) still works.
     bound = Bridge(credential, root)
     try:
         assert bound.tools() == ['steerarco_observations', 'steerarco_status', 'steerarco_submit_action']

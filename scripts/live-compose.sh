@@ -21,6 +21,9 @@ usage() {
   cat >&2 <<'TEXT'
 Usage: scripts/live-compose.sh COMMAND
 
+  setup [--project NAME] [--config-dir DIR]
+                      First run in one command: checks, Python environment,
+                      settings, Google sign-in setup, build and start
   init-config [--project NAME] [--config-dir DIR] [--port PORT]
                       Create protected settings once and remember them
   remember [--project NAME] [--config-dir DIR] [--port PORT]
@@ -29,6 +32,10 @@ Usage: scripts/live-compose.sh COMMAND
   doctor              Check Docker, ports, network space and settings
   google-setup        Run the Google setup wizard for this installation
   reconcile ARGS      Inspect or settle an uncertain connected operation
+  reset               Permanently delete THIS installation's containers, data
+                      volumes, settings folder and remembered settings
+  wipe-all            Permanently delete EVERY SteerArco Docker project, data
+                      volume and image on this computer, plus local agent files
   config --quiet | build api | up -d --wait | ps | logs | stop | down
                       Docker Compose commands for this installation
 TEXT
@@ -234,15 +241,40 @@ prepare_docker() {
   scripts/stage-build-ca.sh
 }
 
-find_setup_python() {
-  local candidate version
-  for candidate in "$root/.venv/bin/python" python3.12; do
-    if command -v "$candidate" >/dev/null 2>&1; then
-      version="$("$candidate" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || true)"
-      if [ "$version" = 3.12 ]; then printf '%s' "$candidate"; return 0; fi
+at_least_312() {
+  "$1" -c 'import sys; sys.exit(sys.version_info < (3, 12))' >/dev/null 2>&1
+}
+
+# A Python 3.12+ interpreter for creating .venv: 3.12 first (the tested
+# version), then newer ones. A bare python3 is often an older system or
+# Anaconda interpreter on a Mac, so it is used only if it is new enough.
+find_base_python() {
+  local candidate
+  for candidate in python3.12 python3.13 python3.14 python3; do
+    if command -v "$candidate" >/dev/null 2>&1 && at_least_312 "$candidate"; then
+      command -v "$candidate"
+      return 0
     fi
   done
   return 1
+}
+
+find_setup_python() {
+  if [ -x "$root/.venv/bin/python" ] && at_least_312 "$root/.venv/bin/python"; then
+    printf '%s' "$root/.venv/bin/python"
+    return 0
+  fi
+  find_base_python
+}
+
+# python.org Python on macOS has no system trust store until its "Install
+# Certificates" step; point it at the system bundle so the Google setup wizard
+# can verify Google's TLS certificates. Verification stays enabled.
+select_python_trust() {
+  if [ -z "${SSL_CERT_FILE:-}" ] && [ "$(uname -s)" = Darwin ] && [ -r /etc/ssl/cert.pem ]; then
+    SSL_CERT_FILE=/etc/ssl/cert.pem
+    export SSL_CERT_FILE
+  fi
 }
 
 # ---------------------------------------------------------------- doctor
@@ -368,6 +400,7 @@ run_doctor() {
 
   others="$(scripts/dev-docker.sh ps --format '{{.Label "com.docker.compose.project"}}' 2>/dev/null | grep '^steerarco' | sort -u | grep -vx -- "${STEERARCO_LIVE_PROJECT:-none}" || true)"
   if [ -n "$others" ]; then
+    # shellcheck disable=SC2016 # the command is printed for the operator, not run
     report WARN "Other SteerArco projects are running: $(printf '%s' "$others" | tr '\n' ' ')" \
       'They use memory and network space. Stop ones you are not using: docker stop $(docker ps -q --filter label=com.docker.compose.project=NAME)'
   fi
@@ -386,7 +419,7 @@ run_doctor() {
   if [ -f "$HOME/.codex/config.toml" ]; then
     managed="$(grep -c 'BEGIN STEERARCO MANAGED' "$HOME/.codex/config.toml" 2>/dev/null || true)"
     if [ "${managed:-0}" -gt 0 ]; then
-      report INFO 'Codex already has a SteerArco entry' 'Pairing a new agent needs the old one removed first: run the Uninstall line printed when it was paired.'
+      report INFO 'Codex already has a SteerArco entry' 'New pairing replaces it automatically when its files were deleted; otherwise add --replace to the pairing command.'
     fi
   fi
 
@@ -394,68 +427,20 @@ run_doctor() {
   printf '\nNo problems found.\n'
 }
 
-# ---------------------------------------------------------------- commands
-command="${1:-}"
-case "$command" in
-  ""|-h|--help|help) usage ;;
-  settings)
-    shift
-    [ "$#" = 0 ] || fail 'settings takes no options.'
-    resolve_settings
-    print_settings
-    exit 0 ;;
-  remember)
-    shift
-    parse_setting_flags "$@"
-    choose_settings
-    missing="$(missing_config_files)"
-    [ -z "$missing" ] || fail "Not remembered: $STEERARCO_LIVE_CONFIG_DIR is missing $missing. Point --config-dir at the folder init-config created."
-    write_remembered
-    printf 'Remembered this installation for %s:\n' "$root"
-    printf '  project %s, settings folder %s, port %s\n' "$STEERARCO_LIVE_PROJECT" "$STEERARCO_LIVE_CONFIG_DIR" "$STEERARCO_LIVE_PORT"
-    printf 'New Terminal windows no longer need export lines.\n'
-    exit 0 ;;
-  doctor)
-    shift
-    run_doctor
-    exit $? ;;
-  init-config)
-    shift
-    parse_setting_flags "$@"
-    # Explicit environment values that disagree with the remembered installation
-    # are the accidental case; flags are a deliberate switch.
-    if [ -z "$flag_project$flag_config_dir$flag_port" ]; then resolve_settings; fi
-    choose_settings
-    refuse_new_merged_names ;;
-  google-setup)
-    shift
-    resolve_settings
-    [ -z "$(missing_config_files)" ] || fail 'Run scripts/live-compose.sh init-config first.'
-    setup_python="$(find_setup_python)" || fail 'Python 3.12 is required for the setup wizard. Create the .venv as the guide describes, or install Python 3.12.'
-    exec env PYTHONPATH="$root/backend" "$setup_python" scripts/google-setup.py --config-dir "$STEERARCO_LIVE_CONFIG_DIR" "$@" ;;
-  reconcile)
-    shift
-    set -- exec -T connected-broker python scripts/reconcile-connected.py "$@"
-    resolve_settings ;;
-  *)
-    resolve_settings ;;
-esac
-
-prepare_docker
-
-if [ "$command" = init-config ]; then
-  # A local configuration generator needs only the pinned Python base, no host
-  # Python/dependencies and no network. It never prints generated credentials.
-  umask 077
-  mkdir -p "$STEERARCO_LIVE_CONFIG_DIR"
-  chmod 0700 "$STEERARCO_LIVE_CONFIG_DIR"
-  live_python_image="$(sed -n 's/^FROM \(python:[^ ]*\).*$/\1/p' Dockerfile)"
-  scripts/dev-docker.sh run --rm -i --platform "$STEERARCO_PLATFORM" \
-    --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
-    --user "$(id -u):$(id -g)" \
-    --mount "type=bind,src=$STEERARCO_LIVE_CONFIG_DIR,dst=/config" \
-    --mount "type=bind,src=$(pwd)/examples/live,dst=/examples,readonly" \
-    "$live_python_image" python -B - <<'PY'
+generate_config() {
+  (
+    # A local configuration generator needs only the pinned Python base, no host
+    # Python/dependencies and no network. It never prints generated credentials.
+    umask 077
+    mkdir -p "$STEERARCO_LIVE_CONFIG_DIR"
+    chmod 0700 "$STEERARCO_LIVE_CONFIG_DIR"
+    live_python_image="$(sed -n 's/^FROM \(python:[^ ]*\).*$/\1/p' Dockerfile)"
+    scripts/dev-docker.sh run --rm -i --platform "$STEERARCO_PLATFORM" \
+      --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+      --user "$(id -u):$(id -g)" \
+      --mount "type=bind,src=$STEERARCO_LIVE_CONFIG_DIR,dst=/config" \
+      --mount "type=bind,src=$(pwd)/examples/live,dst=/examples,readonly" \
+      "$live_python_image" python -B - <<'PY'
 import base64,json,os,secrets
 from pathlib import Path
 from uuid import uuid4
@@ -513,6 +498,276 @@ write('broker.env',{**common,'STEERARCO_CONNECTED_BROKER_DSN':'postgresql://live
     'STEERARCO_CONNECTION_KEY':credentials['connection_key']})
 print('Protected settings created or kept. Next, for Google sign-in: scripts/live-compose.sh google-setup (other identity providers: docs/LIVE_RUNTIME.md).')
 PY
+  )
+}
+
+# ---------------------------------------------------------------- setup
+# .venv with Python 3.12+ and the wizard's pinned dependencies. Creates or
+# completes it; never deletes an existing environment it did not create.
+ensure_venv() {
+  local base
+  if [ -e "$root/.venv" ] && ! { [ -x "$root/.venv/bin/python" ] && at_least_312 "$root/.venv/bin/python"; }; then
+    fail "The existing .venv folder does not use Python 3.12 or newer. Move it away (mv .venv .venv-old) and run this again."
+  fi
+  if [ ! -e "$root/.venv" ]; then
+    base="$(find_base_python)" || fail 'Python 3.12 is required. Install it from https://www.python.org/downloads/ (on a Mac, then run "Install Certificates.command" in its Applications folder) and run this again.'
+    printf '       Creating .venv with %s\n' "$base"
+    "$base" -m venv "$root/.venv" || fail 'Could not create .venv.'
+  fi
+  if ! "$root/.venv/bin/python" -c 'import cryptography, psycopg, jsonschema' >/dev/null 2>&1; then
+    printf '       Installing the setup wizard dependencies (a minute or two)...\n'
+    case "$(uname -s)" in
+      Darwin) "$root/.venv/bin/python" -m pip install --quiet --disable-pip-version-check "$root" ;;
+      *) "$root/.venv/bin/python" -m pip install --quiet --disable-pip-version-check --require-hashes -r "$root/requirements.lock" ;;
+    esac || fail 'Installing the Python dependencies failed. Check the network connection and run this again.'
+  fi
+}
+
+google_configured() {
+  grep -q '^STEERARCO_OIDC_ISSUER=https://accounts.google.com$' "$STEERARCO_LIVE_CONFIG_DIR/api.env" 2>/dev/null
+}
+
+wait_for_health() {
+  local tries=0
+  command -v curl >/dev/null 2>&1 || return 0
+  while [ "$tries" -lt 30 ]; do
+    if curl -fsS --max-time 3 "http://127.0.0.1:$STEERARCO_LIVE_PORT/health" >/dev/null 2>&1; then return 0; fi
+    sleep 2
+    tries=$((tries + 1))
+  done
+  return 1
+}
+
+step() { printf '\n[%s/6] %s\n' "$1" "$2"; }
+
+run_setup() {
+  local version holder port compose
+  printf 'SteerArco first-run setup for this checkout (%s)\n' "$root"
+  printf 'Every step is skipped when already done, so you can run this again after fixing a problem.\n'
+
+  step 1 'Checking this computer'
+  select_ca_bundle
+  [ -r "$STEERARCO_CA_BUNDLE" ] || fail "TLS trust bundle not readable ($STEERARCO_CA_BUNDLE). Set STEERARCO_CA_BUNDLE to a readable PEM bundle."
+  version="" docker_status=0
+  version="$(docker_info)" || docker_status=$?
+  if [ "$docker_status" != 0 ] || [ -z "$version" ]; then
+    fail 'Docker is not answering. Open Docker Desktop, wait until it says the engine is running, then run setup again.'
+  fi
+  printf '       Docker %s\n' "$version"
+  for port in "$STEERARCO_LIVE_PORT" 18025; do
+    if holder="$(port_holder "$port")"; then
+      case "$holder" in
+        "docker $STEERARCO_LIVE_PROJECT") ;;
+        docker\ *) fail "Port $port is used by another Docker project (${holder#docker }). Stop it first: scripts/live-compose.sh doctor shows how, or remove old installations with scripts/live-compose.sh wipe-all." ;;
+        *) fail "Port $port is used by ${holder#process }. Quit that program and run setup again." ;;
+      esac
+    fi
+  done
+  printf '       Ports %s and 18025 are available\n' "$STEERARCO_LIVE_PORT"
+
+  step 2 'Python environment for the Google setup wizard'
+  ensure_venv
+  printf '       %s\n' "$("$root/.venv/bin/python" --version 2>&1)"
+
+  step 3 'Protected settings'
+  if [ -z "$(missing_config_files)" ]; then
+    printf '       Already created in %s\n' "$STEERARCO_LIVE_CONFIG_DIR"
+  else
+    refuse_new_merged_names
+    prepare_docker
+    generate_config
+    [ -z "$(missing_config_files)" ] || fail 'Creating the protected settings failed. Nothing was remembered.'
+  fi
+  write_remembered
+  printf '       Remembered: project %s, settings folder %s, port %s\n' "$STEERARCO_LIVE_PROJECT" "$STEERARCO_LIVE_CONFIG_DIR" "$STEERARCO_LIVE_PORT"
+
+  step 4 'Google sign-in for the operator'
+  if google_configured; then
+    printf '       Already configured.\n'
+  else
+    printf '       Have your Google OAuth Web client ID and secret ready (docs/FRESH_START.md, part 3).\n'
+    printf '       Answer: FIRST RUN, then ENABLE DESIGNATED TEST CONNECTORS, then the client ID and the hidden secret.\n\n'
+    select_python_trust
+    if ! env PYTHONPATH="$root/backend" "$root/.venv/bin/python" scripts/google-setup.py --config-dir "$STEERARCO_LIVE_CONFIG_DIR"; then
+      fail 'Google setup did not finish (see the message above). Fix it and run scripts/live-compose.sh setup again; finished steps are skipped.'
+    fi
+    google_configured || fail 'Google setup did not save the operator binding. Run scripts/live-compose.sh setup again.'
+  fi
+
+  step 5 'Building and starting the server (the first build takes 5-10 minutes)'
+  prepare_docker
+  compose=(scripts/dev-docker.sh compose --project-name "$STEERARCO_LIVE_PROJECT" --file compose.live.yaml)
+  "${compose[@]}" config --quiet || fail 'The Compose configuration is invalid; see the message above.'
+  "${compose[@]}" build api || fail 'The build failed; see the message above. Run setup again after fixing it.'
+  "${compose[@]}" up -d --wait --wait-timeout 180 || fail 'The server did not become healthy. Show its logs with: scripts/live-compose.sh logs --tail=80'
+
+  step 6 'Checking the server'
+  wait_for_health || fail "The server is running but does not answer on port $STEERARCO_LIVE_PORT. Run scripts/live-compose.sh doctor."
+  printf '       Server answers at http://localhost:%s\n' "$STEERARCO_LIVE_PORT"
+  printf '\nSetup finished. Open http://localhost:%s in Chrome (exactly this address),\n' "$STEERARCO_LIVE_PORT"
+  printf 'click "Sign in with Google" and follow the "Get started" checklist.\n'
+  printf 'Stop the server with: scripts/live-compose.sh stop   (data is kept)\n'
+}
+
+confirm() {
+  # $1: exact phrase the operator must type. Reads the terminal (or stdin).
+  local answer=""
+  printf '\nType %s to continue (anything else cancels): ' "$1"
+  IFS= read -r answer || true
+  [ "$answer" = "$1" ] || fail 'Cancelled. Nothing was deleted.'
+}
+
+run_reset() {
+  resolve_settings
+  printf 'This permanently deletes the SteerArco installation "%s":\n' "$STEERARCO_LIVE_PROJECT"
+  printf '  - its containers, networks and data volumes (database, stored evidence, connection credentials)\n'
+  printf '  - its protected settings folder %s\n' "$STEERARCO_LIVE_CONFIG_DIR"
+  printf '  - the remembered settings in .local/live-install.env\n'
+  printf 'It does not touch other installations, your Google account or your agent configuration.\n'
+  confirm "$STEERARCO_LIVE_PROJECT"
+  remove_project "$STEERARCO_LIVE_PROJECT"
+  if [ -f "$STEERARCO_LIVE_CONFIG_DIR/operator-config.json" ] || [ -f "$STEERARCO_LIVE_CONFIG_DIR/credentials.json" ]; then
+    rm -rf "$STEERARCO_LIVE_CONFIG_DIR"
+    printf 'Deleted %s\n' "$STEERARCO_LIVE_CONFIG_DIR"
+  fi
+  rm -f "$remembered_file"
+  printf 'Installation %s removed. Start again with: scripts/live-compose.sh setup\n' "$STEERARCO_LIVE_PROJECT"
+}
+
+# Containers, then networks and volumes, found by the Compose project label.
+remove_project() {
+  local ids
+  ids="$(scripts/dev-docker.sh ps -aq --filter "label=com.docker.compose.project=$1" 2>/dev/null || true)"
+  # shellcheck disable=SC2086 # one container ID per word
+  if [ -n "$ids" ]; then scripts/dev-docker.sh rm -f $ids >/dev/null; fi
+  ids="$(scripts/dev-docker.sh network ls -q --filter "label=com.docker.compose.project=$1" 2>/dev/null || true)"
+  # shellcheck disable=SC2086
+  if [ -n "$ids" ]; then scripts/dev-docker.sh network rm $ids >/dev/null; fi
+  ids="$(scripts/dev-docker.sh volume ls -q --filter "label=com.docker.compose.project=$1" 2>/dev/null || true)"
+  # shellcheck disable=SC2086
+  if [ -n "$ids" ]; then scripts/dev-docker.sh volume rm $ids >/dev/null; fi
+  printf 'Removed Docker project %s\n' "$1"
+}
+
+steerarco_projects() {
+  {
+    scripts/dev-docker.sh ps -a --format '{{.Label "com.docker.compose.project"}}' 2>/dev/null || true
+    scripts/dev-docker.sh volume ls --format '{{.Label "com.docker.compose.project"}}' 2>/dev/null || true
+    scripts/dev-docker.sh network ls --format '{{.Label "com.docker.compose.project"}}' 2>/dev/null || true
+  } | grep '^steerarco' | sort -u || true
+}
+
+run_wipe_all() {
+  local projects images project agent_home folder remembered_folder
+  version="" docker_status=0
+  version="$(docker_info)" || docker_status=$?
+  if [ "$docker_status" != 0 ] || [ -z "$version" ]; then
+    fail 'Docker is not answering. Open Docker Desktop and run this again.'
+  fi
+  projects="$(steerarco_projects)"
+  images="$(scripts/dev-docker.sh image ls --format '{{.Repository}}:{{.Tag}}' 2>/dev/null | grep -E '^steerarco-(live|m1):' || true)"
+  agent_home="${STEERARCO_AGENT_HOME:-$HOME}/.local/share/steerarco"
+  remembered_folder=""
+  if (read_remembered) >/dev/null 2>&1; then
+    read_remembered
+    # shellcheck disable=SC2154 # assigned through printf -v in read_remembered
+    if [ "$have_remembered" = 1 ]; then remembered_folder="$remembered_STEERARCO_LIVE_CONFIG_DIR"; fi
+  fi
+  printf 'This permanently deletes every SteerArco installation on this computer:\n'
+  # shellcheck disable=SC2086 # one project or image per word
+  if [ -n "$projects" ]; then printf '  Docker projects (containers, networks, data volumes):\n'; printf '    %s\n' $projects; else printf '  Docker projects: none found\n'; fi
+  # shellcheck disable=SC2086
+  if [ -n "$images" ]; then printf '  Images (rebuilt by the next setup):\n'; printf '    %s\n' $images; fi
+  if [ -d "$agent_home" ]; then printf '  Local agent pairing files: %s\n' "$agent_home"; fi
+  printf '  This checkout'"'"'s remembered settings and settings folders under .local/\n'
+  printf 'It does not delete checkout folders, Docker itself, your Google account or Codex.\n'
+  confirm 'DELETE ALL STEERARCO DATA'
+  for project in $projects; do remove_project "$project"; done
+  # shellcheck disable=SC2086 # one image reference per word
+  if [ -n "$images" ]; then scripts/dev-docker.sh image rm $images >/dev/null 2>&1 || true; printf 'Removed SteerArco images\n'; fi
+  if [ -d "$agent_home" ]; then rm -rf "$agent_home"; printf 'Removed %s\n' "$agent_home"; fi
+  rm -f "$remembered_file"
+  for folder in "$remembered_folder" "$root"/.local/live*; do
+    if [ -d "$folder" ] && { [ -f "$folder/operator-config.json" ] || [ -f "$folder/credentials.json" ]; }; then
+      rm -rf "$folder"
+      printf 'Removed %s\n' "$folder"
+    fi
+  done
+  printf '\nDone. Remaining manual steps (see docs/FRESH_START.md, part 2):\n'
+  printf '  - delete old checkout folders you no longer need\n'
+  printf '  - remove the old Codex entry: codex mcp remove steerarco   (pairing also replaces it automatically)\n'
+  printf '  - optionally remove SteerArco at https://myaccount.google.com/connections\n'
+}
+
+# ---------------------------------------------------------------- commands
+command="${1:-}"
+case "$command" in
+  ""|-h|--help|help) usage ;;
+  settings)
+    shift
+    [ "$#" = 0 ] || fail 'settings takes no options.'
+    resolve_settings
+    print_settings
+    exit 0 ;;
+  remember)
+    shift
+    parse_setting_flags "$@"
+    choose_settings
+    missing="$(missing_config_files)"
+    [ -z "$missing" ] || fail "Not remembered: $STEERARCO_LIVE_CONFIG_DIR is missing $missing. Point --config-dir at the folder init-config created."
+    write_remembered
+    printf 'Remembered this installation for %s:\n' "$root"
+    printf '  project %s, settings folder %s, port %s\n' "$STEERARCO_LIVE_PROJECT" "$STEERARCO_LIVE_CONFIG_DIR" "$STEERARCO_LIVE_PORT"
+    printf 'New Terminal windows no longer need export lines.\n'
+    exit 0 ;;
+  doctor)
+    shift
+    run_doctor
+    exit $? ;;
+  init-config)
+    shift
+    parse_setting_flags "$@"
+    # Explicit environment values that disagree with the remembered installation
+    # are the accidental case; flags are a deliberate switch.
+    if [ -z "$flag_project$flag_config_dir$flag_port" ]; then resolve_settings; fi
+    choose_settings
+    refuse_new_merged_names ;;
+  google-setup)
+    shift
+    resolve_settings
+    [ -z "$(missing_config_files)" ] || fail 'Run scripts/live-compose.sh init-config first.'
+    ensure_venv
+    select_python_trust
+    exec env PYTHONPATH="$root/backend" "$root/.venv/bin/python" scripts/google-setup.py --config-dir "$STEERARCO_LIVE_CONFIG_DIR" "$@" ;;
+  setup)
+    shift
+    parse_setting_flags "$@"
+    if [ -z "$flag_project$flag_config_dir$flag_port" ]; then resolve_settings; fi
+    choose_settings
+    run_setup
+    exit 0 ;;
+  reset)
+    shift
+    [ "$#" = 0 ] || fail 'reset takes no options.'
+    run_reset
+    exit 0 ;;
+  wipe-all)
+    shift
+    [ "$#" = 0 ] || fail 'wipe-all takes no options.'
+    run_wipe_all
+    exit 0 ;;
+  reconcile)
+    shift
+    set -- exec -T connected-broker python scripts/reconcile-connected.py "$@"
+    resolve_settings ;;
+  *)
+    resolve_settings ;;
+esac
+
+prepare_docker
+
+if [ "$command" = init-config ]; then
+  generate_config
   missing="$(missing_config_files)"
   [ -z "$missing" ] || fail "init-config did not create: $missing. Nothing was remembered."
   write_remembered

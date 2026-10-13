@@ -187,6 +187,43 @@ def narrow_contract(contract, policy):
     return validate_record(value, 'Contract')
 
 
+SUGGESTED_DESTINATIONS = {'gmail': 'https://gmail.googleapis.com', 'google_calendar': 'https://www.googleapis.com'}
+
+
+def suggested_policy(agent_id, agent_name, connection):
+    """Narrow rules for one agent on one connection, for the operator to review.
+
+    Operators previously typed every field of the structured editor by hand.
+    This fills it from the connection's own restrictions; it is only a draft:
+    nothing changes until the operator saves it as a new policy revision.
+    Rules apply to the whole tenant, so the draft replaces earlier rules.
+    """
+    from .agent_context import permission
+    service = connection['service']
+    if service not in SUGGESTED_DESTINATIONS:
+        raise ContractError('UNSUPPORTED_SERVICE')
+    restrictions = connection['restrictions']
+    actions = [a for a in restrictions['actions'] if a in connection['actions']]
+    if connection.get('state') != 'ACTIVE' or not actions:
+        raise ContractError('CONNECTION_NOT_USABLE')
+    resources = restrictions['resources']
+    writes = any(permission(a) == 'write' for a in actions)
+    sends = any(permission(a) == 'send' for a in actions)
+    label = (agent_name or 'Agent')[:60] + ' with ' + {'gmail': 'Gmail', 'google_calendar': 'Google Calendar'}[service]
+    return validate_policy({
+        'schema_version': SCHEMA, 'name': (label + ' ' + connection['account']['id'])[:128],
+        'agents': [agent_id], 'connections': [connection['connection_id']], 'packages': ['service_workflow'],
+        'actions': sorted(set(actions) | {'task.observe'}), 'accounts': [connection['account']['id']],
+        'repositories': [], 'calendars': sorted(resources.get('calendars', [])) if service == 'google_calendar' else [],
+        'document_ids': [], 'recipients': sorted(resources.get('recipients', [])) if service == 'gmail' else [],
+        'destinations': [SUGGESTED_DESTINATIONS[service]],
+        'permissions': sorted({'read'} | {permission(a) for a in actions}),
+        # Per-task ceilings; each task is further limited to its own intents.
+        'budgets': {'read_calls': '10', 'write_ops': '4' if writes else '0', 'send_ops': '1' if sends else '0',
+                    'attempt_calls': '12', 'app_egress_bytes': '262144'},
+        'valid_from': None, 'valid_until': None, 'deadline': None, 'required_approval': [], 'prohibited_actions': []})
+
+
 class ScopeRules:
     def __init__(self, application):
         self.app = application
@@ -216,6 +253,19 @@ class ScopeRules:
             return self.current(identity)
         if path == '/templates':
             return {'templates': self._call(identity, 'scope_rules_read', 'templates', None)}
+        match = re.fullmatch(r'/policies/suggestion/([0-9a-f-]{36})/([0-9a-f-]{36})', path)
+        if match:
+            if identity.get('kind') != 'HUMAN':
+                raise ContractError('POLICY_DENIED')
+            agent_id, connection_id = str(UUID(match[1])), str(UUID(match[2]))
+            agent = next((a for a in self.app.enrollment.read(identity, '/agents')['agents']
+                          if a['agent_id'] == agent_id and a['status'] == 'ACTIVE'), None)
+            if agent is None:
+                raise ContractError('AGENT_NOT_ACTIVE')
+            connection = self.app.services.read(identity, '/connections/' + connection_id)
+            current = self.current(identity)
+            return {'policy': suggested_policy(agent_id, agent['name'], connection),
+                    'replaces_revision': current['revision'], 'replaces_existing': current.get('policy') is not None}
         raise ContractError('NOT_FOUND')
 
     def preview(self, identity, proposal, root_id=None):

@@ -8,6 +8,7 @@ from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler, Requ
 
 import pytest
 
+from steerarco import api
 from steerarco.api import Handler
 from steerarco.google_oauth import GoogleConfig
 from tests.unit.test_google_oauth import CONFIG, callback_inputs, setup
@@ -70,7 +71,7 @@ def test_cookie_security_depends_on_validated_deployment_not_request_headers(set
     session = cookie['steerarco_session']
     assert bool(session['secure']) is secure
     assert session['httponly'] and session['samesite'] == 'Strict'
-    assert session['path'] == '/' and session['max-age'] == '3600' and not session['domain']
+    assert session['path'] == '/' and session['max-age'] == str(api.SESSION_SECONDS) and not session['domain']
 
 
 def test_https_token_login_keeps_secure_cookie_despite_forwarded_http_headers(local_http):

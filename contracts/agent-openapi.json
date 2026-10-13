@@ -268,6 +268,83 @@
         }
       }
     },
+    "/agent/context": {
+      "get": {
+        "summary": "What this agent may do now and a ready task-envelope template; grants no authority",
+        "parameters": [],
+        "security": [
+          {
+            "agentBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/context/{agent_id}": {
+      "get": {
+        "summary": "Operator preview of one agent's context; grants no authority",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/agent/proposals": {
       "post": {
         "summary": "Propose an immutable task without authority",
@@ -321,6 +398,38 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/TaskEnvelope"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Newest task proposals for tenant owners/admins; envelopes remain untrusted data",
+        "parameters": [],
+        "security": [
+          {
+            "humanSession": [],
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current governed result. Proposal success is not effect success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Blocked, stale, changed, expired or uncertain operation; no automatic retry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
               }
             }
           }

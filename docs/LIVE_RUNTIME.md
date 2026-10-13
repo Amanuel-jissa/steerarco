@@ -6,6 +6,17 @@ The generated configuration intentionally disables provider connectors. The plac
 
 ## Prepare and start
 
+**Google sign-in, first run:** `scripts/live-compose.sh setup` checks Docker and
+ports, creates `.venv` (Python 3.12+), runs `init-config`, the Google setup
+wizard, `build api` and `up --wait`, and skips steps already done. See
+[FRESH_START.md](FRESH_START.md). `scripts/live-compose.sh reset` deletes this
+installation's containers, data volumes, settings folder and remembered
+settings after you type its project name; `scripts/live-compose.sh wipe-all`
+deletes every SteerArco Docker project, data volume and image plus local agent
+pairing files after you type `DELETE ALL STEERARCO DATA`. Both are permanent
+and meant for test installations. The sections below describe the individual
+steps and other identity providers.
+
 The recorded startup-only validation instance contains a synthetic operator and
 an unusable placeholder issuer. Preserve its evidence and volumes. For a real
 first run in this shared workspace, choose a separate `STEERARCO_LIVE_PROJECT`

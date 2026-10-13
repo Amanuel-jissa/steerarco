@@ -13,6 +13,8 @@ import json
 import os
 import re
 import secrets
+import threading
+import time
 from pathlib import Path
 from uuid import UUID, uuid5
 
@@ -181,11 +183,19 @@ class CredentialBox:
 
 
 class ServiceConnections:
-    def __init__(self, app, *, adapter_factory=None, credential_key=None):
+    # Renewed Google access tokens are reused until this many seconds before
+    # the lifetime Google reported. They live only in this process.
+    RENEWAL_MARGIN_SECONDS = 300
+    MAX_RENEWALS = 256
+
+    def __init__(self, app, *, adapter_factory=None, credential_key=None, clock=time.monotonic):
         self.app = app
         self.db = app.db
         self.adapter_factory = adapter_factory
         self.credential_key = credential_key
+        self._clock = clock
+        self._renewals = {}
+        self._renewal_lock = threading.Lock()
 
     @property
     def box(self):
@@ -383,6 +393,38 @@ class ServiceConnections:
                     (_uuid(connection_id), int(expected_revision), reconciliation_operation))
         return self.box.open(identity['tenant_id'], connection_id, encrypted)
 
+    def renewed(self, identity, connection_id, revision, service, credential):
+        """Return (credential, renewed) with a current Google access token.
+
+        Google access tokens last about an hour. Operators previously had to
+        use "Refresh health", which creates a new connection revision and so
+        stops every task pinned to the old one (CONNECTION_VERSION_CHANGED).
+        The stored refresh token of the same grant now renews access in this
+        trusted process only: nothing is persisted and the connection revision,
+        scopes, restrictions and every authority check are unchanged. Other
+        services, and grants without a refresh token, are returned unchanged.
+        """
+        if service not in ('gmail', 'google_calendar') or not all(
+                isinstance(credential.get(name), str) and credential.get(name)
+                for name in ('refresh_token', 'client_id', 'client_secret')):
+            return credential, False
+        key = (identity['tenant_id'], str(connection_id), str(revision),
+               hashlib.sha256(credential['refresh_token'].encode()).hexdigest())
+        now = self._clock()
+        with self._renewal_lock:
+            cached = self._renewals.get(key)
+            if cached is not None and cached[1] > now:
+                return {**credential, 'access_token': cached[0]}, True
+        fresh, lifetime = self.adapter(service).renew_access(credential)
+        validate_credential(fresh)
+        with self._renewal_lock:
+            for stale in [k for k, (_, until) in self._renewals.items() if until <= now]:
+                del self._renewals[stale]
+            while len(self._renewals) >= self.MAX_RENEWALS:
+                del self._renewals[min(self._renewals, key=lambda k: self._renewals[k][1])]
+            self._renewals[key] = (fresh['access_token'], now + max(0, lifetime - self.RENEWAL_MARGIN_SECONDS))
+        return fresh, True
+
     def dispatch(self, identity, connection_id, action, args, operation_id, expected_revision):
         """Trusted broker entry after *existing* durable admission and charge.
 
@@ -400,6 +442,9 @@ class ServiceConnections:
             self._call(identity, 'SELECT to_jsonb(steerarco.service_connection_request_match(%s,%s,%s)) AS result',
                        (operation_id, Jsonb(prepared), metadata['config_digest']))
             credential = self.credentials(identity, connection_id, expected_revision)
+            # Renewal happens before any request to the provider's data API, so a
+            # failed renewal is a known no-effect outcome like the checks above.
+            credential, _ = self.renewed(identity, connection_id, expected_revision, metadata['service'], credential)
         except Exception as exc:
             # The attempt was admitted and charged, but current authority,
             # connection state, the stored credential or the database refused it
@@ -456,25 +501,36 @@ class ServiceConnections:
         if self.decorate(context['metadata'])['config_digest'] != context['adapter_config_digest']:
             raise ContractError('APPROVED_ADAPTER_CONFIG_CHANGED')
         historical = self.credentials(identity, connection_id, expected_revision, reconciliation_operation=operation_id)
-        credential, credential_revision = self._reconciliation_credentials(
-            identity, connection_id, action, args, context['metadata'], historical, expected_revision)
+        # The historical grant's own refresh token renews its access in memory
+        # (same grant, so continuity needs no further proof). If Google refuses,
+        # fall back to the stored token or a proven newer version as before.
+        try:
+            credential, renewed = self.renewed(identity, connection_id, expected_revision, context['service'], historical)
+        except Exception:
+            credential, renewed = historical, False
+        if renewed:
+            credential_revision = str(expected_revision)
+        else:
+            credential, credential_revision = self._reconciliation_credentials(
+                identity, connection_id, action, args, context['metadata'], historical, expected_revision)
         outcome = self.adapter(context['service']).reconcile(
             action, args, credential, operation_id, provider_id=context['provider_id'])
         from dataclasses import replace
         return replace(outcome, evidence={**outcome.evidence,
             'historical_connection_revision': str(expected_revision),
-            'credential_revision_used': str(credential_revision)})
+            'credential_revision_used': str(credential_revision),
+            'access_renewed': renewed})
 
     def _reconciliation_credentials(self, identity, connection_id, action, args,
                                     historical_metadata, historical, expected_revision):
         """Observe one admitted operation with a proven renewal of its grant.
 
-        This does not refresh tokens, alter immutable versions/bindings, admit a
-        forward action or perform provider I/O. Google credentials can renew only
-        through operator connection management. An already verified, active newer
-        version may supply its access token when account/owner/scopes, OAuth client
-        and refresh token prove continuity. Rotation/reconnection without that
-        proof stays on the historical credential and may remain uncertain.
+        Used when in-memory renewal of the historical grant is unavailable. This
+        does not alter immutable versions/bindings, admit a forward action or
+        perform provider I/O. An already verified, active newer version may
+        supply its access token when account/owner/scopes, OAuth client and
+        refresh token prove continuity. Rotation/reconnection without that proof
+        stays on the historical credential and may remain uncertain.
         """
         fallback = (historical, str(expected_revision))
         if (historical_metadata['service'] not in ('gmail', 'google_calendar')

@@ -7,6 +7,8 @@ from __future__ import annotations
 import re
 from uuid import UUID, uuid4, uuid5
 from .contracts import ContractError, semantic_digest, validate_record
+from .database import KernelError
+from . import agent_context
 from .domains import available, resolve, package_digest
 from .domains.common import child_id
 from .package_registry import PackageRegistry, validate_envelope
@@ -98,8 +100,41 @@ class GovernedAPI:
         if destinations is not None:proposal['destinations']=destinations
         self.app.scope_rules.check(identity, proposal, root_id=root, require_approval=require_approval)
 
+    def agent_context(self, identity, agent_id):
+        """Read-only setup view for one agent; see agent_context.py."""
+        tenant, actor = self._ids(identity)
+        rules = self.app.scope_rules.current(identity)
+        policy = rules.get('policy')
+        connections = []
+        for connection_id in (policy or {}).get('connections', []):
+            try:
+                connections.append(self.app.services.read(identity, '/connections/' + connection_id))
+            except (ContractError, KernelError):
+                continue
+        packages = self.registry.list(tenant, actor)
+        anchors = self.app.db.scope_anchors(tenant, actor)
+        return agent_context.build(agent_id, policy, rules.get('revision'), packages, anchors, connections)
+
+    def proposals(self, identity):
+        human(identity)
+        tenant, actor = self._ids(identity)
+        rows = self.registry.recent_proposals(tenant, actor)
+        names = {agent['agent_id']: agent['name'] for agent in self.app.enrollment.read(identity, '/agents')['agents']}
+        names.setdefault(actor, 'You')
+        return {'proposals': [agent_context.summarize_proposal(row, names) for row in rows]}
+
     def read(self, identity, path):
         tenant, actor = self._ids(identity)
+        if path == '/agent/context':
+            if identity['kind'] != 'AGENT':
+                raise ContractError('AGENT_IDENTITY_REQUIRED')
+            return self.agent_context(identity, actor)
+        match = re.fullmatch(r'/agent/context/([0-9a-f-]{36})', path)
+        if match:
+            human(identity)  # Operator preview of what one agent will see.
+            return self.agent_context(identity, str(UUID(match[1])))
+        if path == '/agent/proposals':
+            return self.proposals(identity)
         if path == '/agent/packages':
             return {'packages': self.registry.list(tenant, actor)}
         if path == '/agent/packages/available':

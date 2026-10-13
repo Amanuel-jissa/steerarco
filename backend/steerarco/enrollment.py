@@ -18,7 +18,16 @@ from .agents.client import endpoint_url
 from .contracts import ContractError
 from .database import wire
 
-ARTIFACT_VERSION = '0.3.2'
+ARTIFACT_VERSION = '0.4.0'
+# The pairing command runs under the newest Python 3.12+ on PATH. A bare
+# `python3` is often an older system or Anaconda interpreter on a Mac; the
+# installed MCP entry then pointed at that interpreter. Extra arguments after
+# the claim (for example --replace) pass through to the installer.
+PYTHON_SELECTOR = ('for p in python3.14 python3.13 python3.12 python3; do '
+                   'if command -v "$p" >/dev/null 2>&1 && "$p" -c "import sys; sys.exit(sys.version_info < (3, 12))" 2>/dev/null; '
+                   'then exec "$p" "$@"; fi; done; '
+                   'echo "SteerArco pairing needs Python 3.12 or newer. Install it from https://www.python.org/downloads/ '
+                   'and run this command again." >&2; exit 1')
 AGENT_TYPES = ('codex', 'claude', 'http')
 
 
@@ -88,14 +97,15 @@ class Enrollment:
         # The command contains a short-lived one-use claim only. A separate
         # operator fingerprint approval is mandatory before credential issuance.
         bootstrap = ("import hashlib,os,pathlib,subprocess,sys,tempfile,urllib.request;"
-                     "u,h,s,c=sys.argv[1:];"
+                     "u,h,s,c,*x=sys.argv[1:];"
                      "b=urllib.request.urlopen(u,timeout=15).read(1048577);"
                      "(len(b)<=1048576 and hashlib.sha256(b).hexdigest()==h) or sys.exit('ARTIFACT_INTEGRITY');"
                      "d=pathlib.Path(os.environ.get('STEERARCO_AGENT_HOME',str(pathlib.Path.home())))/'.local/share/steerarco/artifacts';d.mkdir(parents=True,exist_ok=True,mode=448);"
                      "p=d/(h+'.pyz');f,t=tempfile.mkstemp(dir=d);os.close(f);pathlib.Path(t).write_bytes(b);os.chmod(t,384);os.replace(t,p);"
-                     "subprocess.run([sys.executable,str(p),'pair','--server',s,'--claim',c,'--artifact-digest',h],check=True)")
+                     "sys.exit(subprocess.run([sys.executable,str(p),'pair','--server',s,'--claim',c,'--artifact-digest',h]+x).returncode)")
         result['command'] = ' '.join(shlex.quote(v) for v in (
-            'python3', '-c', bootstrap, server_url+'/v1/enrollment/artifact', sha, server_url, claim))
+            'sh', '-c', PYTHON_SELECTOR, 'steerarco-pair', '-c', bootstrap,
+            server_url+'/v1/enrollment/artifact', sha, server_url, claim))
         result['artifact'] = {'version': ARTIFACT_VERSION, 'sha256': sha, 'integrity': 'sha256-pinned-zipapp'}
         return result
 
