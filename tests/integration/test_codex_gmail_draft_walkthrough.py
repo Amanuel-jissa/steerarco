@@ -4,6 +4,8 @@ Gmail is a simulated transport (MemoryProvider); identities are local. This
 checks that the guide's exact policy, envelope, action names and approval order
 work with the kernel. It is not live Gmail, Codex or Google qualification.
 """
+from email import policy as email_policy
+from email.parser import BytesParser
 import base64
 from email import policy as email_policy
 from email.parser import BytesParser
@@ -62,9 +64,13 @@ class Bridge:
         return sorted(tool['name'] for tool in self.rpc('tools/list', {})['tools'])
 
     def call(self, name, arguments):
+        """('OK', result) or ('ERROR', reason code); the plain-language hint is in .last_error."""
         result = self.rpc('tools/call', {'name': name, 'arguments': arguments})
         text = result['content'][0]['text']
-        return ('ERROR', text) if result.get('isError') else ('OK', json.loads(text))
+        if result.get('isError'):
+            self.last_error = text
+            return ('ERROR', text.split(':', 1)[0].split(' (', 1)[0])
+        return ('OK', json.loads(text))
 
     def close(self):
         self.process.stdin.close()
@@ -93,7 +99,18 @@ def walkthrough(env, tmp_path):
     def transport(method, url, headers, body, timeout, max_bytes):
         if 'oauth2.googleapis.com/tokeninfo' in url:  # Scopes requested for a drafts-only connection.
             return response({'scope': 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose'})
-        return gmail(method, url, headers, body, timeout, max_bytes)
+        result = gmail(method, url, headers, body, timeout, max_bytes)
+        if method == 'GET' and '/drafts/' in url and gmail.effects:
+            # Real Gmail replaced the client Message-ID of the stored draft
+            # (live run, 2026-10-12); the simulation now does the same.
+            data = json.loads(result.body)
+            raw = data['message']['raw']
+            message = BytesParser(policy=email_policy.default).parsebytes(base64.urlsafe_b64decode(raw + '=' * (-len(raw) % 4)))
+            del message['Message-ID']
+            message['Message-ID'] = '<CAgmail-assigned@mail.gmail.com>'
+            data['message']['raw'] = base64.urlsafe_b64encode(message.as_bytes()).decode().rstrip('=')
+            return response(data)
+        return result
     adapter = adapter_for('gmail', transport=transport)
     app = Application(env['db'], env['store'], 'test-key', mode='live-tenant', challenge_secret='test-secret',
                       authentication=SimpleNamespace())
@@ -174,10 +191,11 @@ def test_codex_gmail_draft_walkthrough_through_the_stdio_bridge(walkthrough):
     package = next(p for p in available if p['name'] == 'service_workflow')
     app.governed.mutate(human, '/agent/packages/install', str(uuid4()), {k: package[k] for k in ('name', 'version', 'digest')})
 
-    # Part 6a: unbound Codex sees only the three proposal tools and proposes the task.
+    # Part 6a: Codex (no root binding) proposes the task.
     unbound = Bridge(credential)
     try:
-        assert unbound.tools() == ['steerarco_packages', 'steerarco_proposal', 'steerarco_propose_task']
+        assert unbound.tools() == ['steerarco_context', 'steerarco_observations', 'steerarco_packages', 'steerarco_proposal',
+                                   'steerarco_propose_task', 'steerarco_status', 'steerarco_submit_action']
         state, listed = unbound.call('steerarco_packages', {})
         digest = next(p['digest'] for p in listed['packages'] if p['name'] == 'service_workflow')
         assert state == 'OK' and digest == package['digest']
@@ -200,7 +218,7 @@ def test_codex_gmail_draft_walkthrough_through_the_stdio_bridge(walkthrough):
         'schema_version': 'steerarco.command/1', 'expected_revision': '1', 'binding_digest': accepted['contract_digest'],
         'challenge': accepted['confirmation_challenge'], 'parameters': {'draft_digest': accepted['contract_digest']}})
 
-    # Part 6c: Codex restarted with its MCP entry bound to this one root.
+    # Part 6c: the older fixed-root mode (an MCP entry bound with --root) still works.
     bound = Bridge(credential, root)
     try:
         assert bound.tools() == ['steerarco_observations', 'steerarco_status', 'steerarco_submit_action']

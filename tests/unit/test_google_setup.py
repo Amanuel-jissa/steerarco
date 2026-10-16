@@ -25,6 +25,14 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location('steerarco_google_setup', ROOT / 'scripts/google-setup.py')
 setup = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(setup)
+@pytest.fixture(autouse=True)
+def _no_remembered_installation(tmp_path, monkeypatch):
+    """A developer's remembered live installation must not leak into these tests."""
+    monkeypatch.setattr(setup, 'ROOT', tmp_path / 'checkout-without-remembered-settings')
+    for key in ('STEERARCO_LIVE_PROJECT', 'STEERARCO_LIVE_CONFIG_DIR', 'STEERARCO_LIVE_PORT'):
+        monkeypatch.delenv(key, raising=False)
+
+
 CLIENT_ID = '123-designated.apps.googleusercontent.com'
 CLIENT_SECRET = 'GOCSPX-fixture_secret_0123456789'
 SUBJECT = '11223344556677889900'

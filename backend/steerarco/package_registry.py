@@ -82,7 +82,7 @@ class PackageRegistry:
         self.db = database if isinstance(database, Database) else Database(database)
 
     def _call(self, tenant: str, actor: str, function: str, *args: Any) -> Any:
-        if function not in ('package_registry_command', 'package_registry_read'):
+        if function not in ('package_registry_command', 'package_registry_read', 'package_registry_proposals'):
             raise ValueError('UNSUPPORTED_COMMAND')
         try:
             with self.db.connection(str(UUID(str(tenant))), str(UUID(str(actor)))) as conn:
@@ -139,3 +139,10 @@ class PackageRegistry:
 
     def check_active(self, tenant: str, actor: str, root_id: str) -> dict:
         return self.inspect(tenant, actor, root_id, 'active')
+
+    def recent_proposals(self, tenant: str, actor: str, limit: int = 10) -> list[dict]:
+        """Newest proposals for a tenant owner/admin (the same people who may
+        inspect and accept each one by ID). Envelopes remain untrusted data."""
+        if not isinstance(limit, int) or not 1 <= limit <= 20:
+            raise ValueError('INVALID_LIMIT')
+        return self._call(tenant, actor, 'package_registry_proposals', limit)

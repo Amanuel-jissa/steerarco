@@ -10,6 +10,7 @@ import os
 import re
 from pathlib import Path
 import secrets
+import shlex
 import sys
 import tempfile
 import time
@@ -21,7 +22,7 @@ from uuid import UUID
 from .client import GovernanceError, NoRedirect, endpoint_url, json_object
 
 MAX_BYTES = 1_048_576
-VERSION = '0.3.2'
+VERSION = '0.4.0'
 START = '# BEGIN STEERARCO MANAGED MCP v1'
 END = '# END STEERARCO MANAGED MCP v1'
 
@@ -84,22 +85,140 @@ def config_path(agent_type, home):
     raise ValueError('UNSUPPORTED_AGENT_TYPE')
 
 
-def install_config(agent_type, spec, *, home=None):
-    """Preserve every unrelated TOML byte/JSON value; refuse entry collisions."""
+def _without_root(arguments):
+    """Arguments with a fixed-root binding removed, for comparing pairings."""
+    if not isinstance(arguments, list):
+        return arguments
+    result = list(arguments)
+    if '--root' in result:
+        position = result.index('--root')
+        del result[position:position + 2]
+    return result
+
+
+def _credential_argument(entry):
+    arguments = entry.get('args') if isinstance(entry, dict) else None
+    if not isinstance(arguments, list) or arguments.count('--credential-file') != 1:
+        return None
+    position = arguments.index('--credential-file')
+    value = arguments[position + 1] if position + 1 < len(arguments) else None
+    return value if isinstance(value, str) and value else None
+
+
+def _same_pairing(entry, spec):
+    return (isinstance(entry, dict) and entry.get('command') == spec['command']
+            and _without_root(entry.get('args')) == _without_root(spec['args']))
+
+
+def _steerarco_shaped(entry):
+    """An entry this installer could have written (used where JSON has no markers)."""
+    if not isinstance(entry, dict) or not isinstance(entry.get('command'), str):
+        return False
+    arguments = entry.get('args')
+    if not isinstance(arguments, list) or any(not isinstance(value, str) for value in arguments):
+        return False
+    module = arguments[:2] == ['-m', 'steerarco.agents.mcp']
+    artifact = len(arguments) >= 2 and arguments[0].endswith('.pyz') and arguments[1] == 'mcp'
+    return (module or artifact) and _credential_argument(entry) is not None
+
+
+def _stale(entry):
+    """A previous pairing whose credential file is gone can never work again."""
+    credential = _credential_argument(entry)
+    return credential is not None and not Path(credential).exists()
+
+
+def _managed_table(text):
+    if text.count(START) != 1 or text.count(END) != 1:
+        raise ValueError('CONFIGURATION_CHANGED')
+    begin = text.index(START) + len(START)
+    end = text.index(END)
+    if end < begin:
+        raise ValueError('CONFIGURATION_CHANGED')
+    block = text[begin:end]
+    headers = list(re.finditer(r'(?m)^[ \t]*\[mcp_servers\.steerarco\][ \t]*(?:#.*)?$', block))
+    if len(headers) != 1:
+        raise ValueError('CONFIGURATION_CHANGED')
+    return begin, block, headers[0]
+
+
+def _value_span(text, begin, block, header, name, expected):
+    """Exact text extent of `name = value` in the managed table; value must equal expected."""
+    assignments = list(re.finditer(r'(?m)^[ \t]*' + name + r'[ \t]*=[ \t]*', block))
+    if len(assignments) != 1 or assignments[0].start() < header.end():
+        raise ValueError('CONFIGURATION_CHANGED')
+    if re.search(r'(?m)^[ \t]*\[', block[header.end():assignments[0].start()]):
+        raise ValueError('CONFIGURATION_CHANGED')
+    start = begin + assignments[0].end()
+    # tomllib identifies the complete value even with multiline arrays, comments
+    # or quoted brackets. No arbitrary TOML is serialized.
+    for offset, character in enumerate(text[start:begin + len(block)]):
+        if character not in ']"\'':
+            continue
+        try:
+            value = tomllib.loads(name + ' = ' + text[start:start + offset + 1])
+        except tomllib.TOMLDecodeError:
+            continue
+        if value == {name: expected}:
+            return start, start + offset + 1
+    raise ValueError('CONFIGURATION_CHANGED')
+
+
+def _codex_set(original, current, command, arguments):
+    """Replace only the managed command/args values, retaining every other byte."""
+    text = original.decode()
+    begin, block, header = _managed_table(text)
+    edits = []
+    if command != current.get('command'):
+        edits.append((_value_span(text, begin, block, header, 'command', current.get('command')), json.dumps(command)))
+    if arguments != current.get('args'):
+        edits.append((_value_span(text, begin, block, header, 'args', current.get('args')), json.dumps(arguments)))
+    changed = text
+    for (start, stop), value in sorted(edits, key=lambda item: item[0][0], reverse=True):
+        changed = changed[:start] + value + changed[stop:]
+    expected = copy.deepcopy(tomllib.loads(text))
+    expected['mcp_servers']['steerarco'].update(command=command, args=arguments)
+    if tomllib.loads(changed) != expected:
+        raise ValueError('CONFIGURATION_CHANGED')
+    return changed.encode()
+
+
+def install_config(agent_type, spec, *, home=None, replace=False):
+    """Preserve every unrelated TOML byte/JSON value; never adopt foreign entries.
+
+    An entry this installer wrote earlier is replaced when its credential file
+    no longer exists (a previous, wiped pairing) or when the operator passes
+    replace=True. An entry someone else wrote is never changed.
+    """
     home = Path(home or Path.home())
     path = config_path(agent_type, home)
     original = path.read_bytes() if path.exists() else b''
+    replaced = None
     if agent_type == 'codex':
         text = original.decode()
         parsed = tomllib.loads(text)
         current = parsed.get('mcp_servers', {}).get('steerarco')
         if current is not None:
-            if current == spec and START in text and END in text:
-                return {'path': str(path), 'spec': spec, 'agent_type': agent_type}
-            raise ValueError('EXISTING_MCP_CONFIGURATION')
-        block = ('\n'+START+'\n[mcp_servers.steerarco]\ncommand = '+json.dumps(spec['command'])+
-                 '\nargs = '+json.dumps(spec['args'])+'\n'+END+'\n')
-        changed = (text+block).encode()
+            managed = START in text and END in text
+            if managed and _same_pairing(current, spec):
+                # Already installed (possibly bound to a root): record what is there.
+                return {'path': str(path), 'spec': {'command': current['command'], 'args': list(current['args'])},
+                        'agent_type': agent_type}
+            if not managed:
+                raise ValueError('EXISTING_MCP_CONFIGURATION')
+            replaced = 'stale' if _stale(current) else 'previous' if replace else None
+            if replaced is None:
+                raise ValueError('EXISTING_STEERARCO_PAIRING')
+            changed = _codex_set(original, current, spec['command'], spec['args'])
+        else:
+            if START in text or END in text:
+                # Only our marker comments remain (for example after `codex mcp
+                # remove steerarco`); drop those two lines before appending.
+                text = ''.join(line for line in text.splitlines(keepends=True)
+                               if line.strip() not in (START, END))
+            block = ('\n'+START+'\n[mcp_servers.steerarco]\ncommand = '+json.dumps(spec['command'])+
+                     '\nargs = '+json.dumps(spec['args'])+'\n'+END+'\n')
+            changed = (text+block).encode()
     else:
         parsed = json_object(original) if original else {}
         servers = parsed.setdefault('mcpServers', {})
@@ -107,10 +226,18 @@ def install_config(agent_type, spec, *, home=None):
             raise ValueError('INVALID_EXISTING_CONFIGURATION')
         target = dict(spec, type='stdio')
         if 'steerarco' in servers:
-            if servers['steerarco'] == target:
-                return {'path': str(path), 'spec': spec, 'agent_type': agent_type}
-            raise ValueError('EXISTING_MCP_CONFIGURATION')
-        servers['steerarco'] = target
+            existing = servers['steerarco']
+            if _same_pairing(existing, spec) and existing.get('type') == 'stdio':
+                return {'path': str(path), 'spec': {'command': existing['command'], 'args': list(existing['args'])},
+                        'agent_type': agent_type}
+            if not _steerarco_shaped(existing):
+                raise ValueError('EXISTING_MCP_CONFIGURATION')
+            replaced = 'stale' if _stale(existing) else 'previous' if replace else None
+            if replaced is None:
+                raise ValueError('EXISTING_STEERARCO_PAIRING')
+            servers['steerarco'] = {**existing, **target}
+        else:
+            servers['steerarco'] = target
         changed = (json.dumps(parsed, ensure_ascii=False, indent=2)+'\n').encode()
     # A protected backup retains the original without overwriting earlier ones.
     if original:
@@ -120,7 +247,10 @@ def install_config(agent_type, spec, *, home=None):
     if (path.read_bytes() if path.exists() else b'') != original:
         raise ValueError('CONFIGURATION_CHANGED')
     private_write(path, changed)
-    return {'path': str(path), 'spec': spec, 'agent_type': agent_type}
+    record = {'path': str(path), 'spec': spec, 'agent_type': agent_type}
+    if replaced:
+        record['replaced'] = replaced
+    return record
 
 
 def uninstall_config(record):
@@ -183,43 +313,7 @@ def _bound_spec(spec, root):
 
 def _codex_bound_bytes(original, current, arguments):
     """Replace only the managed args value, retaining native per-tool settings."""
-    text = original.decode()
-    if text.count(START) != 1 or text.count(END) != 1:
-        raise ValueError('CONFIGURATION_CHANGED')
-    begin = text.index(START) + len(START)
-    end = text.index(END)
-    if end < begin:
-        raise ValueError('CONFIGURATION_CHANGED')
-    block = text[begin:end]
-    headers = list(re.finditer(r'(?m)^[ \t]*\[mcp_servers\.steerarco\][ \t]*(?:#.*)?$', block))
-    assignments = list(re.finditer(r'(?m)^[ \t]*args[ \t]*=[ \t]*', block))
-    if len(headers) != 1 or len(assignments) != 1 or assignments[0].start() < headers[0].end():
-        raise ValueError('CONFIGURATION_CHANGED')
-    between = block[headers[0].end():assignments[0].start()]
-    if re.search(r'(?m)^[ \t]*\[', between):
-        raise ValueError('CONFIGURATION_CHANGED')
-    start = begin + assignments[0].end()
-    # tomllib identifies the complete array even with multiline values, comments
-    # or a closing bracket inside a quoted path. No arbitrary TOML is serialized.
-    stop = None
-    for offset, character in enumerate(text[start:begin + len(block)]):
-        if character != ']':
-            continue
-        try:
-            value = tomllib.loads('args = ' + text[start:start + offset + 1])
-        except tomllib.TOMLDecodeError:
-            continue
-        if value == {'args': current['args']}:
-            stop = start + offset + 1
-            break
-    if stop is None:
-        raise ValueError('CONFIGURATION_CHANGED')
-    changed = (text[:start] + json.dumps(arguments) + text[stop:]).encode()
-    expected = copy.deepcopy(tomllib.loads(text))
-    expected['mcp_servers']['steerarco']['args'] = arguments
-    if tomllib.loads(changed.decode()) != expected:
-        raise ValueError('CONFIGURATION_CHANGED')
-    return changed
+    return _codex_set(original, current, current.get('command'), arguments)
 
 
 def bind_config(record, root):
@@ -300,12 +394,35 @@ def pair(args, home):
         if artifact and hashlib.sha256(artifact.read_bytes()).hexdigest() != args.artifact_digest:
             raise ValueError('ARTIFACT_INTEGRITY')
         spec = invocation(credential, artifact=artifact)
+        record = None
         if identity['agent_type'] in ('codex', 'claude'):
-            record = install_config(identity['agent_type'], spec, home=home)
+            record = install_config(identity['agent_type'], spec, home=home, replace=args.replace)
             private_write(directory/'installation.json', json.dumps(record).encode())
         print('REGISTERED '+identity['agent_id']+'; task authorization PER_ROOT_REQUIRED; external isolation UNVERIFIED.', flush=True)
+        if record and record.get('replaced') == 'stale':
+            print('Replaced an earlier SteerArco entry whose credential no longer exists (a backup of the old file was kept).', flush=True)
+        elif record and record.get('replaced') == 'previous':
+            print('Replaced the previous SteerArco pairing (a backup was kept). Revoke the old agent in Connected Agents.', flush=True)
         print('Credential file: '+str(credential), flush=True)
-        print('Uninstall: python3 '+str(artifact or '-m steerarco.agents.onboard')+' uninstall --credential-file '+str(credential), flush=True)
+        uninstall = [sys.executable] + ([str(artifact)] if artifact else ['-m', 'steerarco.agents.onboard'])
+        print('Uninstall: '+' '.join(shlex.quote(value) for value in uninstall + ['uninstall', '--credential-file', str(credential)]), flush=True)
+        if record:
+            name = 'Codex' if identity['agent_type'] == 'codex' else 'Claude Code'
+            print('Next: quit '+name+' if it is running and start it again so it loads the SteerArco tools.', flush=True)
+
+
+BLOCKED_HELP = {
+    'EXISTING_STEERARCO_PAIRING': 'This agent is already paired with SteerArco and that pairing still works. To replace it '
+                                  'with this one, run the same pairing command again with --replace added at the end, '
+                                  'then revoke the old agent in Connected Agents.',
+    'EXISTING_MCP_CONFIGURATION': 'The agent configuration already has a "steerarco" MCP server that SteerArco did not '
+                                  'create, so it was left untouched. Remove it (for Codex: codex mcp remove steerarco) '
+                                  'and run the pairing command again.',
+    'CONFIGURATION_CHANGED': 'The SteerArco entry in the agent configuration was edited by hand, so it was left untouched. '
+                             'Remove it (for Codex: codex mcp remove steerarco) and run the pairing command again.',
+    'TRANSPORT_UNCERTAIN': 'The SteerArco server could not be reached. Check that it is running and run the same command again.',
+    'ARTIFACT_INTEGRITY': 'The downloaded bridge did not match the dashboard. Create a new pairing command.',
+}
 
 
 def main(argv=None):
@@ -316,6 +433,8 @@ def main(argv=None):
     pairing.add_argument('--claim', required=True)
     pairing.add_argument('--artifact-digest')
     pairing.add_argument('--wait-seconds', type=int, default=300)
+    pairing.add_argument('--replace', action='store_true',
+                         help='Replace an existing, working SteerArco pairing in the agent configuration')
     uninstall = modes.add_parser('uninstall')
     uninstall.add_argument('--credential-file', type=Path, required=True)
     binding = modes.add_parser('bind')
@@ -359,7 +478,10 @@ def main(argv=None):
                 print('MCP process unbound: only package listing and task proposal tools remain. Restart the agent.')
     except (GovernanceError, ValueError, OSError) as exc:
         # Never echo a provider token, claim, payload, traceback or HTTP body.
-        print('BLOCKED: '+(exc.code if isinstance(exc, GovernanceError) else type(exc).__name__+': '+str(exc)[:120]), file=sys.stderr)
+        code = exc.code if isinstance(exc, GovernanceError) else str(exc)[:120]
+        print('BLOCKED: '+(code if isinstance(exc, GovernanceError) else type(exc).__name__+': '+code), file=sys.stderr)
+        if code in BLOCKED_HELP:
+            print(BLOCKED_HELP[code], file=sys.stderr)
         return 1
 
 

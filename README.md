@@ -13,6 +13,11 @@ independent JavaScript client. The invoice compatibility path retains its origin
 contracts. Report updates reuse controlled-document snapshots and conditional
 restoration; a newer human edit is preserved.
 
+**Start here:** [SteerArco from scratch](docs/FRESH_START.md) takes a Mac from
+`git clone` to a governed Codex Gmail draft and send: one `scripts/live-compose.sh setup`
+command, then a dashboard checklist. `scripts/live-compose.sh wipe-all` removes
+earlier installations first.
+
 The latest [production hardening pass](docs/PRODUCTION_HARDENING.md) lists fixes,
 deployment steps and the product decisions still open.
 Current changes, executed evidence, limitations and next steps are recorded in the

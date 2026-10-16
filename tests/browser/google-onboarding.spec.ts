@@ -60,7 +60,9 @@ async function mockOnboarding(page: Page, options: FixtureOptions = {}) {
         '/v1/auth/options': { google, mode: 'live-tenant' },
         '/v1/tasks': { tasks: [] }, '/v1/agent/packages': { packages: [] },
         '/v1/services': { services }, '/v1/connections': { connections: options.connections ?? [] },
-        '/v1/agents': { agents: [] }
+        '/v1/agents': { agents: [] },
+        // The live start page reads setup state for its checklist and proposal list.
+        '/v1/policies': { policy: null, revision: '1', digest: null }, '/v1/agent/proposals': { proposals: [] }
       };
       if (path === '/v1/local/session') {
         await route.fulfill(authenticated ? { json: fixtureSession } : { status: 401, json: { code: 'UNAUTHENTICATED' } });

@@ -21,7 +21,10 @@ that key with changed content fails. Keep keys across response loss/restart.
 | POST `/agent/packages/enable` or `/revoke` | Owner/admin: `{digest}` changes current use permission. Existing recovery obligations remain. |
 | GET `/agent/packages` | Current member: inspect tenant package installation/version/digest. |
 | POST `/agent/proposals` | Propose an immutable envelope. Does not create execution authority or a root budget. |
+| GET `/agent/proposals` | Owner/admin: the 10 newest proposals with a compact summary (agent, actions, recipients, subjects, state, root once accepted). Envelopes remain untrusted data. |
 | GET `/agent/proposals/{proposal_id}` | Inspect own proposal or owner/admin review, with current tenant/root permissions. |
+| GET `/agent/context` | Agent: what current Scope & Rules, connection restrictions and installed packages let it propose, with each usable connection's current revision and a ready `envelope_template`. Grants no authority. |
+| GET `/agent/context/{agent_id}` | Owner/admin preview of one agent's context. |
 | POST `/agent/proposals/{proposal_id}/accept` | Owner/admin: `{envelope_digest}` binds the exact proposal to a DRAFT root and existing delegated scope. |
 | GET `/agent/tasks/{root}` | Durable lifecycle, outcome, ledger, operations, review state and segment proposals. Human additionally sees the exact contract/model disclosure policy and confirmation challenge. |
 | GET `/agent/tasks/{root}/graph` | Existing stored independently validated IR; bounded multi-operation packages return `{plans:[IR,...]}`. No graph grants authority. |
@@ -78,6 +81,7 @@ uncontrolled memory cannot be proven to originate from its asserted root.
 | --- | --- |
 | GET `/agent/tasks/{root}/observations` | Current permitted package observations; charges `read_calls` to current scope and original ancestors. Document strings remain untrusted. |
 | POST `/agent/tasks/{root}/segments` | Submit one bounded concrete action proposal below; validates approved action/arguments, records durable identity and returns execution/review state. |
+| POST `/agent/tasks/{root}/prepare` | Human, connected service_workflow/issue_triage tasks: `{}` prepares the exact operations of an accepted, confirmed task for review (the same as the agent's `*.prepare` segment, without using a segment). |
 | GET `/agent/tasks/{root}/review` | Human exact content/arguments/resources, immutable binding and plan identifiers, challenge and recovery limitations. |
 | POST `/agent/tasks/{root}/approve` | Human exact `{binding_digest,challenge}`; controlled report also supplies its displayed `plan_digest`. Approval permits only those frozen execution bytes. |
 | POST `/agent/tasks/{root}/model-requests` | Credential bridge admission with exact request digest/length, fixed endpoint/model and response ceiling. Charges before network I/O. Duplicate admission returns `ALREADY_ADMITTED`, never another dispatch permit. |

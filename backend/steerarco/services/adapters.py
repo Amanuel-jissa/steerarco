@@ -413,6 +413,37 @@ class GoogleAdapter(ServiceAdapter):
         _json(response)
         return {'provider_revoked': True}
 
+    def renew_access(self, credentials):
+        """Return (credentials with a fresh access token, lifetime in seconds).
+
+        Google access tokens expire after about an hour. The stored refresh
+        token of this exact grant obtains a new one for the server process only:
+        nothing is persisted, and the connection's revision, scopes and
+        restrictions are unchanged. This is connection maintenance at Google's
+        token endpoint, not a task effect; no task data is sent. Failures are
+        reported as one fixed code without provider bodies or credentials.
+        """
+        try:
+            values = {name: _text(credentials.get(name), name, 8192)
+                      for name in ('client_id', 'client_secret', 'refresh_token')}
+            body = urllib.parse.urlencode({**values, 'grant_type': 'refresh_token'}).encode()
+            response = self.transport('POST', 'https://oauth2.googleapis.com/token',
+                                      {'Accept': 'application/json',
+                                       'Content-Type': 'application/x-www-form-urlencoded'},
+                                      body, TIMEOUT_SECONDS, MAX_RESPONSE_BYTES)
+            if not isinstance(response, HttpResponse):
+                raise ProviderError('INVALID_PROVIDER_RESPONSE')
+            data = _json(response)
+            if not isinstance(data, dict) or str(data.get('token_type', 'Bearer')).lower() != 'bearer':
+                raise ProviderError('INVALID_PROVIDER_RESPONSE')
+            token = _text(data.get('access_token'), 'credentials', 8192)
+            lifetime = data.get('expires_in', 3600)
+            if type(lifetime) is not int:
+                lifetime = 3600
+        except Exception:
+            raise ProviderError('PROVIDER_TOKEN_RENEWAL_FAILED') from None
+        return {**credentials, 'access_token': token}, min(max(lifetime, 60), 86400)
+
 
 class GmailAdapter(GoogleAdapter):
     service = 'gmail'
@@ -469,7 +500,15 @@ class GmailAdapter(GoogleAdapter):
         message.set_content(args['body'])
         return base64.urlsafe_b64encode(message.as_bytes()).decode().rstrip('=')
 
-    def _verify_mail(self, raw, args, operation_id):
+    def _verify_mail(self, raw, args, operation_id, *, draft=False):
+        """Readback must show exactly the approved message.
+
+        Gmail replaces the client Message-ID when it stores a draft (observed on
+        a live Gmail draft, 2026-10-12: every other check matched). A draft is
+        already bound to this operation by the draft and message identifiers
+        returned for our own authenticated create request (or retained in the
+        durable receipt), so the Message-ID is required only for sent mail.
+        """
         if not isinstance(raw, str) or len(raw) > 200000:
             raise ProviderError('OUTCOME_NOT_VERIFIED')
         try:
@@ -479,7 +518,8 @@ class GmailAdapter(GoogleAdapter):
             body = message.get_content()
             normalized = lambda value: value.replace('\r\n', '\n').replace('\r', '\n').rstrip('\n')
             valid = (sorted(recipients) == sorted(args['recipients']) and message['Subject'] == args['subject']
-                     and message['Message-ID'] == expected_id and not message.get('Cc') and not message.get('Bcc')
+                     and (draft or message['Message-ID'] == expected_id)
+                     and not message.get('Cc') and not message.get('Bcc')
                      and not message.is_multipart() and normalized(body) == normalized(args['body']))
         except Exception:
             valid = False
@@ -536,7 +576,7 @@ class GmailAdapter(GoogleAdapter):
             message = observed.get('message', {}) if draft else observed
             if observed.get('id') != identifier or (primary_message_id is not None and message.get('id') != primary_message_id):
                 raise ProviderError('OUTCOME_NOT_VERIFIED')
-            self._verify_mail(message.get('raw'), args, operation_id)
+            self._verify_mail(message.get('raw'), args, operation_id, draft=draft)
         except ProviderError:
             return Outcome('UNKNOWN', identifier, self._evidence(action, args, operation_id,
                            reason='READBACK_UNAVAILABLE_OR_CHANGED', retry_permitted=False,
@@ -554,7 +594,7 @@ class GmailAdapter(GoogleAdapter):
         if observed.get('id') != provider_id:
             raise ProviderError('OUTCOME_NOT_VERIFIED')
         message = observed.get('message', {}) if draft else observed
-        self._verify_mail(message.get('raw'), args, operation_id)
+        self._verify_mail(message.get('raw'), args, operation_id, draft=draft)
         return Outcome('VERIFIED', provider_id, self._evidence(action, args, operation_id,
                        reconciliation=True, content_verified=True, provider_accepted=True,
                        delivery_verified=False, retry_permitted=False), 'draft_saved' if draft else 'accepted')

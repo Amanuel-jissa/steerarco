@@ -24,6 +24,20 @@ from .execution_validation import request_commitment,referenced_blobs,validate_o
 
 OPENAPI=json.loads((fixtures.REPO/'contracts/openapi.json').read_text())
 
+def _session_setting(name,default,low,high):
+    """Bounded operator-session lifetime from protected deployment configuration."""
+    raw=os.environ.get(name,'')
+    try:value=int(raw) if raw else default
+    except ValueError:value=default
+    return min(max(value,low),high)
+
+# A browser session is the operator's sign-in, not the identity provider's ID
+# token: Google ID tokens last one hour, which logged operators out mid-task.
+# Membership is still re-resolved on every request, so a revoked operator loses
+# access immediately; an idle session ends after SESSION_IDLE_SECONDS.
+SESSION_SECONDS=_session_setting('STEERARCO_SESSION_HOURS',12,1,24)*3600
+SESSION_IDLE_SECONDS=_session_setting('STEERARCO_SESSION_IDLE_MINUTES',240,15,1440)*60
+
 def command_schema(name: str,payload: dict):
     schema={'$ref':'#/components/schemas/'+name+'Request','components':OPENAPI['components']}
     try:jsonschema.Draft202012Validator(schema,format_checker=FORMATS).validate(payload)
@@ -92,29 +106,40 @@ class Application:
             raise ContractError('UNAUTHENTICATED')
         cookies=SimpleCookie();cookies.load(headers.get('Cookie',''))
         session=cookies.get('steerarco_session')
-        with self.session_lock:record=self.sessions.get(session.value if session else '')
+        now=datetime.now(timezone.utc).timestamp()
+        with self.session_lock:
+            key=session.value if session else ''
+            record=self.sessions.get(key)
+            if record is not None and (record['expires']<now or record.get('idle_until',record['expires'])<now):
+                # Expired or idle: end it now rather than leaving it in memory.
+                self.sessions.pop(key,None);record=None
         if record is None:raise ContractError('UNAUTHENTICATED')
-        if record['expires']<datetime.now(timezone.utc).timestamp():raise ContractError('UNAUTHENTICATED')
         if self.mode=='live-tenant':self.authentication.current(record)
+        with self.session_lock:
+            if self.sessions.get(key) is record:record['idle_until']=min(record['expires'],now+SESSION_IDLE_SECONDS)
         return record
     def session_cookie(self,session):
         # Use validated deployment configuration, never Host/Origin/forwarded headers.
         # An absent Google configuration retains the secure production default.
         config=self.google.config
         secure="; Secure" if config is None or config.secure_cookies else ""
-        return f"steerarco_session={session}{secure}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600"
+        return f"steerarco_session={session}{secure}; HttpOnly; SameSite=Strict; Path=/; Max-Age={SESSION_SECONDS}"
     def login(self,p):
         if self.mode!='local-fixture':raise ContractError('UNAUTHENTICATED')
         if set(p)!= {'operator_key','tenant'} or p['tenant'] not in ('a','b') or not isinstance(p['operator_key'],str) or not hmac.compare_digest(p['operator_key'],self.operator_key):raise ContractError('UNAUTHENTICATED')
         identity=next(i for i in fixtures.identities() if i['token']==f'local-human-{p["tenant"]}');identity.pop('token')
         csrf=secrets.token_urlsafe(32)
-        session=self._new_session({**identity,'csrf':csrf,'expires':datetime.now(timezone.utc).timestamp()+3600})
+        now=datetime.now(timezone.utc).timestamp()
+        session=self._new_session({**identity,'csrf':csrf,'expires':now+SESSION_SECONDS,'idle_until':now+SESSION_IDLE_SECONDS})
         return {'identity':identity,'csrf':csrf},session
     def oidc_login(self,p):
         if self.mode!='live-tenant' or set(p)!={'token'}:raise ContractError('UNAUTHENTICATED')
         identity=self.authentication.authenticate(p['token'])
         csrf=secrets.token_urlsafe(32)
-        session=self._new_session({**identity,'csrf':csrf,'expires':min(identity['expires'],datetime.now(timezone.utc).timestamp()+3600)})
+        # The verified ID token proves who signed in; it does not set how long the
+        # operator stays signed in (Google ID tokens expire after one hour).
+        now=datetime.now(timezone.utc).timestamp()
+        session=self._new_session({**identity,'csrf':csrf,'expires':now+SESSION_SECONDS,'idle_until':now+SESSION_IDLE_SECONDS})
         return {'identity':{k:identity[k] for k in ('name','tenant_id','principal_id','kind')},'csrf':csrf,'mode':self.mode},session
     MAX_SESSIONS=10_000
     def _new_session(self,record):
@@ -123,7 +148,7 @@ class Application:
         # the cap the sessions closest to expiry are evicted (they must re-login).
         session=secrets.token_urlsafe(32);now=datetime.now(timezone.utc).timestamp()
         with self.session_lock:
-            for key in [k for k,v in self.sessions.items() if v['expires']<now]:del self.sessions[key]
+            for key in [k for k,v in self.sessions.items() if v['expires']<now or v.get('idle_until',v['expires'])<now]:del self.sessions[key]
             while len(self.sessions)>=self.MAX_SESSIONS:del self.sessions[min(self.sessions,key=lambda k:self.sessions[k]['expires'])]
             self.sessions[session]=record
         return session
@@ -196,7 +221,7 @@ class Application:
             return self.services.read(identity,path)
         if path=='/agents' or path.startswith('/enrollment/'):
             return self.enrollment.read(identity,path)
-        if path in ('/policies','/templates'):
+        if path in ('/policies','/templates') or path.startswith('/policies/suggestion/'):
             return self.scope_rules.read(identity,path)
         if path.startswith('/agent/'):
             return self.governed.read(identity,path)
@@ -378,6 +403,8 @@ class Application:
                 command_schema('restore',p);result=self.recovery.restore(tenant,actor,m[1],p['expected_revision'],params['expected_head'],key);return self.result(m[1],result.get('state','RESTORED'),'/v1/obligations/'+m[1],result.get('revision','1'))
         raise ContractError('UNSUPPORTED_COMMAND')
 
+DETAILED_CODES=frozenset(('SCOPE_RULES_DENIED','INVALID_RULE_LIST','INVALID_RULE_ID'))
+
 class Handler(BaseHTTPRequestHandler):
     # Bound how long one connection may take to send its request. Without it a
     # client that opens a connection and trickles (or never sends) its body ties
@@ -397,7 +424,14 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(code,str):code=str(exc).split('\n')[0]
         code=code if re.fullmatch('[A-Z_]{2,100}',code) else 'AUTHORITY_UNAVAILABLE'
         status=401 if code=='UNAUTHENTICATED' else 403 if code in ('POLICY_DENIED','CSRF_REQUIRED') else 404 if code=='NOT_FOUND' else 422 if code in ('INVALID_SCHEMA','UNSUPPORTED_COMMAND','UNSUPPORTED_TASK') else 409
-        self.respond(status,{'schema_version':'steerarco.error/1','request_id':str(uuid4()),'code':code,'message':code.replace('_',' ').lower(),'retryable':False,'entity_id':None,'current_revision':None})
+        message=code.replace('_',' ').lower()
+        # Which rule refused a request helps the operator fix the rules. Only these
+        # codes' fixed reason lists are exposed, never free text or values.
+        text=str(exc)
+        if isinstance(exc,ContractError) and code in DETAILED_CODES and text.startswith(code+': '):
+            detail=text[len(code)+2:]
+            if re.fullmatch(r'[A-Za-z0-9_:,]{1,600}',detail):message+=': '+detail
+        self.respond(status,{'schema_version':'steerarco.error/1','request_id':str(uuid4()),'code':code,'message':message,'retryable':False,'entity_id':None,'current_revision':None})
     def do_GET(self):
         try:
             if self.path=='/health':return self.respond(200,{'status':'ok','mode':self.server.app.mode})
@@ -438,7 +472,7 @@ class Handler(BaseHTTPRequestHandler):
                 result,cookie=self.server.app.google.login_start(p,self.headers.get('Origin',''))
                 return self.respond(200,result,{'Set-Cookie':cookie})
             if self.path=='/v1/local/login':
-                result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600'})
+                result,session=self.server.app.login(p);return self.respond(200,result,{'Set-Cookie':f'steerarco_session={session}; HttpOnly; SameSite=Strict; Path=/; Max-Age={SESSION_SECONDS}'})
             if self.path=='/v1/auth/login':
                 result,session=self.server.app.oidc_login(p);return self.respond(200,result,{'Set-Cookie':self.server.app.session_cookie(session)})
             if self.path=='/v1/auth/logout':

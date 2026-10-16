@@ -105,8 +105,15 @@ class JSONHTTP:
                 problem = json_object(raw)
             except GovernanceError:
                 problem = {}
-            raise GovernanceError(str(problem.get("code", problem.get("reason_code", "HTTP_ERROR"))),
-                                  status=exc.code) from exc
+            code = str(problem.get("code", problem.get("reason_code", "HTTP_ERROR")))
+            # The server appends a fixed reason list for rule refusals only.
+            message = problem.get("message")
+            detail = ""
+            if isinstance(message, str) and ": " in message:
+                candidate = message.split(": ", 1)[1]
+                if re.fullmatch(r"[A-Za-z0-9_:,]{1,600}", candidate):
+                    detail = candidate
+            raise GovernanceError(code, detail, status=exc.code) from exc
         except (URLError, TimeoutError, OSError) as exc:
             # A failed response says nothing about whether the server committed.
             raise GovernanceError("TRANSPORT_UNCERTAIN", "query status or repeat the SAME idempotency key") from exc
@@ -126,6 +133,10 @@ class GovernedClient:
 
     def list_packages(self):
         return self.http.request("GET", "/packages")
+
+    def context(self):
+        """What the operator currently allows this agent to do; grants nothing."""
+        return self.http.request("GET", "/context")
 
     def propose_task(self, envelope, *, key):
         if (not isinstance(envelope, dict) or set(envelope) - {"schema_version", "package", "payload", "model_policy"}

@@ -6,6 +6,17 @@ The generated configuration intentionally disables provider connectors. The plac
 
 ## Prepare and start
 
+**Google sign-in, first run:** `scripts/live-compose.sh setup` checks Docker and
+ports, creates `.venv` (Python 3.12+), runs `init-config`, the Google setup
+wizard, `build api` and `up --wait`, and skips steps already done. See
+[FRESH_START.md](FRESH_START.md). `scripts/live-compose.sh reset` deletes this
+installation's containers, data volumes, settings folder and remembered
+settings after you type its project name; `scripts/live-compose.sh wipe-all`
+deletes every SteerArco Docker project, data volume and image plus local agent
+pairing files after you type `DELETE ALL STEERARCO DATA`. Both are permanent
+and meant for test installations. The sections below describe the individual
+steps and other identity providers.
+
 The recorded startup-only validation instance contains a synthetic operator and
 an unusable placeholder issuer. Preserve its evidence and volumes. For a real
 first run in this shared workspace, choose a separate `STEERARCO_LIVE_PROJECT`
@@ -33,7 +44,7 @@ scripts/live-compose.sh up -d --wait --wait-timeout 120
 scripts/live-compose.sh ps
 ```
 
-The UI and `/health` are at `http://127.0.0.1:18020`. Set `STEERARCO_LIVE_PORT` for another loopback port. `STEERARCO_LIVE_PROJECT` defaults to `steerarco-live-test` and must begin with `steerarco-live`; `STEERARCO_LIVE_CONFIG_DIR` can select another protected configuration directory. The wrapper selects only this composition and retains the selected Docker runtime behavior from the existing helpers.
+The UI and `/health` are at `http://127.0.0.1:18020`. The project defaults to `steerarco-live-test` and must begin with `steerarco-live`; the settings folder defaults to `.local/live`. Choose others once with `init-config --project NAME --config-dir DIR [--port PORT]`. The choice is remembered in `.local/live-install.env` (no secrets, parsed as data), so later commands in any terminal need no `STEERARCO_LIVE_*` exports. For an installation created before this file existed, run `scripts/live-compose.sh remember --project NAME --config-dir DIR` once. An explicit `STEERARCO_LIVE_*` value that disagrees with the remembered installation is refused; open a new terminal or `unset` it. `scripts/live-compose.sh settings` shows the selection and `scripts/live-compose.sh doctor` checks Docker, ports, network address space and leftover projects. The wrapper selects only this composition and retains the selected Docker runtime behavior from the existing helpers.
 
 Use `config --quiet`; resolved `docker compose config` output can include env-file secrets. Do not paste that output, protected env files or Docker container environment inspection into evidence. `examples/live/*.env.example` document exact variable names with placeholders, not usable credentials.
 

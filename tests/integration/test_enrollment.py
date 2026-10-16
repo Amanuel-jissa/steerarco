@@ -210,7 +210,9 @@ class EnrollmentTests(unittest.TestCase):
             rpc = subprocess.run([os.sys.executable, str(artifact), 'mcp', '--credential-file', str(credential)], env=environment,
                                  input='{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n', capture_output=True, text=True, timeout=10)
             self.assertEqual(rpc.returncode, 0, rpc.stderr)
-            self.assertEqual(len(json.loads(rpc.stdout)['result']['tools']), 3)
+            names = {tool['name'] for tool in json.loads(rpc.stdout)['result']['tools']}
+            self.assertEqual(names, {'steerarco_context', 'steerarco_packages', 'steerarco_propose_task', 'steerarco_proposal',
+                                     'steerarco_status', 'steerarco_observations', 'steerarco_submit_action'})
         finally:
             if process.poll() is None:
                 process.kill()

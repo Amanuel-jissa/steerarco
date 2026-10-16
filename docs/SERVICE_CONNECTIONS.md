@@ -321,14 +321,29 @@ platform qualification are **NOT_RUN**, because explicitly designated test
 accounts/resources and credentials were not supplied. Do not reuse schema
 placeholders or the repository under development as test effect destinations.
 
+## Automatic Google access renewal
+
+Google access tokens last about an hour. Before each Gmail/Calendar dispatch and
+each reconciliation read, the trusted connected broker renews access from the
+stored refresh token of the same grant (one call to Google's token endpoint,
+reused in memory until five minutes before the reported expiry). Nothing is
+persisted: the connection revision, scopes, restrictions, credential versions,
+bindings and accounting are unchanged, so tasks pinned to the revision keep
+working. The renewal sends no task data and is not charged as a task effect. If
+Google refuses it, a dispatch settles `FAILED_NO_EFFECT` with
+`PROVIDER_TOKEN_RENEWAL_FAILED` (nothing was sent); reconnect the connection.
+Reconciliation evidence records `access_renewed`. **Refresh health** remains for
+re-checking a grant and still creates a new revision.
+
 ## Same-grant renewal for a retained observation
 
-An expired immutable-version access token cannot verify an accepted effect.
+When in-memory renewal of the historical grant is unavailable, an expired
+immutable-version access token cannot verify an accepted effect.
 After explicit operator Refresh health, Google reconciliation may use a newer
 ACTIVE/HEALTHY version only when tenant/connection/service/owner/account and provider
 scopes match, current connection gates pass, and protected client ID/refresh token
 prove the same grant. The original source/configuration, operation, request and
-provider-ID/content verifier remain pinned. No automatic OAuth refresh/write retry,
+provider-ID/content verifier remain pinned. No write retry,
 credential-version rewrite or accounting reset is permitted. Successful evidence
 records `historical_connection_revision` and `credential_revision_used`.
 A rotated/different grant, changed verifier or unavailable proof leaves uncertainty.

@@ -3,3 +3,19 @@
 .field{min-width:0;max-width:100%}.field select{min-width:0;max-width:100%}
 /* Tenant integrations share the existing workbench and authority projections. */
 textarea{font:inherit;border:1px solid #abc1c6;border-radius:5px;padding:.6rem;background:#fff;color:#18343e;resize:vertical;min-width:0;max-width:100%;width:100%}textarea:focus-visible{outline:3px solid #c7840b;outline-offset:3px}fieldset{border:1px solid #d7e1e3;border-radius:6px;margin:0;padding:.7rem 1rem;min-width:0}legend{font-size:.86rem;font-weight:600;padding:0 .3rem}.connection-record{border-top:1px solid #dce6e8;padding:1rem 0}.connection-record:first-of-type{border-top:0}.connection-record .actions{margin-top:.7rem}.authority-grid,.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.authority-grid>div{background:#f3f7f7;padding:.65rem;border-radius:6px;min-width:0}.authority-grid strong{display:block;font-size:.83rem;overflow-wrap:anywhere}.pairing{border-top:1px solid #dce6e8;margin-top:1.3rem;padding-top:1.3rem}.pairing .actions,.pairing button{margin-top:.6rem}.plan-diagram{border:1px solid #d7e1e3;border-radius:8px;padding:1rem;background:#f8fbfb}.plan-nodes{display:flex;gap:.85rem;flex-wrap:wrap;align-items:flex-start}.plan-node{flex:1 1 220px;border:1px solid #abcdd0;border-radius:8px;padding:1rem;background:#fff;display:grid;gap:.45rem;min-width:0;max-width:100%}.plan-node .badge{justify-self:start}.plan-node strong{overflow-wrap:anywhere}.plan-node pre{max-height:18rem}.package-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}#enrollment-command{font-family:ui-monospace,monospace;font-size:.82rem;overflow-wrap:anywhere}.form-grid input{width:100%;min-width:0}@media(max-width:760px){.authority-grid,.form-grid{grid-template-columns:1fr}.plan-node{flex-basis:100%}.plan-diagram{padding:.7rem}.tabs{row-gap:.5rem}}
+/* Setup checklist, next step and connection editing state. */
+.checklist{list-style:none;margin:0;padding:0}
+.checklist .step{justify-content:space-between}
+.step-text{flex:1;min-width:0}
+.step-text .hint{margin:.2rem 0 0}
+.step.done .step-index{background:#d8efe2;color:#1d6a3f}
+.step.done strong{color:#4d6870}
+.next-step{border-color:#7fb8bd;border-width:2px}
+.next-step.warning{border-color:#dec482;background:#fffbef}
+.next-step.success{border-color:#8cc8a2;background:#f3fbf6}
+.next-step h2{margin-top:.2rem}
+.connection-record.editing{background:#f2f9f9;border-left:4px solid #3d8c93;padding-left:.8rem}
+/* Keep secondary and danger button text readable while hovered. */
+button.secondary:hover:enabled{background:#e8f2f3}
+button.danger:hover:enabled{background:#fbeee9}
+@media(max-width:760px){.checklist .step{flex-wrap:wrap}.checklist .step button{margin-left:3rem}}

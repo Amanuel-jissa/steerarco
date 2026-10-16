@@ -24,6 +24,7 @@ from psycopg import sql
 from steerarco.contracts import strict_loads
 from steerarco.database import DIMENSIONS, fixture_ids
 from steerarco.services.connections import CredentialBox
+from steerarco import live_settings
 
 GOOGLE = runpy.run_path(str(ROOT / 'scripts/google-setup.py'))
 
@@ -383,13 +384,20 @@ def run(root, database, *, apply=False, prompt=input):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config-dir', type=Path, default=Path(os.environ.get('STEERARCO_LIVE_CONFIG_DIR', ROOT/'.local/live')))
-    parser.add_argument('--project', default=os.environ.get('STEERARCO_LIVE_PROJECT', 'steerarco-live-test'))
+    parser.add_argument('--config-dir', type=Path, default=None)
+    parser.add_argument('--project', default=None)
     parser.add_argument('--version', action='version', version='Steerarco live recovery 1')
     parser.add_argument('--recover', action='store_true', help='Back up and recover after explicit administrator confirmation')
     args = parser.parse_args(argv)
     try:
-        if os.environ.get('STEERARCO_LIVE_PORT', '18020') != '18020':
+        try:
+            settings = live_settings.resolve(ROOT)
+        except live_settings.SettingsError as exc:
+            print('Recovery stopped: ' + exc.code + '. ' + exc.message)
+            return 1
+        args.config_dir = args.config_dir or Path(settings['STEERARCO_LIVE_CONFIG_DIR'])
+        args.project = args.project or settings['STEERARCO_LIVE_PROJECT']
+        if settings['STEERARCO_LIVE_PORT'] != '18020':
             raise RecoveryError('LOCAL_RUNTIME_PORT_18020_REQUIRED')
         run(args.config_dir, LocalDatabase(args.project), apply=args.recover)
         return 0

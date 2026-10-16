@@ -63,6 +63,8 @@ export class GovernedClient {
   }
 
   listPackages() { return this.request('GET', '/packages'); }
+  /** What the operator currently allows this agent to do; grants no authority. */
+  context() { return this.request('GET', '/context'); }
   proposeTask(envelope, key) {
     if (!envelope || !['package,payload,schema_version', 'model_policy,package,payload,schema_version']
         .includes(Object.keys(envelope).sort().join(',')) ||

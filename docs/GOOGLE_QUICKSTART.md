@@ -2,7 +2,12 @@
 
 This guide prepares a new self-hosted test installation, signs in its human
 operator through Google, and connects designated Gmail/Calendar resources through
-browser consent. The operator identity uses Google's signed `sub` claim. No token
+browser consent.
+
+> For a first run, `scripts/live-compose.sh setup` performs every command in
+> this guide in order (checks, `.venv`, `init-config`, this wizard, build and
+> start) and skips steps already done. [FRESH_START.md](FRESH_START.md) walks
+> through it end to end. The sections below explain each step. The operator identity uses Google's signed `sub` claim. No token
 copying, OAuth Playground, Google password entry or email-as-subject configuration
 is required.
 
@@ -49,11 +54,17 @@ startup-only projects have already provisioned placeholder identities; editing
 their bootstrap files cannot replace those immutable database bindings.
 
 ```sh
-export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google"
-export STEERARCO_LIVE_PROJECT=steerarco-live-google
-export STEERARCO_LIVE_PORT=18020
-scripts/live-compose.sh init-config
+scripts/live-compose.sh doctor
+scripts/live-compose.sh init-config --project steerarco-live-google --config-dir .local/live-google
 ```
+
+`init-config` remembers the project, settings folder and port in
+`.local/live-install.env` (no secrets), so later commands in any Terminal window
+use the same installation without `export` lines. `scripts/live-compose.sh settings`
+shows which installation is selected. An older `export` that disagrees with the
+remembered installation is refused rather than starting a second, empty one.
+`doctor` checks Docker, the ports, Docker network space and leftover SteerArco
+projects, and prints the fix for each problem.
 
 Use another unused `live-*` directory and `steerarco-live*` project if these names
 have already been provisioned. Preserve existing installations and their history.
@@ -81,9 +92,11 @@ network proxy/CA policy. The wizard uses the same dependency versions declared i
 ## Verify the operator before provisioning
 
 ```sh
-PYTHONPATH=backend .venv/bin/python scripts/google-setup.py \
-  --config-dir "$STEERARCO_LIVE_CONFIG_DIR"
+scripts/live-compose.sh google-setup
 ```
+
+This runs `scripts/google-setup.py` with the `.venv` Python 3.12 and the remembered
+settings folder.
 
 The wizard requires confirmation that this configuration has **never provisioned
 a tenant**, displays its current quota ceilings, and reviews provider connectors.
@@ -149,7 +162,7 @@ available. A registered operator cannot be rebound by rerunning setup.
 
 ## Start, sign in and connect services
 
-Keep the same `STEERARCO_LIVE_CONFIG_DIR` and `STEERARCO_LIVE_PROJECT` selected:
+The remembered installation is selected automatically:
 
 ```sh
 scripts/live-compose.sh config --quiet
@@ -160,8 +173,12 @@ scripts/live-compose.sh up -d --wait --wait-timeout 120
 Open [http://localhost:18020](http://localhost:18020), select **Sign in with
 Google**, and use the operator verified during setup. Use this exact localhost
 origin so it matches the configured OAuth callback. **Sign out** (beside
-**Refresh state**) ends that server-side session immediately; sessions otherwise
-expire after one hour or when the API restarts.
+**Refresh state**) ends that server-side session immediately. A session otherwise
+lasts 12 hours and ends after 4 hours without activity, or when the API restarts
+(`STEERARCO_SESSION_HOURS`, 1–24, and `STEERARCO_SESSION_IDLE_MINUTES`, 15–1440,
+in `api.env` change these). The Google ID token only proves who signed in; it no
+longer limits the session to one hour. Membership is still checked on every
+request, so removing an operator takes effect immediately.
 
 In **Connected Services**, select Gmail or Google Calendar, choose allowed
 actions, enter exact designated accounts/calendars/recipients, and confirm the
@@ -174,9 +191,19 @@ recipients; Calendar actions require designated calendar IDs.
 
 Connecting an account or pairing an agent grants no task, root, package or budget
 authority. Continue with **Connected Agents**, independently approve the displayed
-device fingerprint, publish the narrow **Scope & Rules**, and independently review
-the task/root/operations as described in [AGENT_ONBOARDING.md](AGENT_ONBOARDING.md)
-and [CONNECTED_WORKFLOWS.md](CONNECTED_WORKFLOWS.md). Provider write/send effects
+device fingerprint, publish the narrow **Scope & Rules** (its **Quick setup** fills
+them from one agent and one connection for you to review and save), and
+independently review the task/root/operations as described in
+[AGENT_ONBOARDING.md](AGENT_ONBOARDING.md) and
+[CONNECTED_WORKFLOWS.md](CONNECTED_WORKFLOWS.md). The **Task & limits** start
+page shows this as a checklist.
+
+Google access tokens last about an hour. The connected broker renews them in
+memory from the stored refresh token of the same grant before each provider call
+and verification read. Renewal changes nothing durable: the connection revision,
+scopes and restrictions stay the same, so tasks pinned to that revision keep
+working. **Refresh health** is only needed to re-check a grant, and it still
+creates a new revision. Provider write/send effects
 still require exact human review and original accounting admission.
 
 The tests in `tests/unit/test_google_setup.py` use local signed-token, HTTP and
@@ -263,9 +290,7 @@ installation used in the recovery walkthrough:
 ```sh
 cd /Users/perfectoid/Downloads/steerarco-live-checkout
 git pull --ff-only origin codex/steerarco-agent-extensibility
-export STEERARCO_LIVE_CONFIG_DIR="$PWD/.local/live-google-ready"
-export STEERARCO_LIVE_PROJECT=steerarco-live-google-ready
-export STEERARCO_LIVE_PORT=18020
+scripts/live-compose.sh remember --project steerarco-live-google-ready --config-dir .local/live-google-ready
 scripts/live-compose.sh build api
 scripts/live-compose.sh up -d --no-deps --force-recreate --wait --wait-timeout 120 api
 ```
