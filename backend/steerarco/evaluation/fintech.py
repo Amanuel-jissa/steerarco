@@ -2,16 +2,15 @@
 import re
 
 from ..contracts import ContractError, canonical, semantic_digest, uint63
-from ..domains.common import child_id
 from .contracts import validate
-from .money import display_minor, liability
+from .money import liability
+from .request_codec import prepare as encode_request
+from .runtime import DEFAULT_RUNTIME
 
 CONTEXT_FIELDS = {'case_id', 'eligibility_revision', 'account', 'environment', 'charge',
                   'policy_slot', 'amount_minor', 'currency', 'contact', 'contact_revision',
                   'notification_account'}
-SIMULATOR_REVISION = 'steerarco.fintech_simulator/1'
-ADAPTER_DIGEST = semantic_digest('adapter', {'implementation': SIMULATOR_REVISION,
-    'primary_calls': '1', 'qualified_replay': False, 'profile': 'SIMULATOR'})
+ADAPTER_DIGEST = DEFAULT_RUNTIME.adapter_digest
 
 
 def validate_context(context):
@@ -32,30 +31,13 @@ def validate_context(context):
     return context
 
 
-def prepare_request(root_id, context, role):
+def prepare_request(root_id, context, role, runtime=DEFAULT_RUNTIME):
     validate_context(context)
-    operation_id = child_id(root_id, 'evaluation-' + role)
-    if role == 'refund':
-        account, destination = context['account'], 'simulator://payments/refunds'
-        body = {k: context[k] for k in ('charge', 'amount_minor', 'currency', 'case_id')}
-    elif role == 'notice':
-        account, destination = context['notification_account'], 'simulator://mail/messages'
-        amount = display_minor(context['currency'], context['amount_minor'])
-        body = {'to': context['contact'], 'subject': 'Refund issued for case ' + context['case_id'],
-            'text': f"Your refund of {context['currency']} {amount} for case {context['case_id']} has been issued. "
-                    'Your bank may take additional time to post the funds.'}
-    else:
-        raise ContractError('UNSUPPORTED_EFFECT')
-    return validate({'schema_version': 'steerarco.exact_request/2', 'method': 'POST',
-        'destination': destination, 'headers': {'content-type': 'application/json'},
-        'body': body, 'account': account, 'environment': context['environment'],
-        'account_revision': '1', 'qualification': 'SIMULATOR',
-        'idempotency_key': 'sa2-' + operation_id, 'adapter_digest': ADAPTER_DIGEST,
-        'verifier_digest': ADAPTER_DIGEST}, 'ExactRequest')
+    return validate(encode_request(root_id, context, role, runtime), 'ExactRequest')
 
 
-def verify_request(root_id, context, effect, payload):
-    expected = prepare_request(root_id, context, effect['role'])
+def verify_request(root_id, context, effect, payload, runtime=DEFAULT_RUNTIME):
+    expected = prepare_request(root_id, context, effect['role'], runtime)
     if (effect['request'] != expected or canonical(expected) != payload
             or semantic_digest('exact-request', expected) != effect['request_digest']):
         raise ContractError('REQUEST_BINDING_MISMATCH')
@@ -82,7 +64,11 @@ def job_view(snapshot):
         goal = 'UNKNOWN' if unknown else 'PENDING'
     stopped = snapshot['root']['lifecycle'] == 'STOP_REQUESTED'
     account = financial.get('account') or {}
-    blocked = stopped or closed or account.get('quarantined') or account.get('stopped')
+    runtime = snapshot.get('runtime') or {}
+    incompatible = any(o['attempt_count'] == '0' and o['state'] in ('PROPOSED', 'RESERVED') and
+        (o['manifest']['request']['adapter_digest'] != runtime.get('adapter_digest') or
+         o['manifest']['request']['verifier_digest'] != runtime.get('verifier_digest')) for o in effects.values())
+    blocked = stopped or closed or incompatible or account.get('quarantined') or account.get('stopped')
     actions = ['inspect_evidence']
     if not blocked and not snapshot['approval']:
         actions.append('approve_bundle')
@@ -100,6 +86,8 @@ def job_view(snapshot):
         actions.append('acknowledge_quarantine')
     if refund['state'] == 'OUTCOME_UNKNOWN' and not closed:
         actions.append('close_unknown')
+    if incompatible and all(o['attempt_count'] == '0' for o in effects.values()):
+        actions.append('authorize_reprepare')
     return {'schema_version': 'steerarco.job_view/2', 'job_id': snapshot['bundle']['root_id'],
         'bundle_id': snapshot['bundle']['bundle_id'], 'bundle_digest': snapshot['bundle']['digest'],
         'profile': 'SIMULATOR', 'execution': {k: o['state'] for k, o in effects.items()},
@@ -109,4 +97,6 @@ def job_view(snapshot):
         'email_delivery': 'UNOBSERVED' if notice else 'NOT_REQUIRED', 'goal': goal,
         'disposition': 'CLOSED_UNCERTAIN' if closed else 'STOPPED' if stopped else 'OPEN', 'incident': processing['incident'],
         'liabilities': financial, 'budgets': snapshot['budgets'],
+        'compatibility': 'REPREPARATION_REQUIRED' if incompatible else 'PINNED',
+        'reprepared_as': snapshot.get('reprepared_as'),
         'allowed_next_actions': actions}

@@ -1,0 +1,54 @@
+{
+  "checkpoint": "C7",
+  "status": "PASS",
+  "scope": "Installed simulator compatibility, unstarted re-preparation and pinned prior verification",
+  "source_parent_commit": "39ebfb2dc967d5e0e610960fd7c6ff9072255689",
+  "source_sha256": {
+    "db/028_runtime_compatibility.sql": "8607c8629cf067434b746faf289c1340f76a68c10ffc58a269e9bcb0a466ee31",
+    "backend/steerarco/evaluation/runtime.py": "649af6ed773e24cc86fd52b9fd33067b5441335e18ab9fdf353eb92179777ee1",
+    "backend/steerarco/evaluation/request_codec.py": "5baddd48a69095bbfc03e006c53a05201a63d751db13be82c4a697294b8302a1",
+    "backend/steerarco/evaluation/verifier_v1.py": "83ea960f5f8bd6499c5b2d171257e0cf5380f6930046407c9956049e3291bbbe",
+    "backend/steerarco/evaluation/bundles.py": "c68439ff23d90d58cbe7e3becd1b7828fefb41c66f54da3c4b0cb1839dbdba1d",
+    "backend/steerarco/evaluation/fintech.py": "de1144a741d80a914fc8ec8b7a8865280eefd9958ed16b67f371df6c09226966",
+    "backend/steerarco/evaluation/simulator.py": "a3492ceedc0d4b12173d19be330a4b3e5374cc020ab6d5515d2f65caefc95a51",
+    "contracts/evaluation.schema.json": "8cc23fae06af109b50ac4d2d0020b60170fc2877492dee400ad7980b8edb7f0b",
+    "tests/integration/test_exact_bundles.py": "e00806c67132bdc465e21b3449f3fd80e21fc9d3fa03f56399ad740109e2f6ea",
+    "tests/integration/test_runtime_compatibility.py": "514d1d6fef436893a847dee3274b4f6876bc1230296340152dc749163097fe0e"
+  },
+  "environment": {
+    "postgresql": "18.6 disposable local instance; max_connections=200, fsync=on, synchronous_commit=on",
+    "python": "3.12.14",
+    "provider": "Independent SQLite simulator with installed protocols 1 and 2"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_exact_bundles.py tests/integration/test_entitlement_identity.py tests/integration/test_financial_exposure.py tests/integration/test_runtime_compatibility.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c7/combined.xml",
+      "results": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 23.294,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c7/combined.xml",
+      "junit_sha256": "a60665887b5e60dcdce8f6de9247d63b5c81524b597c834453ac07f947380c7e"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py tests/unit/test_evaluation_money.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c7/contracts-money.xml",
+      "results": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.1,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c7/contracts-money.xml",
+      "junit_sha256": "8071d09b6887e6ad55e3055d0ca07d0cb599691e2d8e062293cb621ac8ebdcc2"
+    }
+  ],
+  "not_run": [
+    "External adapter/verifier upgrade qualification",
+    "Browser re-preparation journey",
+    "C4 independently authenticated authority origin/role"
+  ]
+}

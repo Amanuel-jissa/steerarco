@@ -9,11 +9,13 @@ from pathlib import Path
 
 from ..contracts import ContractError, canonical
 from ..domains.common import now_plus
+from .runtime import DEFAULT_RUNTIME
 
 
 class Simulator:
-    def __init__(self, path):
+    def __init__(self, path, *, runtime=DEFAULT_RUNTIME):
         self.path = str(Path(path))
+        self.runtime = runtime
         with self.connection() as conn:
             conn.executescript('''
                 CREATE TABLE IF NOT EXISTS calls(id INTEGER PRIMARY KEY, operation_id TEXT, request BLOB);
@@ -81,6 +83,13 @@ class Simulator:
         with self.connection() as conn:
             row = conn.execute('SELECT request,provider_id FROM effects WHERE operation_id=?', (operation_id,)).fetchone()
         return row is not None and row[0] == canonical(request) and row[1] == result['provider_id']
+
+    def read_record(self, operation_id):
+        with self.connection() as conn:
+            row = conn.execute('SELECT request,provider_id,state,sequence FROM effects WHERE operation_id=?', (operation_id,)).fetchone()
+        if row is None:
+            return None
+        return {'request_bytes': row[0], 'provider_id': row[1], 'state': row[2], 'sequence': str(row[3])}
 
     def processing(self, operation_id, state):
         if state not in ('PENDING', 'ISSUED', 'FAILED', 'UNKNOWN'):

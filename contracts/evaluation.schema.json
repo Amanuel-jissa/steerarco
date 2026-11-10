@@ -101,7 +101,9 @@
         "qualification",
         "idempotency_key",
         "adapter_digest",
-        "verifier_digest"
+        "verifier_digest",
+        "verification_reads",
+        "verification_request_bytes"
       ],
       "properties": {
         "schema_version": {
@@ -125,6 +127,9 @@
           "properties": {
             "content-type": {
               "const": "application/json"
+            },
+            "x-steerarco-simulator-version": {
+              "const": "2"
             }
           }
         },
@@ -220,6 +225,12 @@
         "verifier_digest": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_reads": {
+          "const": "1"
+        },
+        "verification_request_bytes": {
+          "const": "256"
         }
       }
     },

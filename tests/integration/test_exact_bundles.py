@@ -59,6 +59,7 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1', context
         env['db'].command(tenant, human, 'delegate', str(uuid4()), {'root_id': root, 'scope_id': scope,
             'parent_scope_id': root_scope, 'principal_id': human, 'scope': c['scope'], 'budgets': c['budgets']})
     api = Bundles(env['db'], env['store'])
+    api.configure_runtime(h, api.runtime)
     execution = Bundles(env['bundle_broker_dsn'], env['store'])
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
     provider.seed_payment(context['account'], context['charge'])
@@ -260,7 +261,7 @@ def test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_inc
     key = str(uuid4())
     x.broker.observe(x.s, x.bundle, key)
     x.broker.observe(x.s, x.bundle, key)
-    assert ledger(env, x.scope, 'read_calls')['spent'] == 1
+    assert ledger(env, x.scope, 'read_calls')['spent'] == 2  # primary verification + one observation
     snapshot = x.api.snapshot(x.h, x.bundle)
     assert len(snapshot['observations']) == 1
     bad = deepcopy(snapshot['observations'][0]['body']); bad['state'] = 'ISSUED'

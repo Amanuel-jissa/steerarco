@@ -79,7 +79,13 @@
     "C6": {
       "status": "PASS",
       "scope": "currency windows, cross-window exposure and conservative closure in simulator",
-      "report": "C6-results.json"
+      "report": "C6-results.json",
+      "commit": "39ebfb2dc967d5e0e610960fd7c6ff9072255689"
+    },
+    "C7": {
+      "status": "PASS",
+      "scope": "simulator compatibility and pinned verification",
+      "report": "C7-results.json"
     }
   },
   "simulator_currencies": {

@@ -12,12 +12,14 @@ from ..dispatch_permit import AdmissionResult, DispatchPermit
 from ..domains.common import child_id
 from .fintech import ADAPTER_DIGEST, job_view, prepare_request, validate_context, verify_request
 from .contracts import validate
+from .runtime import DEFAULT_RUNTIME, pinned_verifier
 
 
 class Bundles:
-    def __init__(self, database, store=None):
+    def __init__(self, database, store=None, *, runtime=DEFAULT_RUNTIME):
         self.db = database if isinstance(database, Database) else Database(database)
         self.store = store
+        self.runtime = runtime
 
     def _query(self, identity, query, args):
         try:
@@ -48,6 +50,10 @@ class Bundles:
     def configure_finance(self, identity, limits):
         return self._query(identity, 'SELECT steerarco.financial_configure(%s) AS result', (Jsonb({'limits': limits}),))
 
+    def configure_runtime(self, identity, runtime):
+        return self._query(identity, 'SELECT steerarco.evaluation_runtime_configure(%s,%s) AS result',
+                           (runtime.adapter_digest, runtime.verifier_digest))
+
     def prepare(self, identity, root_id, scope_id, context, workflow, key, challenge):
         validate_context(context)
         if workflow not in ('refund_only', 'refund_then_notice'):
@@ -62,24 +68,34 @@ class Bundles:
             body = existing['bundle']['body']
             if body['context'] != context or body['workflow'] != workflow:
                 raise ContractError('BUNDLE_ALREADY_PREPARED')
+            if any(e['request']['adapter_digest'] != self.runtime.adapter_digest or e['request']['verifier_digest'] != self.runtime.verifier_digest for e in body['effects']):
+                raise ContractError('ADAPTER_REPREPARATION_REQUIRED')
             return existing
+        payload = self.prepare_payload(identity, root_id, scope_id, context, workflow, challenge)
+        return self.command(identity, 'prepare', key, payload)
+
+    def prepare_payload(self, identity, root_id, scope_id, context, workflow, challenge):
+        validate_context(context)
+        if workflow not in ('refund_only', 'refund_then_notice'):
+            raise ContractError('UNSUPPORTED_WORKFLOW')
+        bundle_id = child_id(root_id, 'exact-bundle-v2')
         effects = []
         for role in (['refund'] if workflow == 'refund_only' else ['refund', 'notice']):
-            request = prepare_request(root_id, context, role)
+            request = prepare_request(root_id, context, role, self.runtime)
             raw = canonical(request)
             ref = self.store.register_bytes(identity['tenant_id'], raw, 'application/json')
             self.store.verify(identity['tenant_id'], ref['blob_id'])
             effects.append({'operation_id': child_id(root_id, 'evaluation-' + role), 'role': role,
                 'dimension': 'write_ops' if role == 'refund' else 'send_ops', 'request': request,
-                'request_digest': semantic_digest('exact-request', request), 'adapter_digest': ADAPTER_DIGEST,
+                'request_digest': semantic_digest('exact-request', request), 'adapter_digest': self.runtime.adapter_digest,
                 'payload_resource_id': ref['blob_id'], 'payload_sha256': hashlib.sha256(raw).hexdigest(),
                 'request_bytes': str(len(raw))})
         body = {'schema_version': 'steerarco.exact_bundle/2', 'profile': 'SIMULATOR',
                 'context': context, 'workflow': workflow, 'effects': effects}
         validate(body, 'ExactBundle')
-        return self.command(identity, 'prepare', key, {'bundle_id': bundle_id, 'root_id': root_id,
+        return {'bundle_id': bundle_id, 'root_id': root_id,
             'scope_id': scope_id, 'body': body, 'digest': semantic_digest('exact-bundle', body),
-            'challenge_digest': hashlib.sha256(challenge.encode()).hexdigest()})
+            'challenge_digest': hashlib.sha256(challenge.encode()).hexdigest()}
 
     def approve(self, identity, snapshot, challenge, key):
         return self.command(identity, 'approve', key, {'bundle_id': snapshot['bundle']['bundle_id'],
@@ -88,7 +104,8 @@ class Bundles:
     def admit(self, identity, key, payload, invocation):
         # _query returns only after a positively acknowledged COMMIT. Exceptions
         # (including a lost COMMIT reply) cannot construct or recreate a permit.
-        result = self.command(identity, 'admit', key, payload)
+        result = self.command(identity, 'admit', key, {**payload,
+            'adapter_digest': self.runtime.adapter_digest, 'verifier_digest': self.runtime.verifier_digest})
         status = result['operation']
         permit = DispatchPermit(invocation, identity['tenant_id'], status['operation_id']) if result['fresh'] is True else None
         return AdmissionResult(status, permit)
@@ -104,8 +121,14 @@ class BundleBroker:
         op = next(o for o in snap['operations'] if o['effect_role'] == role)
         if op['attempt_count'] != '0' or op['state'] != 'RESERVED':
             return self.execution.view(identity, bundle_id)  # scheduling is status-only
+        request = op['manifest']['request']
+        if (request['adapter_digest'] != self.provider.runtime.adapter_digest
+                or request['verifier_digest'] != self.provider.runtime.verifier_digest
+                or self.provider.runtime != self.execution.runtime):
+            raise ContractError('ADAPTER_REPREPARATION_REQUIRED')
+        verifier = pinned_verifier(request['verifier_digest'])
         body = self.execution.store.read(identity['tenant_id'], op['payload_resource_id'])
-        verify_request(snap['bundle']['root_id'], snap['bundle']['body']['context'], op['manifest'], body)
+        verify_request(snap['bundle']['root_id'], snap['bundle']['body']['context'], op['manifest'], body, self.execution.runtime)
         invocation = object()
         request = {'bundle_id': bundle_id, 'operation_id': op['operation_id'],
             'request_digest': op['request_digest'], 'worker_id': self.worker_id}
@@ -121,7 +144,7 @@ class BundleBroker:
         result = {'outcome': 'UNKNOWN', 'provider_id': None, 'evidence': {'reason': 'LOST_OR_UNVERIFIED_RESPONSE'}}
         try:
             candidate = self.provider.execute(op['operation_id'], op['manifest']['request'])
-            if candidate['outcome'] == 'NO_EFFECT' or self.provider.verify(op['operation_id'], op['manifest']['request'], candidate):
+            if candidate['outcome'] == 'NO_EFFECT' or verifier.matches(op['manifest']['request'], self.provider.read_record(op['operation_id']), candidate['provider_id']):
                 result = candidate
         except Exception:
             pass  # ambiguous transport result; never resubmit
@@ -132,11 +155,12 @@ class BundleBroker:
     def observe(self, identity, bundle_id, key=None):
         snap = self.execution.snapshot(identity, bundle_id)
         op = next(o for o in snap['operations'] if o['effect_role'] == 'refund')
+        verifier = pinned_verifier(op['manifest']['request']['verifier_digest'])
         key = key or str(uuid4())
         admission = self.execution.command(identity, 'observation_admit', key,
-            {'bundle_id': bundle_id, 'operation_id': op['operation_id']})
+            {'bundle_id': bundle_id, 'operation_id': op['operation_id'], 'verifier_digest': op['manifest']['request']['verifier_digest']})
         if admission['admitted']:
-            observed = self.provider.observe(op['operation_id'], op['manifest']['request'])
+            observed = verifier.observation(op['manifest']['request'], self.provider.read_record(op['operation_id']))
             if observed is not None:
                 if op['state'] in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN'):
                     # A matched readback resolves the original create attempt.

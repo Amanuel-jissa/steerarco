@@ -7,7 +7,7 @@
       "title": "Complement and compatibility",
       "case_prefix": "EVAL-REQ-01",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -25,6 +25,17 @@
             "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        },
+        "C7": {
+          "status": "PASS",
+          "evidence": "C7-results.json",
+          "cases": [
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_blocks_unstarted_work_in_broker_and_final_sql_without_consumption",
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_after_start_uses_original_verifier_without_new_refund",
+            "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
+            "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
+            "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
         }
       }
@@ -69,7 +80,7 @@
       "title": "Approval binding and revisions",
       "case_prefix": "EVAL-REQ-07",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -89,6 +100,17 @@
             "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        },
+        "C7": {
+          "status": "PASS",
+          "evidence": "C7-results.json",
+          "cases": [
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_blocks_unstarted_work_in_broker_and_final_sql_without_consumption",
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_after_start_uses_original_verifier_without_new_refund",
+            "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
+            "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
+            "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
         }
       }
@@ -417,8 +439,21 @@
       "id": "REQ-21",
       "title": "Qualified capability, not provider optimism",
       "case_prefix": "EVAL-REQ-21",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C7": {
+          "status": "PASS",
+          "evidence": "C7-results.json",
+          "cases": [
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_blocks_unstarted_work_in_broker_and_final_sql_without_consumption",
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_after_start_uses_original_verifier_without_new_refund",
+            "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
+            "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
+            "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-22",
@@ -459,7 +494,7 @@
       "title": "Executable evidence policy",
       "case_prefix": "EVAL-REQ-24",
       "status": "PARTIAL_PASS",
-      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
+      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -493,6 +528,17 @@
             "tests/integration/test_entitlement_identity.py::test_repeated_issuance_does_not_mint_another_resume_token",
             "tests/integration/test_entitlement_identity.py::test_api_role_cannot_register_aliases_with_spoofed_service_identity",
             "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
+          ]
+        },
+        "C7": {
+          "status": "PASS",
+          "evidence": "C7-results.json",
+          "cases": [
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_blocks_unstarted_work_in_broker_and_final_sql_without_consumption",
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_after_start_uses_original_verifier_without_new_refund",
+            "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
+            "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
+            "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
         }
       }
@@ -613,8 +659,21 @@
       "id": "REQ-30",
       "title": "Supported operations",
       "case_prefix": "EVAL-REQ-30",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C7": {
+          "status": "PASS",
+          "evidence": "C7-results.json",
+          "cases": [
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_blocks_unstarted_work_in_broker_and_final_sql_without_consumption",
+            "tests/integration/test_runtime_compatibility.py::test_upgrade_after_start_uses_original_verifier_without_new_refund",
+            "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
+            "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
+            "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-31",
