@@ -254,7 +254,7 @@
       "title": "Restricted program, not arbitrary code",
       "case_prefix": "EVAL-REQ-10",
       "status": "PARTIAL_PASS",
-      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -271,6 +271,14 @@
             "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
             "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
           ]
+        },
+        "restricted_compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "cases": [
+            "tests/unit/test_workflow_compiler.py",
+            "tests/integration/test_workflow_concrete.py"
+          ]
         }
       }
     },
@@ -279,7 +287,7 @@
       "title": "Compile and runtime checks",
       "case_prefix": "EVAL-REQ-11",
       "status": "PARTIAL_PASS",
-      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -295,6 +303,14 @@
             "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
             "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
             "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        },
+        "restricted_compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "cases": [
+            "tests/unit/test_workflow_compiler.py",
+            "tests/integration/test_workflow_concrete.py"
           ]
         }
       }
@@ -345,7 +361,7 @@
       "title": "Trust is not permission",
       "case_prefix": "EVAL-REQ-13",
       "status": "PARTIAL_PASS",
-      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -361,6 +377,14 @@
             "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
             "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
             "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        },
+        "restricted_compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "cases": [
+            "tests/unit/test_workflow_compiler.py",
+            "tests/integration/test_workflow_concrete.py"
           ]
         }
       }

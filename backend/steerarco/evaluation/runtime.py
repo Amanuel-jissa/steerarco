@@ -41,3 +41,11 @@ def pinned_verifier(digest):
         return VERIFIERS[digest]
     except KeyError as exc:
         raise ContractError('PINNED_VERIFIER_UNAVAILABLE') from exc
+
+
+def runtime_for_request(request):
+    for version in ('1', '2'):
+        runtime = installed(version)
+        if request['adapter_digest'] == runtime.adapter_digest and request['verifier_digest'] == runtime.verifier_digest:
+            return runtime
+    raise ContractError('ADAPTER_REPREPARATION_REQUIRED')

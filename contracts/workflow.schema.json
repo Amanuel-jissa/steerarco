@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://steerarco.invalid/contracts/workflow/2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "template_id",
+    "entry",
+    "controls",
+    "nodes",
+    "goal",
+    "limits",
+    "budgets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "steerarco.workflow/2"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "template_id": {
+      "enum": [
+        "refund_only-v1",
+        "refund_then_notice-v1"
+      ]
+    },
+    "entry": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "controls": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "provenance",
+              "sensitivity",
+              "source"
+            ],
+            "properties": {
+              "type": {
+                "const": "Case"
+              },
+              "provenance": {
+                "const": "CONFIRMED"
+              },
+              "sensitivity": {
+                "const": "FINANCIAL"
+              },
+              "source": {
+                "const": "confirmed_case"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "provenance",
+              "sensitivity",
+              "source"
+            ],
+            "properties": {
+              "type": {
+                "const": "Text"
+              },
+              "provenance": {
+                "const": "UNTRUSTED"
+              },
+              "sensitivity": {
+                "const": "PUBLIC"
+              },
+              "source": {
+                "const": "agent_proposal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "block",
+          "inputs",
+          "outcomes",
+          "config"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "block": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "version",
+              "digest"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z_.]{0,63}$"
+              },
+              "version": {
+                "const": "1"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "inputs": {
+            "type": "object",
+            "maxProperties": 8,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "control"
+                  ],
+                  "properties": {
+                    "control": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "node",
+                    "port"
+                  ],
+                  "properties": {
+                    "node": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "port": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outcomes": {
+            "type": "object",
+            "maxProperties": 8,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "config": {
+            "type": "object",
+            "maxProperties": 8,
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "goal": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "refund.created",
+          "refund.issued",
+          "notice.accepted"
+        ]
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_nodes",
+        "max_edges",
+        "max_paths"
+      ],
+      "properties": {
+        "max_nodes": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "format": "uint63"
+        },
+        "max_edges": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "format": "uint63"
+        },
+        "max_paths": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "format": "uint63"
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_calls",
+        "write_ops",
+        "send_ops",
+        "attempt_calls",
+        "app_egress_bytes"
+      ],
+      "properties": {
+        "read_calls": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "write_ops": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "send_ops": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "attempt_calls": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "app_egress_bytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        }
+      }
+    }
+  }
+}

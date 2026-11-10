@@ -50,7 +50,7 @@
   ],
   "basic_editor": {
     "required": true,
-    "implementation": "NOT_STARTED",
+    "implementation": "COMPILER_VALIDATED_UI_PENDING",
     "source": "Explicit Engineer Build Prompt scope clarification"
   },
   "evaluation_restore": {
@@ -97,7 +97,13 @@
     "C2": {
       "status": "PASS",
       "scope": "Narrow intent check against independently recorded synthetic case and reviewed template, on real preparation/admission",
-      "report": "C2-results.json"
+      "report": "C2-results.json",
+      "commit": "02f07c9f2e155618d79b6f658c4f9ce72ba89094"
+    },
+    "restricted_compiler": {
+      "status": "PASS",
+      "scope": "Static compilation, independent validation and concrete exact-request checks; publication/runtime/editor follow",
+      "report": "compiler-results.json"
     }
   },
   "simulator_currencies": {
@@ -115,5 +121,13 @@
     "timezone": "UTC",
     "recurrence": "FIXED",
     "new_window_requires_authority": true
+  },
+  "workflow_limits": {
+    "max_nodes": "128",
+    "max_edges": "512",
+    "max_paths": "256",
+    "max_observations_per_node": "32",
+    "max_effects_per_job": "2",
+    "max_exact_request_bytes": "8192"
   }
 }

@@ -1,0 +1,351 @@
+{
+  "schema_version": "steerarco.workflow/2",
+  "name": "refund_then_notice_with_amount_guard",
+  "template_id": "refund_then_notice-v1",
+  "entry": "confirm",
+  "controls": {
+    "case": {
+      "type": "Case",
+      "provenance": "CONFIRMED",
+      "sensitivity": "FINANCIAL",
+      "source": "confirmed_case"
+    }
+  },
+  "nodes": [
+    {
+      "id": "confirm",
+      "block": {
+        "name": "case.confirm",
+        "version": "1",
+        "digest": "73e55f1becb577a38c07f24bd6df27ba5a41a3045c237423078d7b6a333e6413"
+      },
+      "inputs": {
+        "case": {
+          "control": "case"
+        }
+      },
+      "outcomes": {
+        "confirmed": "inspect"
+      },
+      "config": {}
+    },
+    {
+      "id": "inspect",
+      "block": {
+        "name": "payment.inspect",
+        "version": "1",
+        "digest": "c0e9aed9c2c9903b30d07428dc6ab1d6b4b51d1023d6e27cb6bad51c1a0c801c"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        }
+      },
+      "outcomes": {
+        "done": "guard",
+        "unknown": "source_unavailable"
+      },
+      "config": {}
+    },
+    {
+      "id": "render",
+      "block": {
+        "name": "notice.render",
+        "version": "1",
+        "digest": "0975445cd711500b0428421f13846611aaddc9eca81a963f94b18ec4ab461ffd"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        }
+      },
+      "outcomes": {
+        "done": "prepare"
+      },
+      "config": {}
+    },
+    {
+      "id": "prepare",
+      "block": {
+        "name": "bundle.prepare_notice",
+        "version": "1",
+        "digest": "922f32cd06bbdb5faa3e80093287f5a13e53e7dcd807096cfdd63e9aa6b518ab"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        },
+        "payment": {
+          "node": "inspect",
+          "port": "payment"
+        },
+        "notice": {
+          "node": "render",
+          "port": "notice"
+        }
+      },
+      "outcomes": {
+        "done": "approve"
+      },
+      "config": {}
+    },
+    {
+      "id": "approve",
+      "block": {
+        "name": "approval.exact",
+        "version": "1",
+        "digest": "7a6e09ad63ce0f2ebf5e632f47ab6a1222fbd90a51e91cddd433a7130d63eafd"
+      },
+      "inputs": {
+        "bundle": {
+          "node": "prepare",
+          "port": "bundle"
+        }
+      },
+      "outcomes": {
+        "approved": "refund",
+        "declined": "declined"
+      },
+      "config": {}
+    },
+    {
+      "id": "refund",
+      "block": {
+        "name": "refund.create",
+        "version": "1",
+        "digest": "b5e35be45e6abff6b492621b64411d7da0a8dede546d51b07e8a3c21b2417a71"
+      },
+      "inputs": {
+        "approval": {
+          "node": "approve",
+          "port": "approval"
+        },
+        "payment": {
+          "node": "inspect",
+          "port": "payment"
+        }
+      },
+      "outcomes": {
+        "done": "observe",
+        "no_effect": "failed",
+        "unknown": "observe"
+      },
+      "config": {}
+    },
+    {
+      "id": "observe",
+      "block": {
+        "name": "refund.observe",
+        "version": "1",
+        "digest": "d657713472812dc9fb0b319d4601f1c6e99bd0c747f66dfebd7ef4ed5074c32c"
+      },
+      "inputs": {
+        "attempt": {
+          "node": "refund",
+          "port": "attempt"
+        }
+      },
+      "outcomes": {
+        "issued": "notify",
+        "pending": "pending",
+        "failed": "failed",
+        "unknown": "unknown"
+      },
+      "config": {
+        "max_reads": "8"
+      }
+    },
+    {
+      "id": "notify",
+      "block": {
+        "name": "notice.send",
+        "version": "1",
+        "digest": "d1035bddd24e98fd560e01715e9debb49ba9b54a16b2a3fede0f84c261a3c5f3"
+      },
+      "inputs": {
+        "approval": {
+          "node": "approve",
+          "port": "approval"
+        },
+        "notice": {
+          "node": "render",
+          "port": "notice"
+        },
+        "issued": {
+          "node": "observe",
+          "port": "issued"
+        }
+      },
+      "outcomes": {
+        "done": "complete",
+        "no_effect": "notice_failed",
+        "unknown": "notice_unknown"
+      },
+      "config": {}
+    },
+    {
+      "id": "notice_failed",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "NOTICE_NO_EFFECT"
+      }
+    },
+    {
+      "id": "notice_unknown",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "NOTICE_UNKNOWN",
+        "resume": null
+      }
+    },
+    {
+      "id": "complete",
+      "block": {
+        "name": "terminal.success",
+        "version": "1",
+        "digest": "2f636d2d9210d6d05b7bfad22c7a49d6c79c5b8e72e206e577638b5aea076bdd"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "predicates": [
+          "refund.issued",
+          "notice.accepted"
+        ]
+      }
+    },
+    {
+      "id": "failed",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_FAILED"
+      }
+    },
+    {
+      "id": "declined",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REVIEW_DECLINED"
+      }
+    },
+    {
+      "id": "source_unavailable",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "SOURCE_UNKNOWN",
+        "resume": null
+      }
+    },
+    {
+      "id": "pending",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_PENDING",
+        "resume": "observe"
+      }
+    },
+    {
+      "id": "unknown",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_UNKNOWN",
+        "resume": "observe"
+      }
+    },
+    {
+      "id": "guard",
+      "block": {
+        "name": "policy.amount_at_most",
+        "version": "1",
+        "digest": "d82a261e326abfd043171ff5b38889dfe5e486231cdc422277dc61179ad4c645"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        }
+      },
+      "outcomes": {
+        "allowed": "render",
+        "denied": "guard_denied"
+      },
+      "config": {
+        "maximum_minor": "2500"
+      }
+    },
+    {
+      "id": "guard_denied",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "AMOUNT_REQUIRES_NEW_REVIEW"
+      }
+    }
+  ],
+  "goal": [
+    "refund.issued",
+    "notice.accepted"
+  ],
+  "limits": {
+    "max_nodes": "128",
+    "max_edges": "512",
+    "max_paths": "256"
+  },
+  "budgets": {
+    "read_calls": "32",
+    "write_ops": "1",
+    "send_ops": "1",
+    "attempt_calls": "32",
+    "app_egress_bytes": "65536"
+  }
+}

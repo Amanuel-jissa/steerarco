@@ -1,0 +1,238 @@
+{
+  "schema_version": "steerarco.workflow/2",
+  "name": "refund_only",
+  "template_id": "refund_only-v1",
+  "entry": "confirm",
+  "controls": {
+    "case": {
+      "type": "Case",
+      "provenance": "CONFIRMED",
+      "sensitivity": "FINANCIAL",
+      "source": "confirmed_case"
+    }
+  },
+  "nodes": [
+    {
+      "id": "confirm",
+      "block": {
+        "name": "case.confirm",
+        "version": "1",
+        "digest": "73e55f1becb577a38c07f24bd6df27ba5a41a3045c237423078d7b6a333e6413"
+      },
+      "inputs": {
+        "case": {
+          "control": "case"
+        }
+      },
+      "outcomes": {
+        "confirmed": "inspect"
+      },
+      "config": {}
+    },
+    {
+      "id": "inspect",
+      "block": {
+        "name": "payment.inspect",
+        "version": "1",
+        "digest": "c0e9aed9c2c9903b30d07428dc6ab1d6b4b51d1023d6e27cb6bad51c1a0c801c"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        }
+      },
+      "outcomes": {
+        "done": "prepare",
+        "unknown": "source_unavailable"
+      },
+      "config": {}
+    },
+    {
+      "id": "prepare",
+      "block": {
+        "name": "bundle.prepare",
+        "version": "1",
+        "digest": "c4bcf0fb33ae168ba4ed868624616bf85e11ed9b86cf2f692c90e6e1ab9d9197"
+      },
+      "inputs": {
+        "case": {
+          "node": "confirm",
+          "port": "case"
+        },
+        "payment": {
+          "node": "inspect",
+          "port": "payment"
+        }
+      },
+      "outcomes": {
+        "done": "approve"
+      },
+      "config": {}
+    },
+    {
+      "id": "approve",
+      "block": {
+        "name": "approval.exact",
+        "version": "1",
+        "digest": "7a6e09ad63ce0f2ebf5e632f47ab6a1222fbd90a51e91cddd433a7130d63eafd"
+      },
+      "inputs": {
+        "bundle": {
+          "node": "prepare",
+          "port": "bundle"
+        }
+      },
+      "outcomes": {
+        "approved": "refund",
+        "declined": "declined"
+      },
+      "config": {}
+    },
+    {
+      "id": "refund",
+      "block": {
+        "name": "refund.create",
+        "version": "1",
+        "digest": "b5e35be45e6abff6b492621b64411d7da0a8dede546d51b07e8a3c21b2417a71"
+      },
+      "inputs": {
+        "approval": {
+          "node": "approve",
+          "port": "approval"
+        },
+        "payment": {
+          "node": "inspect",
+          "port": "payment"
+        }
+      },
+      "outcomes": {
+        "done": "observe",
+        "no_effect": "failed",
+        "unknown": "observe"
+      },
+      "config": {}
+    },
+    {
+      "id": "observe",
+      "block": {
+        "name": "refund.observe",
+        "version": "1",
+        "digest": "d657713472812dc9fb0b319d4601f1c6e99bd0c747f66dfebd7ef4ed5074c32c"
+      },
+      "inputs": {
+        "attempt": {
+          "node": "refund",
+          "port": "attempt"
+        }
+      },
+      "outcomes": {
+        "issued": "complete",
+        "pending": "pending",
+        "failed": "failed",
+        "unknown": "unknown"
+      },
+      "config": {
+        "max_reads": "8"
+      }
+    },
+    {
+      "id": "complete",
+      "block": {
+        "name": "terminal.success",
+        "version": "1",
+        "digest": "2f636d2d9210d6d05b7bfad22c7a49d6c79c5b8e72e206e577638b5aea076bdd"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "predicates": [
+          "refund.issued"
+        ]
+      }
+    },
+    {
+      "id": "failed",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_FAILED"
+      }
+    },
+    {
+      "id": "declined",
+      "block": {
+        "name": "terminal.failed",
+        "version": "1",
+        "digest": "b0eaad3248f7531ceb4fb3852e7ec0e0e9a92cb7911c7f55507a5085b3b73262"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REVIEW_DECLINED"
+      }
+    },
+    {
+      "id": "source_unavailable",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "SOURCE_UNKNOWN",
+        "resume": null
+      }
+    },
+    {
+      "id": "pending",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_PENDING",
+        "resume": "observe"
+      }
+    },
+    {
+      "id": "unknown",
+      "block": {
+        "name": "terminal.pause",
+        "version": "1",
+        "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2"
+      },
+      "inputs": {},
+      "outcomes": {},
+      "config": {
+        "reason": "REFUND_UNKNOWN",
+        "resume": "observe"
+      }
+    }
+  ],
+  "goal": [
+    "refund.issued"
+  ],
+  "limits": {
+    "max_nodes": "128",
+    "max_edges": "512",
+    "max_paths": "256"
+  },
+  "budgets": {
+    "read_calls": "32",
+    "write_ops": "1",
+    "send_ops": "0",
+    "attempt_calls": "32",
+    "app_egress_bytes": "65536"
+  }
+}

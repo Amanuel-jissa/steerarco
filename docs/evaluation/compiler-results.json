@@ -1,0 +1,78 @@
+{
+  "checkpoint": "restricted-compiler",
+  "status": "PASS",
+  "scope": "Static compilation, independent validation and concrete exact-request checks; publication/runtime/editor follow",
+  "requirements": [
+    "REQ-10",
+    "REQ-11",
+    "REQ-13",
+    "BASIC-EDITOR"
+  ],
+  "source_parent_commit": "02f07c9f2e155618d79b6f658c4f9ce72ba89094",
+  "changed_files": [
+    "backend/steerarco/evaluation/runtime.py",
+    "backend/steerarco/evaluation/blocks.py",
+    "backend/steerarco/evaluation/workflow_native.py",
+    "backend/steerarco/evaluation/workflows.py",
+    "contracts/workflow.schema.json",
+    "docs/evaluation/compiler.md",
+    "fixtures/evaluation/workflows/amount_guard_variation.json",
+    "fixtures/evaluation/workflows/refund_only.json",
+    "fixtures/evaluation/workflows/refund_then_notice.json",
+    "tests/integration/test_workflow_concrete.py",
+    "tests/unit/test_workflow_compiler.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/evaluation/runtime.py": "451a2073a4435706e85202e74d65d85ee2e6830f19b6842c56d0dc0d6b2608ac",
+    "backend/steerarco/evaluation/blocks.py": "70e4239466c34eeda19cfb857a55fbe5c87d210538e3242724814adc72e917e8",
+    "backend/steerarco/evaluation/workflow_native.py": "2783934257ab50128c37cd972ad8af9cf211a83a52c8d94bc90dd0d6397dffea",
+    "backend/steerarco/evaluation/workflows.py": "1ac00f6f0de17f9c52f415c95fd12b59d628795e92605140846c736476715e78",
+    "contracts/workflow.schema.json": "14bee5f98e323e2ddaf2fcb70f8731f270fa0652009190325f6a0620070eb6ad",
+    "fixtures/evaluation/workflows/amount_guard_variation.json": "8cdbe0dd6b109d1276b2a50925d990879f661bd588a7089e6972d1b7ef33a749",
+    "fixtures/evaluation/workflows/refund_only.json": "23b81c7329007ffb237406ccdcba974f8180d97bf9c585dbc61b96d0d86e19d4",
+    "fixtures/evaluation/workflows/refund_then_notice.json": "ff15743396a5295787d5e97c57e69fa96ca11093aad751c574f7500dfa2e3148",
+    "tests/integration/test_workflow_concrete.py": "141c40131cb8b7fd2c7c6c8dfff8d9869ed2696be58fc300c58fcccc998fa06b",
+    "tests/unit/test_workflow_compiler.py": "ad20c7fa135d81daa1a2d4c5d2329cc5f8ec669526fc01b8f3a1def2f22e9ea9"
+  },
+  "runs": [
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_workflow_compiler.py tests/unit/test_evaluation_contracts.py tests/unit/test_evaluation_money.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/compiler/unit-complete.xml",
+      "results": {
+        "tests": 51,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.178,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/compiler/unit-complete.xml",
+      "junit_sha256": "03c20b98bf4f653880f2890e216cc17a04c4f53d4052c93997d391ca6c30bd18"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_workflow_concrete.py tests/integration/test_runtime_compatibility.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/compiler/concrete-verified.xml",
+      "results": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 4.502,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/compiler/concrete-verified.xml",
+      "junit_sha256": "39be8d5c0995f76e471c62c6e84e62b8a3a666a442f49c03f1354de2f1309f56"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "postgresql": "18.6 disposable local database",
+    "provider": "Deterministic simulator; no external calls"
+  },
+  "intermediate_runs": {
+    "unit.xml": "21 pass, 3 negative fixtures hit unreachable terminal checks first; fixtures now isolate unavailable-path inputs",
+    "unit-final.xml": "49 pass, 1 negative fixture bypassed render and hit dominance first; now isolates unavailable observation output",
+    "concrete-final.xml": "5 pass, 1 canonical terminal-predicate ordering mismatch; shared syntax normalization fixes it and the final concrete run passes"
+  },
+  "not_run": [
+    "Immutable workflow publication and runtime cursor integration",
+    "Visual editor and browser acceptance",
+    "External provider qualification"
+  ]
+}
