@@ -1,5 +1,13 @@
 # Customer-evaluation implementation checkpoints
 
+The **simulator evaluation gate passes**: 923 unit tests, 388 PostgreSQL
+integration tests, 11 browser journeys and 49 TypeScript conformance assertions.
+Use [the handoff](HANDOFF.md), [final evidence](final-results.json),
+[requirement matrix](REQUIREMENTS.md) and [local milestone commits](MILESTONES.md).
+External test-service qualification is blocked pending authorized provider/API
+review, designated accounts and qualified activation. Live and production use
+remain disabled. See `capabilities.json` for each separate gate.
+
 Baseline: `e366cd920e4b53c71765bfc844ff6cbd961d3fb9`.
 Local implementation branch: `codex/customer-evaluation-release`.
 Original worktrees were clean and remain separate. No push, merge, deployment or

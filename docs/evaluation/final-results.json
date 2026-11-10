@@ -1,0 +1,483 @@
+{
+  "schema_version": "steerarco.release_acceptance/1",
+  "profile": "SIMULATOR",
+  "status": "PASS",
+  "overall_external_test_release": "BLOCKED_PENDING_AUTHORIZED_PROVIDER_QUALIFICATION",
+  "baseline_commit": "e366cd920e4b53c71765bfc844ff6cbd961d3fb9",
+  "tested_implementation_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+  "branch": "codex/customer-evaluation-release",
+  "recorded_at": "2026-11-10T22:09:51.302880+03:00",
+  "source_precedence": "sources.json; user clarification makes Build Prompt section 5 controlling for C3; absent Companion section 24 not claimed as read",
+  "environment": {
+    "python": "3.12.14",
+    "node": "v24.19.0",
+    "npm": "11.9.0",
+    "postgresql": {
+      "server_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "max_connections": "200"
+    },
+    "postgres_image": "postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+    "migrations": "001-039",
+    "provider": "Independent durable SQLite deterministic simulator; synthetic cases only"
+  },
+  "runs": [
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/verified-unit.xml",
+      "source_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+      "results": {
+        "tests": 923,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_file": "/workspace/steerarco-evaluation-evidence/verified-unit.xml",
+      "junit_sha256": "77ed6eba5807410c859e2a1f0f3cee780eeac481e88e87b414ed05f2bd0537bc"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres STEERARCO_RESTORE_EVIDENCE_DIR=/workspace/steerarco-evaluation-evidence/verified-restore PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/verified-integration.xml",
+      "source_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+      "results": {
+        "tests": 388,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_file": "/workspace/steerarco-evaluation-evidence/verified-integration.xml",
+      "junit_sha256": "e5f8af8abb52bc751f2d678c24dcfb27daa3fe23001d7bd5ab718462a599f9c7"
+    },
+    {
+      "command": "STEERARCO_EVALUATION_FIXTURE=/workspace/steerarco-evaluation-final-browser STEERARCO_EVALUATION_URL=http://localhost:8931 STEERARCO_BROWSER_EVIDENCE=/workspace/steerarco-evaluation-evidence/final-browser client/node_modules/.bin/playwright test --config tests/browser/evaluation.config.ts",
+      "source_commit": "d705b364157c2347f8b0478cb5009338c7617cf8",
+      "results": {
+        "startTime": "2026-11-10T18:10:42.810Z",
+        "duration": 173988.277,
+        "expected": 11,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "report": "/workspace/steerarco-evaluation-evidence/final-browser/results.json",
+      "sha256": "cbbff56e870778c89a8a11486683265461f40c9259fee46dbafb3842da61ff9d",
+      "scope_note": "All 11 journeys in one run. Subsequent paired-agent profile change is covered by the final full backend suites, packaged HTTP/agent tests and regenerated TypeScript build; UI behavior and browser tests are unchanged."
+    },
+    {
+      "command": "npm run build --prefix client",
+      "source_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+      "result": "PASS",
+      "log": "/workspace/steerarco-evaluation-evidence/final-client-build.log",
+      "sha256": "c649018a0903598ada788f219e1cdaca054f5bb2c77e48f8177c2658b0998857"
+    },
+    {
+      "command": "node scripts/check_evaluation_contracts.mjs",
+      "source_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+      "results": {
+        "status": "PASS",
+        "runtime": "v24.19.0",
+        "server_views": 5,
+        "assertions": 49,
+        "implementation": "client/src/evaluation-contracts.ts"
+      }
+    }
+  ],
+  "fresh_checkout": {
+    "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres STEERARCO_EVALUATION_VENV=/workspace/steerarco-evaluation-fresh-venv npm_config_cache=/workspace/steerarco-evaluation-venv/npm-cache /workspace/steerarco-evaluation-clean-checkout/scripts/evaluation-setup.sh /workspace/steerarco-evaluation-ready",
+    "source_commit": "d705b364157c2347f8b0478cb5009338c7617cf8",
+    "source_preparation": "git archive d705b364157c2347f8b0478cb5009338c7617cf8 extracted into a new directory; new venv and locked dependency install; no inherited database/config/client build",
+    "result": "PASS",
+    "log": "/workspace/steerarco-evaluation-evidence/fresh-setup.log",
+    "sha256": "37d76c1a6fe9c8e471c3af8430a549fccc3c27bb409f92423117e296a61140e1",
+    "followup": "The ready services now run final implementation 3dfc537 with its rebuilt client; the subsequent pairing delta passes the final backend/packaged-client suites."
+  },
+  "restore_drill": {
+    "status": "PASS",
+    "profile": "SIMULATOR",
+    "source_database": "evaluation_d16faae97132",
+    "restored_database": "evaluation_restored_67c38017a8fc",
+    "backup_file": "/workspace/steerarco-evaluation-evidence/verified-restore/before-admission.dump",
+    "restrictions_file": "/workspace/steerarco-evaluation-evidence/verified-restore/current-restrictions.json",
+    "missing_authority_restore": "evaluation_restored_c162f6bd5b6d",
+    "backup_sha256": "0bdc0cdc278c72502473dd5c9a59acd58c61448bd2d9354520551c31929eb753",
+    "restrictions_sha256": "e7d73b7cc21d006e549f3ca47752529019783ec8b5f70f9f1fb93e471e003187",
+    "provider_counts": {
+      "calls": 1,
+      "effects": 1
+    },
+    "restored_attempts": 0,
+    "known_workers": [
+      {
+        "pid": 295273,
+        "start_ticks": "2364364",
+        "state": "S"
+      },
+      {
+        "pid": 295274,
+        "start_ticks": "2364374",
+        "state": "S"
+      },
+      {
+        "pid": 295275,
+        "start_ticks": "2364374",
+        "state": "S"
+      },
+      {
+        "pid": 295276,
+        "start_ticks": "2364374",
+        "state": "S"
+      },
+      {
+        "pid": 295332,
+        "start_ticks": "2364461",
+        "state": "S"
+      }
+    ],
+    "known_workers_stopped": true,
+    "old_logins_rejected": 4,
+    "restored_agent_token_revoked": true,
+    "writes": "FENCED",
+    "authority_reconstructed": false,
+    "effects_reconstructed": false,
+    "unresolved_restrictions": [],
+    "automatic_resume": false,
+    "missing_authority_keeps_committed_fence": true,
+    "production_journal": "NOT_REQUIRED_FOR_SIMULATOR; NOT_IMPLEMENTED",
+    "unknown_mutators": "CANNOT_CERTIFY; WRITES_REMAIN_FENCED"
+  },
+  "source_sha256": {
+    "backend/steerarco/agents/__init__.py": "750a5de455fe5f85950bd2711dd9ef47c0a7bdfcb30db18ea88cd0616ad9f7cc",
+    "backend/steerarco/agents/client.py": "1adb8889e514c663d4b8db048f31ac5a2295e48340fcb72f7a12f46463df974f",
+    "backend/steerarco/agents/evaluation_schema.py": "797e096e122a74183d2cb95508a2320a5d7d8f744c015ec935fd43fbeeef4b34",
+    "backend/steerarco/agents/evaluation_wire.py": "879cf7a9e5d199c641919f41c11162c82eee4c9064b1f6d361b34fca39ec59f5",
+    "backend/steerarco/agents/mcp.py": "9e438bdfd227d275c757f998089cffdcd1387d157643440e1a356028a2c2290c",
+    "backend/steerarco/agents/onboard.py": "8c4b806bf0c4a41129731dc9b8c0c16b47cdaaaffcab3a551eb38416f3299840",
+    "backend/steerarco/api.py": "69e543fa42ae7277602987a7bac87220ab1170811d816fa51a79433b556f45b3",
+    "backend/steerarco/authority.py": "ae484e82b42ddd2de05bdae1579ad1935ad3ea4000b02620e43beb87942bb0f3",
+    "backend/steerarco/connected_execution.py": "9c8b0bf3bda18499e54b4c6db0076b5220a2aef997e5dbe75f9cd6b0ab4c85d0",
+    "backend/steerarco/database.py": "fddb2de1f71170a32806d5574c3d8f2a50dfe8459903c20aabb354451e81108a",
+    "backend/steerarco/dispatch_permit.py": "e5ba0fd399725df6404375d5e0e5a9d0607874f36c23ab5253f3d3ff73ce493f",
+    "backend/steerarco/enrollment.py": "58574c520efbf46731bffae1638d38c2d65126aa7f8e5da3abe1bdda4dc96119",
+    "backend/steerarco/evaluation/__init__.py": "366c6a7f8d37d070a5c8cf849b97f5a6ad444d38267c1c21db18531640aee76d",
+    "backend/steerarco/evaluation/api_contracts.py": "3d5a240c4232ab1f1c0922ed78965d14ec4dd61a31f131e1887787e42e25ed6c",
+    "backend/steerarco/evaluation/application.py": "4eb24b611d9e1e71150622eda964302aee62da8a90850309345d3461bcc7d985",
+    "backend/steerarco/evaluation/blocks.py": "70e4239466c34eeda19cfb857a55fbe5c87d210538e3242724814adc72e917e8",
+    "backend/steerarco/evaluation/bootstrap.py": "f825f6f635c5fe307a1fe421ae4bd27b48fb6ab070f7be8ed97bbb25b92c1765",
+    "backend/steerarco/evaluation/broker_service.py": "ebc51ee78425fdc386a1ed73429d57f081d4de9734ba07d3d6b5cc93635f53c9",
+    "backend/steerarco/evaluation/bundles.py": "1b67a3ccf0d8cac4d271f273bc9d1eb069b25bae87428b914e03053aa3387c67",
+    "backend/steerarco/evaluation/contracts.py": "d6026daba467cd808347cac66a3775497854757658a30dc249e1faf3817041f6",
+    "backend/steerarco/evaluation/external_test.py": "116bccc3176abb690c6417342595c172a9c5d207d3c96ef4bdac6deb7bc9ef7c",
+    "backend/steerarco/evaluation/external_webhooks.py": "db23d5a7153b6bff1785a07e55b9d8400b4ff0b478bdd487c45204a911b242e3",
+    "backend/steerarco/evaluation/fintech.py": "ce7285acfcd6db09aabffd2b13c8584394f576c08135b04fd307a07f074dba59",
+    "backend/steerarco/evaluation/money.py": "d7fa87105bb76e8c3174da852bc50df2421d869085c3e712572b0556f8ff7ab6",
+    "backend/steerarco/evaluation/obligations.py": "206408f1fddfb3acd0a7ff50fc4dc44bbc35cc5cc81ff406fd1ede92626b16e1",
+    "backend/steerarco/evaluation/request_codec.py": "5baddd48a69095bbfc03e006c53a05201a63d751db13be82c4a697294b8302a1",
+    "backend/steerarco/evaluation/restore.py": "446593a2b0fde6206c1f18d1dd4195f6ab09ef738ac6ccdc3bf35452744d57e6",
+    "backend/steerarco/evaluation/run_local.py": "b613ef58511d7a2fe8ddf24f5db16233b72066eb5e7bfd12f99b7d2c8a456d77",
+    "backend/steerarco/evaluation/runtime.py": "451a2073a4435706e85202e74d65d85ee2e6830f19b6842c56d0dc0d6b2608ac",
+    "backend/steerarco/evaluation/server.py": "2ad089ac20f9ad8ea6977a64e75ca3e32ae4fb6946359b4623d2121678913efb",
+    "backend/steerarco/evaluation/simulator.py": "f57507137ef3c4d9a3f4c0b082f3bbf78b34da76693fe429e738a63b7594d060",
+    "backend/steerarco/evaluation/verifier_v1.py": "83ea960f5f8bd6499c5b2d171257e0cf5380f6930046407c9956049e3291bbbe",
+    "backend/steerarco/evaluation/workflow_catalog.py": "6364f3d05012031e534f6e3cdb801f8f5c86c8b837fe4a66d00ff25619ee2cc0",
+    "backend/steerarco/evaluation/workflow_native.py": "2783934257ab50128c37cd972ad8af9cf211a83a52c8d94bc90dd0d6397dffea",
+    "backend/steerarco/evaluation/workflow_preview.py": "af7da597ab6c57dbb0e1aef369af8a3f2018eb766a6a33f8a3fedc96dfc35b62",
+    "backend/steerarco/evaluation/workflow_runtime.py": "5f91e4b216671bbb812d556f497a373c487b05c1e0d7809bc0691fa5e641dd56",
+    "backend/steerarco/evaluation/workflows.py": "c01ec18b350d8ef5edb8a0c5c7b380550db2df097917cf6d6607f31573d2e136",
+    "backend/steerarco/google_oauth.py": "a567970aabfa23d6077f6ddf562c296e152425227ff36717bb0e959f8b5e2b1f",
+    "backend/steerarco/services/connections.py": "01f2b2c4a7946e1cfa4956a8cd0fc6fdedc4e0e36077f38471d52b05c4abcef5",
+    "client/evaluation.html": "573f45ae1768a04dd8055e217bf6f2622220788b70feefbf5277bb72c40558bd",
+    "client/src/evaluation-contracts.ts": "85142970c3afbc86c07866a57e5f5adf1cf69df05ca61af91208316123334c1f",
+    "client/src/evaluation-schema.ts": "34991107b3f552c3ad6f57c8838ec063bad60dc70977fe641fdae44db532b97f",
+    "client/src/evaluation-types.ts": "81fcf49ba94dda25b86a253a499b5b421530b13a34e17e215fc15fe5b3d0e89d",
+    "client/src/evaluation.css": "fae070ade3740f2229beff823a708734a01609792c04f6e288722a07267fbd27",
+    "client/src/evaluation.ts": "96912322efe3d545ce11317537ea1e29173d046b324f343c6107ddecc57c776f",
+    "client/vite.config.ts": "605fc5d759c5f9b6a41a763da7dbb727c79dab7535a4f7f9de84157f7ecdc2c3",
+    "contracts/evaluation-api.schema.json": "d063f9833893ed5663468e17181545b77f41d69c33f988561119d83a86083ad1",
+    "contracts/evaluation-openapi.json": "a15d507c7fe4a5e4f42ce9093de53dfc0d924492356c3da5ccd18f4d69ea95ad",
+    "contracts/evaluation.schema.json": "b7b231b0ef74961c06cd7bf6c11e877446f6f8001c3e6db12d4f75ff7bc19ea7",
+    "contracts/external-test-openapi.json": "8cc1ef82d13fdb949c452d9c218a186ff65afd3aa87d25a3c113ac94cc619e3b",
+    "contracts/workflow.schema.json": "14bee5f98e323e2ddaf2fcb70f8731f270fa0652009190325f6a0620070eb6ad",
+    "db/024_dispatch_permits.sql": "b5f3425b64ec304f476acde7719aef1bfb9ecde5987afdbc1729cf9448176a91",
+    "db/025_exact_bundles.sql": "c40475e2bf676557b0614ac9fc7c9a67d53cb3ad4208c1014d76b04c8e0eefb6",
+    "db/026_entitlement_identity.sql": "52e74b3fa76dca1dbb63a4c92ba2407899f90f81a6e632b984643c1e409ea1b9",
+    "db/027_financial_exposure.sql": "6f1a4ac0027baef450159f0399e90a41528621d74b3516c650d0301c35f48ab2",
+    "db/028_runtime_compatibility.sql": "8607c8629cf067434b746faf289c1340f76a68c10ffc58a269e9bcb0a466ee31",
+    "db/029_authority_boundary.sql": "c26727a508fd0b789fc7bc1d0537889d010adb5c78f0d8bc6a10918979bdef03",
+    "db/030_intent_obligations.sql": "77f05c06587f507304c5d72f43990c7561432ba14740ace5a829ec640e92d5b6",
+    "db/031_workflow_publication.sql": "08dc044637b95b8b46a4145f6924331a760fa060290953393701e669413ce723",
+    "db/032_workflow_runtime.sql": "a2cd752489ae78657202121eb8fe0366070160de832b6a8c31e1628d8063b0f6",
+    "db/033_qualified_recovery.sql": "6603e77a8565e9a6c5b99d1fe682c9298defda359d4bfa9a28c1c94aec3bf57f",
+    "db/034_job_projection.sql": "2654ace1efa2bb5e4ff827d0e659155bd98265849b910b7d51bca01a0957a007",
+    "db/035_evaluation_application.sql": "12a46bed334877be34e03a073277d74f098e97252c08845d19f8431745433003",
+    "db/036_operator_recovery.sql": "67390e615ee189bc96657a6fa7f24b3fd8e867e3845f8ee130d71222e902b762",
+    "db/037_payment_freshness.sql": "c87afa91035348eabcae589cfdd44386438c2211c17e35552f27f5c630d690b5",
+    "db/038_external_event_inbox.sql": "f91b255b81d648e8a6251e4b6f8ab7df6995a0dfd71d5545b8e2c15f60405321",
+    "db/039_evaluation_restore_fence.sql": "68c59dd72e73e165db9ef8ca1506c4152764760f356d0b27494676c64eb255e1",
+    "fixtures/evaluation/job-views.json": "a7e0e970ae6f1924745272b44850586adceb17f6fc65f8a6ef5b76bebabfde4d",
+    "fixtures/evaluation/setup.env.example": "63037091a23b414142efbb055cc2c1be3f45167ac21ff61fb13db4e17109a805",
+    "fixtures/evaluation/workflows/amount_guard_variation.json": "8cdbe0dd6b109d1276b2a50925d990879f661bd588a7089e6972d1b7ef33a749",
+    "fixtures/evaluation/workflows/refund_only.json": "23b81c7329007ffb237406ccdcba974f8180d97bf9c585dbc61b96d0d86e19d4",
+    "fixtures/evaluation/workflows/refund_then_notice.json": "ff15743396a5295787d5e97c57e69fa96ca11093aad751c574f7500dfa2e3148",
+    "scripts/check_evaluation_contracts.mjs": "9a49f92428d07f7a1bc244e4ff455b8eb65933a559479e646ed03bf7ea6bf5dd",
+    "scripts/evaluation-run.sh": "ad7b45738853826433316bcb8989364ed59c2d00ba8e11c716d05cdcfa8c589f",
+    "scripts/evaluation-setup.sh": "4052e29a862abe7f48cf8d081827316ce0083a6cc54080b66a99997c448d6717",
+    "scripts/generate_evaluation_contracts.py": "7a9134728fa15ae260679fa441839f17710051180e029343d3e490fe281d5f32",
+    "scripts/generate_evaluation_openapi.py": "ba09c709bf9166ff050707854393dee4ea6be1dda7f9595f456b489ba3d4a337",
+    "tests/browser/evaluation.config.ts": "cec017592d6a90041163bce590ab088c137d179fabdbb13820fb620288540b26",
+    "tests/browser/evaluation.test.ts": "19fd25bed3f70d0cf1bfc8afe18b5a8a62c0c4b73623b42d23542c9143af232c",
+    "tests/integration/test_authority_boundary.py": "1fe34eb980471c8e7bcf21c96c28d733ede995b956e6ecafa1bbf37481c77a4f",
+    "tests/integration/test_dispatch_permits.py": "48741b7f43c942034ad149e67dc2310f45b032972ea39ffa5744e8899ae206a5",
+    "tests/integration/test_entitlement_identity.py": "fcdd4a5f266e655c0b996dfc226d00bc8ca99c14eecb0998b72350191839d33d",
+    "tests/integration/test_evaluation_application.py": "ae10e39bdb095c43fe6c3096d72ffaecef6b296c9927eb07e06a5150fc447f12",
+    "tests/integration/test_evaluation_http.py": "afa47cfe66dc81779a1df56c952605ce05bf7cc8e1a36a5f4f59d896bdfb543d",
+    "tests/integration/test_evaluation_restore.py": "bf6e5a60e3b7bcae36a7a5ea5f10fccb4c815adb8c8fb179ac73b71c954f0b29",
+    "tests/integration/test_exact_bundles.py": "c7e9689950a01776de3dfe8376e33fc521ef2d2255951bae65272b60fb239683",
+    "tests/integration/test_external_webhooks.py": "2fa5c8d8c88db91cef27dd529ff18e5750cc4b11215fe3df12045bcdad56dea4",
+    "tests/integration/test_financial_exposure.py": "6788ae9a52141798023bc7a7147f03b6a19c17250ea0c47e7dab52531a63a162",
+    "tests/integration/test_governed_documents.py": "d1aeb5a86595a6a79519e51569b4c5dcb10ad7653c19bd78930c02277615eff4",
+    "tests/integration/test_intent_obligations.py": "1a6095fbe24cd287d66f0bb204343f1e5ad77830b18d3de085644af1e45983b1",
+    "tests/integration/test_job_projection.py": "4a3794518bc925bcfce15f691dd21e8c48bd1b4c5e7c1c4abaddaeb8b255f045",
+    "tests/integration/test_ledger.py": "78bda666b4f9c3331ca3851e83104a4b2b2b9a26e655454449c978f9da181914",
+    "tests/integration/test_operator_recovery.py": "8df2ffc2ea26720f7be382da1a0f56ca81f4708f3105e203668fb5f88514a29e",
+    "tests/integration/test_package_registry.py": "d174d28db19bc1a54c53e4dcca5beb1b86568cd2a2de83a6cfefa6d72c1b7f3e",
+    "tests/integration/test_payment_freshness.py": "c6dee3fd542294d58b4e7ed02c7bf2c71075ce43958adef66de7a3c020eeaf72",
+    "tests/integration/test_qualified_recovery.py": "ba43c58a844c9731315e7adc4e6349533bf598eae70ae8a6af2e8deb3d944522",
+    "tests/integration/test_recovery.py": "1fa0861555717bc4d9e9a8844d39dcea8030d19147fcebab7c27332393c02c9e",
+    "tests/integration/test_runtime_compatibility.py": "15a0cf6ea12f63dd6f5c526e072f3641903fafbe9af8d736bdf14d045e681842",
+    "tests/integration/test_service_connections.py": "9a6b47739670497fa2bd6a7b7e3d7c7fcc2f452928343ed786a693a03c0526b1",
+    "tests/integration/test_workflow.py": "da6a3e97457fd9c8de9087f1b826619485d61c743123a05f4bf26bc51f498e42",
+    "tests/integration/test_workflow_concrete.py": "141c40131cb8b7fd2c7c6c8dfff8d9869ed2696be58fc300c58fcccc998fa06b",
+    "tests/integration/test_workflow_publication.py": "598e29ba7f12922c1f14d3224a3d3d5add73c501421d257aabee97d8fa6300b6",
+    "tests/integration/test_workflow_runtime.py": "9dacff7f887f22b79684dd63656a6448710b1452de5de38acf27f420f7642dc8",
+    "tests/unit/test_enrollment_clients.py": "2162cd72504232be378e076b231d036ea31fd44f6bd229556deba15322c7c0cc",
+    "tests/unit/test_evaluation_api_contracts.py": "aca67626fc82823d6c4af768d0ea59d938f168ebdb3d2f546bdfaf03f57c516a",
+    "tests/unit/test_evaluation_contracts.py": "035fbc642f77c5b833ea2f539b14da24cec2a728ee1f6e22049b2d82184e2f39",
+    "tests/unit/test_evaluation_money.py": "daf7b8ef3dda0916790403b1404ef2638f4c93841a4a765bcd7c3502dc8a9039",
+    "tests/unit/test_evaluation_pairing_profile.py": "0b36c89adf16ea592f59fecfc7f00ef8bd3e42521ab745600a0f7c3b0f1331ac",
+    "tests/unit/test_external_test_connectors.py": "8536d7318bc1d58dd8920c039290c3360b0c50d71a9c375227363476c403ddd3",
+    "tests/unit/test_google_oauth.py": "2c660bc694a84731c02c9353d17a7b48ac7ec3c4bd9cfde6758e2b11dfc2d386",
+    "tests/unit/test_google_oauth_security.py": "fbdc528e0715f2e4e50c4cbda8f9403b61d66f4d783736a0d0af3dbc677cdd5b",
+    "tests/unit/test_pairing_replacement.py": "072b5c7df7445bcddc1b50b987128c02f6efd4c5c348d2a7cbc37797c9c7fefa",
+    "tests/unit/test_workflow_compiler.py": "ad20c7fa135d81daa1a2d4c5d2329cc5f8ec669526fc01b8f3a1def2f22e9ea9",
+    "tests/unit/test_workflow_preview.py": "2b35c0300e0cd1fedbed8d94ead3c42a5b49c6b545259d04dd70276877715dfc"
+  },
+  "commits": [
+    {
+      "sha": "80f86c427c88495f14493e7138d05a59c49fd28b",
+      "subject": "fix(dispatch): make replayed receipts status-only (C3)"
+    },
+    {
+      "sha": "9c39a551d97119c84472768434a1f62ec62bdb02",
+      "subject": "feat(workflows): approve exact bundles and gate notices on issuance (C1)"
+    },
+    {
+      "sha": "c542d99f2a8c3719d112d22daf9c856638b1c24b",
+      "subject": "feat(identity): bind refund entitlements to canonical provider keys (C5)"
+    },
+    {
+      "sha": "39ebfb2dc967d5e0e610960fd7c6ff9072255689",
+      "subject": "feat(finance): retain monetary exposure across closure and windows (C6)"
+    },
+    {
+      "sha": "05f97dbc23b74c40e333fc413ebe7891a4ae4dfc",
+      "subject": "feat(runtime): gate upgrades before admission and pin prior verifiers (C7)"
+    },
+    {
+      "sha": "257ab7e2d61602c18796e9cb963eb5f0a1ea940e",
+      "subject": "feat(authority): isolate human widening behind independent SQL role (C4)"
+    },
+    {
+      "sha": "02f07c9f2e155618d79b6f658c4f9ce72ba89094",
+      "subject": "feat(workflows): check confirmed independent intent obligations (C2)"
+    },
+    {
+      "sha": "4fc4a0b74cd6a85a03a9ed18f2c0263ec162e1bd",
+      "subject": "feat(workflows): compile typed bounded programs with independent validation (REQ-10, REQ-11)"
+    },
+    {
+      "sha": "c2d1e8111c270493d9d0868e3414da891cf1245b",
+      "subject": "feat(workflows): require independent immutable publication (C4, REQ-12)"
+    },
+    {
+      "sha": "1d6440b43d6b5efb691990da1da477c8d0a11af2",
+      "subject": "feat(workflows): enforce published programs at final admission (REQ-11, C3)"
+    },
+    {
+      "sha": "1eb45c051068637d3f15dc1722577cc910e2fccd",
+      "subject": "fix(recovery): check fresh payment facts and reconcile unknown notices (REQ-24, C6)"
+    },
+    {
+      "sha": "44ed5fb97747f0ea56f62658f88ff048046471ca",
+      "subject": "feat(status): share current JobView and revision-aware approval (REQ-27, REQ-28)"
+    },
+    {
+      "sha": "74cea06f8d103a22eed35a29d9c6279d298ab19d",
+      "subject": "feat(evaluation): connect independent operator and agent services (REQ-28, C4)"
+    },
+    {
+      "sha": "1bf94d4d9e5940b602b39712fa670bae93ce5ba0",
+      "subject": "feat(operator): complete governed authoring and recovery views (REQ-29, C6)"
+    },
+    {
+      "sha": "de7ba45d077ecc7bcd92975079f0a04d3e38c885",
+      "subject": "fix(evidence): enforce source-time payment freshness (REQ-24)"
+    },
+    {
+      "sha": "e0ba59d063bae010a29e4a66fb66893234352105",
+      "subject": "feat(api): return validated status-only command receipts (REQ-28, C3)"
+    },
+    {
+      "sha": "8b31f7455783f73d74d421d117383089d381a6a9",
+      "subject": "feat(connectors): stage bounded test adapters and signed event ingress (REQ-21, REQ-23)"
+    },
+    {
+      "sha": "1b7e076462db6091a37e365903b5daa76e4ab209",
+      "subject": "fix(recovery): keep evaluation restores fenced and rehearse rollback (C8)"
+    },
+    {
+      "sha": "d705b364157c2347f8b0478cb5009338c7617cf8",
+      "subject": "feat(evaluation): ship reproducible local setup and customer handoff (REQ-32)"
+    },
+    {
+      "sha": "d1115b489ac27b870e81a5706e04e29017016222",
+      "subject": "test(agent): track the receipt-aware packaged client version (REQ-28)"
+    },
+    {
+      "sha": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+      "subject": "fix(agent): select evaluation tools from paired credentials (REQ-28)"
+    }
+  ],
+  "requirement_map": "requirements.json",
+  "checkpoint_register": "capabilities.json",
+  "reports_index": "MILESTONES.md",
+  "generated_evidence_archive": {
+    "tracked_generated": [
+      "docs/evidence/ledger/E01_100_connections_reservations.json",
+      "docs/evidence/ledger/E01_ancestor_amendment_revocation.json",
+      "docs/evidence/ledger/E01_connections.json",
+      "docs/evidence/ledger/E01_mixed_commands.json",
+      "docs/evidence/ledger/E01_mixed_concurrent_commands.json",
+      "docs/evidence/ledger/E01_mixed_settlement_0.json",
+      "docs/evidence/ledger/E01_mixed_settlement_1.json",
+      "docs/evidence/ledger/T01_two_agents_one_send.json",
+      "docs/evidence/ledger/T02_T38_replay_charges.json",
+      "docs/evidence/ledger/T03_T33_cancel_unknown.json",
+      "docs/evidence/ledger/T04_T08_cancel_transition_guards.json",
+      "docs/evidence/ledger/T08_attempt_precedes_revocation.json",
+      "docs/evidence/ledger/T08_revocation_wins.json",
+      "docs/evidence/ledger/T15_T16_T35_identity_roles.json",
+      "docs/evidence/ledger/T15_revoked_and_client_scoped_reads.json",
+      "docs/evidence/ledger/T26_derived_dependency_expiry.json",
+      "docs/evidence/ledger/T26_expired_evidence.json"
+    ],
+    "new_generated": [
+      "docs/evidence/ledger/T26_derived_dependency_invalidation.json",
+      "docs/evidence/ledger/T31_stale_attempt_and_completion_fences.json"
+    ],
+    "archive": "/workspace/steerarco-evaluation-evidence/verified-generated-ledger.tar.gz",
+    "sha256": "f9618ab429a2a2a75b868b737752f2ddc3a9835dbc6598222eba6065b9c0f2a2"
+  },
+  "interruption_recovery": "Both final test processes completed during the interruption. Resumed with unchanged HEAD, no incomplete source edits, and only generated ledger reports uncommitted. Archived those reports and preserved all original worktrees.",
+  "resolved_failures": [
+    "Old pairing version assertion expected 0.4.0; updated to assert released client/onboard version 0.6.0. Final full unit suite passes.",
+    "Generated pairing selected legacy MCP tools; paired API profile now selects evaluation tools. Packaged HTTP test and final full suites pass.",
+    "Managed npm home cache unavailable; setup supplies a writable cache. Fresh archive install passes."
+  ],
+  "not_run": [
+    {
+      "profile": "EXTERNAL_TEST",
+      "status": "NOT_RUN",
+      "reason": "Current official API review, designated Stripe/Gmail accounts, actual provider renewal/events/readback and qualified activation need user approval before provider contact and private test configuration."
+    },
+    {
+      "profile": "SUPERVISED_LIVE",
+      "status": "NOT_RUN",
+      "reason": "Disabled; independent boundary and operations review required before real money."
+    },
+    {
+      "profile": "PRODUCTION",
+      "status": "NOT_REQUIRED",
+      "reason": "Production stage 5 is outside simulator acceptance; independent effect/narrowing journal, external incarnation fencing and reconstruction remain unimplemented production gates."
+    },
+    {
+      "profile": "CUSTOMER_MEASUREMENT",
+      "status": "NOT_RUN",
+      "reason": "Customer-session protocol/score sheet supplied; no measured usability or model-improvement claim."
+    },
+    {
+      "profile": "LATER_MODES",
+      "status": "NOT_REQUIRED",
+      "reason": "P/G, qualified mutation replay, generated blocks, LLM authoring and general programming canvas are disabled."
+    }
+  ],
+  "outbound_actions": {
+    "push": false,
+    "merge": false,
+    "deployment": false,
+    "provider_contact": false
+  },
+  "ready_session": {
+    "status": "PASS",
+    "implementation_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+    "operator_url": "http://localhost:8901",
+    "api_url": "http://127.0.0.1:8900",
+    "database": "evaluation_400c737b222d",
+    "configuration_directory": "/workspace/steerarco-evaluation-ready",
+    "credentials_file": "/workspace/steerarco-evaluation-ready/synthetic-logins.json",
+    "synthetic_cases": 24,
+    "jobs": 0,
+    "provider_calls": "0",
+    "human_login_and_logout": "PASS",
+    "case_workflow_job_and_provider_views": "PASS",
+    "qualification": "SIMULATOR_ONLY"
+  },
+  "database_archive": {
+    "archive": "/workspace/steerarco-evaluation-evidence/postgresql-verified-release.sql.gz",
+    "archive_sha256": "06e933ede0c2fdeedd97e9a03375a3fdb795dd5906605c1f0a43729209124a24",
+    "dropped_inactive_archived_databases": [
+      "recovery_acceptance_c705e9a06b",
+      "recovery_acceptance_fd0609d69f",
+      "recovery_acceptance_7bf4e62f51",
+      "recovery_acceptance_eabbbaeb37",
+      "recovery_acceptance_a07920d75b",
+      "recovery_acceptance_513aadf160",
+      "runtime_41f2255b3f394aa1",
+      "recovery_acceptance_48ee818ea1",
+      "recovery_acceptance_77bcff4656",
+      "recovery_acceptance_46cdaba02a",
+      "runtime_c1172c3707f44346",
+      "recovery_acceptance_032256a082",
+      "recovery_acceptance_563abf1d4a",
+      "recovery_acceptance_2cf8bf4f05",
+      "recovery_acceptance_b512a61f7f",
+      "runtime_e62799b92bf94cfe",
+      "recovery_acceptance_ced568fbfa",
+      "recovery_acceptance_30100aa2e0",
+      "recovery_acceptance_0854fd6ba2",
+      "recovery_acceptance_114b1b53c3",
+      "runtime_264088caf6ba41c8",
+      "recovery_acceptance_dbe6ea98ad",
+      "recovery_acceptance_e0743385b7",
+      "recovery_acceptance_3f7d811d9f",
+      "recovery_acceptance_e8f85d2907",
+      "recovery_acceptance_bad29b2a4b",
+      "recovery_acceptance_98ffa96493",
+      "recovery_acceptance_b39aa0035b",
+      "recovery_acceptance_06e1dd1c1e",
+      "recovery_acceptance_5f8ca86406",
+      "recovery_acceptance_a58a344212",
+      "recovery_acceptance_ce5d7c925f",
+      "recovery_acceptance_1c0429c4f4",
+      "recovery_acceptance_26b002c513",
+      "recovery_acceptance_626c4bd5af",
+      "ledger_e65298ad220e419f",
+      "recovery_acceptance_c40b3f18ae",
+      "recovery_acceptance_22e0c775cb",
+      "recovery_acceptance_160a1aee55",
+      "recovery_acceptance_6fcce81517",
+      "recovery_acceptance_c6b2601b69",
+      "recovery_acceptance_fd843ea03b",
+      "recovery_acceptance_924aa4d8aa"
+    ],
+    "preserved": "All evaluation databases, active connections and newest ten module databases"
+  }
+}

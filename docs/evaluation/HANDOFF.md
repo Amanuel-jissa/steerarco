@@ -98,8 +98,11 @@ PYTHONPATH=backend .venv-evaluation/bin/python -m steerarco.agents.mcp \
   --evaluation --credential-file /absolute/private/agent.json
 ```
 
-Agent credentials contain only the local API URL and agent bearer. The authority
-service uses its own SQL login for confirmation, publication, approval, grants,
+Agent credentials contain the local API URL, agent bearer and identity metadata.
+The pairing response also identifies the evaluation API profile; the standard
+installed zipapp selects its evaluation tools automatically. This profile is
+routing metadata and confers no permission. The authority service uses its own
+SQL login for confirmation, publication, approval, grants,
 limit increases and Stop/quarantine release. API and broker SQL roles cannot
 impersonate that authority. Publication grants no job spending rights. P/G modes,
 qualified mutation replay, generated blocks and LLM authoring are disabled.

@@ -6,8 +6,8 @@
       "id": "REQ-01",
       "title": "Complement and compatibility",
       "case_prefix": "EVAL-REQ-01",
-      "status": "PARTIAL_PASS",
-      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Legacy regressions and simulator compatibility pass; future/production guarantees remain separately gated.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -37,6 +37,21 @@
             "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
             "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -44,22 +59,88 @@
       "id": "REQ-02",
       "title": "Finite product boundary",
       "case_prefix": "EVAL-REQ-02",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "Complete simulator product passes; authorized external test qualification remains blocked.",
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
+      },
+      "checkpoints": {
+        "setup": {
+          "status": "PASS",
+          "evidence": "setup-results.json",
+          "case_files": [],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "release_acceptance": {
+          "status": "PASS",
+          "evidence": "final-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_restore.py",
+            "tests/integration/test_evaluation_http.py"
+          ],
+          "scope": "Simulator application, setup and observed final suites; external/customer-measurement gates excluded."
+        }
+      }
     },
     {
       "id": "REQ-03",
       "title": "Honest capability manifest",
       "case_prefix": "EVAL-REQ-03",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PASS",
+      "mapping": "Capability states, source discrepancy, measured evidence and profile exclusions are explicitly recorded.",
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
+      },
+      "checkpoints": {
+        "setup": {
+          "status": "PASS",
+          "evidence": "setup-results.json",
+          "case_files": [],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "release_acceptance": {
+          "status": "PASS",
+          "evidence": "final-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_restore.py",
+            "tests/integration/test_evaluation_http.py"
+          ],
+          "scope": "Simulator application, setup and observed final suites; external/customer-measurement gates excluded."
+        }
+      }
     },
     {
       "id": "REQ-04",
       "title": "Separation of authority and execution",
       "case_prefix": "EVAL-REQ-04",
-      "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "status": "PASS",
+      "mapping": "Independent authority origin/session and SQL role guard all authority creation/widening; broker/API bypasses are refused.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -76,6 +157,32 @@
             "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
             "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -83,8 +190,8 @@
       "id": "REQ-05",
       "title": "Roles are checked, not inferred",
       "case_prefix": "EVAL-REQ-05",
-      "status": "PARTIAL_PASS",
-      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
+      "status": "PASS",
+      "mapping": "Current human/agent membership, separate author/publisher/approver roles and explicit per-job delegation are enforced.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -108,6 +215,49 @@
           "cases": [
             "tests/integration/test_workflow_publication.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "pairing-profile": {
+          "status": "PASS",
+          "evidence": "pairing-profile-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_evaluation_pairing_profile.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_publication.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -115,8 +265,8 @@
       "id": "REQ-06",
       "title": "Approval modes remain distinct",
       "case_prefix": "EVAL-REQ-06",
-      "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "status": "PASS",
+      "mapping": "Bounded R and exact E remain distinct; no evaluation route enables P/G or promotes an observation into authority.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -133,6 +283,32 @@
             "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
             "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -140,8 +316,8 @@
       "id": "REQ-07",
       "title": "Approval binding and revisions",
       "case_prefix": "EVAL-REQ-07",
-      "status": "PARTIAL_PASS",
-      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
+      "status": "PASS",
+      "mapping": "Exact bundle/request/config/profile/entitlement/revision binding and stale approval refusal pass.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -196,6 +372,40 @@
           "cases": [
             "tests/integration/test_workflow_publication.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_publication.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -203,8 +413,8 @@
       "id": "REQ-08",
       "title": "Durable business identity",
       "case_prefix": "EVAL-REQ-08",
-      "status": "PARTIAL_PASS",
-      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Canonical cross-root entitlement, immutable intent/operation identity, scoped evidence and tombstones pass.",
       "checkpoints": {
         "C5": {
           "status": "PASS",
@@ -220,14 +430,29 @@
             "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
           ]
         }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
       }
     },
     {
       "id": "REQ-09",
       "title": "A no-effect outcome does not silently replenish intent",
       "case_prefix": "EVAL-REQ-09",
-      "status": "PARTIAL_PASS",
-      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "No-effect, closure, cleanup and replay cannot replenish the consumed entitlement or invocation.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -261,14 +486,29 @@
             "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
           ]
         }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
       }
     },
     {
       "id": "REQ-10",
       "title": "Restricted program, not arbitrary code",
       "case_prefix": "EVAL-REQ-10",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Restricted typed finite programs and guided template composition pass; arbitrary code/URLs and effect cycles are refused.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -320,6 +560,50 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_concrete.py",
+            "tests/unit/test_workflow_compiler.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -327,8 +611,8 @@
       "id": "REQ-11",
       "title": "Compile and runtime checks",
       "case_prefix": "EVAL-REQ-11",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Static compiler, independent validator and concrete runtime segment checks gate actual final admission.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -380,6 +664,50 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_concrete.py",
+            "tests/unit/test_workflow_compiler.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -387,8 +715,8 @@
       "id": "REQ-12",
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Draft CAS, simulation, authority diff, independent publication, immutable versions and separate layout pass.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -455,6 +783,60 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_publication.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -462,8 +844,8 @@
       "id": "REQ-13",
       "title": "Trust is not permission",
       "case_prefix": "EVAL-REQ-13",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Trusted predicates, provenance/sensitivity and independently confirmed obligations cannot be supplied by model/agent content.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -511,6 +893,52 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "compiler": {
+          "status": "PASS",
+          "evidence": "compiler-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_concrete.py",
+            "tests/unit/test_workflow_compiler.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "qualified-recovery": {
+          "status": "PASS",
+          "evidence": "qualified-recovery-results.json",
+          "case_files": [
+            "tests/integration/test_authority_boundary.py",
+            "tests/integration/test_exact_bundles.py",
+            "tests/integration/test_qualified_recovery.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -518,8 +946,8 @@
       "id": "REQ-14",
       "title": "Checked quantities and currency",
       "case_prefix": "EVAL-REQ-14",
-      "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Checked decimal-string quantities, supported currency exponents, bounded fees, overflow/currency/FX refusal pass.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -538,14 +966,29 @@
             "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
           ]
         }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
       }
     },
     {
       "id": "REQ-15",
       "title": "Atomic accounting",
       "case_prefix": "EVAL-REQ-15",
-      "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Real PostgreSQL serializes atomic leaf/ancestor/tenant logical and financial reservations with independent connections.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -584,14 +1027,29 @@
             "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
           ]
         }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
       }
     },
     {
       "id": "REQ-16",
       "title": "Financial processing is separate from record creation",
       "case_prefix": "EVAL-REQ-16",
-      "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Refund creation, issuance, bank posting and retained exposure are distinct; late failure creates an incident.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -643,6 +1101,31 @@
             "tests/integration/test_qualified_recovery.py::test_notice_reconciliation_survives_stop_and_actual_api_cannot_close",
             "tests/integration/test_qualified_recovery.py::test_notice_observation_wrong_operation_and_conflicting_provider_identity"
           ]
+        },
+        "qualified-recovery": {
+          "status": "PASS",
+          "evidence": "qualified-recovery-results.json",
+          "case_files": [
+            "tests/integration/test_authority_boundary.py",
+            "tests/integration/test_exact_bundles.py",
+            "tests/integration/test_qualified_recovery.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -650,8 +1133,8 @@
       "id": "REQ-17",
       "title": "Reference journey",
       "case_prefix": "EVAL-REQ-17",
-      "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Both refund-only and exact-notification compositions plus customer-authored structure pass real browser/runtime journeys.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -706,6 +1189,29 @@
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -713,8 +1219,8 @@
       "id": "REQ-18",
       "title": "Explicit transitions",
       "case_prefix": "EVAL-REQ-18",
-      "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Versioned transitions, one-use admission permit, unknown/partial/closure projections and durable cursor pass.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -771,6 +1277,40 @@
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -778,8 +1318,8 @@
       "id": "REQ-19",
       "title": "No network transaction and no queue authority",
       "case_prefix": "EVAL-REQ-19",
-      "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "No transaction spans provider transport; queue/replayed receipts cannot confer authority. Independent production journal is a later gate.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -816,6 +1356,29 @@
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -823,15 +1386,40 @@
       "id": "REQ-20",
       "title": "Restore fencing",
       "case_prefix": "EVAL-REQ-20",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PASS",
+      "mapping": "C8 supervised restore rehearsal passes with writes permanently fenced; independent production reconstruction is not claimed.",
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
+      },
+      "checkpoints": {
+        "C8": {
+          "status": "PASS",
+          "evidence": "C8-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_restore.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      }
     },
     {
       "id": "REQ-21",
       "title": "Qualified capability, not provider optimism",
       "case_prefix": "EVAL-REQ-21",
       "status": "PARTIAL_PASS",
-      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "mapping": "Simulator adapter/verifier compatibility passes. External candidates remain unqualified and cannot activate product execution.",
       "checkpoints": {
         "C7": {
           "status": "PASS",
@@ -843,6 +1431,30 @@
             "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
             "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
+        },
+        "external-test": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "case_files": [
+            "tests/integration/test_external_webhooks.py",
+            "tests/unit/test_external_test_connectors.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -851,7 +1463,7 @@
       "title": "Replay is an explicit capability",
       "case_prefix": "EVAL-REQ-22",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "Initial profile permits one primary physical call; ambiguous commit/replay sends nothing. Qualified mutation replay stays disabled.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -870,6 +1482,30 @@
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
           ]
+        },
+        "external-test": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "case_files": [
+            "tests/integration/test_external_webhooks.py",
+            "tests/unit/test_external_test_connectors.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -877,15 +1513,57 @@
       "id": "REQ-23",
       "title": "Webhooks are evidence ingress",
       "case_prefix": "EVAL-REQ-23",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "Authenticated/deduplicated loopback event ingress passes offline/PG tests; actual provider delivery qualification is NOT_RUN.",
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "NOT_REQUIRED",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        },
+        "offline_candidate": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "limitation": "Real signature/dedup/PG/loopback listener; no provider webhook delivery."
+        }
+      },
+      "checkpoints": {
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "external-test": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "case_files": [
+            "tests/integration/test_external_webhooks.py",
+            "tests/unit/test_external_test_connectors.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      }
     },
     {
       "id": "REQ-24",
       "title": "Executable evidence policy",
       "case_prefix": "EVAL-REQ-24",
       "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "mapping": "Complete source-time predicates and bounded pinned reconciliation pass in simulator; external evidence policy needs designated-provider conformance.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -963,6 +1641,57 @@
             "tests/integration/test_qualified_recovery.py::test_notice_reconciliation_survives_stop_and_actual_api_cannot_close",
             "tests/integration/test_qualified_recovery.py::test_notice_observation_wrong_operation_and_conflicting_provider_identity"
           ]
+        },
+        "external-test": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "case_files": [
+            "tests/integration/test_external_webhooks.py",
+            "tests/unit/test_external_test_connectors.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "payment-freshness": {
+          "status": "PASS",
+          "evidence": "payment-freshness-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_payment_freshness.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "qualified-recovery": {
+          "status": "PASS",
+          "evidence": "qualified-recovery-results.json",
+          "case_files": [
+            "tests/integration/test_authority_boundary.py",
+            "tests/integration/test_exact_bundles.py",
+            "tests/integration/test_qualified_recovery.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "workflow-runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "case_files": [
+            "tests/integration/test_workflow_runtime.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -970,8 +1699,8 @@
       "id": "REQ-25",
       "title": "Stop has defined scope",
       "case_prefix": "EVAL-REQ-25",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Job/account/tenant Stop, races and independent authority release pass through SQL/API/browser.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -1028,6 +1757,43 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "qualified-recovery": {
+          "status": "PASS",
+          "evidence": "qualified-recovery-results.json",
+          "case_files": [
+            "tests/integration/test_authority_boundary.py",
+            "tests/integration/test_exact_bundles.py",
+            "tests/integration/test_qualified_recovery.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1035,8 +1801,8 @@
       "id": "REQ-26",
       "title": "Closure is not factual resolution",
       "case_prefix": "EVAL-REQ-26",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Owner closure remains distinct from factual resolution and retains unknown cross-window liability and original identity.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -1077,6 +1843,43 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "qualified-recovery": {
+          "status": "PASS",
+          "evidence": "qualified-recovery-results.json",
+          "case_files": [
+            "tests/integration/test_authority_boundary.py",
+            "tests/integration/test_exact_bundles.py",
+            "tests/integration/test_qualified_recovery.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1084,8 +1887,8 @@
       "id": "REQ-27",
       "title": "JobView is computed once on the server",
       "case_prefix": "EVAL-REQ-27",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "One current server-built JobView drives HTTP/MCP/SDK/UI with distinct axes and caller-specific allowed actions.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -1132,6 +1935,62 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "job-view": {
+          "status": "PASS",
+          "evidence": "job-view-results.json",
+          "case_files": [
+            "tests/integration/test_job_projection.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "payment-freshness": {
+          "status": "PASS",
+          "evidence": "payment-freshness-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_payment_freshness.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1139,8 +1998,8 @@
       "id": "REQ-28",
       "title": "Versioned commands",
       "case_prefix": "EVAL-REQ-28",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Closed generated Python/TypeScript/HTTP contracts, revisions, status-only receipts, packaged pairing and MCP routing pass.",
       "checkpoints": {
         "operator_application": {
           "status": "PASS",
@@ -1150,6 +2009,80 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "command-receipts": {
+          "status": "PASS",
+          "evidence": "command-receipts-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "external-test": {
+          "status": "PASS",
+          "evidence": "external-test-results.json",
+          "case_files": [
+            "tests/integration/test_external_webhooks.py",
+            "tests/unit/test_external_test_connectors.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "job-view": {
+          "status": "PASS",
+          "evidence": "job-view-results.json",
+          "case_files": [
+            "tests/integration/test_job_projection.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "pairing-profile": {
+          "status": "PASS",
+          "evidence": "pairing-profile-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_evaluation_pairing_profile.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1157,8 +2090,8 @@
       "id": "REQ-29",
       "title": "Complete operator application",
       "case_prefix": "EVAL-REQ-29",
-      "status": "PARTIAL_PASS",
-      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "status": "PASS",
+      "mapping": "Eight operator views, guided authoring, exact review, role separation and normal recovery journeys pass in Chromium.",
       "checkpoints": {
         "operator_application": {
           "status": "PASS",
@@ -1168,6 +2101,68 @@
             "tests/integration/test_operator_recovery.py",
             "tests/unit/test_workflow_preview.py"
           ]
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "operator-ui": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "case_files": [
+            "tests/browser/evaluation.config.ts",
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_http.py",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "pairing-profile": {
+          "status": "PASS",
+          "evidence": "pairing-profile-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_evaluation_pairing_profile.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "payment-freshness": {
+          "status": "PASS",
+          "evidence": "payment-freshness-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_payment_freshness.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "setup": {
+          "status": "PASS",
+          "evidence": "setup-results.json",
+          "case_files": [],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1175,8 +2170,8 @@
       "id": "REQ-30",
       "title": "Supported operations",
       "case_prefix": "EVAL-REQ-30",
-      "status": "PARTIAL_PASS",
-      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "status": "PASS",
+      "mapping": "Pinned local setup, immutable compatibility, retention/tombstones and C8 operations pass. Distributed production controls remain outside this profile.",
       "checkpoints": {
         "C7": {
           "status": "PASS",
@@ -1188,6 +2183,56 @@
             "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
             "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
           ]
+        },
+        "C8": {
+          "status": "PASS",
+          "evidence": "C8-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_restore.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "application-api": {
+          "status": "PASS",
+          "evidence": "application-api-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_application.py",
+            "tests/integration/test_evaluation_http.py",
+            "tests/unit/test_enrollment_clients.py",
+            "tests/unit/test_evaluation_api_contracts.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "setup": {
+          "status": "PASS",
+          "evidence": "setup-results.json",
+          "case_files": [],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "release_acceptance": {
+          "status": "PASS",
+          "evidence": "final-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_restore.py",
+            "tests/integration/test_evaluation_http.py"
+          ],
+          "scope": "Simulator application, setup and observed final suites; external/customer-measurement gates excluded."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     },
@@ -1195,15 +2240,35 @@
       "id": "REQ-31",
       "title": "Rule enablement is a separate decision",
       "case_prefix": "EVAL-REQ-31",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "NOT_REQUIRED",
+      "mapping": "Autonomous P rules are not enabled in this evaluation. Exact human E stays usable; separate qualification and opt-in are required.",
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "NOT_REQUIRED",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
+        }
+      },
+      "exclusion": {
+        "capabilities": "capabilities.json",
+        "implementation_guard": "backend/steerarco/evaluation/application.py: authority/control permits only explicit membership/workflow-role/quota/Stop controls; no rule enablement route",
+        "source": "Build Prompt sections 2, 5, 9; Companion REQ-31 separate opt-in gate."
+      }
     },
     {
       "id": "REQ-32",
       "title": "Completion is observable",
       "case_prefix": "EVAL-REQ-32",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "Observed case mapping, exact commands, commit/source hashes and reports are delivered. External qualification and customer measurements remain explicitly unrun.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -1222,8 +2287,128 @@
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
           ]
+        },
+        "C8": {
+          "status": "PASS",
+          "evidence": "C8-results.json",
+          "case_files": [
+            "tests/integration/test_evaluation_restore.py"
+          ],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "setup": {
+          "status": "PASS",
+          "evidence": "setup-results.json",
+          "case_files": [],
+          "scope": "Executed checkpoint cases only; see report exclusions."
+        },
+        "release_acceptance": {
+          "status": "PASS",
+          "evidence": "final-results.json",
+          "case_files": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_evaluation_restore.py",
+            "tests/integration/test_evaluation_http.py"
+          ],
+          "scope": "Simulator application, setup and observed final suites; external/customer-measurement gates excluded."
+        }
+      },
+      "scope": "Customer-evaluation SIMULATOR under Engineer Build Prompt; external/live/production statuses do not inherit simulator evidence.",
+      "profiles": {
+        "simulator": {
+          "status": "PASS",
+          "evidence": "final-results.json"
+        },
+        "external_test": {
+          "status": "NOT_RUN",
+          "reason": "Provider approval/accounts and qualified activation are pending."
+        },
+        "production": {
+          "status": "NOT_REQUIRED",
+          "reason": "Separate stage 5 gate; simulator evidence is not a production claim."
         }
       }
     }
-  ]
+  ],
+  "tested_implementation_commit": "3dfc5373f22584e69106df8f2966b4fb2102e3f5",
+  "status_semantics": {
+    "PASS": "Observed pass in the stated simulator/offline scope, not all future profiles.",
+    "PARTIAL_PASS": "Simulator/relevant offline cases pass; stated external portion is unqualified.",
+    "NOT_RUN": "Not executed; never promoted to PASS by simulated evidence.",
+    "NOT_REQUIRED": "Explicit release-profile exclusion with separate gate retained."
+  },
+  "stage_0_decisions": {
+    "C1": {
+      "status": "PASS",
+      "scope": "simulator exact-bundle runtime",
+      "report": "C1-results.json",
+      "commit": "9c39a551d97119c84472768434a1f62ec62bdb02",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C2": {
+      "status": "PASS",
+      "scope": "Narrow intent check against independently recorded synthetic case and reviewed template, on real preparation/admission",
+      "report": "C2-results.json",
+      "commit": "02f07c9f2e155618d79b6f658c4f9ce72ba89094",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C3": {
+      "status": "PASS",
+      "report": "C3-results.json",
+      "commit": "80f86c427c88495f14493e7138d05a59c49fd28b",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C4": {
+      "status": "PASS",
+      "scope": "Independent local human authority and deployed SQL roles; external identity qualification excluded",
+      "report": "C4-results.json",
+      "commit": "257ab7e2d61602c18796e9cb963eb5f0a1ea940e",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C5": {
+      "status": "PASS",
+      "scope": "simulator canonical identity and scoped evidence",
+      "report": "C5-results.json",
+      "commit": "c542d99f2a8c3719d112d22daf9c856638b1c24b",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C6": {
+      "status": "PASS",
+      "scope": "currency windows, cross-window exposure and conservative closure in simulator",
+      "report": "C6-results.json",
+      "commit": "39ebfb2dc967d5e0e610960fd7c6ff9072255689",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C7": {
+      "status": "PASS",
+      "scope": "simulator compatibility and pinned verification",
+      "report": "C7-results.json",
+      "commit": "05f97dbc23b74c40e333fc413ebe7891a4ae4dfc",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    },
+    "C8": {
+      "status": "PASS",
+      "scope": "Supervised local restore, real worker kill, credential revocation, restriction replay and persistent refusal to resume",
+      "report": "C8-results.json",
+      "commit": "1b7e076462db6091a37e365903b5daa76e4ab209",
+      "source": "Engineer Build Prompt explicit C clarification; C3 also confirmed by user. Supplied Companion v0.1 has no section 24."
+    }
+  },
+  "basic_editor": {
+    "status": "PASS",
+    "source": "Explicit user-invoked Build Prompt sections 3 and 8 advances constrained editor into evaluation scope.",
+    "evidence": [
+      "compiler-results.json",
+      "publication-results.json",
+      "operator-ui-results.json",
+      "final-results.json"
+    ],
+    "case_files": [
+      "tests/unit/test_workflow_compiler.py",
+      "tests/integration/test_workflow_publication.py",
+      "tests/integration/test_workflow_runtime.py",
+      "tests/browser/evaluation.test.ts"
+    ],
+    "excluded": "General programming canvas, generated blocks and LLM drafter."
+  }
 }
