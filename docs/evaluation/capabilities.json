@@ -1,0 +1,61 @@
+{
+  "schema_version": "steerarco.release_capabilities/1",
+  "release": "customer-evaluation",
+  "baseline_commit": "e366cd920e4b53c71765bfc844ff6cbd961d3fb9",
+  "source_status": "V01_CONFIRMED_C3_CONTROLLED_BY_BUILD_PROMPT_SECTION_5",
+  "profiles": {
+    "simulator": {
+      "implementation": "IN_PROGRESS",
+      "qualification": "NOT_RUN",
+      "real_money": false
+    },
+    "external_test": {
+      "implementation": "NOT_COMPLETE",
+      "qualification": "NOT_RUN",
+      "requires": "User authorization and designated test accounts"
+    },
+    "supervised_live": {
+      "implementation": "DISABLED",
+      "qualification": "NOT_RUN",
+      "requires": "Independent boundary review and qualified connectors/operations"
+    },
+    "production": {
+      "implementation": "DISABLED",
+      "qualification": "NOT_RUN",
+      "requires": "Stage 5 independent journal, external incarnation fence, old-mutator revocation and reconstruction"
+    }
+  },
+  "target_modes": [
+    "R",
+    "E"
+  ],
+  "disabled_capabilities": [
+    "qualified_mutation_replay",
+    "P",
+    "G",
+    "llm_authoring",
+    "generated_blocks",
+    "real_money"
+  ],
+  "target_palette": [
+    "payment_inspection",
+    "refund_create",
+    "refund_observation",
+    "deterministic_notification",
+    "exact_email_send"
+  ],
+  "target_workflows": [
+    "refund_only",
+    "refund_then_exact_notification"
+  ],
+  "basic_editor": {
+    "required": true,
+    "implementation": "NOT_STARTED",
+    "source": "Explicit Engineer Build Prompt scope clarification"
+  },
+  "evaluation_restore": {
+    "mechanism": "Fenced supervised runbook",
+    "rehearsal": "NOT_RUN",
+    "independent_journal_guarantee": false
+  }
+}

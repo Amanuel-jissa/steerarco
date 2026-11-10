@@ -425,13 +425,19 @@ class ServiceConnections:
             self._renewals[key] = (fresh['access_token'], now + max(0, lifetime - self.RENEWAL_MARGIN_SECONDS))
         return fresh, True
 
-    def dispatch(self, identity, connection_id, action, args, operation_id, expected_revision):
+    def dispatch(self, identity, connection_id, action, args, operation_id, expected_revision, *, permit=None, invocation=None):
         """Trusted broker entry after *existing* durable admission and charge.
 
         No HTTP route exposes this function. A loss after possible commitment is
         UNKNOWN; callers retain the original operation/holds and never retry it
         blindly. Trusted outcome observations, not planned effects, settle it.
         """
+        from ..dispatch_permit import DispatchPermit
+        if not isinstance(permit, DispatchPermit):
+            raise ContractError('DISPATCH_PERMIT_REQUIRED')
+        # A persisted attempt or cached SQL receipt cannot authorize this entry.
+        # Consume before credentials, token renewal, or any provider transport.
+        permit.consume(invocation, identity['tenant_id'], operation_id)
         from .adapters import ProviderError
         try:
             metadata = self.preflight(identity, connection_id, action, args, expected_revision)

@@ -1,0 +1,350 @@
+{
+  "schema_version": "steerarco.evaluation_requirements/1",
+  "source": "Actual supplied Companion v0.1 REQ register, refined by Engineer Build Prompt and user C3 clarification",
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "title": "Complement and compatibility",
+      "case_prefix": "EVAL-REQ-01",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REQ-02",
+      "title": "Finite product boundary",
+      "case_prefix": "EVAL-REQ-02",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-03",
+      "title": "Honest capability manifest",
+      "case_prefix": "EVAL-REQ-03",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-04",
+      "title": "Separation of authority and execution",
+      "case_prefix": "EVAL-REQ-04",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-05",
+      "title": "Roles are checked, not inferred",
+      "case_prefix": "EVAL-REQ-05",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-06",
+      "title": "Approval modes remain distinct",
+      "case_prefix": "EVAL-REQ-06",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-07",
+      "title": "Approval binding and revisions",
+      "case_prefix": "EVAL-REQ-07",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-08",
+      "title": "Durable business identity",
+      "case_prefix": "EVAL-REQ-08",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-09",
+      "title": "A no-effect outcome does not silently replenish intent",
+      "case_prefix": "EVAL-REQ-09",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REQ-10",
+      "title": "Restricted program, not arbitrary code",
+      "case_prefix": "EVAL-REQ-10",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-11",
+      "title": "Compile and runtime checks",
+      "case_prefix": "EVAL-REQ-11",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-12",
+      "title": "Publication and change",
+      "case_prefix": "EVAL-REQ-12",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-13",
+      "title": "Trust is not permission",
+      "case_prefix": "EVAL-REQ-13",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-14",
+      "title": "Checked quantities and currency",
+      "case_prefix": "EVAL-REQ-14",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-15",
+      "title": "Atomic accounting",
+      "case_prefix": "EVAL-REQ-15",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-16",
+      "title": "Financial processing is separate from record creation",
+      "case_prefix": "EVAL-REQ-16",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-17",
+      "title": "Reference journey",
+      "case_prefix": "EVAL-REQ-17",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-18",
+      "title": "Explicit transitions",
+      "case_prefix": "EVAL-REQ-18",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REQ-19",
+      "title": "No network transaction and no queue authority",
+      "case_prefix": "EVAL-REQ-19",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REQ-20",
+      "title": "Restore fencing",
+      "case_prefix": "EVAL-REQ-20",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-21",
+      "title": "Qualified capability, not provider optimism",
+      "case_prefix": "EVAL-REQ-21",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-22",
+      "title": "Replay is an explicit capability",
+      "case_prefix": "EVAL-REQ-22",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "REQ-23",
+      "title": "Webhooks are evidence ingress",
+      "case_prefix": "EVAL-REQ-23",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-24",
+      "title": "Executable evidence policy",
+      "case_prefix": "EVAL-REQ-24",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-25",
+      "title": "Stop has defined scope",
+      "case_prefix": "EVAL-REQ-25",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-26",
+      "title": "Closure is not factual resolution",
+      "case_prefix": "EVAL-REQ-26",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-27",
+      "title": "JobView is computed once on the server",
+      "case_prefix": "EVAL-REQ-27",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-28",
+      "title": "Versioned commands",
+      "case_prefix": "EVAL-REQ-28",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-29",
+      "title": "Complete operator application",
+      "case_prefix": "EVAL-REQ-29",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-30",
+      "title": "Supported operations",
+      "case_prefix": "EVAL-REQ-30",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-31",
+      "title": "Rule enablement is a separate decision",
+      "case_prefix": "EVAL-REQ-31",
+      "status": "NOT_RUN",
+      "mapping": "To be implemented and linked to executable cases by checkpoint."
+    },
+    {
+      "id": "REQ-32",
+      "title": "Completion is observable",
+      "case_prefix": "EVAL-REQ-32",
+      "status": "PARTIAL_PASS",
+      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C3": {
+          "status": "PASS",
+          "evidence": "C3-results.json",
+          "cases": [
+            "tests/integration/test_dispatch_permits.py::test_cached_attempt_receipt_is_current_status_with_no_new_permit",
+            "tests/integration/test_dispatch_permits.py::test_two_connections_replay_same_command_only_one_gets_local_permit",
+            "tests/integration/test_dispatch_permits.py::test_permit_is_bound_to_live_invocation_and_consumable_once",
+            "tests/integration/test_dispatch_permits.py::test_commit_reply_failure_never_reaches_credentials_or_transport",
+            "tests/integration/test_dispatch_permits.py::test_broker_checks_permit_even_when_replayed_status_says_started",
+            "tests/integration/test_dispatch_permits.py::test_successful_broker_dispatch_has_one_effect_and_one_attempt",
+            "tests/integration/test_dispatch_permits.py::test_api_login_cannot_get_permit_even_with_service_principal",
+            "tests/integration/test_dispatch_permits.py::test_changed_replay_payload_conflicts_and_other_tenant_cannot_retrieve",
+            "tests/integration/test_dispatch_permits.py::test_legacy_command_response_cannot_be_promoted_into_permit",
+            "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
+            "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
+            "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        }
+      }
+    }
+  ]
+}

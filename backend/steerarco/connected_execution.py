@@ -12,6 +12,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 from .contracts import ContractError, canonical, semantic_digest, strict_loads, uint63, validate_record
 from .database import Database, KernelError, wire
+from .dispatch_permit import AdmissionResult, DispatchPermit
 from .domains import issue_triage, resolve
 from .domains.common import child_id
 from .tool_gateway import compile_segment, require_compiled_equivalence
@@ -88,6 +89,31 @@ class ConnectedExecution:
         except (psycopg.errors.CheckViolation, psycopg.errors.InvalidTextRepresentation, psycopg.errors.NotNullViolation, psycopg.errors.NumericValueOutOfRange) as exc:
             raise KernelError('INVALID_SCHEMA') from exc
         except psycopg.errors.InsufficientPrivilege as exc: raise KernelError('POLICY_DENIED') from exc
+
+    def admit(self, identity, key, payload, invocation):
+        """Final broker admission. A COMMIT exception cannot yield a permit.
+
+        There is deliberately no retry here. If COMMIT succeeded but its reply
+        was lost, a later lookup returns status without reconstructing a permit.
+        """
+        try:
+            with self.db.connection(identity['tenant_id'], identity['principal_id']) as conn:
+                result = wire(conn.execute(
+                    'SELECT steerarco.connected_attempt_admission(%s,%s) AS result',
+                    (key, Jsonb(payload))).fetchone()['result'])
+            # Exiting connection() must complete successfully before this line.
+            # The result of SELECT alone does not prove durable admission.
+            status = result['operation']
+            permit = (DispatchPermit(invocation, identity['tenant_id'], status['operation_id'])
+                      if result['fresh'] is True else None)
+            return AdmissionResult(status, permit)
+        except psycopg.errors.RaiseException as exc:
+            raise KernelError(exc.diag.message_primary) from exc
+        except (psycopg.errors.CheckViolation, psycopg.errors.InvalidTextRepresentation,
+                psycopg.errors.NotNullViolation, psycopg.errors.NumericValueOutOfRange) as exc:
+            raise KernelError('INVALID_SCHEMA') from exc
+        except psycopg.errors.InsufficientPrivilege as exc:
+            raise KernelError('POLICY_DENIED') from exc
 
     def prepare(self, identity, root, scope, contract, payload, intents, connections, policy_binding, policy_proposals, nonce, key, *, implementation=issue_triage):
         requests = []
@@ -198,11 +224,17 @@ class ConnectedBroker:
         if self.rules is not None:
             self.rules.check(identity, manifest['scope_proposal'], root_id=op['root_id'], binding=manifest['policy_binding'], require_approval=False)
         self.connections.preflight(identity, manifest['connection_id'], manifest['action'], manifest['arguments'], expected_revision=manifest['connection_revision'])
-        attempt = self.execution.command(identity, 'attempt', str(uuid4()), {'operation_id': operation_id, 'worker_id': self.worker_id, 'expected_fence': str(op['fence'])})
+        invocation = object()
+        admission = self.execution.admit(identity, str(uuid4()),
+            {'operation_id': operation_id, 'worker_id': self.worker_id, 'expected_fence': str(op['fence'])}, invocation)
+        if admission.permit is None:
+            return admission.status
+        attempt = admission.status
         # Admission and accounting commit before obtaining credentials or HTTP.
         state, evidence, provider = 'UNKNOWN', {'reason': 'UNVERIFIED_OR_LOST_RESPONSE', 'request_digest': op['request_digest']}, None
         try:
-            outcome = self.connections.dispatch(identity, manifest['connection_id'], manifest['action'], strict_loads(body), operation_id, expected_revision=manifest['connection_revision'])
+            outcome = self.connections.dispatch(identity, manifest['connection_id'], manifest['action'], strict_loads(body), operation_id,
+                expected_revision=manifest['connection_revision'], permit=admission.permit, invocation=invocation)
             provider = outcome.provider_id
             if outcome.state in ('VERIFIED', 'NO_EFFECT'):
                 state = 'ACCEPTED' if outcome.state == 'VERIFIED' else 'NO_EFFECT'

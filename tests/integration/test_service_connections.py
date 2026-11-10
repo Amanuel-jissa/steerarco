@@ -12,6 +12,7 @@ import pytest
 
 from steerarco.contracts import ContractError
 from steerarco.database import KernelError, fixture_ids
+from steerarco.dispatch_permit import DispatchPermit
 from steerarco.services.connections import ServiceConnections
 from tests.integration.test_recovery import env, rows, sqlrun
 
@@ -105,8 +106,12 @@ def test_wrong_tenant_hidden_and_current_restrictions_checked(env):
     before = adapter.calls[:]
     with pytest.raises(ContractError, match='CONNECTION_SCOPE_DENIED'):
         c.preflight(h, result['connection_id'], 'github.issues.create', {'repository': 'other/production'}, '1')
+    invocation, operation_id = object(), str(uuid4())
+    # The transport capability does not replace SQL authority checks. Even an
+    # injected local permit cannot authorize a human connection-only caller.
     with pytest.raises(KernelError, match='POLICY_DENIED'):
-        c.dispatch(h, result['connection_id'], 'github.issues.create', {'repository': 'designated/protocol-test'}, str(uuid4()), '1')
+        c.dispatch(h, result['connection_id'], 'github.issues.create', {'repository': 'designated/protocol-test'}, operation_id, '1',
+                   permit=DispatchPermit(invocation, h['tenant_id'], operation_id), invocation=invocation)
     assert adapter.calls == before
     changed = c.mutate(h, '/connections/' + result['connection_id'] + '/restrict', str(uuid4()),
                        {'expected_revision': '1', 'restrictions': {'actions': ['github.issues.get'],

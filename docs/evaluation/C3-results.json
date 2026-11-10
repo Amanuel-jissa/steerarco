@@ -1,0 +1,78 @@
+{
+  "checkpoint": "C3",
+  "requirement_source": "Engineer Build Prompt section 5 and explicit user clarification",
+  "status": "PASS",
+  "source_parent_commit": "e366cd920e4b53c71765bfc844ff6cbd961d3fb9",
+  "source_sha256": {
+    "backend/steerarco/dispatch_permit.py": "e5ba0fd399725df6404375d5e0e5a9d0607874f36c23ab5253f3d3ff73ce493f",
+    "backend/steerarco/connected_execution.py": "9c8b0bf3bda18499e54b4c6db0076b5220a2aef997e5dbe75f9cd6b0ab4c85d0",
+    "backend/steerarco/services/connections.py": "b4825cf321aa87daf5781a59a01305177b3d08efc0b3e010b6005cfe5c9b8864",
+    "backend/steerarco/database.py": "d0484f51d574ee5e2cd9cf9458c9fe9f443d0d9877693765146b59608e337cca",
+    "db/024_dispatch_permits.sql": "b5f3425b64ec304f476acde7719aef1bfb9ecde5987afdbc1729cf9448176a91",
+    "tests/integration/test_dispatch_permits.py": "9276fc45a2d0e8f36f5cb38030952133661cf6614c88179b79a9c03ab2292792",
+    "tests/integration/test_service_connections.py": "9a6b47739670497fa2bd6a7b7e3d7c7fcc2f452928343ed786a693a03c0526b1"
+  },
+  "environment": {
+    "database": "Disposable PostgreSQL 18.6, max_connections=200, fsync=on, synchronous_commit=on",
+    "STEERARCO_TEST_ADMIN_DSN": "postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres",
+    "python": "3.12.14",
+    "provider": "Deterministic injected transport; no external provider contacted"
+  },
+  "runs": [
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c3/unit.xml",
+      "results": {
+        "tests": 814,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 49.903,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c3/unit.xml",
+      "junit_sha256": "f5de4b96184cc96990070c49bf272c5c2be29901a2f350a4bf82a20c9c4040d7"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_dispatch_permits.py tests/integration/test_connected_execution.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c3/connected.xml",
+      "results": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 63.876,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c3/connected.xml",
+      "junit_sha256": "6781953a656afb26ec8af11edb7c3341c58a09dab64090cc128fcb2ce1da4799"
+    },
+    {
+      "command": "STEERARCO_EVIDENCE_DIR=/workspace/steerarco-evaluation-evidence/c3/ledger PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c3/integration.xml",
+      "results": {
+        "tests": 193,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 244.045,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c3/integration.xml",
+      "junit_sha256": "775cecc6ef68d45fb2aef0f1308a866b445d6d8b49990307d2bbe341600c90e1"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_service_connections.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c3/service-connections.xml",
+      "results": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 6.512,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c3/service-connections.xml",
+      "junit_sha256": "0f4ad290ce32264059d46d5da14914e347d812db6d3de18ae00a0ea9a1a8df60"
+    }
+  ],
+  "resolution": "Full integration: 192 passed, one old direct-transport test expected the pre-permit error. Updated that test to inject a local permit and preserve its SQL-authority assertion; all 16 cases in its module then passed. All 193 unique integration cases have passing results. No implementation changed after full suite.",
+  "not_run": [
+    "External test-provider qualification",
+    "Live-money and production gates",
+    "Packet-level COMMIT acknowledgment loss (deterministic exception injected after real COMMIT instead)",
+    "Full browser journeys (later release checkpoint)"
+  ]
+}

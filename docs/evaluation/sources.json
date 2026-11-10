@@ -1,0 +1,34 @@
+{
+  "schema_version": "steerarco.evaluation_sources/1",
+  "baseline_commit": "e366cd920e4b53c71765bfc844ff6cbd961d3fb9",
+  "sources": [
+    {
+      "role": "engineer_build_prompt",
+      "filename": "SteerArco_Engineer_Build_Prompt(2).md",
+      "sha256": "a27113092771b9279f08574f797cc22363304b9bc27f0e79495872ce012d5914"
+    },
+    {
+      "role": "implementation_companion",
+      "filename": "SteerArco_Implementation_Companion(2).pdf",
+      "sha256": "e0e3aa47acd9b92f76e1141ed8fe8fa0a6f213df1219af6240aff4d0dfb8b08c"
+    },
+    {
+      "role": "system_description",
+      "filename": "SteerArco System Description-claude-final(2).pdf",
+      "sha256": "d6237e98c6dd1b3db2d088bfe0a5d1abe7fe225c84f85f8609c257f86ed011bc"
+    }
+  ],
+  "source_issue": {
+    "code": "COMPANION_VERSION_MISMATCH",
+    "requested": "v0.2, 19 pages, section 24 and adopted C1-C8 register",
+    "received": "v0.1, 16 pages, ends at section 23; no C1-C8 register",
+    "disposition": "User resolved C3: Engineer Build Prompt section 5 controls. Supplied Companion v0.1 is confirmed; section 24 references a later revision. Continue from explicit build requirements; do not claim review of the absent register."
+  },
+  "precedence": [
+    "Explicit user instructions, including basic editor and local commits",
+    "Engineer Build Prompt explicit scope clarifications",
+    "Requested Companion v0.2 (missing); supplied v0.1 as partial target source",
+    "System Description architecture, invariants, and historical context"
+  ],
+  "c3_controlling_requirement": "Only a fresh final admission known committed to the same broker invocation yields a one-use provider-call permit. Replayed responses are status only. Lost/ambiguous commit reply sends nothing; a committed right remains consumed and is reconciled without resend."
+}

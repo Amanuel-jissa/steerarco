@@ -1,0 +1,45 @@
+{
+  "source_commit": "e366cd920e4b53c71765bfc844ff6cbd961d3fb9",
+  "python": "3.12.14",
+  "node": "v24.19.0",
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "postgres_image": "postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+  "database_configuration": {
+    "max_connections": "200",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "address": "127.0.0.1:55432",
+    "purpose": "disposable synthetic test instance"
+  },
+  "unit": {
+    "cases": 814,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integration_initial": {
+    "cases": 180,
+    "failures": 13,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integration_retry": {
+    "cases": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integration_resolution": "Initial 13 failures resulted from 100 concurrent connections exhausting max_connections=100. Reran both affected modules at repository CI setting 200: 14 passed. All 180 unique baseline cases have passing results.",
+  "reference_checks": {
+    "passed": 20
+  },
+  "hash_vectors": {
+    "passed": 6
+  },
+  "client_contract_assertions": {
+    "passed": 55
+  },
+  "client_build": "PASS",
+  "browser_tests": "NOT_RUN at C3: internal broker/SQL change; complete browser journeys remain evaluation gate",
+  "external_provider_qualification": "NOT_RUN; no provider accounts contacted"
+}
