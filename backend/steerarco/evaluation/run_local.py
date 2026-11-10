@@ -11,7 +11,10 @@ import time
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--directory',type=Path,required=True);args=parser.parse_args()
-    directory=args.directory.resolve(); manifest=json.loads((directory/'manifest.json').read_text())
+    directory=args.directory.resolve()
+    from .restore import require_unfenced
+    require_unfenced(directory)
+    manifest=json.loads((directory/'manifest.json').read_text())
     if manifest.get('profile')!='SIMULATOR': raise SystemExit('SIMULATOR profile required')
     children=[];stopping=False
     def stop(*_):

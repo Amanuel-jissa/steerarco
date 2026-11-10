@@ -1,0 +1,100 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "base_commit": "8b31f7455783f73d74d421d117383089d381a6a9",
+  "requirements": [
+    "C8",
+    "REQ-20",
+    "REQ-30",
+    "REQ-32"
+  ],
+  "profile": "SIMULATOR",
+  "changed_files": [
+    "backend/steerarco/evaluation/restore.py",
+    "backend/steerarco/evaluation/run_local.py",
+    "backend/steerarco/evaluation/server.py",
+    "db/039_evaluation_restore_fence.sql",
+    "tests/integration/test_evaluation_restore.py",
+    "docs/evaluation/C8.md"
+  ],
+  "source_sha256": {
+    "backend/steerarco/evaluation/restore.py": "446593a2b0fde6206c1f18d1dd4195f6ab09ef738ac6ccdc3bf35452744d57e6",
+    "backend/steerarco/evaluation/run_local.py": "b613ef58511d7a2fe8ddf24f5db16233b72066eb5e7bfd12f99b7d2c8a456d77",
+    "backend/steerarco/evaluation/server.py": "2ad089ac20f9ad8ea6977a64e75ca3e32ae4fb6946359b4623d2121678913efb",
+    "db/039_evaluation_restore_fence.sql": "68c59dd72e73e165db9ef8ca1506c4152764760f356d0b27494676c64eb255e1",
+    "tests/integration/test_evaluation_restore.py": "bf6e5a60e3b7bcae36a7a5ea5f10fccb4c815adb8c8fb179ac73b71c954f0b29",
+    "docs/evaluation/C8.md": "26d5db511ad219211ce9e99c77b53bb0eb01d8b6de75a4cb53c414de426a138f"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres STEERARCO_RESTORE_EVIDENCE_DIR=/workspace/steerarco-evaluation-evidence/C8 PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_evaluation_restore.py tests/integration/test_dispatch_permits.py tests/integration/test_authority_boundary.py tests/integration/test_evaluation_http.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/C8/final.xml",
+      "results": {
+        "tests": 76,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "4892f92c2ad457c89e751e103f17678c50456879f39b490378af9a7527a7e094"
+    }
+  ],
+  "drill": {
+    "status": "PASS",
+    "profile": "SIMULATOR",
+    "source_database": "evaluation_624297fa2067",
+    "restored_database": "evaluation_restored_12a8bcce6958",
+    "backup_file": "/workspace/steerarco-evaluation-evidence/C8/before-admission.dump",
+    "restrictions_file": "/workspace/steerarco-evaluation-evidence/C8/current-restrictions.json",
+    "missing_authority_restore": "evaluation_restored_0ddc47f0b713",
+    "backup_sha256": "4f8d3500416b4125f987f54e33f1dc2d720532fb531c5d0d1c0ff3c5b30edd94",
+    "restrictions_sha256": "fd11ca0934df4bd061dc9bfe7157e4c9d1858c259d6d2d92527dec9bcf511fa8",
+    "provider_counts": {
+      "calls": 1,
+      "effects": 1
+    },
+    "restored_attempts": 0,
+    "known_workers": [
+      {
+        "pid": 252645,
+        "start_ticks": "2258684",
+        "state": "S"
+      },
+      {
+        "pid": 252646,
+        "start_ticks": "2258695",
+        "state": "S"
+      },
+      {
+        "pid": 252647,
+        "start_ticks": "2258695",
+        "state": "S"
+      },
+      {
+        "pid": 252648,
+        "start_ticks": "2258695",
+        "state": "S"
+      },
+      {
+        "pid": 252704,
+        "start_ticks": "2258777",
+        "state": "S"
+      }
+    ],
+    "known_workers_stopped": true,
+    "old_logins_rejected": 4,
+    "restored_agent_token_revoked": true,
+    "writes": "FENCED",
+    "authority_reconstructed": false,
+    "effects_reconstructed": false,
+    "unresolved_restrictions": [],
+    "automatic_resume": false,
+    "missing_authority_keeps_committed_fence": true,
+    "production_journal": "NOT_REQUIRED_FOR_SIMULATOR; NOT_IMPLEMENTED",
+    "unknown_mutators": "CANNOT_CERTIFY; WRITES_REMAIN_FENCED"
+  },
+  "initial_runs": [
+    "Initial/second test failures corrected test harness proc enumeration and JobView shape; third 2/2 passed. Final combined run 76/76 passed."
+  ],
+  "not_run": [
+    "Independent production journal/external incarnation fencing/reconstruction: production gate, NOT_REQUIRED for simulator.",
+    "External provider qualification and in-flight external effect reconstruction: no provider contact authorized."
+  ]
+}

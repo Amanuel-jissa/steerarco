@@ -146,7 +146,7 @@ def build(config):
     role = config['role']; db = Database(config['database_url'])
     db.require_process_role(role); db.startup_check()
     with psycopg.connect(db.dsn) as conn:
-        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='037_payment_freshness'").fetchone():
+        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='039_evaluation_restore_fence'").fetchone():
             raise KernelError('SCHEMA_VERSION_MISMATCH')
     if config.get('profile') != 'SIMULATOR': raise ContractError('UNQUALIFIED_PROFILE')
     origin = urlsplit(config['origin'])
@@ -166,6 +166,8 @@ def build(config):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--config', type=Path, required=True); args = parser.parse_args()
+    from .restore import require_unfenced
+    require_unfenced(args.config.resolve().parent)
     if args.config.is_symlink() or args.config.stat().st_mode & 0o077:
         raise SystemExit('Private configuration file (mode 600) required')
     config = json.loads(args.config.read_text())
