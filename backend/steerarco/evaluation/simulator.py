@@ -92,7 +92,7 @@ class Simulator:
             'qualification': 'SIMULATOR', 'account_aliases': accounts, 'charge_aliases': charges,
             'account_revision': '1', 'charge_revision': '1', 'valid_until': now_plus(600),
             'eligibility': {'currency': payment[0], 'refundable_minor': payment[1], 'sequence': str(payment[2]),
-                            'complete': True, 'valid_until': now_plus(120)}}
+                            'complete': True, 'observed_at': now_plus(0), 'valid_until': now_plus(119)}}
 
     def fault(self, operation_id, mode):
         if mode not in ('refuse', 'lose_reply', 'invalid_receipt', 'normal'):

@@ -1,0 +1,68 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "base_commit": "1bf94d4d9e5940b602b39712fa670bae93ce5ba0",
+  "requirements": [
+    "REQ-24",
+    "REQ-27",
+    "REQ-29"
+  ],
+  "profile": "SIMULATOR",
+  "changed_files": [
+    "backend/steerarco/evaluation/bootstrap.py",
+    "backend/steerarco/evaluation/server.py",
+    "backend/steerarco/evaluation/simulator.py",
+    "client/src/evaluation.ts",
+    "db/037_payment_freshness.sql",
+    "docs/evaluation/capabilities.json",
+    "tests/browser/evaluation.test.ts",
+    "tests/integration/test_payment_freshness.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/evaluation/bootstrap.py": "f825f6f635c5fe307a1fe421ae4bd27b48fb6ab070f7be8ed97bbb25b92c1765",
+    "backend/steerarco/evaluation/server.py": "ceb57239948da779413a625248903cd9f1a05db6b2bbcc8fbd401b478f0548ef",
+    "backend/steerarco/evaluation/simulator.py": "f57507137ef3c4d9a3f4c0b082f3bbf78b34da76693fe429e738a63b7594d060",
+    "client/src/evaluation.ts": "72ef9ab901c9d7b615a456505e71fcb0a8f9c92fae00a9a801265070a2e163ed",
+    "db/037_payment_freshness.sql": "c87afa91035348eabcae589cfdd44386438c2211c17e35552f27f5c630d690b5",
+    "docs/evaluation/capabilities.json": "6fba1aa1b3070dc3090972a60e28f625ac4961e48cf50615b91598c181110366",
+    "tests/browser/evaluation.test.ts": "19fd25bed3f70d0cf1bfc8afe18b5a8a62c0c4b73623b42d23542c9143af232c",
+    "tests/integration/test_payment_freshness.py": "c6dee3fd542294d58b4e7ed02c7bf2c71075ce43958adef66de7a3c020eeaf72"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_payment_freshness.py tests/integration/test_qualified_recovery.py tests/integration/test_evaluation_http.py tests/integration/test_job_projection.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/payment-freshness-final.xml",
+      "results": {
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "464539d33868320aed67f30de2d23ec20798317db7cfce1e7c782fa0e2c1d9ef"
+    },
+    {
+      "command": "STEERARCO_EVALUATION_FIXTURE=/tmp/steerarco-evaluation-browser-5 STEERARCO_BROWSER_EVIDENCE=/workspace/steerarco-evaluation-evidence/payment-freshness-browser client/node_modules/.bin/playwright test --config tests/browser/evaluation.config.ts --grep 'refund-only, exact|refund and exact notice|expired payment inspection'",
+      "results": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "70e1c0b9a38f3174129cb8dd50065a5fd8a18f60ce24ddbf41c645c07d4088cb"
+    },
+    {
+      "command": "npm --prefix client run build",
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/check_evaluation_contracts.mjs",
+      "result": "PASS: 46 assertions"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "not_run": [
+    "External provider freshness conformance and concurrent provider-account writers; local inspection is not an external reservation."
+  ],
+  "development_failure_resolved": "A policy test selected another synthetic charge row; scope its read to the tested canonical charge."
+}

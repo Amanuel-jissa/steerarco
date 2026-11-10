@@ -139,7 +139,13 @@
     "operator_application": {
       "status": "PASS",
       "report": "operator-ui-results.json",
-      "scope": "Eight operator views, guided authoring, ten Chromium journeys, owner recovery and simulator controls"
+      "scope": "Eight operator views, guided authoring, ten Chromium journeys, owner recovery and simulator controls",
+      "commit": "1bf94d4d9e5940b602b39712fa670bae93ce5ba0"
+    },
+    "payment_freshness": {
+      "status": "PASS",
+      "report": "payment-freshness-results.json",
+      "scope": "Source time, 30-second default, policy cap, actual admission and delayed browser review"
     }
   },
   "simulator_currencies": {
@@ -167,9 +173,15 @@
     "max_exact_request_bytes": "8192"
   },
   "payment_observation": {
-    "validity_seconds": "120",
+    "validity_seconds": "30",
     "complete_required": true,
     "conflict_blocks": true,
-    "recovery_read_limit_per_family": "8"
+    "recovery_read_limit_per_family": "8",
+    "configurable_range_seconds": [
+      "1",
+      "120"
+    ],
+    "source_time_required": true,
+    "policy_field": "evaluation_payment_max_age_seconds"
   }
 }

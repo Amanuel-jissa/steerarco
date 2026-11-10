@@ -242,6 +242,9 @@ async function reviewView() {
   heading('Exact review','Review the complete immutable requests together. Approval never substitutes a changed amount or destination.');
   if(!active?.view){chooseJobPrompt();return;}await refreshJob();activeHeader();
   const review=await request<ExactReview>(jobPath()+'/review',undefined,'ExactReview'),v=review.view;active={...active!,view:v};
+  main.append(card('Payment inspection',details([['Fresh',v.payment_observation.fresh?'Yes':'No'],['Valid until',v.payment_observation.valid_until]]),
+    paragraph('Refresh after a queue or review delay. A refresh observes the original payment and does not change approved amounts or create authority.'),
+    actionButton('refresh_payment','Refresh payment predicate')));
   main.append(card('Confirmed business binding',details([['Case',v.case.case_id],['Eligibility revision',v.case.eligibility_revision],['Account',v.case.account],['Environment',v.case.environment],
     ['Charge',v.case.charge],['Amount',money(v.case.currency,v.case.amount_minor)+' ('+v.case.amount_minor+' minor units)'],['Fee ceiling',money(v.case.currency,v.case.fee_ceiling_minor||'0')],
     ['Exact recipient',v.case.contact],['Contact revision',v.case.contact_revision],['Workflow pin',v.workflow_pin],['Policy epoch',v.envelope.policy_epoch],
@@ -291,6 +294,7 @@ async function runView() {
     main.append(card('Current governed step',details([['Node',v.workflow.run.node_id],['State',v.workflow.run.state],['Published digest',version.digest],['Observation reads',v.workflow.run.observation_reads+' / '+v.workflow.observation_limit]]),
       diagram(version.program,version.layout.layout,v.workflow.run.node_id)));}
   main.append(box('actions',button('Open exact review',()=>navigate('review')),
+    actionButton('refresh_payment','Refresh payment predicate'),
     actionButton('reserve_branch','Reserve selected branch'),actionButton('run_workflow','Continue workflow',()=>({}),'primary'),
     actionButton('resume_workflow','Resume original observation'),actionButton('stop','Stop this job',()=>({}),'danger')),
     moneyPanel(v));

@@ -35,10 +35,11 @@ def private_json(path, value):
         stream.write(json.dumps(value, indent=2)+'\n')
 
 
-def bootstrap(admin, output, *, api_port=8900, authority_port=8901, broker_port=8902, cases=24):
+def bootstrap(admin, output, *, api_port=8900, authority_port=8901, broker_port=8902, cases=24, payment_max_age_seconds=30):
     output=Path(output).resolve()
     if output.exists(): raise ValueError('Choose a NEW output directory; existing evaluation state is preserved')
     if not 2 <= cases <= 100: raise ValueError('Case fixture count must be 2..100')
+    if not 1 <= payment_max_age_seconds <= 120: raise ValueError('Payment evidence maximum age must be 1..120 seconds')
     options=conninfo_to_dict(admin)
     if options.get('host') not in ('localhost','127.0.0.1','::1'): raise ValueError('Disposable loopback PostgreSQL required')
     suffix=uuid4().hex[:12]; name='evaluation_'+suffix
@@ -59,7 +60,8 @@ def bootstrap(admin, output, *, api_port=8900, authority_port=8901, broker_port=
                 for name,id_ in (('owner',human),('author',author),('service',service))}
     with psycopg.connect(owner) as conn:
         conn.execute('INSERT INTO steerarco.tenants(tenant_id,policy_epoch) VALUES(%s,1)',(tenant,))
-        policy={'evaluation':True,'evaluation_policy_slots':['customer-refund'],'evaluation_profile':'SIMULATOR'}
+        policy={'evaluation':True,'evaluation_policy_slots':['customer-refund'],'evaluation_profile':'SIMULATOR',
+                'evaluation_payment_max_age_seconds':str(payment_max_age_seconds)}
         conn.execute('INSERT INTO steerarco.policy_versions VALUES(%s,1,%s,%s,now())',(tenant,Jsonb(policy),'a'*64))
         for name_,role in (('owner','owner'),('author','reviewer'),('service','service')):
             i=identities[name_]
@@ -116,7 +118,8 @@ def bootstrap(admin, output, *, api_port=8900, authority_port=8901, broker_port=
     result={'schema_version':'steerarco.local_setup/2','database':name,'profile':'SIMULATOR','tenant_id':tenant,'client_id':client,
             'operator_url':authority_origin,'agent_url':api_origin,'versions':versions,'fixture_cases':str(cases),
             'window_id':'evaluation-week','window_ends_at':ends,'configuration_directory':str(output),
-            'credentials_file':str(output/'synthetic-logins.json'),'external_test':'NOT_QUALIFIED','production':'DISABLED'}
+            'credentials_file':str(output/'synthetic-logins.json'),'payment_max_age_seconds':str(payment_max_age_seconds),
+            'external_test':'NOT_QUALIFIED','production':'DISABLED'}
     private_json(output/'manifest.json',result)
     return result
 
@@ -124,10 +127,11 @@ def bootstrap(admin, output, *, api_port=8900, authority_port=8901, broker_port=
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--cases',type=int,default=24)
+    parser.add_argument('--payment-max-age-seconds',type=int,default=30)
     for name,default in (('api',8900),('authority',8901),('broker',8902)): parser.add_argument('--'+name+'-port',type=int,default=default)
     args=parser.parse_args()
     result=bootstrap(os.environ['STEERARCO_TEST_ADMIN_DSN'],args.output,cases=args.cases,
-        api_port=args.api_port,authority_port=args.authority_port,broker_port=args.broker_port)
+        api_port=args.api_port,authority_port=args.authority_port,broker_port=args.broker_port,payment_max_age_seconds=args.payment_max_age_seconds)
     print(json.dumps(result,indent=2))
 
 

@@ -146,7 +146,7 @@ def build(config):
     role = config['role']; db = Database(config['database_url'])
     db.require_process_role(role); db.startup_check()
     with psycopg.connect(db.dsn) as conn:
-        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='036_operator_recovery'").fetchone():
+        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='037_payment_freshness'").fetchone():
             raise KernelError('SCHEMA_VERSION_MISMATCH')
     if config.get('profile') != 'SIMULATOR': raise ContractError('UNQUALIFIED_PROFILE')
     origin = urlsplit(config['origin'])

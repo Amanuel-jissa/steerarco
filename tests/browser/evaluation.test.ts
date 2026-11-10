@@ -125,6 +125,21 @@ test('tenant Stop is visible and independent owner release uses current policy',
   await expect(page.getByText('Tenant Stop is clear.',{exact:false})).toBeVisible();expect(await counters(page)).toEqual(before);
 });
 
+test('expired payment inspection is refreshed explicitly after review delay',async({page})=>{
+  await login(page);await refreshFixtures(page);const before=await counters(page);await create(page,'evaluation-09');
+  await tab(page,'Exact review');const original=await status(page);const expiry=Date.parse(original.payment_observation.valid_until);
+  expect(expiry-Date.now()).toBeLessThanOrEqual(30_000);
+  await page.waitForTimeout(Math.max(0,expiry-Date.now()+150));
+  await page.getByRole('button',{name:'Refresh job status',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Approve exact bundle',exact:true})).toBeDisabled();
+  expect((await status(page)).payment_observation.fresh).toBe(false);expect(await counters(page)).toEqual(before);
+  await page.getByRole('button',{name:'Refresh payment predicate',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Approve exact bundle',exact:true})).toBeEnabled();
+  expect((await status(page)).bundle_digest).toBe(original.bundle_digest);
+  await approve(page);await page.getByRole('button',{name:'Continue workflow',exact:true}).click();
+  expect((await status(page)).financial_processing).toBe('PENDING');expect(BigInt((await counters(page)).calls)-BigInt(before.calls)).toBe(1n);
+});
+
 test('unknown notice, conservative closure and late readback keep independent axes',async({page})=>{
   await login(page);await refreshFixtures(page);const before=await counters(page);await create(page,'evaluation-04');await approve(page);
   await page.getByLabel('Unstarted effect',{exact:true}).selectOption('notice');await page.getByLabel('Synthetic fault',{exact:true}).selectOption('lose_reply');
