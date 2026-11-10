@@ -50,7 +50,7 @@
   ],
   "basic_editor": {
     "required": true,
-    "implementation": "COMPILER_VALIDATED_UI_PENDING",
+    "implementation": "COMPILER_PUBLICATION_VALIDATED_UI_RUNTIME_PENDING",
     "source": "Explicit Engineer Build Prompt scope clarification"
   },
   "evaluation_restore": {
@@ -103,7 +103,13 @@
     "restricted_compiler": {
       "status": "PASS",
       "scope": "Static compilation, independent validation and concrete exact-request checks; publication/runtime/editor follow",
-      "report": "compiler-results.json"
+      "report": "compiler-results.json",
+      "commit": "4fc4a0b74cd6a85a03a9ed18f2c0263ec162e1bd"
+    },
+    "immutable_publication": {
+      "status": "PASS",
+      "scope": "Independent human publication, revisions, immutable versions, lineage diff, layout and revocation; runtime/editor follow",
+      "report": "publication-results.json"
     }
   },
   "simulator_currencies": {

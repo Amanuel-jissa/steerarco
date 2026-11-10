@@ -84,7 +84,7 @@
       "title": "Roles are checked, not inferred",
       "case_prefix": "EVAL-REQ-05",
       "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -100,6 +100,13 @@
             "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
             "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
             "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        },
+        "immutable_publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "cases": [
+            "tests/integration/test_workflow_publication.py"
           ]
         }
       }
@@ -134,7 +141,7 @@
       "title": "Approval binding and revisions",
       "case_prefix": "EVAL-REQ-07",
       "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -181,6 +188,13 @@
             "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
             "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
             "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        },
+        "immutable_publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "cases": [
+            "tests/integration/test_workflow_publication.py"
           ]
         }
       }
@@ -320,7 +334,7 @@
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
       "status": "PARTIAL_PASS",
-      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -352,6 +366,13 @@
             "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
             "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
             "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        },
+        "immutable_publication": {
+          "status": "PASS",
+          "evidence": "publication-results.json",
+          "cases": [
+            "tests/integration/test_workflow_publication.py"
           ]
         }
       }

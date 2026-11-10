@@ -147,7 +147,8 @@ class Authority:
 
     def command(self, identity, area, route, key, payload):
         intent_confirmation = area == 'intent' and route == 'confirm'
-        if not intent_confirmation and (area not in ROUTES or route not in ROUTES[area][1]):
+        workflow_command = area == 'workflow' and route in ('draft', 'validate', 'publish', 'layout')
+        if not (intent_confirmation or workflow_command) and (area not in ROUTES or route not in ROUTES[area][1]):
             raise ContractError('NOT_FOUND')
         if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,128}', key) or not isinstance(payload, dict):
             raise ContractError('INVALID_SCHEMA')
@@ -156,6 +157,13 @@ class Authority:
             from .evaluation.contracts import validate
             validate(payload, 'ConfirmIntent')
             return Bundles(self.db)._query(identity, 'SELECT steerarco.intent_confirm(%s,%s) AS result', (key, Jsonb(payload)))
+        if workflow_command:
+            from .evaluation.workflow_catalog import WorkflowCatalog, shape
+            catalog = WorkflowCatalog(self.db)
+            if route == 'validate':
+                shape(payload, ['draft_id'])
+                return catalog.validate_draft(identity, payload['draft_id'])
+            return getattr(catalog, route)(identity, key, payload)
         function = ROUTES[area][0]
         if area == 'package':
             from .package_registry import PackageRegistry

@@ -1,0 +1,87 @@
+{
+  "checkpoint": "immutable-publication",
+  "status": "PASS",
+  "requirements": [
+    "C4",
+    "REQ-05",
+    "REQ-07",
+    "REQ-12",
+    "BASIC-EDITOR"
+  ],
+  "scope": "Independent human publication, revisions, immutable versions, lineage diff, layout and revocation; runtime/editor follow",
+  "source_parent_commit": "4fc4a0b74cd6a85a03a9ed18f2c0263ec162e1bd",
+  "changed_files": [
+    "backend/steerarco/authority.py",
+    "backend/steerarco/evaluation/workflows.py",
+    "backend/steerarco/evaluation/workflow_catalog.py",
+    "db/031_workflow_publication.sql",
+    "docs/evaluation/publication.md",
+    "tests/integration/test_workflow_publication.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/authority.py": "47e778cd475f7e96ab27ba45da3ce5fa40aa7c907c0a0d48eff03b092187ef2c",
+    "backend/steerarco/evaluation/workflows.py": "c01ec18b350d8ef5edb8a0c5c7b380550db2df097917cf6d6607f31573d2e136",
+    "backend/steerarco/evaluation/workflow_catalog.py": "aa23711423031d15fc98ae64bd9cca07e792856ffffc00507451b7333e72638f",
+    "db/031_workflow_publication.sql": "08dc044637b95b8b46a4145f6924331a760fa060290953393701e669413ce723",
+    "tests/integration/test_workflow_publication.py": "598e29ba7f12922c1f14d3224a3d3d5add73c501421d257aabee97d8fa6300b6"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_workflow_publication.py tests/integration/test_authority_boundary.py tests/integration/test_workflow_concrete.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/publication/combined.xml",
+      "results": {
+        "tests": 65,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 11.617,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/publication/combined.xml",
+      "junit_sha256": "94f6742248fbb85ccaa178aa1b93eaafc51f5eab55a4e89ad2773bed399387b2"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_workflow_publication.py tests/integration/test_workflow_concrete.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/publication/final.xml",
+      "results": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 7.506,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/publication/final.xml",
+      "junit_sha256": "95270873e9e553c60244621dad01a15fd94e914b258149565cd2a460c8ce0e9b"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_workflow_publication.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/publication/publication-complete.xml",
+      "results": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 6.51,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/publication/publication-complete.xml",
+      "junit_sha256": "a9017591ed76841520d20966f72762a3ba245a2f3001f51e443abd76067d002a"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_workflow_compiler.py tests/unit/test_api_sessions.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/publication/unit.xml",
+      "results": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 3.882,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/publication/unit.xml",
+      "junit_sha256": "53478a92424558537adab887358e4f2fa672856e8529f310705f486e6348cf02"
+    }
+  ],
+  "coverage_note": "67 unique integration cases passed: 10 publication, 56 authority, 1 concrete validator. Final publication cases additionally cover historical diffs and protected routing. 36 compiler/session unit cases passed.",
+  "intermediate_runs": {
+    "publication.xml": "Digest namespace used a dot, rejected by the existing kernel; changed to the established hyphenated digest-domain format. publication-retry.xml passed all 6 initial cases."
+  },
+  "not_run": [
+    "Published workflow execution/admission cursor (next checkpoint)",
+    "Complete editor/operator browser journeys",
+    "External provider qualification"
+  ]
+}

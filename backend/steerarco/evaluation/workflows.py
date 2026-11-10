@@ -155,11 +155,19 @@ def authority_diff(before, after):
     prior = {n['id']: n for n in old['nodes']} if old else {}
     current = {n['id']: n for n in new['nodes']}
     reference = TEMPLATES[new['template_id']]
+    removed = set(reference['terminal_predicates']) - set(new['goal'])
+    if old:
+        removed.update(set(old['goal']) - set(new['goal']))
+        removed.update('effect:' + role for role in set(before['effect_roles']) - set(after['effect_roles']))
     return {'schema_version': 'steerarco.workflow_diff/1', 'authorization': False,
         'from_digest': before['digest'] if before else None, 'to_digest': after['digest'],
         'added_nodes': sorted(set(current) - set(prior)), 'removed_nodes': sorted(set(prior) - set(current)),
         'changed_nodes': sorted(k for k in set(current) & set(prior) if current[k] != prior[k]),
-        'removed_obligations': sorted(set(reference['terminal_predicates']) - set(new['goal'])),
+        'removed_obligations': sorted(removed),
+        'changed_configurations': {k: {'before': prior[k]['config'], 'after': current[k]['config']}
+                                   for k in sorted(set(current) & set(prior)) if prior[k]['config'] != current[k]['config']},
+        'changed_outcomes': {k: {'before': prior[k]['outcomes'], 'after': current[k]['outcomes']}
+                             for k in sorted(set(current) & set(prior)) if prior[k]['outcomes'] != current[k]['outcomes']},
         'effect_roles': after['effect_roles'], 'maximum_costs': after['maximum_costs'],
         'budget_increases': [d for d in DIMENSIONS if old and uint63(new['budgets'][d]) > uint63(old['budgets'][d])],
         'mandatory_review_fields': list(MANDATORY_FIELDS)}
