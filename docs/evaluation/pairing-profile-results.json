@@ -1,0 +1,55 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "base_commit": "d1115b489ac27b870e81a5706e04e29017016222",
+  "requirements": [
+    "REQ-05",
+    "REQ-28",
+    "REQ-29"
+  ],
+  "changed_files": [
+    "backend/steerarco/evaluation/application.py",
+    "backend/steerarco/enrollment.py",
+    "backend/steerarco/agents/mcp.py",
+    "backend/steerarco/agents/evaluation_schema.py",
+    "scripts/generate_evaluation_contracts.py",
+    "client/src/evaluation-schema.ts",
+    "client/src/evaluation-types.ts",
+    "contracts/evaluation-api.schema.json",
+    "contracts/evaluation-openapi.json",
+    "tests/integration/test_evaluation_http.py",
+    "tests/unit/test_evaluation_pairing_profile.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/evaluation/application.py": "4eb24b611d9e1e71150622eda964302aee62da8a90850309345d3461bcc7d985",
+    "backend/steerarco/enrollment.py": "58574c520efbf46731bffae1638d38c2d65126aa7f8e5da3abe1bdda4dc96119",
+    "backend/steerarco/agents/mcp.py": "9e438bdfd227d275c757f998089cffdcd1387d157643440e1a356028a2c2290c",
+    "backend/steerarco/agents/evaluation_schema.py": "797e096e122a74183d2cb95508a2320a5d7d8f744c015ec935fd43fbeeef4b34",
+    "scripts/generate_evaluation_contracts.py": "7a9134728fa15ae260679fa441839f17710051180e029343d3e490fe281d5f32",
+    "client/src/evaluation-schema.ts": "34991107b3f552c3ad6f57c8838ec063bad60dc70977fe641fdae44db532b97f",
+    "client/src/evaluation-types.ts": "81fcf49ba94dda25b86a253a499b5b421530b13a34e17e215fc15fe5b3d0e89d",
+    "contracts/evaluation-api.schema.json": "d063f9833893ed5663468e17181545b77f41d69c33f988561119d83a86083ad1",
+    "contracts/evaluation-openapi.json": "a15d507c7fe4a5e4f42ce9093de53dfc0d924492356c3da5ccd18f4d69ea95ad",
+    "tests/integration/test_evaluation_http.py": "afa47cfe66dc81779a1df56c952605ce05bf7cc8e1a36a5f4f59d896bdfb543d",
+    "tests/unit/test_evaluation_pairing_profile.py": "0b36c89adf16ea592f59fecfc7f00ef8bd3e42521ab745600a0f7c3b0f1331ac"
+  },
+  "behavior": "Evaluation pairing redemption carries a closed API profile. The existing installer persists it; its normal packaged MCP invocation selects evaluation tools automatically. Unknown profiles and incompatible legacy root binding fail closed; registration still grants no case or job authority. Legacy pairing retains its existing tools.",
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_pairing_profile.py tests/unit/test_pairing_replacement.py tests/unit/test_enrollment_clients.py tests/unit/test_evaluation_api_contracts.py tests/integration/test_evaluation_http.py tests/integration/test_enrollment.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/final-pairing-profile.xml",
+      "results": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "540b1345596e4ea2804565c1dab2494414f2c8f9a7e0bf368ff37b583f82b8d3"
+    },
+    {
+      "command": "npm run build --prefix client; node scripts/check_evaluation_contracts.mjs",
+      "result": "PASS; 49 TypeScript conformance assertions"
+    }
+  ],
+  "not_run": [
+    "External agent host isolation and external provider qualification: separate gates."
+  ]
+}

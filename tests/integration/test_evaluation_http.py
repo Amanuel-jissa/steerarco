@@ -110,8 +110,14 @@ def test_http_nomination_human_review_sdk_mcp_shared_status_and_stop(env,tmp_pat
         sdk.request_action(root,'reserve_branch',key='reserve',expected_view_revision=revision)
         result=mcp.call('steerarco_request_action',{'root_id':root,'action':'run_workflow','idempotency_key':'execute'})
         assert result['view']['financial_processing']=='PENDING'
-        credential=tmp_path/'agent.json'; credential.write_text(json.dumps({'server_url':api,'token':paired['token']})); credential.chmod(0o600)
-        process=subprocess.run([sys.executable,'-m','steerarco.agents.mcp','--evaluation','--credential-file',str(credential)],
+        from steerarco.evaluation.api_contracts import validate
+        validate(paired, 'PairedAgent')
+        assert paired['api_profile']=='evaluation-v2'
+        credential=tmp_path/'agent.json'; credential.write_text(json.dumps({**paired,'server_url':api})); credential.chmod(0o600)
+        artifact=tmp_path/'agent.pyz'; artifact.write_bytes(x.human.enrollment.artifact_bytes())
+        # Exactly the installer invocation: the redeemed credential selects the
+        # evaluation profile without a manually supplied --evaluation switch.
+        process=subprocess.run([sys.executable,str(artifact),'mcp','--credential-file',str(credential)],
             input=json.dumps({'jsonrpc':'2.0','id':1,'method':'tools/call','params':{'name':'steerarco_status','arguments':{'root_id':root}}})+'\n',
             capture_output=True,text=True,timeout=30,check=True)
         observed=json.loads(json.loads(process.stdout)['result']['content'][0]['text'])

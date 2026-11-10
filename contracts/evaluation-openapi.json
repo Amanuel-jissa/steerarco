@@ -11241,7 +11241,8 @@
           "tenant_id",
           "principal_id",
           "kind",
-          "token"
+          "token",
+          "api_profile"
         ],
         "properties": {
           "agent_id": {
@@ -11311,6 +11312,9 @@
           },
           "token": {
             "type": "string"
+          },
+          "api_profile": {
+            "const": "evaluation-v2"
           }
         }
       },

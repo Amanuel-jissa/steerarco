@@ -160,4 +160,6 @@ class Enrollment:
         result = self._sql('agent_pairing_public(%s,%s)', (route, Jsonb(p)))
         if token:
             result['token'] = token
+            if getattr(self.app, 'agent_api_profile', None) == 'evaluation-v2':
+                result['api_profile'] = 'evaluation-v2'
         return result

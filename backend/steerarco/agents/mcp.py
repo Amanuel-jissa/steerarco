@@ -254,9 +254,12 @@ def main(argv=None):
         if not stat.S_ISREG(mode) or stat.S_IMODE(mode) & 0o077 or args.credential_file.is_symlink():
             raise GovernanceError('INSECURE_CREDENTIAL_FILE')
         record = json_object(args.credential_file.read_bytes())
-        if args.evaluation and args.root: raise GovernanceError('INVALID_MCP_CONFIGURATION')
-        client = (EvaluationClient if args.evaluation else GovernedClient)(record['server_url'], record['token'])
-        serve(EvaluationMCP(client) if args.evaluation else GovernedMCP(client, root=args.root), sys.stdin.buffer, sys.stdout.buffer)
+        profile = record.get('api_profile')
+        if profile not in (None, 'evaluation-v2'): raise GovernanceError('INVALID_MCP_CONFIGURATION')
+        evaluation = args.evaluation or profile == 'evaluation-v2'
+        if evaluation and args.root: raise GovernanceError('INVALID_MCP_CONFIGURATION')
+        client = (EvaluationClient if evaluation else GovernedClient)(record['server_url'], record['token'])
+        serve(EvaluationMCP(client) if evaluation else GovernedMCP(client, root=args.root), sys.stdin.buffer, sys.stdout.buffer)
     except (GovernanceError, ValueError, KeyError, OSError) as exc:
         print('BLOCKED: '+(exc.code if isinstance(exc, GovernanceError) else 'INVALID_MCP_CONFIGURATION'), file=sys.stderr)
         return 1

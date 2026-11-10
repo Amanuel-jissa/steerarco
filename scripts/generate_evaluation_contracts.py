@@ -209,7 +209,7 @@ def schema():
     d['AgentReconnect'] = obj({'server_url':text,'expected_revision':ref('Quantity')})
     d['ExpectedRevision'] = obj({'expected_revision':ref('Quantity')})
     d['PairingProof'] = obj({'claim':{'type':'string','pattern':'^[A-Za-z0-9_-]{32,128}$'},'device_secret':{'type':'string','pattern':'^[A-Za-z0-9_-]{32,128}$'}})
-    d['PairedAgent'] = obj({**agent_fields,'tenant_id':ref('UUID'),'principal_id':ref('UUID'),'kind':{'const':'AGENT'},'token':text})
+    d['PairedAgent'] = obj({**agent_fields,'tenant_id':ref('UUID'),'principal_id':ref('UUID'),'kind':{'const':'AGENT'},'token':text,'api_profile':{'const':'evaluation-v2'}})
     d['ReprepareJob'] = obj({'expected_view_revision':ref('Quantity'),'job':ref('CreateJob')})
     d['SimulatorFault'] = obj({'root_id':ref('UUID'),'role':enum('refund','notice'),'mode':enum('normal','refuse','lose_reply','invalid_receipt')})
     d['SimulatorProcessing'] = obj({'root_id':ref('UUID'),'state':enum('PENDING','ISSUED','FAILED','UNKNOWN')})

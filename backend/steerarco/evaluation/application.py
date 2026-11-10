@@ -35,6 +35,8 @@ def command_key(value):
 
 
 class EvaluationApplication:
+    agent_api_profile = 'evaluation-v2'
+
     def __init__(self, db, broker, *, authority=None):
         self.db, self.broker, self.authority = db, broker, authority
         self.bundles, self.catalog = Bundles(db), WorkflowCatalog(db)
