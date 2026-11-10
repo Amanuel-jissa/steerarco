@@ -326,6 +326,99 @@
           }
         }
       }
+    },
+    "TrustedCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "context",
+        "template_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.trusted_case/1"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "template_id": {
+          "enum": [
+            "refund_only-v1",
+            "refund_then_notice-v1"
+          ]
+        }
+      }
+    },
+    "IntentCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "context",
+        "effect_roles",
+        "terminal_predicates"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.intent_candidate/1"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "effect_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "refund",
+              "notice"
+            ]
+          }
+        },
+        "terminal_predicates": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "refund.created",
+              "refund.issued",
+              "notice.accepted"
+            ]
+          }
+        }
+      }
+    },
+    "ConfirmIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "expected_revision",
+        "case_digest",
+        "template_digest"
+      ],
+      "properties": {
+        "root_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "format": "uint63"
+        },
+        "case_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "template_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
     }
   }
 }

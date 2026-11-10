@@ -73,7 +73,7 @@ def test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_
     x = setup(env, tmp_path); approve_reserve(x)
     original = x.api.snapshot(x.h, x.bundle)['entitlement']
     execution, broker = upgrade(env, x)
-    candidate = new_root(env, x)
+    candidate = new_root(env, x, workflow='refund_then_notice')
     root, scope, context = candidate
     authorization = {'old_bundle_id': x.bundle, 'root_id': root, 'scope_id': scope}
     challenge = new_challenge()
@@ -101,7 +101,7 @@ def test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_
 def test_started_occurrence_cannot_be_replaced_by_upgrade(env, tmp_path):
     x = setup(env, tmp_path); approve_reserve(x)
     x.provider.fault(x.refund, 'refuse'); x.broker.dispatch(x.s, x.bundle, 'refund')
-    upgrade(env, x); root, scope, context = new_root(env, x)
+    upgrade(env, x); root, scope, context = new_root(env, x, workflow='refund_then_notice')
     with pytest.raises(KernelError, match='CONSUMED_INTENT_CANNOT_REPREPARE'):
         x.api.command(x.h, 'authorize_reprepare', str(uuid4()), {'old_bundle_id': x.bundle, 'root_id': root, 'scope_id': scope})
     assert x.provider.counts() == {'calls': 1, 'effects': 0}

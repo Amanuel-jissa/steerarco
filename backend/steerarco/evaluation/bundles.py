@@ -47,6 +47,21 @@ class Bundles:
     def record_resolution(self, identity, observed):
         return self._query(identity, 'SELECT steerarco.payment_resolution_record(%s) AS result', (Jsonb(observed),))
 
+    def record_case(self, identity, observed):
+        validate(observed['body'], 'TrustedCase')
+        return self._query(identity, 'SELECT steerarco.trusted_case_record(%s) AS result', (Jsonb(observed),))
+
+    def confirm_intent(self, identity, root_id, case_digest, template_digest, key, revision='1'):
+        return self._query(identity, 'SELECT steerarco.intent_confirm(%s,%s) AS result', (key, Jsonb({
+            'root_id': root_id, 'expected_revision': revision, 'case_digest': case_digest, 'template_digest': template_digest})))
+
+    def intent(self, identity, root_id):
+        return self._query(identity, 'SELECT steerarco.intent_snapshot(%s) AS result', (root_id,))
+
+    def intent_diff(self, identity, root_id, proposed):
+        from .obligations import authority_diff
+        return authority_diff(proposed, self.intent(identity, root_id))
+
     def configure_finance(self, identity, limits):
         return self._query(identity, 'SELECT steerarco.financial_configure(%s) AS result', (Jsonb({'limits': limits}),))
 

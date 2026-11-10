@@ -11,13 +11,18 @@ import pytest
 from steerarco.contracts import semantic_digest
 from steerarco.database import KernelError
 from steerarco.evaluation.bundles import new_challenge
+from steerarco.evaluation.obligations import template_digest
 from tests.integration.test_exact_bundles import setup, approve_reserve, issued
 from tests.integration.test_recovery import env, rows, sqlrun
 
 
-def new_root(env, x, *, financial_window=None, **changes):
+def new_root(env, x, *, financial_window=None, workflow='refund_only', confirm_intent=True, **changes):
     root, scope = str(uuid4()), str(uuid4())
     context = {**x.context, **changes}
+    # Changed synthetic business facts require their own independent case record.
+    # They still cannot change the canonical entitlement key or replenish it.
+    if (changes or workflow != x.snapshot['bundle']['body']['workflow']) and 'case_id' not in changes:
+        context['case_id'] = 'case-' + root
     c = deepcopy(rows(env, 'SELECT body FROM steerarco.contract_revisions WHERE tenant_id=%s AND root_id=%s',
                       (x.h['tenant_id'], x.root))[0]['body'])
     c['root_id'] = root; c['evaluation']['binding'] = context; c['scope']['evaluation_binding'] = context
@@ -27,6 +32,10 @@ def new_root(env, x, *, financial_window=None, **changes):
         'contract': c, 'contract_digest': semantic_digest('task', c), 'budgets': c['budgets'], 'deadline': c['deadline']})
     env['db'].command(x.h['tenant_id'], x.h['principal_id'], 'confirm', str(uuid4()), {'root_id': root, 'expected_revision': '1',
         'contract_digest': semantic_digest('task', c), 'challenge_digest': hashlib.sha256(root.encode()).hexdigest()})
+    x.provider.seed_case(context, workflow)
+    case = x.execution.record_case(x.s, x.provider.inspect_case(context['case_id'], context['eligibility_revision']))
+    if confirm_intent:
+        x.api.confirm_intent(x.h, root, case['digest'], template_digest(workflow), str(uuid4()))
     window = rows(env, "SELECT * FROM steerarco.financial_windows WHERE tenant_id=%s AND dimension_key=%s", (x.h['tenant_id'], 'scope:' + x.scope))[0]
     x.api.configure_finance(x.h, [{'dimension_key': 'scope:' + scope, 'currency': window['currency'], 'window_id': financial_window or window['window_id'],
         'approved': str(window['approved']), 'liability_ceiling': '100000', 'starts_at': window['starts_at'].isoformat(),
@@ -154,7 +163,7 @@ def test_same_tenant_other_root_resume_token_cannot_authorize_notice(env, tmp_pa
     x = setup(env, tmp_path); approve_reserve(x); issued(x)
     x.provider.seed_payment(x.context['account'], 'different-charge')
     x.execution.record_resolution(x.s, x.provider.resolve(x.context['account'], 'different-charge'))
-    candidate = new_root(env, x, charge='different-charge', case_id='independent-case')
+    candidate = new_root(env, x, charge='different-charge', case_id='independent-case', workflow='refund_then_notice')
     challenge = new_challenge()
     second = x.execution.prepare(x.s, *candidate, 'refund_then_notice', str(uuid4()), challenge)
     second_id = second['bundle']['bundle_id']

@@ -253,22 +253,58 @@
       "id": "REQ-10",
       "title": "Restricted program, not arbitrary code",
       "case_prefix": "EVAL-REQ-10",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "checkpoints": {
+        "C2": {
+          "status": "PASS",
+          "evidence": "C2-results.json",
+          "cases": [
+            "tests/integration/test_intent_obligations.py::test_reviewed_reference_is_independent_and_diff_names_removed_obligations",
+            "tests/integration/test_intent_obligations.py::test_actual_prepare_rejects_weaker_candidate_and_rolls_back_occurrence",
+            "tests/integration/test_intent_obligations.py::test_refund_only_is_accepted_for_its_own_confirmed_intent",
+            "tests/integration/test_intent_obligations.py::test_binding_changes_cannot_pass_by_matching_the_candidate_itself",
+            "tests/integration/test_intent_obligations.py::test_missing_or_stale_case_evidence_blocks_before_attempt_and_refresh_preserves_meaning",
+            "tests/integration/test_intent_obligations.py::test_stale_case_does_not_disable_reconciliation_of_already_started_effect",
+            "tests/integration/test_intent_obligations.py::test_new_case_revision_invalidates_old_confirmation_without_releasing_right",
+            "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
+            "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
+            "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-11",
       "title": "Compile and runtime checks",
       "case_prefix": "EVAL-REQ-11",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "checkpoints": {
+        "C2": {
+          "status": "PASS",
+          "evidence": "C2-results.json",
+          "cases": [
+            "tests/integration/test_intent_obligations.py::test_reviewed_reference_is_independent_and_diff_names_removed_obligations",
+            "tests/integration/test_intent_obligations.py::test_actual_prepare_rejects_weaker_candidate_and_rolls_back_occurrence",
+            "tests/integration/test_intent_obligations.py::test_refund_only_is_accepted_for_its_own_confirmed_intent",
+            "tests/integration/test_intent_obligations.py::test_binding_changes_cannot_pass_by_matching_the_candidate_itself",
+            "tests/integration/test_intent_obligations.py::test_missing_or_stale_case_evidence_blocks_before_attempt_and_refresh_preserves_meaning",
+            "tests/integration/test_intent_obligations.py::test_stale_case_does_not_disable_reconciliation_of_already_started_effect",
+            "tests/integration/test_intent_obligations.py::test_new_case_revision_invalidates_old_confirmation_without_releasing_right",
+            "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
+            "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
+            "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-12",
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
       "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -285,6 +321,22 @@
             "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
             "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
           ]
+        },
+        "C2": {
+          "status": "PASS",
+          "evidence": "C2-results.json",
+          "cases": [
+            "tests/integration/test_intent_obligations.py::test_reviewed_reference_is_independent_and_diff_names_removed_obligations",
+            "tests/integration/test_intent_obligations.py::test_actual_prepare_rejects_weaker_candidate_and_rolls_back_occurrence",
+            "tests/integration/test_intent_obligations.py::test_refund_only_is_accepted_for_its_own_confirmed_intent",
+            "tests/integration/test_intent_obligations.py::test_binding_changes_cannot_pass_by_matching_the_candidate_itself",
+            "tests/integration/test_intent_obligations.py::test_missing_or_stale_case_evidence_blocks_before_attempt_and_refresh_preserves_meaning",
+            "tests/integration/test_intent_obligations.py::test_stale_case_does_not_disable_reconciliation_of_already_started_effect",
+            "tests/integration/test_intent_obligations.py::test_new_case_revision_invalidates_old_confirmation_without_releasing_right",
+            "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
+            "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
+            "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
         }
       }
     },
@@ -292,8 +344,26 @@
       "id": "REQ-13",
       "title": "Trust is not permission",
       "case_prefix": "EVAL-REQ-13",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "checkpoints": {
+        "C2": {
+          "status": "PASS",
+          "evidence": "C2-results.json",
+          "cases": [
+            "tests/integration/test_intent_obligations.py::test_reviewed_reference_is_independent_and_diff_names_removed_obligations",
+            "tests/integration/test_intent_obligations.py::test_actual_prepare_rejects_weaker_candidate_and_rolls_back_occurrence",
+            "tests/integration/test_intent_obligations.py::test_refund_only_is_accepted_for_its_own_confirmed_intent",
+            "tests/integration/test_intent_obligations.py::test_binding_changes_cannot_pass_by_matching_the_candidate_itself",
+            "tests/integration/test_intent_obligations.py::test_missing_or_stale_case_evidence_blocks_before_attempt_and_refresh_preserves_meaning",
+            "tests/integration/test_intent_obligations.py::test_stale_case_does_not_disable_reconciliation_of_already_started_effect",
+            "tests/integration/test_intent_obligations.py::test_new_case_revision_invalidates_old_confirmation_without_releasing_right",
+            "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
+            "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
+            "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-14",
@@ -418,7 +488,7 @@
       "title": "Reference journey",
       "case_prefix": "EVAL-REQ-17",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -438,6 +508,22 @@
             "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        },
+        "C2": {
+          "status": "PASS",
+          "evidence": "C2-results.json",
+          "cases": [
+            "tests/integration/test_intent_obligations.py::test_reviewed_reference_is_independent_and_diff_names_removed_obligations",
+            "tests/integration/test_intent_obligations.py::test_actual_prepare_rejects_weaker_candidate_and_rolls_back_occurrence",
+            "tests/integration/test_intent_obligations.py::test_refund_only_is_accepted_for_its_own_confirmed_intent",
+            "tests/integration/test_intent_obligations.py::test_binding_changes_cannot_pass_by_matching_the_candidate_itself",
+            "tests/integration/test_intent_obligations.py::test_missing_or_stale_case_evidence_blocks_before_attempt_and_refresh_preserves_meaning",
+            "tests/integration/test_intent_obligations.py::test_stale_case_does_not_disable_reconciliation_of_already_started_effect",
+            "tests/integration/test_intent_obligations.py::test_new_case_revision_invalidates_old_confirmation_without_releasing_right",
+            "tests/integration/test_intent_obligations.py::test_api_and_broker_cannot_self_confirm_or_replace_reference",
+            "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
+            "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
           ]
         }
       }

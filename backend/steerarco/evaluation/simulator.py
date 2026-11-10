@@ -24,10 +24,31 @@ class Simulator:
                 CREATE TABLE IF NOT EXISTS account_aliases(alias TEXT PRIMARY KEY, canonical_account TEXT);
                 CREATE TABLE IF NOT EXISTS charge_aliases(canonical_account TEXT, alias TEXT, canonical_charge TEXT,
                     PRIMARY KEY(canonical_account,alias));
+                CREATE TABLE IF NOT EXISTS cases(case_id TEXT, revision TEXT, body TEXT,
+                    PRIMARY KEY(case_id,revision));
             ''')
 
     def connection(self):
         return sqlite3.connect(self.path, timeout=10)
+
+    def seed_case(self, context, workflow):
+        """Independent synthetic business-case fixture, never agent-supplied data."""
+        from .obligations import case_record
+        body = canonical(case_record(context, workflow)).decode()
+        with self.connection() as conn:
+            old = conn.execute('SELECT body FROM cases WHERE case_id=? AND revision=?',
+                               (context['case_id'], context['eligibility_revision'])).fetchone()
+            if old and old[0] != body:
+                raise ContractError('CASE_EVIDENCE_CONFLICT')
+            conn.execute('INSERT OR IGNORE INTO cases VALUES(?,?,?)',
+                         (context['case_id'], context['eligibility_revision'], body))
+
+    def inspect_case(self, case_id, revision):
+        with self.connection() as conn:
+            row = conn.execute('SELECT body FROM cases WHERE case_id=? AND revision=?', (case_id, revision)).fetchone()
+        if row is None:
+            raise ContractError('CASE_NOT_FOUND')
+        return {'body': json.loads(row[0]), 'valid_until': now_plus(600), 'qualification': 'SIMULATOR'}
 
     def seed_payment(self, canonical_account, canonical_charge, *, account_aliases=(), charge_aliases=()):
         """Synthetic provider fixture setup, never a job/agent endpoint."""

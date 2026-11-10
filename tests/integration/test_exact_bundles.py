@@ -16,6 +16,7 @@ from steerarco.database import Database, KernelError
 from steerarco.domains.common import now_plus
 from steerarco.evaluation.bundles import Bundles, BundleBroker, new_challenge
 from steerarco.evaluation.simulator import Simulator
+from steerarco.evaluation.obligations import template_digest
 from tests.integration.test_recovery import env, ledger, rows, sqlrun
 
 
@@ -66,6 +67,9 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1', context
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
     provider.seed_payment(context['account'], context['charge'])
     execution.record_resolution(s, provider.resolve(context['account'], context['charge']))
+    provider.seed_case(context, workflow)
+    case = execution.record_case(s, provider.inspect_case(context['case_id'], context['eligibility_revision']))
+    api.confirm_intent(h, root, case['digest'], template_digest(workflow), str(uuid4()))
     start, end = now_plus(-3600), now_plus(3600)
     dimensions = {'tenant', 'account:simulator:sim-account', 'scope:' + scope, 'scope:' + root_scope}
     api.configure_finance(h, [{'dimension_key': dimension, 'currency': context['currency'], 'window_id': 'window-1',

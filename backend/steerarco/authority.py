@@ -146,10 +146,16 @@ class Authority:
         return record
 
     def command(self, identity, area, route, key, payload):
-        if area not in ROUTES or route not in ROUTES[area][1]:
+        intent_confirmation = area == 'intent' and route == 'confirm'
+        if not intent_confirmation and (area not in ROUTES or route not in ROUTES[area][1]):
             raise ContractError('NOT_FOUND')
         if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,128}', key) or not isinstance(payload, dict):
             raise ContractError('INVALID_SCHEMA')
+        if intent_confirmation:
+            from .evaluation.bundles import Bundles
+            from .evaluation.contracts import validate
+            validate(payload, 'ConfirmIntent')
+            return Bundles(self.db)._query(identity, 'SELECT steerarco.intent_confirm(%s,%s) AS result', (key, Jsonb(payload)))
         function = ROUTES[area][0]
         if area == 'package':
             from .package_registry import PackageRegistry

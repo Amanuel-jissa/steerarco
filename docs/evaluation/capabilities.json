@@ -91,7 +91,13 @@
     "C4": {
       "status": "PASS",
       "scope": "Independent local human authority and deployed SQL roles; external identity qualification excluded",
-      "report": "C4-results.json"
+      "report": "C4-results.json",
+      "commit": "257ab7e2d61602c18796e9cb963eb5f0a1ea940e"
+    },
+    "C2": {
+      "status": "PASS",
+      "scope": "Narrow intent check against independently recorded synthetic case and reviewed template, on real preparation/admission",
+      "report": "C2-results.json"
     }
   },
   "simulator_currencies": {

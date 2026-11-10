@@ -1,0 +1,83 @@
+{
+  "checkpoint": "C2",
+  "status": "PASS",
+  "scope": "Narrow intent check against independently recorded synthetic case and reviewed template, on real preparation/admission",
+  "source_parent_commit": "257ab7e2d61602c18796e9cb963eb5f0a1ea940e",
+  "changed_files": [
+    "backend/steerarco/authority.py",
+    "backend/steerarco/evaluation/bundles.py",
+    "backend/steerarco/evaluation/simulator.py",
+    "contracts/evaluation.schema.json",
+    "tests/integration/test_entitlement_identity.py",
+    "tests/integration/test_exact_bundles.py",
+    "tests/integration/test_runtime_compatibility.py",
+    "backend/steerarco/evaluation/obligations.py",
+    "db/030_intent_obligations.sql",
+    "docs/evaluation/C2.md",
+    "tests/integration/test_intent_obligations.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/authority.py": "1fe097ed56d9122fac00236f22514973dc683ccf67295f854a5a0654d60d191f",
+    "backend/steerarco/evaluation/bundles.py": "0d2616d2773c517ad76c1accd5a0352e3f3db7fc7c6505b3251213b01e1d02f3",
+    "backend/steerarco/evaluation/simulator.py": "3e7d466a1e47f324bbfbeb98162ab50019fa715dfe3c17d8790457f2a00c3523",
+    "contracts/evaluation.schema.json": "830fe26091ba194b631ce7af39c355942bb02e204dd0f0ef8b3b0ef7bbd6c2cf",
+    "tests/integration/test_entitlement_identity.py": "fcdd4a5f266e655c0b996dfc226d00bc8ca99c14eecb0998b72350191839d33d",
+    "tests/integration/test_exact_bundles.py": "d7d137d0f82bc27059609c4485fdd1f9645ad01e9a03b1da6431e7c483a5217d",
+    "tests/integration/test_runtime_compatibility.py": "15a0cf6ea12f63dd6f5c526e072f3641903fafbe9af8d736bdf14d045e681842",
+    "backend/steerarco/evaluation/obligations.py": "206408f1fddfb3acd0a7ff50fc4dc44bbc35cc5cc81ff406fd1ede92626b16e1",
+    "db/030_intent_obligations.sql": "77f05c06587f507304c5d72f43990c7561432ba14740ace5a829ec640e92d5b6",
+    "tests/integration/test_intent_obligations.py": "1a6095fbe24cd287d66f0bb204343f1e5ad77830b18d3de085644af1e45983b1"
+  },
+  "environment": {
+    "postgresql": "18.6 disposable local instance; max_connections=200, fsync=on, synchronous_commit=on",
+    "python": "3.12.14",
+    "provider": "Deterministic simulator with independent SQLite case/effect store"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_intent_obligations.py tests/integration/test_authority_boundary.py tests/integration/test_exact_bundles.py tests/integration/test_entitlement_identity.py tests/integration/test_financial_exposure.py tests/integration/test_runtime_compatibility.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c2/combined-final.xml",
+      "results": {
+        "tests": 109,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 37.769,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c2/combined-final.xml",
+      "junit_sha256": "9fe1d7ec1bb173fdcc649dabdbe9bfa3a76aa5f6e1b1865d53c82b2fab1ab196"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_intent_obligations.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c2/intent-final.xml",
+      "results": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 5.913,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c2/intent-final.xml",
+      "junit_sha256": "bea07d52f92a70de6357a18042940d2bd1c2bd9e724cf426c71cf9bc0fa95fa3"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py tests/unit/test_evaluation_money.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c2/contracts-money.xml",
+      "results": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.091,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c2/contracts-money.xml",
+      "junit_sha256": "42647fe33ee77583379f9a5609c9ca154c04a3ca52eb0d2d3fcef983390f92b1"
+    }
+  ],
+  "coverage_note": "110 unique integration cases passed. The final 14-case C2 module additionally covers the current-case projection and newer-case-revision regression added after the 109-case combined run. 26 contract/money unit cases passed.",
+  "intermediate_runs": {
+    "regression.xml": "16 pass, 1 synthetic fixture had confirmed notice obligations but proposed refund-only; fixture now explicitly confirms its intended workflow",
+    "intent.xml": "9 pass, 1 stale-case assertion hit retained quarantine first; test now acknowledges that quarantine independently before asserting stale-case denial"
+  },
+  "not_run": [
+    "Customer-authored compiler/editor and complete browser journeys (following checkpoint)",
+    "External business-case/payment/identity provider qualification"
+  ]
+}
