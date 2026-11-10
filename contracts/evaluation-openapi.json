@@ -1239,6 +1239,889 @@
         }
       }
     },
+    "/v2/evaluation/jobs/{root_id}/reprepare": {
+      "post": {
+        "operationId": "post_v2_evaluation_jobs_root_id_reprepare",
+        "description": "Current SQL membership and policy apply. Receipt replay returns status and grants no dispatch permit.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "root_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobRecord"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReprepareJob"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator": {
+      "get": {
+        "operationId": "get_v2_evaluation_simulator",
+        "description": "Current SQL membership and policy apply. Receipt replay returns status and grants no dispatch permit.",
+        "security": [
+          {
+            "HumanCookie": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulatorStats"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/authority/finance": {
+      "post": {
+        "operationId": "post_v2_evaluation_authority_finance",
+        "description": "Current SQL membership and policy apply. Receipt replay returns status and grants no dispatch permit.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigureFinance"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator/refresh_cases": {
+      "post": {
+        "operationId": "post_v2_evaluation_simulator_refresh_cases",
+        "description": "Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator/fault": {
+      "post": {
+        "operationId": "post_v2_evaluation_simulator_fault",
+        "description": "Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorFault"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator/processing": {
+      "post": {
+        "operationId": "post_v2_evaluation_simulator_processing",
+        "description": "Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorProcessing"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator/payment_balance": {
+      "post": {
+        "operationId": "post_v2_evaluation_simulator_payment_balance",
+        "description": "Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorPayment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/evaluation/simulator/read_availability": {
+      "post": {
+        "operationId": "post_v2_evaluation_simulator_read_availability",
+        "description": "Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.",
+        "security": [
+          {
+            "HumanCookie": [],
+            "HumanCSRF": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[!-~]{1,128}$"
+            }
+          },
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixtureReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No current authenticated identity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current authority or policy refusal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No entitled record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision or idempotency conflict; current JobView included when accessible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid closed request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or ambiguous response; inspect status, never assume no effect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorReadAvailability"
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/evaluation/jobs/{root_id}/actions/prepare": {
       "post": {
         "operationId": "post_v2_evaluation_jobs_root_id_actions_prepare",
@@ -3791,7 +4674,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DraftReference"
+                "$ref": "#/components/schemas/SimulateDraft"
               }
             }
           }
@@ -7992,6 +8875,16 @@
           },
           "context": {
             "$ref": "#/components/schemas/CaseBinding"
+          },
+          "replaces_bundle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -8289,6 +9182,37 @@
         "properties": {
           "draft_id": {
             "$ref": "#/components/schemas/UUID"
+          }
+        }
+      },
+      "SimulationScenario": {
+        "enum": [
+          "issued",
+          "pending",
+          "refund_failed",
+          "refund_unknown",
+          "notice_failed",
+          "notice_unknown",
+          "source_unknown"
+        ]
+      },
+      "SimulateDraft": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "draft_id",
+          "scenario",
+          "amount_minor"
+        ],
+        "properties": {
+          "draft_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/SimulationScenario"
+          },
+          "amount_minor": {
+            "$ref": "#/components/schemas/Quantity"
           }
         }
       },
@@ -8708,7 +9632,11 @@
               "profile",
               "provider_calls",
               "paths",
-              "creates_authority"
+              "creates_authority",
+              "scenario",
+              "amount_minor",
+              "terminal",
+              "trace"
             ],
             "properties": {
               "profile": {
@@ -8722,6 +9650,46 @@
               },
               "creates_authority": {
                 "const": false
+              },
+              "scenario": {
+                "$ref": "#/components/schemas/SimulationScenario"
+              },
+              "amount_minor": {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              "terminal": {
+                "enum": [
+                  "terminal.success",
+                  "terminal.pause",
+                  "terminal.failed"
+                ]
+              },
+              "trace": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "node_id",
+                    "block",
+                    "outcome",
+                    "synthetic"
+                  ],
+                  "properties": {
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "block": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    },
+                    "synthetic": {
+                      "const": true
+                    }
+                  }
+                }
               }
             }
           }
@@ -8865,7 +9833,9 @@
               "limits",
               "windows",
               "audit",
-              "tenant_stopped"
+              "tenant_stopped",
+              "configuration_digest",
+              "policy_epoch"
             ],
             "properties": {
               "memberships": {
@@ -9029,6 +9999,12 @@
               },
               "tenant_stopped": {
                 "type": "boolean"
+              },
+              "configuration_digest": {
+                "$ref": "#/components/schemas/Digest"
+              },
+              "policy_epoch": {
+                "$ref": "#/components/schemas/Quantity"
               }
             }
           }
@@ -9140,6 +10116,71 @@
           },
           "expected_revision": {
             "$ref": "#/components/schemas/Quantity"
+          }
+        }
+      },
+      "FinancialWindowConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension_key",
+          "currency",
+          "window_id",
+          "approved",
+          "liability_ceiling",
+          "starts_at",
+          "ends_at",
+          "timezone",
+          "recurrence"
+        ],
+        "properties": {
+          "dimension_key": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "window_id": {
+            "type": "string"
+          },
+          "approved": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "liability_ceiling": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "starts_at": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "ends_at": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "timezone": {
+            "const": "UTC"
+          },
+          "recurrence": {
+            "const": "FIXED"
+          }
+        }
+      },
+      "ConfigureFinance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_configuration_digest",
+          "limits"
+        ],
+        "properties": {
+          "expected_configuration_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FinancialWindowConfiguration"
+            },
+            "minItems": 1,
+            "maxItems": 32
           }
         }
       },
@@ -9631,6 +10672,182 @@
           },
           "token": {
             "type": "string"
+          }
+        }
+      },
+      "ReprepareJob": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expected_view_revision",
+          "job"
+        ],
+        "properties": {
+          "expected_view_revision": {
+            "$ref": "#/components/schemas/Quantity"
+          },
+          "job": {
+            "$ref": "#/components/schemas/CreateJob"
+          }
+        }
+      },
+      "SimulatorFault": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root_id",
+          "role",
+          "mode"
+        ],
+        "properties": {
+          "root_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "role": {
+            "enum": [
+              "refund",
+              "notice"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "normal",
+              "refuse",
+              "lose_reply",
+              "invalid_receipt"
+            ]
+          }
+        }
+      },
+      "SimulatorProcessing": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root_id",
+          "state"
+        ],
+        "properties": {
+          "root_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "state": {
+            "enum": [
+              "PENDING",
+              "ISSUED",
+              "FAILED",
+              "UNKNOWN"
+            ]
+          }
+        }
+      },
+      "SimulatorPayment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root_id",
+          "refundable_minor"
+        ],
+        "properties": {
+          "root_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "refundable_minor": {
+            "$ref": "#/components/schemas/Quantity"
+          }
+        }
+      },
+      "SimulatorReadAvailability": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root_id",
+          "role",
+          "available"
+        ],
+        "properties": {
+          "root_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "role": {
+            "enum": [
+              "refund",
+              "notice"
+            ]
+          },
+          "available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FixtureReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "request_id",
+          "profile",
+          "status_only"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.fixture_receipt/2"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "profile": {
+            "const": "SIMULATOR"
+          },
+          "status_only": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SimulatorStats": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "profile",
+          "physical_mutations",
+          "reads",
+          "external_test",
+          "production"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.simulator/2"
+          },
+          "profile": {
+            "const": "SIMULATOR"
+          },
+          "physical_mutations": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "calls",
+              "effects"
+            ],
+            "properties": {
+              "calls": {
+                "$ref": "#/components/schemas/Quantity"
+              },
+              "effects": {
+                "$ref": "#/components/schemas/Quantity"
+              }
+            }
+          },
+          "reads": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Quantity"
+            }
+          },
+          "external_test": {
+            "const": "NOT_QUALIFIED"
+          },
+          "production": {
+            "const": "DISABLED"
           }
         }
       }

@@ -118,7 +118,7 @@ def schema():
         'agent_id':nullable(ref('UUID')),'proposal_id':nullable(ref('UUID'))})
     d['JobSummary'] = obj({'tenant_id':ref('UUID'),'root_id':ref('UUID'),'scope_id':ref('UUID'),
         'workflow_digest':ref('Digest'),'case_id':text,'created_at':ref('Timestamp'),'bundle_id':nullable(ref('UUID')),
-        'context':ref('CaseBinding')},optional=('context',))
+        'context':ref('CaseBinding'),'replaces_bundle':nullable(ref('UUID'))},optional=('context','replaces_bundle'))
     d['JobRecord'] = obj({'schema_version':{'const':'steerarco.job/2'},'job':ref('JobSummary'),'view':nullable(ref('JobView'))})
     d['CaseOption'] = obj({'case_id':text,'client_id':ref('UUID'),'context':ref('CaseBinding'),'case_digest':ref('Digest'),
         'template_id':text,'template_digest':ref('Digest'),'valid_until':ref('Timestamp'),'fresh':boolean})
@@ -136,6 +136,8 @@ def schema():
     d['SaveDraft'] = obj({'draft_id':ref('UUID'),'expected_revision':ref('Quantity'),'program':ref('WorkflowProgram'),
         'layout':ref('Layout'),'base_digest':ref('Digest')},optional=('base_digest',))
     d['DraftReference'] = obj({'draft_id':ref('UUID')})
+    d['SimulationScenario'] = enum('issued','pending','refund_failed','refund_unknown','notice_failed','notice_unknown','source_unknown')
+    d['SimulateDraft'] = obj({'draft_id':ref('UUID'),'scenario':ref('SimulationScenario'),'amount_minor':ref('Quantity')})
     d['PublishDraft'] = obj({'draft_id':ref('UUID'),'expected_revision':ref('Quantity'),'digest':ref('Digest')})
     d['SaveLayout'] = obj({'digest':ref('Digest'),'expected_revision':ref('Quantity'),'layout':ref('Layout')})
     d['RevokeVersion'] = obj({'digest':ref('Digest'),'reason':{'type':'string','minLength':1,'maxLength':256}})
@@ -156,7 +158,9 @@ def schema():
         'revocation':nullable(obj({'tenant_id':ref('UUID'),'digest':ref('Digest'),'actor_id':ref('UUID'),'reason':text,'revoked_at':ref('Timestamp')}))})
     d['ValidationReport'] = obj({'draft_id':ref('UUID'),'revision':ref('Quantity'),'compiled':ref('CompiledWorkflow'),
         'authority_diff':ref('JsonValue'),'authorization':{'const':False},'simulation':obj({'profile':{'const':'EXPLANATION_ONLY'},
-        'provider_calls':{'const':'0'},'paths':ref('Quantity'),'creates_authority':{'const':False}})},optional=('simulation',))
+        'provider_calls':{'const':'0'},'paths':ref('Quantity'),'creates_authority':{'const':False},'scenario':ref('SimulationScenario'),
+        'amount_minor':ref('Quantity'),'terminal':enum('terminal.success','terminal.pause','terminal.failed'),
+        'trace':arr(obj({'node_id':text,'block':text,'outcome':text,'synthetic':{'const':True}}))})},optional=('simulation',))
     d['EvidenceRecord'] = obj({'schema_version':{'const':'steerarco.evidence/2'},'view':ref('JobView'),
         'snapshot':{**ref('JsonValue'),'description':'Append-only kernel records with their own schema versions; data, never an authorization certificate.'}})
     for label,version,item in [('Cases','cases','CaseOption'),('Jobs','jobs','JobSummary'),('Proposals','proposals','ProposalRecord'),
@@ -169,13 +173,19 @@ def schema():
             'granted_by':ref('UUID'),'revision':ref('Quantity'),'revoked_at':nullable(ref('Timestamp'))})),
         'quotas':arr(ref('TenantBudget')),'accounts':arr(ref('AccountState')),'limits':arr(ref('FinancialLimit')),'windows':arr(ref('FinancialWindow')),
         'audit':arr(obj({'tenant_id':ref('UUID'),'event_id':ref('UUID'),'actor_id':ref('UUID'),'action':text,'command_key':text,
-            'request_digest':ref('Digest'),'created_at':ref('Timestamp')})),'tenant_stopped':boolean})})
+            'request_digest':ref('Digest'),'created_at':ref('Timestamp')})),'tenant_stopped':boolean,
+        'configuration_digest':ref('Digest'),'policy_epoch':ref('Quantity')})})
     d['MembershipGrant'] = obj({'principal_id':ref('UUID'),'kind':enum('HUMAN','AGENT'),'role':enum('owner','admin','reviewer','viewer','agent'),
         'entitlement':ref('JsonValue'),'expected_revision':ref('Quantity')})
     d['WorkflowRoleGrant'] = obj({'principal_id':ref('UUID'),'capability':enum('author','publisher','job_approver')})
     d['TenantQuota'] = obj({'dimension':ref('Dimension'),'approved':ref('Quantity'),'expected_approved':ref('Quantity')})
     d['TenantStopRelease'] = obj({'expected_policy_epoch':ref('Quantity')})
     d['AccountStopRelease'] = obj({'account':text,'environment':{'const':'simulator'},'expected_revision':ref('Quantity')})
+    d['FinancialWindowConfiguration'] = obj({'dimension_key':text,'currency':ref('Currency'),'window_id':text,
+        'approved':ref('Quantity'),'liability_ceiling':ref('Quantity'),'starts_at':ref('Timestamp'),'ends_at':ref('Timestamp'),
+        'timezone':{'const':'UTC'},'recurrence':{'const':'FIXED'}})
+    d['ConfigureFinance'] = obj({'expected_configuration_digest':ref('Digest'),
+        'limits':{**arr(ref('FinancialWindowConfiguration')),'minItems':1,'maxItems':32}})
     d['Identity'] = obj({'tenant_id':ref('UUID'),'principal_id':ref('UUID'),'kind':enum('HUMAN','AGENT'),'name':text})
     d['Session'] = obj({'identity':ref('Identity'),'csrf':text})
     d['Login'] = obj({'username':text,'password':{'type':'string','maxLength':1024}})
@@ -200,6 +210,15 @@ def schema():
     d['ExpectedRevision'] = obj({'expected_revision':ref('Quantity')})
     d['PairingProof'] = obj({'claim':{'type':'string','pattern':'^[A-Za-z0-9_-]{32,128}$'},'device_secret':{'type':'string','pattern':'^[A-Za-z0-9_-]{32,128}$'}})
     d['PairedAgent'] = obj({**agent_fields,'tenant_id':ref('UUID'),'principal_id':ref('UUID'),'kind':{'const':'AGENT'},'token':text})
+    d['ReprepareJob'] = obj({'expected_view_revision':ref('Quantity'),'job':ref('CreateJob')})
+    d['SimulatorFault'] = obj({'root_id':ref('UUID'),'role':enum('refund','notice'),'mode':enum('normal','refuse','lose_reply','invalid_receipt')})
+    d['SimulatorProcessing'] = obj({'root_id':ref('UUID'),'state':enum('PENDING','ISSUED','FAILED','UNKNOWN')})
+    d['SimulatorPayment'] = obj({'root_id':ref('UUID'),'refundable_minor':ref('Quantity')})
+    d['SimulatorReadAvailability'] = obj({'root_id':ref('UUID'),'role':enum('refund','notice'),'available':boolean})
+    d['FixtureReceipt'] = obj({'schema_version':{'const':'steerarco.fixture_receipt/2'},'request_id':ref('UUID'),'profile':{'const':'SIMULATOR'},'status_only':boolean})
+    d['SimulatorStats'] = obj({'schema_version':{'const':'steerarco.simulator/2'},'profile':{'const':'SIMULATOR'},
+        'physical_mutations':obj({'calls':ref('Quantity'),'effects':ref('Quantity')}),
+        'reads':{'type':'object','additionalProperties':ref('Quantity')},'external_test':{'const':'NOT_QUALIFIED'},'production':{'const':'DISABLED'}})
     return {'$schema':'https://json-schema.org/draft/2020-12/schema',
             '$id':'https://steerarco.local/contracts/evaluation-api.schema.json','$defs':d}
 

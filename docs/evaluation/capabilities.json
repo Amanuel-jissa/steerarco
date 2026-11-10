@@ -50,7 +50,7 @@
   ],
   "basic_editor": {
     "required": true,
-    "implementation": "COMPILER_PUBLICATION_RUNTIME_VALIDATED_UI_PENDING",
+    "implementation": "GUIDED_EDITOR_BROWSER_VALIDATED",
     "source": "Explicit Engineer Build Prompt scope clarification"
   },
   "evaluation_restore": {
@@ -133,7 +133,13 @@
     "application_api": {
       "status": "PASS",
       "report": "application-api-results.json",
-      "scope": "Separate local services, human confirmation, pairing/delegation, one-use gateway requests, HTTP/SDK/MCP and fresh simulator bootstrap"
+      "scope": "Separate local services, human confirmation, pairing/delegation, one-use gateway requests, HTTP/SDK/MCP and fresh simulator bootstrap",
+      "commit": "74cea06f8d103a22eed35a29d9c6279d298ab19d"
+    },
+    "operator_application": {
+      "status": "PASS",
+      "report": "operator-ui-results.json",
+      "scope": "Eight operator views, guided authoring, ten Chromium journeys, owner recovery and simulator controls"
     }
   },
   "simulator_currencies": {

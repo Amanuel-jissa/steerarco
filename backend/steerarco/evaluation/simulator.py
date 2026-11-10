@@ -30,6 +30,7 @@ class Simulator:
                     currency TEXT, refundable_minor TEXT, revision INTEGER,
                     PRIMARY KEY(canonical_account,canonical_charge));
                 CREATE TABLE IF NOT EXISTS reads(id INTEGER PRIMARY KEY, kind TEXT, identity TEXT);
+                CREATE TABLE IF NOT EXISTS read_faults(operation_id TEXT PRIMARY KEY, unavailable INTEGER);
             ''')
 
     def connection(self):
@@ -142,6 +143,8 @@ class Simulator:
         with self.connection() as conn:
             conn.execute('INSERT INTO reads(kind,identity) VALUES(?,?)', ('record', operation_id))
             row = conn.execute('SELECT request,provider_id,state,sequence FROM effects WHERE operation_id=?', (operation_id,)).fetchone()
+            fault = conn.execute('SELECT unavailable FROM read_faults WHERE operation_id=?',(operation_id,)).fetchone()
+        if fault and fault[0]: raise ConnectionError('Synthetic readback unavailable')
         if row is None:
             return None
         return {'request_bytes': row[0], 'provider_id': row[1], 'state': row[2], 'sequence': str(row[3])}
@@ -149,6 +152,11 @@ class Simulator:
     def read_counts(self):
         with self.connection() as conn:
             return dict(conn.execute('SELECT kind,count(*) FROM reads GROUP BY kind'))
+
+    def read_availability(self,operation_id,available):
+        if not isinstance(available,bool): raise ValueError('Boolean availability required')
+        with self.connection() as conn:
+            conn.execute('INSERT OR REPLACE INTO read_faults VALUES(?,?)',(operation_id,int(not available)))
 
     def processing(self, operation_id, state):
         if state not in ('PENDING', 'ISSUED', 'FAILED', 'UNKNOWN'):

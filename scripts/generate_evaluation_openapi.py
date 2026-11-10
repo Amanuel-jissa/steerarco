@@ -40,6 +40,12 @@ def generate():
     endpoint(base+'/jobs/{root_id}','get','JobRecord')
     endpoint(base+'/jobs/{root_id}/review','get','ExactReview')
     endpoint(base+'/jobs/{root_id}/evidence','get','EvidenceRecord')
+    endpoint(base+'/jobs/{root_id}/reprepare','post','JobRecord','ReprepareJob',human=True)
+    endpoint(base+'/simulator','get','SimulatorStats',human=True)
+    endpoint(base+'/authority/finance','post','AdminResponse','ConfigureFinance',human=True)
+    for route,definition in [('refresh_cases','Empty'),('fault','SimulatorFault'),('processing','SimulatorProcessing'),('payment_balance','SimulatorPayment'),('read_availability','SimulatorReadAvailability')]:
+        endpoint(base+'/simulator/'+route,'post','FixtureReceipt',definition,human=True,
+            description='Explicit synthetic fixture control, independently recorded in the simulator. Never a live provider or job authorization.')
     for action in ('prepare','run_workflow','resume_workflow','observe_refund','observe_notice','refresh_payment'):
         endpoint(base+'/jobs/{root_id}/actions/'+action,'post','JobRecord','Empty')
     for action in ('reserve_branch','stop','stop_account','stop_tenant','decline_bundle','acknowledge_quarantine','close_unknown','close_notice_unknown'):
@@ -49,7 +55,7 @@ def generate():
     for kind in ('version','draft'): endpoint(base+'/workflows/'+kind+'/{id}','get',kind.capitalize()+'Record',human=kind=='draft')
     endpoint(base+'/workflows/palette','get','PaletteResponse')
     for action,request,response in [('draft','SaveDraft','DraftRecord'),('validate','DraftReference','ValidationReport'),
-        ('simulate','DraftReference','ValidationReport'),('publish','PublishDraft','VersionRecord'),('layout','SaveLayout','VersionRecord'),
+        ('simulate','SimulateDraft','ValidationReport'),('publish','PublishDraft','VersionRecord'),('layout','SaveLayout','VersionRecord'),
         ('revoke','RevokeVersion','VersionRecord'),('configure','ConfigureCompiler','JsonValue')]:
         endpoint(base+'/workflows/'+action,'post',response,request,human=True)
     for route,definition in [('membership','MembershipGrant'),('workflow_role','WorkflowRoleGrant'),('tenant_quota','TenantQuota'),

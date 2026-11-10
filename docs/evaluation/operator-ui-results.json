@@ -1,0 +1,179 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "checkpoint": "operator-application",
+  "base_commit": "74cea06f8d103a22eed35a29d9c6279d298ab19d",
+  "requirements": [
+    "REQ-10",
+    "REQ-11",
+    "REQ-12",
+    "REQ-13",
+    "REQ-25",
+    "REQ-26",
+    "REQ-27",
+    "REQ-28",
+    "REQ-29",
+    "C4",
+    "C6",
+    "C7",
+    "basic-editor"
+  ],
+  "profile": "SIMULATOR",
+  "changed_files": [
+    "backend/steerarco/agents/evaluation_schema.py",
+    "backend/steerarco/evaluation/application.py",
+    "backend/steerarco/evaluation/broker_service.py",
+    "backend/steerarco/evaluation/bundles.py",
+    "backend/steerarco/evaluation/run_local.py",
+    "backend/steerarco/evaluation/server.py",
+    "backend/steerarco/evaluation/simulator.py",
+    "backend/steerarco/evaluation/workflow_preview.py",
+    "client/evaluation.html",
+    "client/src/evaluation-schema.ts",
+    "client/src/evaluation-types.ts",
+    "client/src/evaluation.css",
+    "client/src/evaluation.ts",
+    "client/vite.config.ts",
+    "contracts/evaluation-api.schema.json",
+    "contracts/evaluation-openapi.json",
+    "db/036_operator_recovery.sql",
+    "scripts/generate_evaluation_contracts.py",
+    "scripts/generate_evaluation_openapi.py",
+    "tests/browser/evaluation.config.ts",
+    "tests/browser/evaluation.test.ts",
+    "tests/integration/test_evaluation_http.py",
+    "tests/integration/test_operator_recovery.py",
+    "tests/unit/test_workflow_preview.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/agents/evaluation_schema.py": "091d285f3b4b377b78d802113171efec3a3c24c3e4a67660ad49b2d4301f1e7d",
+    "backend/steerarco/evaluation/application.py": "dabc2010670466ef5e0e360d1d7f104a3feeca4f5e6d0853c3a3145143baa161",
+    "backend/steerarco/evaluation/broker_service.py": "ebc51ee78425fdc386a1ed73429d57f081d4de9734ba07d3d6b5cc93635f53c9",
+    "backend/steerarco/evaluation/bundles.py": "1b67a3ccf0d8cac4d271f273bc9d1eb069b25bae87428b914e03053aa3387c67",
+    "backend/steerarco/evaluation/run_local.py": "2021431a29d4081765f3a4e8685a2bd32c581c78f3ec47f448a16b474688758b",
+    "backend/steerarco/evaluation/server.py": "c1b4ee2717ddafcbf9287382758eead424345b446f0aab84ba59f567e9b5a554",
+    "backend/steerarco/evaluation/simulator.py": "cc8de8e65ad86036b68d75eaa6919a71c0755a6d8c85ea82078b8b469100fd95",
+    "backend/steerarco/evaluation/workflow_preview.py": "af7da597ab6c57dbb0e1aef369af8a3f2018eb766a6a33f8a3fedc96dfc35b62",
+    "client/evaluation.html": "573f45ae1768a04dd8055e217bf6f2622220788b70feefbf5277bb72c40558bd",
+    "client/src/evaluation-schema.ts": "94b6dffa551dea2388a4785713cbb916a1a3c7c470e67d21c5d7de61a024810f",
+    "client/src/evaluation-types.ts": "a5396562657e57d340cb88f25ee3eba6aeb3d968afd99c6b8f685ddbc42a3588",
+    "client/src/evaluation.css": "fae070ade3740f2229beff823a708734a01609792c04f6e288722a07267fbd27",
+    "client/src/evaluation.ts": "e3abc74ff71926c84f7696b4b7b417d593dd9176d71d6bac4529af23563915d8",
+    "client/vite.config.ts": "605fc5d759c5f9b6a41a763da7dbb727c79dab7535a4f7f9de84157f7ecdc2c3",
+    "contracts/evaluation-api.schema.json": "be33a7c9d9d0db6cfe07c1dd95920d2f05895529d9a0fd905f89d9fd2fb6de8a",
+    "contracts/evaluation-openapi.json": "1cecef9b445a7c32f6c28aa14af302c4144ec68cbd591b0dc9a957df4c8d4463",
+    "db/036_operator_recovery.sql": "67390e615ee189bc96657a6fa7f24b3fd8e867e3845f8ee130d71222e902b762",
+    "scripts/generate_evaluation_contracts.py": "ec309fa56917c2bf28601db2e18b92ae5da042209c4fb072c5ade617db26a56f",
+    "scripts/generate_evaluation_openapi.py": "232075f342795b33cee278d4233f09bd2873c38d22c56f1450a6f97ad82c7b65",
+    "tests/browser/evaluation.config.ts": "cec017592d6a90041163bce590ab088c137d179fabdbb13820fb620288540b26",
+    "tests/browser/evaluation.test.ts": "23a8dd2b333a500e08a230774e93e36c72c459597ec30c22b823e383fc8c18b3",
+    "tests/integration/test_evaluation_http.py": "da7a2a99312519794278606184e9716065d1ba1b25d157cb5ba68292d935865c",
+    "tests/integration/test_operator_recovery.py": "8df2ffc2ea26720f7be382da1a0f56ca81f4708f3105e203668fb5f88514a29e",
+    "tests/unit/test_workflow_preview.py": "2b35c0300e0cd1fedbed8d94ead3c42a5b49c6b545259d04dd70276877715dfc"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_operator_recovery.py tests/integration/test_evaluation_application.py tests/integration/test_evaluation_http.py tests/integration/test_runtime_compatibility.py tests/integration/test_financial_exposure.py tests/integration/test_authority_boundary.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/operator-ui/integration.xml",
+      "results": {
+        "tests": 93,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": "74.739",
+      "junit_sha256": "49c7eddc55cd1e57a6a51c20d8e0f8debc11c4008b15e8133eb0fde0ac26e01c"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_operator_recovery.py::test_http_simulation_uses_explicit_synthetic_scenario_without_provider_io -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/operator-ui/preview-http.xml",
+      "results": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": "3.220",
+      "junit_sha256": "379a8187ee1bc8ec3ebb0e7556296be6329334c0d830f7903b778cdf4d227aca"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_evaluation_http.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/operator-ui/http-final-2.xml",
+      "results": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": "10.641",
+      "junit_sha256": "ebe9564e761810506d405a28d8125f08619ebbd8f4069473d23e48f5d11c4139"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_workflow_preview.py tests/unit/test_workflow_compiler.py tests/unit/test_evaluation_api_contracts.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/operator-ui/unit-final.xml",
+      "results": {
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": "0.347",
+      "junit_sha256": "d5214661c927508f3e39bdbd12b6b18f215ddfd03f1e3d6a6fbd2ed1448adec8"
+    },
+    {
+      "command": "STEERARCO_EVALUATION_FIXTURE=/tmp/steerarco-evaluation-browser-3 STEERARCO_BROWSER_EVIDENCE=/workspace/steerarco-evaluation-evidence/operator-ui/run4 client/node_modules/.bin/playwright test --config tests/browser/evaluation.config.ts",
+      "results": {
+        "tests": 10,
+        "failures": 2,
+        "skipped": 0,
+        "errors": 0
+      },
+      "junit_sha256": "a7147f524c394c64df132085f485076e8ae6e9d4a90ac3aa33dcd18e9b4cd1be"
+    },
+    {
+      "command": "STEERARCO_EVALUATION_FIXTURE=/tmp/steerarco-evaluation-browser-4 STEERARCO_BROWSER_EVIDENCE=/workspace/steerarco-evaluation-evidence/operator-ui/run5 client/node_modules/.bin/playwright test --config tests/browser/evaluation.config.ts --grep 'concurrent job Stop|unknown notice, conservative'",
+      "results": {
+        "tests": 2,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "junit_sha256": "73839738918fbf122433824fc59a34f8d2d5e2305fcca94510ba65757a7d9f26"
+    },
+    {
+      "command": "npm --prefix client run build",
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/check_evaluation_contracts.mjs",
+      "result": "PASS: 46 assertions over five actual PG views"
+    },
+    {
+      "command": "/workspace/steerarco-evaluation-venv/bin/python scripts/generate_evaluation_contracts.py --check",
+      "result": "PASS"
+    },
+    {
+      "command": "/workspace/steerarco-evaluation-venv/bin/python scripts/generate_evaluation_openapi.py --check",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "browser_acceptance": "Ten distinct journeys PASS: eight in run4; the two test-selector/error-code failures passed in focused run5. No provider state was reset; each rerun used a fresh disposable database.",
+  "resolved_development_failures": [
+    "Select labels included option text; explicit label associations now isolate labels.",
+    "A pending action could rebuild a checked approval form; interaction is inert until mutation/view construction completes.",
+    "Notice closure sent the quarantine-only account revision; each action now sends its exact fields.",
+    "Approval stale revision now maps to HTTP 409.",
+    "Tests now await UI completion and select the disposition definition rather than duplicate reason text."
+  ],
+  "not_run": [
+    "External test provider qualification; requires explicit user authorization and designated accounts.",
+    "C8 restore rehearsal, next operational checkpoint.",
+    "Supervised live and production remain DISABLED."
+  ],
+  "environment": {
+    "postgresql": "18.6, fsync=on, synchronous_commit=on, disposable Docker",
+    "python": "3.12.14",
+    "node": "24.19.0",
+    "browser": "/usr/bin/chromium; Playwright 1.56.1",
+    "service_topology": "Separate loopback API, authority and broker with restricted SQL logins; shared trusted host administrator."
+  }
+}

@@ -102,6 +102,9 @@ def test_http_nomination_human_review_sdk_mcp_shared_status_and_stop(env,tmp_pat
         # The API cannot accept a human-shaped approval with an agent bearer.
         with pytest.raises(GovernanceError,match='AUTHORITY_SERVICE_REQUIRED'):
             sdk.http.request('POST',path+'/actions/approve_bundle',approval,key='bad-approve')
+        status,stale=h.request(path+'/actions/approve_bundle',{**approval,'expected_view_revision':'0'},key='stale-approve')
+        assert status==409 and stale['code']=='VIEW_REVISION_CHANGED'
+        assert 'approve_bundle' in stale['view']['allowed_next_actions'] and h.request(path+'/review')[1]['approval'] is None
         status,approved=h.request(path+'/actions/approve_bundle',approval,key='good-approve'); assert status==200,approved
         revision=sdk.status(root)['view']['view_revision']
         sdk.request_action(root,'reserve_branch',key='reserve',expected_view_revision=revision)

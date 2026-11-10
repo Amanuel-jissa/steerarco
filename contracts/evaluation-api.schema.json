@@ -2203,6 +2203,16 @@
         },
         "context": {
           "$ref": "#/$defs/CaseBinding"
+        },
+        "replaces_bundle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -2500,6 +2510,37 @@
       "properties": {
         "draft_id": {
           "$ref": "#/$defs/UUID"
+        }
+      }
+    },
+    "SimulationScenario": {
+      "enum": [
+        "issued",
+        "pending",
+        "refund_failed",
+        "refund_unknown",
+        "notice_failed",
+        "notice_unknown",
+        "source_unknown"
+      ]
+    },
+    "SimulateDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id",
+        "scenario",
+        "amount_minor"
+      ],
+      "properties": {
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "scenario": {
+          "$ref": "#/$defs/SimulationScenario"
+        },
+        "amount_minor": {
+          "$ref": "#/$defs/Quantity"
         }
       }
     },
@@ -2919,7 +2960,11 @@
             "profile",
             "provider_calls",
             "paths",
-            "creates_authority"
+            "creates_authority",
+            "scenario",
+            "amount_minor",
+            "terminal",
+            "trace"
           ],
           "properties": {
             "profile": {
@@ -2933,6 +2978,46 @@
             },
             "creates_authority": {
               "const": false
+            },
+            "scenario": {
+              "$ref": "#/$defs/SimulationScenario"
+            },
+            "amount_minor": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "terminal": {
+              "enum": [
+                "terminal.success",
+                "terminal.pause",
+                "terminal.failed"
+              ]
+            },
+            "trace": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "node_id",
+                  "block",
+                  "outcome",
+                  "synthetic"
+                ],
+                "properties": {
+                  "node_id": {
+                    "type": "string"
+                  },
+                  "block": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string"
+                  },
+                  "synthetic": {
+                    "const": true
+                  }
+                }
+              }
             }
           }
         }
@@ -3076,7 +3161,9 @@
             "limits",
             "windows",
             "audit",
-            "tenant_stopped"
+            "tenant_stopped",
+            "configuration_digest",
+            "policy_epoch"
           ],
           "properties": {
             "memberships": {
@@ -3240,6 +3327,12 @@
             },
             "tenant_stopped": {
               "type": "boolean"
+            },
+            "configuration_digest": {
+              "$ref": "#/$defs/Digest"
+            },
+            "policy_epoch": {
+              "$ref": "#/$defs/Quantity"
             }
           }
         }
@@ -3351,6 +3444,71 @@
         },
         "expected_revision": {
           "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "FinancialWindowConfiguration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension_key",
+        "currency",
+        "window_id",
+        "approved",
+        "liability_ceiling",
+        "starts_at",
+        "ends_at",
+        "timezone",
+        "recurrence"
+      ],
+      "properties": {
+        "dimension_key": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "window_id": {
+          "type": "string"
+        },
+        "approved": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "liability_ceiling": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "starts_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "ends_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "recurrence": {
+          "const": "FIXED"
+        }
+      }
+    },
+    "ConfigureFinance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_configuration_digest",
+        "limits"
+      ],
+      "properties": {
+        "expected_configuration_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialWindowConfiguration"
+          },
+          "minItems": 1,
+          "maxItems": 32
         }
       }
     },
@@ -3842,6 +4000,182 @@
         },
         "token": {
           "type": "string"
+        }
+      }
+    },
+    "ReprepareJob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_view_revision",
+        "job"
+      ],
+      "properties": {
+        "expected_view_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "job": {
+          "$ref": "#/$defs/CreateJob"
+        }
+      }
+    },
+    "SimulatorFault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "role",
+        "mode"
+      ],
+      "properties": {
+        "root_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "role": {
+          "enum": [
+            "refund",
+            "notice"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "normal",
+            "refuse",
+            "lose_reply",
+            "invalid_receipt"
+          ]
+        }
+      }
+    },
+    "SimulatorProcessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "state"
+      ],
+      "properties": {
+        "root_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "state": {
+          "enum": [
+            "PENDING",
+            "ISSUED",
+            "FAILED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "SimulatorPayment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "refundable_minor"
+      ],
+      "properties": {
+        "root_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "refundable_minor": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "SimulatorReadAvailability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "role",
+        "available"
+      ],
+      "properties": {
+        "root_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "role": {
+          "enum": [
+            "refund",
+            "notice"
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FixtureReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "request_id",
+        "profile",
+        "status_only"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.fixture_receipt/2"
+        },
+        "request_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "profile": {
+          "const": "SIMULATOR"
+        },
+        "status_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SimulatorStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "profile",
+        "physical_mutations",
+        "reads",
+        "external_test",
+        "production"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.simulator/2"
+        },
+        "profile": {
+          "const": "SIMULATOR"
+        },
+        "physical_mutations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "calls",
+            "effects"
+          ],
+          "properties": {
+            "calls": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "effects": {
+              "$ref": "#/$defs/Quantity"
+            }
+          }
+        },
+        "reads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity"
+          }
+        },
+        "external_test": {
+          "const": "NOT_QUALIFIED"
+        },
+        "production": {
+          "const": "DISABLED"
         }
       }
     }

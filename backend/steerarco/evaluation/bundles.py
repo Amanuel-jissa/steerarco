@@ -203,7 +203,10 @@ class BundleBroker:
         admission = self.execution.command(identity, 'observation_admit', key,
             {'bundle_id': bundle_id, 'operation_id': op['operation_id'], 'verifier_digest': op['manifest']['request']['verifier_digest']})
         if admission['admitted']:
-            observed = verifier.observation(op['manifest']['request'], self.provider.read_record(op['operation_id']))
+            try:
+                observed = verifier.observation(op['manifest']['request'], self.provider.read_record(op['operation_id']))
+            except (ConnectionError, TimeoutError):
+                observed = None  # the charged read established no new fact
             if observed is not None:
                 if op['state'] in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN'):
                     # A matched readback resolves the original create attempt.

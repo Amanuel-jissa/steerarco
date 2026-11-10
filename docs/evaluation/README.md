@@ -78,6 +78,11 @@ test qualification needs explicit authorization and designated test accounts.
 
 ## Evidence conventions
 
+The operator application checkpoint is documented in `operator-ui.md`, with
+exact commands and the ten browser journeys in `operator-ui-results.json`.
+`application-api.md` records the preceding service milestone; its statements
+that the UI is pending describe that earlier commit.
+
 `PASS` means executed assertions; `FAIL` means an executed failure; `NOT_RUN`
 includes missing sources, credentials or prerequisites. Production-only controls
 are `NOT_REQUIRED` for simulator acceptance, with their production gate retained.

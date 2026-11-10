@@ -36,7 +36,7 @@ def error_status(code):
     if code == 'UNAUTHENTICATED': return 401
     if code == 'NOT_FOUND': return 404
     if code in ('TRANSPORT_UNCERTAIN', 'AUTHORITY_UNAVAILABLE'): return 503
-    if code in ('VIEW_CHANGED','VERSION_CHANGED','COMMAND_HASH_MISMATCH','EXPOSURE_CHANGED','PROPOSAL_CONFLICT','STATE_CONFLICT'): return 409
+    if code in ('VIEW_CHANGED','VIEW_REVISION_CHANGED','VERSION_CHANGED','COMMAND_HASH_MISMATCH','EXPOSURE_CHANGED','PROPOSAL_CONFLICT','STATE_CONFLICT'): return 409
     if code.startswith(('INVALID_', 'MISSING_', 'UNSUPPORTED_')) or code == 'IDEMPOTENCY_KEY_REQUIRED': return 422
     return 403
 
@@ -117,10 +117,12 @@ class Handler(BaseHTTPRequestHandler):
             if config['role'] == 'broker':
                 if self.headers.get('Origin') or self.headers.get('Cookie') or not hmac.compare_digest(
                     self.headers.get('Authorization',''), 'Bearer '+config['rpc_token']): raise ContractError('UNAUTHENTICATED')
-                if self.path != '/internal/request': raise ContractError('NOT_FOUND')
+                routes={'/internal/request':'request','/internal/fixture':'fixture','/internal/fixture-stats':'fixture_stats'}
+                if self.path not in routes: raise ContractError('NOT_FOUND')
                 p = self.body()
                 if set(p) != {'tenant_id','request_id'}: raise ContractError('INVALID_SCHEMA')
-                return self.send(200, self.server.app.request(p['tenant_id'], p['request_id']))
+                args=[p['tenant_id']] if self.path=='/internal/fixture-stats' else [p['tenant_id'],p['request_id']]
+                return self.send(200, getattr(self.server.app,routes[self.path])(*args))
             if config['role'] == 'authority':
                 authority = self.server.app.authority
                 authority.check_origin(self.headers, mutation=True)
@@ -144,7 +146,7 @@ def build(config):
     role = config['role']; db = Database(config['database_url'])
     db.require_process_role(role); db.startup_check()
     with psycopg.connect(db.dsn) as conn:
-        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='035_evaluation_application'").fetchone():
+        if not conn.execute("SELECT 1 FROM steerarco.schema_migrations WHERE version='036_operator_recovery'").fetchone():
             raise KernelError('SCHEMA_VERSION_MISMATCH')
     if config.get('profile') != 'SIMULATOR': raise ContractError('UNQUALIFIED_PROFILE')
     origin = urlsplit(config['origin'])

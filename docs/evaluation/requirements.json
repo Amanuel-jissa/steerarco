@@ -268,7 +268,7 @@
       "title": "Restricted program, not arbitrary code",
       "case_prefix": "EVAL-REQ-10",
       "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -310,6 +310,15 @@
             "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
+          ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
           ]
         }
       }
@@ -319,7 +328,7 @@
       "title": "Compile and runtime checks",
       "case_prefix": "EVAL-REQ-11",
       "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -362,6 +371,15 @@
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
         }
       }
     },
@@ -370,7 +388,7 @@
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
       "status": "PARTIAL_PASS",
-      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -428,6 +446,15 @@
             "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
             "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
         }
       }
     },
@@ -436,7 +463,7 @@
       "title": "Trust is not permission",
       "case_prefix": "EVAL-REQ-13",
       "status": "PARTIAL_PASS",
-      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -474,6 +501,15 @@
             "tests/integration/test_qualified_recovery.py::test_notice_conservative_closure_preserves_unknown_then_late_acceptance_preserves_closure",
             "tests/integration/test_qualified_recovery.py::test_notice_reconciliation_survives_stop_and_actual_api_cannot_close",
             "tests/integration/test_qualified_recovery.py::test_notice_observation_wrong_operation_and_conflicting_provider_identity"
+          ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
           ]
         }
       }
@@ -935,7 +971,7 @@
       "title": "Stop has defined scope",
       "case_prefix": "EVAL-REQ-25",
       "status": "PARTIAL_PASS",
-      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -983,6 +1019,15 @@
             "tests/integration/test_qualified_recovery.py::test_notice_reconciliation_survives_stop_and_actual_api_cannot_close",
             "tests/integration/test_qualified_recovery.py::test_notice_observation_wrong_operation_and_conflicting_provider_identity"
           ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
         }
       }
     },
@@ -991,7 +1036,7 @@
       "title": "Closure is not factual resolution",
       "case_prefix": "EVAL-REQ-26",
       "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -1023,6 +1068,15 @@
             "tests/integration/test_qualified_recovery.py::test_notice_reconciliation_survives_stop_and_actual_api_cannot_close",
             "tests/integration/test_qualified_recovery.py::test_notice_observation_wrong_operation_and_conflicting_provider_identity"
           ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
         }
       }
     },
@@ -1031,7 +1085,7 @@
       "title": "JobView is computed once on the server",
       "case_prefix": "EVAL-REQ-27",
       "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -1069,6 +1123,15 @@
             "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
             "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
           ]
+        },
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
         }
       }
     },
@@ -1076,15 +1139,37 @@
       "id": "REQ-28",
       "title": "Versioned commands",
       "case_prefix": "EVAL-REQ-28",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "checkpoints": {
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-29",
       "title": "Complete operator application",
       "case_prefix": "EVAL-REQ-29",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "Simulator operator application and guided authoring validated; external and operational release gates remain separate.",
+      "checkpoints": {
+        "operator_application": {
+          "status": "PASS",
+          "evidence": "operator-ui-results.json",
+          "cases": [
+            "tests/browser/evaluation.test.ts",
+            "tests/integration/test_operator_recovery.py",
+            "tests/unit/test_workflow_preview.py"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-30",

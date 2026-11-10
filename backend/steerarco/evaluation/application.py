@@ -42,7 +42,7 @@ class EvaluationApplication:
     def query(self, actor, function, *parameters):
         # Call sites use literal function names, never HTTP path/payload values.
         allowed = {'evaluation_index', 'evaluation_job', 'evaluation_nominate', 'evaluation_create_job',
-                   'evaluation_request', 'evaluation_action'}
+                   'evaluation_request', 'evaluation_action', 'evaluation_fixture_request','evaluation_reprepare_job','evaluation_configure_finance'}
         if function not in allowed:
             raise ValueError('Unsupported query')
         return self.bundles._query(actor, f'SELECT steerarco.{function}('+','.join(['%s']*len(parameters))+') AS result', parameters)
@@ -59,6 +59,10 @@ class EvaluationApplication:
                 'cases': self.query(actor, 'evaluation_index', 'cases'),
                 'versions': self.catalog.read(actor, 'versions'),
                 'authority': False, 'qualified_mutation_replay': False}, 'EvaluationContext')
+        if path == '/v2/evaluation/simulator':
+            self.human(actor)
+            self.query(actor,'evaluation_index','admin')
+            return self.broker.fixture_stats(actor['tenant_id'])
         match = re.fullmatch(r'/v2/evaluation/(cases|jobs|proposals|admin)', path)
         if match:
             name = match[1]
@@ -99,6 +103,21 @@ class EvaluationApplication:
             self.human(actor); validate(payload, 'CreateJob')
             job = self.query(actor, 'evaluation_create_job', key, Jsonb(payload))
             return self.status(actor, job['root_id'])
+        if path == '/v2/evaluation/authority/finance':
+            self.human(actor); validate(payload,'ConfigureFinance')
+            return validate({'schema_version':'steerarco.admin/2','items':self.query(actor,'evaluation_configure_finance',key,Jsonb(payload))},'AdminResponse')
+        match = re.fullmatch(r'/v2/evaluation/simulator/(refresh_cases|fault|processing|payment_balance|read_availability)',path)
+        if match:
+            self.human(actor)
+            validate(payload,{'refresh_cases':'Empty','fault':'SimulatorFault','processing':'SimulatorProcessing','payment_balance':'SimulatorPayment','read_availability':'SimulatorReadAvailability'}[match[1]])
+            request=self.query(actor,'evaluation_fixture_request',key,match[1],Jsonb(payload))
+            if request['fresh']: self.broker.fixture(actor['tenant_id'],request['request_id'])
+            return {'schema_version':'steerarco.fixture_receipt/2','request_id':request['request_id'],'profile':'SIMULATOR','status_only':not request['fresh']}
+        match = re.fullmatch(r'/v2/evaluation/jobs/([0-9a-f-]+)/reprepare',path)
+        if match:
+            self.human(actor); validate(payload,'ReprepareJob')
+            job=self.query(actor,'evaluation_reprepare_job',key,identifier(match[1]),Jsonb(payload))
+            return self.status(actor,job['root_id'])
         match = re.fullmatch(r'/v2/evaluation/jobs/([0-9a-f-]+)/actions/([a-z_]+)', path)
         if match:
             root, action = identifier(match[1]), match[2]
@@ -124,11 +143,11 @@ class EvaluationApplication:
             self.human(actor)
             route = match[1]
             if route in ('validate', 'simulate'):
-                validate(payload, 'DraftReference')
+                validate(payload, 'SimulateDraft' if route=='simulate' else 'DraftReference')
                 report = self.catalog.validate_draft(actor, payload['draft_id'])
                 if route == 'simulate':
-                    report['simulation'] = {'profile': 'EXPLANATION_ONLY', 'provider_calls': '0',
-                        'paths': report['compiled']['validation']['paths'], 'creates_authority': False}
+                    from .workflow_preview import preview
+                    report['simulation'] = preview(report['compiled']['program'],payload['scenario'],payload['amount_minor'])
                 return validate(report,'ValidationReport')
             validate(payload, {'draft':'SaveDraft','publish':'PublishDraft','layout':'SaveLayout',
                                'revoke':'RevokeVersion','configure':'ConfigureCompiler'}[route])
