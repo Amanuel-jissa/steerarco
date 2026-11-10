@@ -116,15 +116,34 @@ def job_view(snapshot):
             actions.append('resume_workflow')
         if run['state'] == 'FAILED' and goal == 'PENDING':
             goal = 'FAILED'
+    projection = snapshot.get('projection')
+    if projection:
+        actions = [d['action'] for d in projection['decisions'] if d['allowed']]
+    evidence = snapshot.get('payment_evidence')
     return {'schema_version': 'steerarco.job_view/2', 'job_id': snapshot['bundle']['root_id'],
+        'view_revision': projection['view_revision'] if projection else snapshot['root']['next_event_seq'],
+        'lifecycle': snapshot['root']['lifecycle'],
+        'envelope': {'revision': snapshot['bundle']['contract_revision'], 'policy_epoch': snapshot['bundle']['policy_epoch'],
+            'scope_id': snapshot['bundle']['scope_id'], 'deadline': snapshot['root']['deadline']},
+        'workflow_pin': snapshot['bundle']['body']['workflow'],
+        'selected_branch': [s['node_id'] + ':' + s['outcome'] for s in snapshot.get('workflow_steps', [])],
+        'case': snapshot['bundle']['body']['context'],
         'bundle_id': snapshot['bundle']['bundle_id'], 'bundle_digest': snapshot['bundle']['digest'],
         'profile': 'SIMULATOR', 'execution': {k: o['state'] for k, o in effects.items()},
         'acceptance': {'refund_record': 'UNKNOWN' if refund['state'] == 'CONSERVATIVE_SPENT' else refund['state'], 'email': acceptance},
         'observation': {'refund': processing['state'], 'sequence': processing['observation_sequence']},
         'financial_processing': processing['state'], 'bank_posting': 'UNOBSERVED',
+        'payment_observation': {'fresh': bool(projection and projection['payment_fresh']),
+            'complete': bool(evidence and evidence['body']['complete']), 'conflict': bool(evidence and evidence['conflicted']),
+            'valid_until': evidence['valid_until'] if evidence else None,
+            'sequence': evidence['sequence'] if evidence else None,
+            'refundable_minor': evidence['body']['refundable_minor'] if evidence else None},
         'email_delivery': 'UNOBSERVED' if notice else 'NOT_REQUIRED', 'goal': goal,
         'disposition': 'CLOSED_UNCERTAIN' if closed else 'STOPPED' if stopped else 'OPEN', 'incident': processing['incident'],
         'liabilities': financial, 'budgets': snapshot['budgets'],
+        'tenant_budgets': projection['tenant_budgets'] if projection else [],
+        'tenant_stopped': bool(projection and projection['tenant_stopped']),
+        'action_decisions': projection['decisions'] if projection else [],
         'compatibility': 'REPREPARATION_REQUIRED' if incompatible else 'PINNED',
         'reprepared_as': snapshot.get('reprepared_as'),
         'workflow': None if not run else {'run': run, 'node': snapshot['workflow_node'],

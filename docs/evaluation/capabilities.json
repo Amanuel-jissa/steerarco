@@ -121,7 +121,13 @@
     "qualified_recovery": {
       "status": "PASS",
       "scope": "Complete simulator payment predicates, bounded readback and unknown notice closure",
-      "report": "qualified-recovery-results.json"
+      "report": "qualified-recovery-results.json",
+      "commit": "1eb45c051068637d3f15dc1722577cc910e2fccd"
+    },
+    "shared_job_view": {
+      "status": "PASS",
+      "report": "job-view-results.json",
+      "scope": "Current shared revision, caller permissions, exact approval CAS and Python/TypeScript conformance"
     }
   },
   "simulator_currencies": {

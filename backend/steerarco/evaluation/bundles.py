@@ -46,7 +46,14 @@ class Bundles:
                            (route, key, Jsonb(payload)))
 
     def view(self, identity, bundle_id):
-        return job_view(self.snapshot(identity, bundle_id))
+        from .api_contracts import validate as validate_api
+        return validate_api(job_view(self.project(identity, bundle_id)), 'JobView')
+
+    def project(self, identity, bundle_id):
+        return self._query(identity, 'SELECT steerarco.evaluation_job_snapshot(%s) AS result', (bundle_id,))
+
+    def approve_view(self, identity, payload, key):
+        return self._query(identity, 'SELECT steerarco.evaluation_approve_bundle(%s,%s) AS result', (key, Jsonb(payload)))
 
     def record_resolution(self, identity, observed):
         return self._query(identity, 'SELECT steerarco.payment_resolution_record(%s) AS result', (Jsonb(observed),))

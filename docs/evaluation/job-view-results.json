@@ -1,0 +1,151 @@
+{
+  "checkpoint": "shared-job-view",
+  "status": "PASS",
+  "source_parent_commit": "1eb45c051068637d3f15dc1722577cc910e2fccd",
+  "requirements": [
+    "REQ-27",
+    "REQ-28",
+    "C1",
+    "C3",
+    "C4",
+    "C6"
+  ],
+  "changed_files": [
+    "db/034_job_projection.sql",
+    "backend/steerarco/authority.py",
+    "backend/steerarco/evaluation/bundles.py",
+    "backend/steerarco/evaluation/fintech.py",
+    "backend/steerarco/evaluation/api_contracts.py",
+    "scripts/generate_evaluation_contracts.py",
+    "scripts/check_evaluation_contracts.mjs",
+    "client/src/evaluation-contracts.ts",
+    "client/src/evaluation-schema.ts",
+    "client/src/evaluation-types.ts",
+    "contracts/evaluation-api.schema.json",
+    "tests/integration/test_job_projection.py",
+    "tests/unit/test_evaluation_api_contracts.py",
+    "fixtures/evaluation/job-views.json"
+  ],
+  "source_sha256": {
+    "db/034_job_projection.sql": "2654ace1efa2bb5e4ff827d0e659155bd98265849b910b7d51bca01a0957a007",
+    "backend/steerarco/authority.py": "e29a417692d3367e62dab907f1666e8e3933d32c971b05fa61585e2f0bd8c9bc",
+    "backend/steerarco/evaluation/bundles.py": "ed91e10e263dd49d03daba2629262e27de344ab16be333ba6fa1a745ab4f7468",
+    "backend/steerarco/evaluation/fintech.py": "ce7285acfcd6db09aabffd2b13c8584394f576c08135b04fd307a07f074dba59",
+    "backend/steerarco/evaluation/api_contracts.py": "3d5a240c4232ab1f1c0922ed78965d14ec4dd61a31f131e1887787e42e25ed6c",
+    "scripts/generate_evaluation_contracts.py": "e08fd5a4d905941e74a0c141108afec79dc4a1ac19ac54f46bf39713c75c07f4",
+    "scripts/check_evaluation_contracts.mjs": "7a91f607e4cd666f8234fa3f48c3a393065941b1c7b682ce42c665f22f01758c",
+    "client/src/evaluation-contracts.ts": "85142970c3afbc86c07866a57e5f5adf1cf69df05ca61af91208316123334c1f",
+    "client/src/evaluation-schema.ts": "e8d3a1e6b87b74ee747f8fe300d0b8d97a5e562b020940dcaf5afea4a9893f47",
+    "client/src/evaluation-types.ts": "0fb377bcbab3ca51af9f90be156f2d6fb627297adc19fa050f459b4866a4c93c",
+    "contracts/evaluation-api.schema.json": "26bad5328bc6e94909f46250211248d207017ecee118ff720aaf81594341c826",
+    "tests/integration/test_job_projection.py": "4a3794518bc925bcfce15f691dd21e8c48bd1b4c5e7c1c4abaddaeb8b255f045",
+    "tests/unit/test_evaluation_api_contracts.py": "dfd639bbc22ccb0969826cf2d6e3c65b0ca2abd9c7eba5c31f9fcee0ca6bc428",
+    "fixtures/evaluation/job-views.json": "a7e0e970ae6f1924745272b44850586adceb17f6fc65f8a6ef5b76bebabfde4d"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/job-view/integration.xml",
+      "results": {
+        "tests": 349,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 356.825,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/job-view/integration.xml",
+      "junit_sha256": "00e311b141aa00a3555d85f3c577e04079019949986775bf470b3bd6eb97ac62",
+      "source_sha256": {
+        "db/034_job_projection.sql": "c7966d589943c069aa4beefd7297b03ace54bb66c054f6639b70bc4e51af5e21",
+        "backend/steerarco/authority.py": "e29a417692d3367e62dab907f1666e8e3933d32c971b05fa61585e2f0bd8c9bc",
+        "backend/steerarco/evaluation/bundles.py": "ed91e10e263dd49d03daba2629262e27de344ab16be333ba6fa1a745ab4f7468",
+        "backend/steerarco/evaluation/fintech.py": "ce7285acfcd6db09aabffd2b13c8584394f576c08135b04fd307a07f074dba59",
+        "backend/steerarco/evaluation/api_contracts.py": "3d5a240c4232ab1f1c0922ed78965d14ec4dd61a31f131e1887787e42e25ed6c",
+        "scripts/generate_evaluation_contracts.py": "e08fd5a4d905941e74a0c141108afec79dc4a1ac19ac54f46bf39713c75c07f4",
+        "scripts/check_evaluation_contracts.mjs": "7a91f607e4cd666f8234fa3f48c3a393065941b1c7b682ce42c665f22f01758c",
+        "client/src/evaluation-contracts.ts": "85142970c3afbc86c07866a57e5f5adf1cf69df05ca61af91208316123334c1f",
+        "client/src/evaluation-schema.ts": "e8d3a1e6b87b74ee747f8fe300d0b8d97a5e562b020940dcaf5afea4a9893f47",
+        "client/src/evaluation-types.ts": "0fb377bcbab3ca51af9f90be156f2d6fb627297adc19fa050f459b4866a4c93c",
+        "contracts/evaluation-api.schema.json": "26bad5328bc6e94909f46250211248d207017ecee118ff720aaf81594341c826",
+        "tests/integration/test_job_projection.py": "ba0cec43a6675156f509ea9dd66e9efc0d8ef6453b9e3b740d3d7e7271fab6e1",
+        "tests/unit/test_evaluation_api_contracts.py": "dfd639bbc22ccb0969826cf2d6e3c65b0ca2abd9c7eba5c31f9fcee0ca6bc428",
+        "fixtures/evaluation/job-views.json": "a7e0e970ae6f1924745272b44850586adceb17f6fc65f8a6ef5b76bebabfde4d"
+      }
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/job-view/unit.xml",
+      "results": {
+        "tests": 871,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 48.578,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/job-view/unit.xml",
+      "junit_sha256": "29ad6fa81888618bf811295919b31a7c7125662add2b260b9bf5e7f3995ab4ec",
+      "source_sha256": {
+        "db/034_job_projection.sql": "c7966d589943c069aa4beefd7297b03ace54bb66c054f6639b70bc4e51af5e21",
+        "backend/steerarco/authority.py": "e29a417692d3367e62dab907f1666e8e3933d32c971b05fa61585e2f0bd8c9bc",
+        "backend/steerarco/evaluation/bundles.py": "ed91e10e263dd49d03daba2629262e27de344ab16be333ba6fa1a745ab4f7468",
+        "backend/steerarco/evaluation/fintech.py": "ce7285acfcd6db09aabffd2b13c8584394f576c08135b04fd307a07f074dba59",
+        "backend/steerarco/evaluation/api_contracts.py": "3d5a240c4232ab1f1c0922ed78965d14ec4dd61a31f131e1887787e42e25ed6c",
+        "scripts/generate_evaluation_contracts.py": "e08fd5a4d905941e74a0c141108afec79dc4a1ac19ac54f46bf39713c75c07f4",
+        "scripts/check_evaluation_contracts.mjs": "7a91f607e4cd666f8234fa3f48c3a393065941b1c7b682ce42c665f22f01758c",
+        "client/src/evaluation-contracts.ts": "85142970c3afbc86c07866a57e5f5adf1cf69df05ca61af91208316123334c1f",
+        "client/src/evaluation-schema.ts": "e8d3a1e6b87b74ee747f8fe300d0b8d97a5e562b020940dcaf5afea4a9893f47",
+        "client/src/evaluation-types.ts": "0fb377bcbab3ca51af9f90be156f2d6fb627297adc19fa050f459b4866a4c93c",
+        "contracts/evaluation-api.schema.json": "26bad5328bc6e94909f46250211248d207017ecee118ff720aaf81594341c826",
+        "tests/integration/test_job_projection.py": "ba0cec43a6675156f509ea9dd66e9efc0d8ef6453b9e3b740d3d7e7271fab6e1",
+        "tests/unit/test_evaluation_api_contracts.py": "dfd639bbc22ccb0969826cf2d6e3c65b0ca2abd9c7eba5c31f9fcee0ca6bc428",
+        "fixtures/evaluation/job-views.json": "a7e0e970ae6f1924745272b44850586adceb17f6fc65f8a6ef5b76bebabfde4d"
+      }
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_job_projection.py tests/integration/test_authority_boundary.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/job-view/final-policy.xml",
+      "results": {
+        "tests": 65,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 18.22,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/job-view/final-policy.xml",
+      "junit_sha256": "66454310fd40157e4eee067cffd928bc619bd159ff4d8c25ad48bbe4d6a32bf5",
+      "source_sha256": {
+        "db/034_job_projection.sql": "2654ace1efa2bb5e4ff827d0e659155bd98265849b910b7d51bca01a0957a007",
+        "backend/steerarco/authority.py": "e29a417692d3367e62dab907f1666e8e3933d32c971b05fa61585e2f0bd8c9bc",
+        "backend/steerarco/evaluation/bundles.py": "ed91e10e263dd49d03daba2629262e27de344ab16be333ba6fa1a745ab4f7468",
+        "backend/steerarco/evaluation/fintech.py": "ce7285acfcd6db09aabffd2b13c8584394f576c08135b04fd307a07f074dba59",
+        "backend/steerarco/evaluation/api_contracts.py": "3d5a240c4232ab1f1c0922ed78965d14ec4dd61a31f131e1887787e42e25ed6c",
+        "scripts/generate_evaluation_contracts.py": "e08fd5a4d905941e74a0c141108afec79dc4a1ac19ac54f46bf39713c75c07f4",
+        "scripts/check_evaluation_contracts.mjs": "7a91f607e4cd666f8234fa3f48c3a393065941b1c7b682ce42c665f22f01758c",
+        "client/src/evaluation-contracts.ts": "85142970c3afbc86c07866a57e5f5adf1cf69df05ca61af91208316123334c1f",
+        "client/src/evaluation-schema.ts": "e8d3a1e6b87b74ee747f8fe300d0b8d97a5e562b020940dcaf5afea4a9893f47",
+        "client/src/evaluation-types.ts": "0fb377bcbab3ca51af9f90be156f2d6fb627297adc19fa050f459b4866a4c93c",
+        "contracts/evaluation-api.schema.json": "26bad5328bc6e94909f46250211248d207017ecee118ff720aaf81594341c826",
+        "tests/integration/test_job_projection.py": "4a3794518bc925bcfce15f691dd21e8c48bd1b4c5e7c1c4abaddaeb8b255f045",
+        "tests/unit/test_evaluation_api_contracts.py": "dfd639bbc22ccb0969826cf2d6e3c65b0ca2abd9c7eba5c31f9fcee0ca6bc428",
+        "fixtures/evaluation/job-views.json": "a7e0e970ae6f1924745272b44850586adceb17f6fc65f8a6ef5b76bebabfde4d"
+      }
+    },
+    {
+      "command": "node scripts/check_evaluation_contracts.mjs",
+      "result": "PASS: 5 PostgreSQL views, 46 assertions",
+      "node": "24.19.0"
+    },
+    {
+      "command": "/workspace/steerarco-evaluation-venv/bin/python scripts/generate_evaluation_contracts.py --check",
+      "result": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "client",
+      "result": "PASS: TypeScript and Vite production build"
+    }
+  ],
+  "not_run": [
+    "HTTP and browser journeys (following checkpoint)",
+    "External test-provider qualification (authorization and test accounts required)",
+    "C8 restore rehearsal (following checkpoint)",
+    "Production (DISABLED)"
+  ]
+}

@@ -1,0 +1,2043 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://steerarco.local/contracts/evaluation-api.schema.json",
+  "$defs": {
+    "CaseBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "eligibility_revision",
+        "account",
+        "environment",
+        "charge",
+        "policy_slot",
+        "amount_minor",
+        "currency",
+        "contact",
+        "contact_revision",
+        "notification_account"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "eligibility_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "environment": {
+          "const": "simulator"
+        },
+        "charge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "policy_slot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "amount_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "JPY",
+            "KWD"
+          ]
+        },
+        "contact": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "contact_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "notification_account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "fee_ceiling_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        }
+      }
+    },
+    "ExactRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "method",
+        "destination",
+        "headers",
+        "body",
+        "account",
+        "environment",
+        "account_revision",
+        "qualification",
+        "idempotency_key",
+        "adapter_digest",
+        "verifier_digest",
+        "verification_reads",
+        "verification_request_bytes"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.exact_request/2"
+        },
+        "method": {
+          "const": "POST"
+        },
+        "destination": {
+          "enum": [
+            "simulator://payments/refunds",
+            "simulator://mail/messages"
+          ]
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "content-type"
+          ],
+          "properties": {
+            "content-type": {
+              "const": "application/json"
+            },
+            "x-steerarco-simulator-version": {
+              "const": "2"
+            }
+          }
+        },
+        "body": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "charge",
+                "amount_minor",
+                "currency",
+                "case_id"
+              ],
+              "properties": {
+                "charge": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "^[^\\x00-\\x1f]+$"
+                },
+                "amount_minor": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,18})$",
+                  "format": "uint63"
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "^[^\\x00-\\x1f]+$"
+                },
+                "case_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "pattern": "^[^\\x00-\\x1f]+$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to",
+                "subject",
+                "text"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "subject": {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 4096
+                }
+              }
+            }
+          ]
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "environment": {
+          "const": "simulator"
+        },
+        "account_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        },
+        "qualification": {
+          "const": "SIMULATOR"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        },
+        "adapter_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verifier_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verification_reads": {
+          "const": "1"
+        },
+        "verification_request_bytes": {
+          "const": "256"
+        }
+      }
+    },
+    "Effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "role",
+        "dimension",
+        "request",
+        "request_digest",
+        "adapter_digest",
+        "payload_resource_id",
+        "payload_sha256",
+        "request_bytes"
+      ],
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "role": {
+          "enum": [
+            "refund",
+            "notice"
+          ]
+        },
+        "dimension": {
+          "enum": [
+            "write_ops",
+            "send_ops"
+          ]
+        },
+        "request": {
+          "$ref": "#/$defs/ExactRequest"
+        },
+        "request_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "adapter_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "payload_resource_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "request_bytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$",
+          "format": "uint63"
+        }
+      }
+    },
+    "ExactBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "profile",
+        "context",
+        "workflow",
+        "effects"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.exact_bundle/2"
+        },
+        "profile": {
+          "const": "SIMULATOR"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "workflow": {
+          "type": "string",
+          "pattern": "^(refund_only|refund_then_notice|published:[0-9a-f]{64})$"
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/Effect"
+          }
+        }
+      }
+    },
+    "TrustedCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "context",
+        "template_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.trusted_case/1"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "template_id": {
+          "enum": [
+            "refund_only-v1",
+            "refund_then_notice-v1"
+          ]
+        }
+      }
+    },
+    "IntentCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "context",
+        "effect_roles",
+        "terminal_predicates"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.intent_candidate/1"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "effect_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "refund",
+              "notice"
+            ]
+          }
+        },
+        "terminal_predicates": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "refund.created",
+              "refund.issued",
+              "notice.accepted"
+            ]
+          }
+        }
+      }
+    },
+    "ConfirmIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_id",
+        "expected_revision",
+        "case_digest",
+        "template_digest"
+      ],
+      "properties": {
+        "root_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expected_revision": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$",
+          "format": "uint63"
+        },
+        "case_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "template_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "Quantity": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$",
+      "format": "uint63"
+    },
+    "UUID": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Currency": {
+      "enum": [
+        "USD",
+        "JPY",
+        "KWD"
+      ]
+    },
+    "Reason": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{0,127}$"
+    },
+    "Dimension": {
+      "enum": [
+        "read_calls",
+        "write_ops",
+        "send_ops",
+        "attempt_calls",
+        "app_egress_bytes"
+      ]
+    },
+    "OperationState": {
+      "enum": [
+        "PROPOSED",
+        "RESERVED",
+        "DISPATCH_COMMITTED",
+        "ATTEMPT_STARTED",
+        "SUCCEEDED",
+        "FAILED_NO_EFFECT",
+        "OUTCOME_UNKNOWN",
+        "CANCELLED_NO_ATTEMPT",
+        "CONSERVATIVE_SPENT"
+      ]
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        }
+      ]
+    },
+    "LogicalBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "scope_id",
+        "dimension",
+        "approved",
+        "spent",
+        "held",
+        "revision"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "approved": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "spent": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "held": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "TenantBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "dimension",
+        "approved",
+        "spent",
+        "held"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "approved": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "spent": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "held": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "FinancialLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "dimension_key",
+        "currency",
+        "liability",
+        "liability_ceiling"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "dimension_key": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "liability": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "liability_ceiling": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "FinancialWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "dimension_key",
+        "currency",
+        "window_id",
+        "approved",
+        "spent",
+        "held",
+        "revision",
+        "starts_at",
+        "ends_at",
+        "timezone",
+        "recurrence"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "dimension_key": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "window_id": {
+          "type": "string"
+        },
+        "approved": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "spent": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "held": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "starts_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "ends_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "recurrence": {
+          "const": "FIXED"
+        }
+      }
+    },
+    "FinancialReservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "dimension_key",
+        "currency",
+        "operation_id",
+        "window_id",
+        "quantity",
+        "state",
+        "settlement_reason"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "dimension_key": {
+          "type": "string"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "window_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "state": {
+          "enum": [
+            "HELD",
+            "SPENT",
+            "RELEASED",
+            "CLOSED",
+            "CLOSED_RESOLVED"
+          ]
+        },
+        "settlement_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "ISSUED",
+                "NO_LIABILITY",
+                "CLOSE_UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "AccountState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "canonical_account",
+        "environment",
+        "quarantined",
+        "stopped",
+        "revision"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "canonical_account": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "quarantined": {
+          "type": "boolean"
+        },
+        "stopped": {
+          "type": "boolean"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "Disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "bundle_id",
+        "state",
+        "actor_id",
+        "reason",
+        "closed_at"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "state": {
+          "const": "CLOSED_UNCERTAIN"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "closed_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "FinancialExposure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reservations",
+        "limits",
+        "windows",
+        "account",
+        "disposition",
+        "exposure_digest"
+      ],
+      "properties": {
+        "reservations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialReservation"
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialLimit"
+          }
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialWindow"
+          }
+        },
+        "account": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AccountState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Disposition"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exposure_digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "Action": {
+      "enum": [
+        "inspect_evidence",
+        "approve_bundle",
+        "reserve_branch",
+        "admit_refund",
+        "admit_notice",
+        "run_workflow",
+        "resume_workflow",
+        "observe_refund",
+        "observe_notice",
+        "refresh_payment",
+        "stop",
+        "stop_account",
+        "stop_tenant",
+        "acknowledge_quarantine",
+        "close_unknown",
+        "close_notice_unknown",
+        "authorize_reprepare",
+        "decline_bundle"
+      ]
+    },
+    "ActionDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "allowed",
+        "reason"
+      ],
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        }
+      }
+    },
+    "WorkflowNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "block",
+        "inputs",
+        "outcomes",
+        "config"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "block": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "digest"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z_.]{0,63}$"
+            },
+            "version": {
+              "const": "1"
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 8,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "control"
+                ],
+                "properties": {
+                  "control": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "node",
+                  "port"
+                ],
+                "properties": {
+                  "node": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "port": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "outcomes": {
+          "type": "object",
+          "maxProperties": 8,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        },
+        "config": {
+          "type": "object",
+          "maxProperties": 8,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "WorkflowProgram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "name",
+        "template_id",
+        "entry",
+        "controls",
+        "nodes",
+        "goal",
+        "limits",
+        "budgets"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.workflow/2"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "template_id": {
+          "enum": [
+            "refund_only-v1",
+            "refund_then_notice-v1"
+          ]
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "controls": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "provenance",
+                  "sensitivity",
+                  "source"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Case"
+                  },
+                  "provenance": {
+                    "const": "CONFIRMED"
+                  },
+                  "sensitivity": {
+                    "const": "FINANCIAL"
+                  },
+                  "source": {
+                    "const": "confirmed_case"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "provenance",
+                  "sensitivity",
+                  "source"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Text"
+                  },
+                  "provenance": {
+                    "const": "UNTRUSTED"
+                  },
+                  "sensitivity": {
+                    "const": "PUBLIC"
+                  },
+                  "source": {
+                    "const": "agent_proposal"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "block",
+              "inputs",
+              "outcomes",
+              "config"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "block": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "version",
+                  "digest"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z_.]{0,63}$"
+                  },
+                  "version": {
+                    "const": "1"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "inputs": {
+                "type": "object",
+                "maxProperties": 8,
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "control"
+                      ],
+                      "properties": {
+                        "control": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "node",
+                        "port"
+                      ],
+                      "properties": {
+                        "node": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                        },
+                        "port": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "outcomes": {
+                "type": "object",
+                "maxProperties": 8,
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                }
+              },
+              "config": {
+                "type": "object",
+                "maxProperties": 8,
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 3,
+                      "items": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "goal": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "refund.created",
+              "refund.issued",
+              "notice.accepted"
+            ]
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_nodes",
+            "max_edges",
+            "max_paths"
+          ],
+          "properties": {
+            "max_nodes": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "format": "uint63"
+            },
+            "max_edges": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "format": "uint63"
+            },
+            "max_paths": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,18}$",
+              "format": "uint63"
+            }
+          }
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "read_calls",
+            "write_ops",
+            "send_ops",
+            "attempt_calls",
+            "app_egress_bytes"
+          ],
+          "properties": {
+            "read_calls": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "format": "uint63"
+            },
+            "write_ops": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "format": "uint63"
+            },
+            "send_ops": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "format": "uint63"
+            },
+            "attempt_calls": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "format": "uint63"
+            },
+            "app_egress_bytes": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "format": "uint63"
+            }
+          }
+        }
+      }
+    },
+    "WorkflowRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "bundle_id",
+        "workflow_digest",
+        "node_id",
+        "state",
+        "revision",
+        "observation_reads",
+        "node_reads"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "RUNNING",
+            "PAUSED",
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "observation_reads": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "node_reads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Quantity"
+          }
+        }
+      }
+    },
+    "StepEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_digest",
+        "workflow_digest",
+        "node_id",
+        "revision",
+        "processing",
+        "observation_sequence",
+        "operation_id",
+        "operation_state",
+        "attempt_count",
+        "request_digest",
+        "outcome"
+      ],
+      "properties": {
+        "bundle_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "processing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_sequence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation_state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OperationState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attempt_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "type": "string"
+        }
+      }
+    },
+    "WorkflowStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "bundle_id",
+        "revision",
+        "node_id",
+        "outcome",
+        "actor_id",
+        "evidence",
+        "evidence_digest",
+        "created_at"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "evidence": {
+          "$ref": "#/$defs/StepEvidence"
+        },
+        "evidence_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "Diagram": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "HUMAN",
+                  "OBSERVE",
+                  "PURE",
+                  "EFFECT",
+                  "TERMINAL"
+                ]
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "outcome",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "FrontPanel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mandatory_fields",
+        "controls"
+      ],
+      "properties": {
+        "mandatory_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "controls": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "provenance",
+                  "sensitivity",
+                  "source"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Case"
+                  },
+                  "provenance": {
+                    "const": "CONFIRMED"
+                  },
+                  "sensitivity": {
+                    "const": "FINANCIAL"
+                  },
+                  "source": {
+                    "const": "confirmed_case"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "provenance",
+                  "sensitivity",
+                  "source"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Text"
+                  },
+                  "provenance": {
+                    "const": "UNTRUSTED"
+                  },
+                  "sensitivity": {
+                    "const": "PUBLIC"
+                  },
+                  "source": {
+                    "const": "agent_proposal"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "WorkflowPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "compiler_digest",
+        "registry_digest",
+        "diagram",
+        "front_panel",
+        "revoked"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "compiler_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "registry_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "diagram": {
+          "$ref": "#/$defs/Diagram"
+        },
+        "front_panel": {
+          "$ref": "#/$defs/FrontPanel"
+        },
+        "revoked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "WorkflowStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "node",
+        "version",
+        "steps",
+        "observation_limit"
+      ],
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/WorkflowRun"
+        },
+        "node": {
+          "$ref": "#/$defs/WorkflowNode"
+        },
+        "version": {
+          "$ref": "#/$defs/WorkflowPin"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowStep"
+          }
+        },
+        "observation_limit": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "JobView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "job_id",
+        "view_revision",
+        "bundle_id",
+        "bundle_digest",
+        "profile",
+        "lifecycle",
+        "envelope",
+        "workflow_pin",
+        "selected_branch",
+        "case",
+        "execution",
+        "acceptance",
+        "observation",
+        "financial_processing",
+        "bank_posting",
+        "payment_observation",
+        "email_delivery",
+        "goal",
+        "disposition",
+        "incident",
+        "liabilities",
+        "budgets",
+        "tenant_budgets",
+        "tenant_stopped",
+        "compatibility",
+        "reprepared_as",
+        "workflow",
+        "allowed_next_actions",
+        "action_decisions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.job_view/2"
+        },
+        "job_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "view_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "bundle_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "profile": {
+          "const": "SIMULATOR"
+        },
+        "lifecycle": {
+          "enum": [
+            "DRAFT",
+            "CONFIRMED",
+            "RUNNING",
+            "PAUSED_REVIEW",
+            "PAUSED_EVIDENCE",
+            "STOP_REQUESTED",
+            "QUIESCENT"
+          ]
+        },
+        "envelope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "policy_epoch",
+            "scope_id",
+            "deadline"
+          ],
+          "properties": {
+            "revision": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "policy_epoch": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "scope_id": {
+              "$ref": "#/$defs/UUID"
+            },
+            "deadline": {
+              "$ref": "#/$defs/Timestamp"
+            }
+          }
+        },
+        "workflow_pin": {
+          "type": "string",
+          "pattern": "^(refund_only|refund_then_notice|published:[0-9a-f]{64})$"
+        },
+        "selected_branch": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "case": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refund"
+          ],
+          "properties": {
+            "refund": {
+              "$ref": "#/$defs/OperationState"
+            },
+            "notice": {
+              "$ref": "#/$defs/OperationState"
+            }
+          }
+        },
+        "acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refund_record",
+            "email"
+          ],
+          "properties": {
+            "refund_record": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/OperationState"
+                },
+                {
+                  "enum": [
+                    "UNKNOWN",
+                    "NOT_REQUIRED"
+                  ]
+                }
+              ]
+            },
+            "email": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/OperationState"
+                },
+                {
+                  "enum": [
+                    "UNKNOWN",
+                    "NOT_REQUIRED"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "observation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refund",
+            "sequence"
+          ],
+          "properties": {
+            "refund": {
+              "enum": [
+                "UNOBSERVED",
+                "PENDING",
+                "ISSUED",
+                "FAILED",
+                "UNKNOWN"
+              ]
+            },
+            "sequence": {
+              "$ref": "#/$defs/Quantity"
+            }
+          }
+        },
+        "financial_processing": {
+          "enum": [
+            "UNOBSERVED",
+            "PENDING",
+            "ISSUED",
+            "FAILED",
+            "UNKNOWN"
+          ]
+        },
+        "bank_posting": {
+          "const": "UNOBSERVED"
+        },
+        "payment_observation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fresh",
+            "complete",
+            "conflict",
+            "valid_until",
+            "sequence",
+            "refundable_minor"
+          ],
+          "properties": {
+            "fresh": {
+              "type": "boolean"
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "valid_until": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sequence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Quantity"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "refundable_minor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Quantity"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "email_delivery": {
+          "enum": [
+            "UNOBSERVED",
+            "NOT_REQUIRED"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "SATISFIED",
+            "PENDING",
+            "PARTIAL",
+            "FAILED",
+            "UNKNOWN",
+            "INCIDENT"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "OPEN",
+            "STOPPED",
+            "CLOSED_UNCERTAIN"
+          ]
+        },
+        "incident": {
+          "type": "boolean"
+        },
+        "liabilities": {
+          "$ref": "#/$defs/FinancialExposure"
+        },
+        "budgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LogicalBudget"
+          }
+        },
+        "tenant_budgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TenantBudget"
+          }
+        },
+        "tenant_stopped": {
+          "type": "boolean"
+        },
+        "compatibility": {
+          "enum": [
+            "PINNED",
+            "REPREPARATION_REQUIRED"
+          ]
+        },
+        "reprepared_as": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkflowStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowed_next_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Action"
+          }
+        },
+        "action_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ActionDecision"
+          }
+        }
+      }
+    },
+    "ApproveBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_id",
+        "digest",
+        "challenge_digest",
+        "expected_view_revision"
+      ],
+      "properties": {
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "challenge_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expected_view_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "code",
+        "message",
+        "view"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.error/2"
+        },
+        "code": {
+          "$ref": "#/$defs/Reason"
+        },
+        "message": {
+          "type": "string"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JobView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -148,11 +148,18 @@ class Authority:
 
     def command(self, identity, area, route, key, payload):
         intent_confirmation = area == 'intent' and route == 'confirm'
+        evaluation_approval = area == 'evaluation' and route == 'approve'
         workflow_command = area == 'workflow' and route in ('draft', 'validate', 'publish', 'layout', 'configure')
-        if not (intent_confirmation or workflow_command) and (area not in ROUTES or route not in ROUTES[area][1]):
+        if not (intent_confirmation or workflow_command or evaluation_approval) and (area not in ROUTES or route not in ROUTES[area][1]):
             raise ContractError('NOT_FOUND')
         if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,128}', key) or not isinstance(payload, dict):
             raise ContractError('INVALID_SCHEMA')
+        if evaluation_approval:
+            from .evaluation.bundles import Bundles
+            from .evaluation.api_contracts import validate
+            from .evaluation.fintech import job_view
+            validate(payload, 'ApproveBundle')
+            return validate(job_view(Bundles(self.db).approve_view(identity, payload, key)), 'JobView')
         if intent_confirmation:
             from .evaluation.bundles import Bundles
             from .evaluation.contracts import validate

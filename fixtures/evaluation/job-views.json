@@ -1,0 +1,3042 @@
+[
+  {
+    "schema_version": "steerarco.job_view/2",
+    "job_id": "b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+    "view_revision": "1",
+    "lifecycle": "CONFIRMED",
+    "envelope": {
+      "revision": "1",
+      "policy_epoch": "1",
+      "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+      "deadline": "2026-11-10T17:04:16.374322+00:00"
+    },
+    "workflow_pin": "published:588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+    "selected_branch": [
+      "confirm:confirmed",
+      "inspect:done",
+      "render:done",
+      "prepare:done"
+    ],
+    "case": {
+      "charge": "charge-published-50c8b386-dcbe-4678-a04a-0de9cbf73b98",
+      "account": "sim-account",
+      "case_id": "case-b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+      "contact": "customer@example.invalid",
+      "currency": "USD",
+      "environment": "simulator",
+      "policy_slot": "customer-refund",
+      "amount_minor": "5000",
+      "contact_revision": "1",
+      "eligibility_revision": "1",
+      "notification_account": "sim-mail-account"
+    },
+    "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+    "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+    "profile": "SIMULATOR",
+    "execution": {
+      "refund": "PROPOSED",
+      "notice": "PROPOSED"
+    },
+    "acceptance": {
+      "refund_record": "PROPOSED",
+      "email": "PROPOSED"
+    },
+    "observation": {
+      "refund": "UNOBSERVED",
+      "sequence": "0"
+    },
+    "financial_processing": "UNOBSERVED",
+    "bank_posting": "UNOBSERVED",
+    "payment_observation": {
+      "fresh": true,
+      "complete": true,
+      "conflict": false,
+      "valid_until": "2026-11-10T16:06:17.229723+00:00",
+      "sequence": "1",
+      "refundable_minor": "1000000"
+    },
+    "email_delivery": "UNOBSERVED",
+    "goal": "PENDING",
+    "disposition": "OPEN",
+    "incident": false,
+    "liabilities": {
+      "limits": [
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "account:simulator:sim-account",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "tenant",
+          "liability_ceiling": "100000"
+        }
+      ],
+      "account": null,
+      "windows": [
+        {
+          "held": "0",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "account:simulator:sim-account"
+        },
+        {
+          "held": "0",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74"
+        },
+        {
+          "held": "0",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "tenant"
+        }
+      ],
+      "disposition": null,
+      "reservations": [],
+      "exposure_digest": "bd2e92f7b18c8a97a8585ebd9127611851b9ef6109f85dee4d4c0e7f5ab5cf6a"
+    },
+    "budgets": [
+      {
+        "held": "0",
+        "spent": "256",
+        "approved": "20000",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "12",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "10",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "0",
+        "approved": "1",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "0",
+        "approved": "2",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_budgets": [
+      {
+        "held": "0",
+        "spent": "256",
+        "approved": "1000000",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "0",
+        "approved": "1000000",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "0",
+        "approved": "1000000",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_stopped": false,
+    "action_decisions": [
+      {
+        "action": "inspect_evidence",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "approve_bundle",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "reserve_branch",
+        "reason": "APPROVAL_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_refund",
+        "reason": "RESERVATION_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_notice",
+        "reason": "RESERVATION_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "run_workflow",
+        "reason": "APPROVAL_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "resume_workflow",
+        "reason": "UNSAFE_RESUME_POINT",
+        "allowed": false
+      },
+      {
+        "action": "observe_refund",
+        "reason": "ATTEMPT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "observe_notice",
+        "reason": "ATTEMPT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "refresh_payment",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_account",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_tenant",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "acknowledge_quarantine",
+        "reason": "NOT_QUARANTINED",
+        "allowed": false
+      },
+      {
+        "action": "close_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "close_notice_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "authorize_reprepare",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "decline_bundle",
+        "reason": "ALLOWED",
+        "allowed": true
+      }
+    ],
+    "compatibility": "PINNED",
+    "reprepared_as": null,
+    "workflow": {
+      "run": {
+        "state": "RUNNING",
+        "node_id": "approve",
+        "revision": "5",
+        "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+        "node_reads": {},
+        "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "observation_reads": "0"
+      },
+      "node": {
+        "id": "approve",
+        "block": {
+          "name": "approval.exact",
+          "digest": "7a6e09ad63ce0f2ebf5e632f47ab6a1222fbd90a51e91cddd433a7130d63eafd",
+          "version": "1"
+        },
+        "config": {},
+        "inputs": {
+          "bundle": {
+            "node": "prepare",
+            "port": "bundle"
+          }
+        },
+        "outcomes": {
+          "approved": "refund",
+          "declined": "declined"
+        }
+      },
+      "version": {
+        "digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "diagram": {
+          "edges": [
+            {
+              "to": "refund",
+              "from": "approve",
+              "outcome": "approved"
+            },
+            {
+              "to": "declined",
+              "from": "approve",
+              "outcome": "declined"
+            },
+            {
+              "to": "inspect",
+              "from": "confirm",
+              "outcome": "confirmed"
+            },
+            {
+              "to": "render",
+              "from": "inspect",
+              "outcome": "done"
+            },
+            {
+              "to": "source_unavailable",
+              "from": "inspect",
+              "outcome": "unknown"
+            },
+            {
+              "to": "complete",
+              "from": "notify",
+              "outcome": "done"
+            },
+            {
+              "to": "notice_unknown",
+              "from": "notify",
+              "outcome": "unknown"
+            },
+            {
+              "to": "notice_failed",
+              "from": "notify",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "failed",
+              "from": "observe",
+              "outcome": "failed"
+            },
+            {
+              "to": "notify",
+              "from": "observe",
+              "outcome": "issued"
+            },
+            {
+              "to": "pending",
+              "from": "observe",
+              "outcome": "pending"
+            },
+            {
+              "to": "unknown",
+              "from": "observe",
+              "outcome": "unknown"
+            },
+            {
+              "to": "approve",
+              "from": "prepare",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "unknown"
+            },
+            {
+              "to": "failed",
+              "from": "refund",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "prepare",
+              "from": "render",
+              "outcome": "done"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "confirm",
+              "kind": "HUMAN",
+              "label": "case.confirm"
+            },
+            {
+              "id": "inspect",
+              "kind": "OBSERVE",
+              "label": "payment.inspect"
+            },
+            {
+              "id": "render",
+              "kind": "PURE",
+              "label": "notice.render"
+            },
+            {
+              "id": "source_unavailable",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "prepare",
+              "kind": "PURE",
+              "label": "bundle.prepare_notice"
+            },
+            {
+              "id": "approve",
+              "kind": "HUMAN",
+              "label": "approval.exact"
+            },
+            {
+              "id": "declined",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "refund",
+              "kind": "EFFECT",
+              "label": "refund.create"
+            },
+            {
+              "id": "observe",
+              "kind": "OBSERVE",
+              "label": "refund.observe"
+            },
+            {
+              "id": "failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notify",
+              "kind": "EFFECT",
+              "label": "notice.send"
+            },
+            {
+              "id": "pending",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "complete",
+              "kind": "TERMINAL",
+              "label": "terminal.success"
+            },
+            {
+              "id": "notice_failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notice_unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            }
+          ]
+        },
+        "revoked": false,
+        "front_panel": {
+          "controls": {
+            "case": {
+              "type": "Case",
+              "source": "confirmed_case",
+              "provenance": "CONFIRMED",
+              "sensitivity": "FINANCIAL"
+            }
+          },
+          "mandatory_fields": [
+            "case_id",
+            "eligibility_revision",
+            "account",
+            "environment",
+            "charge",
+            "policy_slot",
+            "amount_minor",
+            "currency",
+            "fee_ceiling_minor",
+            "contact",
+            "contact_revision",
+            "notification_account",
+            "financial_limits",
+            "liabilities",
+            "exact_requests",
+            "unknown_outcomes"
+          ]
+        },
+        "compiler_digest": "a46966c13b0ccf17f9d3b59d1c887466aa70008c72bebb5fab3fe687a42b0c77",
+        "registry_digest": "9347b6d5ba098c207b6e2792354752eebcbdf3d65ee47ffcc8aa89f610bc4642"
+      },
+      "steps": [
+        {
+          "node_id": "confirm",
+          "outcome": "confirmed",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "confirm",
+            "outcome": "confirmed",
+            "revision": "1",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "1",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.186544+00:00",
+          "evidence_digest": "165aa35740ac4056f6c90f5d370047e0270bfb5892444bbf93cf2a058f5985f4"
+        },
+        {
+          "node_id": "inspect",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "inspect",
+            "outcome": "done",
+            "revision": "2",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "2",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.25862+00:00",
+          "evidence_digest": "0de3e3cc53cab648c42adf4ac938cd7b6f1634857639ec3c9833414109a1c7e9"
+        },
+        {
+          "node_id": "render",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "render",
+            "outcome": "done",
+            "revision": "3",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "3",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.293525+00:00",
+          "evidence_digest": "bb76b2303bb27ed727c1df7731cc52b656ba0074ba302af840d9da7a1a1b710f"
+        },
+        {
+          "node_id": "prepare",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "prepare",
+            "outcome": "done",
+            "revision": "4",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "4",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.329949+00:00",
+          "evidence_digest": "e0adcdfb07fdf4f91347703ce380d744c8bfb10c6f5d9440374be33ee2e22525"
+        }
+      ],
+      "observation_limit": "8"
+    },
+    "allowed_next_actions": [
+      "inspect_evidence",
+      "approve_bundle",
+      "refresh_payment",
+      "stop",
+      "stop_account",
+      "stop_tenant",
+      "authorize_reprepare",
+      "decline_bundle"
+    ]
+  },
+  {
+    "schema_version": "steerarco.job_view/2",
+    "job_id": "b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+    "view_revision": "4",
+    "lifecycle": "RUNNING",
+    "envelope": {
+      "revision": "1",
+      "policy_epoch": "1",
+      "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+      "deadline": "2026-11-10T17:04:16.374322+00:00"
+    },
+    "workflow_pin": "published:588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+    "selected_branch": [
+      "confirm:confirmed",
+      "inspect:done",
+      "render:done",
+      "prepare:done",
+      "approve:approved",
+      "refund:done",
+      "observe:pending",
+      "pending:paused"
+    ],
+    "case": {
+      "charge": "charge-published-50c8b386-dcbe-4678-a04a-0de9cbf73b98",
+      "account": "sim-account",
+      "case_id": "case-b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+      "contact": "customer@example.invalid",
+      "currency": "USD",
+      "environment": "simulator",
+      "policy_slot": "customer-refund",
+      "amount_minor": "5000",
+      "contact_revision": "1",
+      "eligibility_revision": "1",
+      "notification_account": "sim-mail-account"
+    },
+    "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+    "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+    "profile": "SIMULATOR",
+    "execution": {
+      "refund": "SUCCEEDED",
+      "notice": "RESERVED"
+    },
+    "acceptance": {
+      "refund_record": "SUCCEEDED",
+      "email": "RESERVED"
+    },
+    "observation": {
+      "refund": "PENDING",
+      "sequence": "1"
+    },
+    "financial_processing": "PENDING",
+    "bank_posting": "UNOBSERVED",
+    "payment_observation": {
+      "fresh": true,
+      "complete": true,
+      "conflict": false,
+      "valid_until": "2026-11-10T16:06:17.229723+00:00",
+      "sequence": "1",
+      "refundable_minor": "1000000"
+    },
+    "email_delivery": "UNOBSERVED",
+    "goal": "PENDING",
+    "disposition": "OPEN",
+    "incident": false,
+    "liabilities": {
+      "limits": [
+        {
+          "currency": "USD",
+          "liability": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "account:simulator:sim-account",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "tenant",
+          "liability_ceiling": "100000"
+        }
+      ],
+      "account": {
+        "stopped": false,
+        "revision": "1",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+        "environment": "simulator",
+        "quarantined": false,
+        "canonical_account": "sim-account"
+      },
+      "windows": [
+        {
+          "held": "5000",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "account:simulator:sim-account"
+        },
+        {
+          "held": "5000",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74"
+        },
+        {
+          "held": "5000",
+          "spent": "0",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "tenant"
+        }
+      ],
+      "disposition": null,
+      "reservations": [
+        {
+          "state": "HELD",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "account:simulator:sim-account",
+          "settlement_reason": null
+        },
+        {
+          "state": "HELD",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+          "settlement_reason": null
+        },
+        {
+          "state": "HELD",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "tenant",
+          "settlement_reason": null
+        }
+      ],
+      "exposure_digest": "44a411d037afba6b82281a7091b11d64565ae746eb0d24017a398c0a1c6b2654"
+    },
+    "budgets": [
+      {
+        "held": "0",
+        "spent": "1479",
+        "approved": "20000",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "4",
+        "approved": "12",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "3",
+        "approved": "10",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "1",
+        "spent": "0",
+        "approved": "1",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "2",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_budgets": [
+      {
+        "held": "0",
+        "spent": "1479",
+        "approved": "1000000",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "4",
+        "approved": "1000000",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "3",
+        "approved": "1000000",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "1",
+        "spent": "0",
+        "approved": "1000000",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_stopped": false,
+    "action_decisions": [
+      {
+        "action": "inspect_evidence",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "approve_bundle",
+        "reason": "ALREADY_APPROVED",
+        "allowed": false
+      },
+      {
+        "action": "reserve_branch",
+        "reason": "RESERVATION_NOT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_refund",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "admit_notice",
+        "reason": "WORKFLOW_CURSOR_BLOCKED",
+        "allowed": false
+      },
+      {
+        "action": "run_workflow",
+        "reason": "WORKFLOW_PAUSED_OR_TERMINAL",
+        "allowed": false
+      },
+      {
+        "action": "resume_workflow",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "observe_refund",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "observe_notice",
+        "reason": "ATTEMPT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "refresh_payment",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "stop",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_account",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_tenant",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "acknowledge_quarantine",
+        "reason": "NOT_QUARANTINED",
+        "allowed": false
+      },
+      {
+        "action": "close_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "close_notice_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "authorize_reprepare",
+        "reason": "CONSUMED_INTENT_CANNOT_REPREPARE",
+        "allowed": false
+      },
+      {
+        "action": "decline_bundle",
+        "reason": "WORKFLOW_CURSOR_BLOCKED",
+        "allowed": false
+      }
+    ],
+    "compatibility": "PINNED",
+    "reprepared_as": null,
+    "workflow": {
+      "run": {
+        "state": "PAUSED",
+        "node_id": "pending",
+        "revision": "9",
+        "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+        "node_reads": {
+          "observe": "1"
+        },
+        "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "observation_reads": "1"
+      },
+      "node": {
+        "id": "pending",
+        "block": {
+          "name": "terminal.pause",
+          "digest": "7326d140fe23d14843794672529069553ad268c6af43468aace5a0b7bbe20dd2",
+          "version": "1"
+        },
+        "config": {
+          "reason": "REFUND_PENDING",
+          "resume": "observe"
+        },
+        "inputs": {},
+        "outcomes": {}
+      },
+      "version": {
+        "digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "diagram": {
+          "edges": [
+            {
+              "to": "refund",
+              "from": "approve",
+              "outcome": "approved"
+            },
+            {
+              "to": "declined",
+              "from": "approve",
+              "outcome": "declined"
+            },
+            {
+              "to": "inspect",
+              "from": "confirm",
+              "outcome": "confirmed"
+            },
+            {
+              "to": "render",
+              "from": "inspect",
+              "outcome": "done"
+            },
+            {
+              "to": "source_unavailable",
+              "from": "inspect",
+              "outcome": "unknown"
+            },
+            {
+              "to": "complete",
+              "from": "notify",
+              "outcome": "done"
+            },
+            {
+              "to": "notice_unknown",
+              "from": "notify",
+              "outcome": "unknown"
+            },
+            {
+              "to": "notice_failed",
+              "from": "notify",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "failed",
+              "from": "observe",
+              "outcome": "failed"
+            },
+            {
+              "to": "notify",
+              "from": "observe",
+              "outcome": "issued"
+            },
+            {
+              "to": "pending",
+              "from": "observe",
+              "outcome": "pending"
+            },
+            {
+              "to": "unknown",
+              "from": "observe",
+              "outcome": "unknown"
+            },
+            {
+              "to": "approve",
+              "from": "prepare",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "unknown"
+            },
+            {
+              "to": "failed",
+              "from": "refund",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "prepare",
+              "from": "render",
+              "outcome": "done"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "confirm",
+              "kind": "HUMAN",
+              "label": "case.confirm"
+            },
+            {
+              "id": "inspect",
+              "kind": "OBSERVE",
+              "label": "payment.inspect"
+            },
+            {
+              "id": "render",
+              "kind": "PURE",
+              "label": "notice.render"
+            },
+            {
+              "id": "source_unavailable",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "prepare",
+              "kind": "PURE",
+              "label": "bundle.prepare_notice"
+            },
+            {
+              "id": "approve",
+              "kind": "HUMAN",
+              "label": "approval.exact"
+            },
+            {
+              "id": "declined",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "refund",
+              "kind": "EFFECT",
+              "label": "refund.create"
+            },
+            {
+              "id": "observe",
+              "kind": "OBSERVE",
+              "label": "refund.observe"
+            },
+            {
+              "id": "failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notify",
+              "kind": "EFFECT",
+              "label": "notice.send"
+            },
+            {
+              "id": "pending",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "complete",
+              "kind": "TERMINAL",
+              "label": "terminal.success"
+            },
+            {
+              "id": "notice_failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notice_unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            }
+          ]
+        },
+        "revoked": false,
+        "front_panel": {
+          "controls": {
+            "case": {
+              "type": "Case",
+              "source": "confirmed_case",
+              "provenance": "CONFIRMED",
+              "sensitivity": "FINANCIAL"
+            }
+          },
+          "mandatory_fields": [
+            "case_id",
+            "eligibility_revision",
+            "account",
+            "environment",
+            "charge",
+            "policy_slot",
+            "amount_minor",
+            "currency",
+            "fee_ceiling_minor",
+            "contact",
+            "contact_revision",
+            "notification_account",
+            "financial_limits",
+            "liabilities",
+            "exact_requests",
+            "unknown_outcomes"
+          ]
+        },
+        "compiler_digest": "a46966c13b0ccf17f9d3b59d1c887466aa70008c72bebb5fab3fe687a42b0c77",
+        "registry_digest": "9347b6d5ba098c207b6e2792354752eebcbdf3d65ee47ffcc8aa89f610bc4642"
+      },
+      "steps": [
+        {
+          "node_id": "confirm",
+          "outcome": "confirmed",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "confirm",
+            "outcome": "confirmed",
+            "revision": "1",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "1",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.186544+00:00",
+          "evidence_digest": "165aa35740ac4056f6c90f5d370047e0270bfb5892444bbf93cf2a058f5985f4"
+        },
+        {
+          "node_id": "inspect",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "inspect",
+            "outcome": "done",
+            "revision": "2",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "2",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.25862+00:00",
+          "evidence_digest": "0de3e3cc53cab648c42adf4ac938cd7b6f1634857639ec3c9833414109a1c7e9"
+        },
+        {
+          "node_id": "render",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "render",
+            "outcome": "done",
+            "revision": "3",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "3",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.293525+00:00",
+          "evidence_digest": "bb76b2303bb27ed727c1df7731cc52b656ba0074ba302af840d9da7a1a1b710f"
+        },
+        {
+          "node_id": "prepare",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "prepare",
+            "outcome": "done",
+            "revision": "4",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "4",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.329949+00:00",
+          "evidence_digest": "e0adcdfb07fdf4f91347703ce380d744c8bfb10c6f5d9440374be33ee2e22525"
+        },
+        {
+          "node_id": "approve",
+          "outcome": "approved",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "approve",
+            "outcome": "approved",
+            "revision": "5",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "5",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.585472+00:00",
+          "evidence_digest": "39e5988d404e42e11fc4169f3ffaa18d21b7d46423962ff63a74ee70332346cc"
+        },
+        {
+          "node_id": "refund",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "refund",
+            "outcome": "done",
+            "revision": "6",
+            "processing": "UNOBSERVED",
+            "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+            "attempt_count": "1",
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": "d32c82902b54db1ac2d27e1346e486f2ae0ffd202f4a23f696f2109149f8852f",
+            "operation_state": "SUCCEEDED",
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "6",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.865798+00:00",
+          "evidence_digest": "4d6126bc0056f89a41c74c8bc4ca0b85815759125d87425cd48dde67f952fafc"
+        },
+        {
+          "node_id": "observe",
+          "outcome": "pending",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "observe",
+            "outcome": "pending",
+            "revision": "7",
+            "processing": "PENDING",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "1"
+          },
+          "revision": "7",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.015285+00:00",
+          "evidence_digest": "168cc749b80025a4fe709223ccd35b1d2563f17b22523f95e7fdccb7d76e2bbc"
+        },
+        {
+          "node_id": "pending",
+          "outcome": "paused",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "pending",
+            "outcome": "paused",
+            "revision": "8",
+            "processing": "PENDING",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "1"
+          },
+          "revision": "8",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.050425+00:00",
+          "evidence_digest": "42dc0dc81274f667d85dea31f032a590dad5e40e52f1747596c079ebaf9c450f"
+        }
+      ],
+      "observation_limit": "8"
+    },
+    "allowed_next_actions": [
+      "inspect_evidence",
+      "resume_workflow",
+      "observe_refund",
+      "stop",
+      "stop_account",
+      "stop_tenant"
+    ]
+  },
+  {
+    "schema_version": "steerarco.job_view/2",
+    "job_id": "b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+    "view_revision": "7",
+    "lifecycle": "RUNNING",
+    "envelope": {
+      "revision": "1",
+      "policy_epoch": "1",
+      "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+      "deadline": "2026-11-10T17:04:16.374322+00:00"
+    },
+    "workflow_pin": "published:588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+    "selected_branch": [
+      "confirm:confirmed",
+      "inspect:done",
+      "render:done",
+      "prepare:done",
+      "approve:approved",
+      "refund:done",
+      "observe:pending",
+      "pending:paused",
+      "pending:resume_observation",
+      "observe:issued",
+      "notify:done",
+      "complete:completed"
+    ],
+    "case": {
+      "charge": "charge-published-50c8b386-dcbe-4678-a04a-0de9cbf73b98",
+      "account": "sim-account",
+      "case_id": "case-b3eb9b96-4cbd-4aea-8195-a1b14e824fe6",
+      "contact": "customer@example.invalid",
+      "currency": "USD",
+      "environment": "simulator",
+      "policy_slot": "customer-refund",
+      "amount_minor": "5000",
+      "contact_revision": "1",
+      "eligibility_revision": "1",
+      "notification_account": "sim-mail-account"
+    },
+    "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+    "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+    "profile": "SIMULATOR",
+    "execution": {
+      "refund": "SUCCEEDED",
+      "notice": "SUCCEEDED"
+    },
+    "acceptance": {
+      "refund_record": "SUCCEEDED",
+      "email": "SUCCEEDED"
+    },
+    "observation": {
+      "refund": "ISSUED",
+      "sequence": "2"
+    },
+    "financial_processing": "ISSUED",
+    "bank_posting": "UNOBSERVED",
+    "payment_observation": {
+      "fresh": true,
+      "complete": true,
+      "conflict": false,
+      "valid_until": "2026-11-10T16:06:17.229723+00:00",
+      "sequence": "1",
+      "refundable_minor": "1000000"
+    },
+    "email_delivery": "UNOBSERVED",
+    "goal": "SATISFIED",
+    "disposition": "OPEN",
+    "incident": false,
+    "liabilities": {
+      "limits": [
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "account:simulator:sim-account",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "dimension_key": "tenant",
+          "liability_ceiling": "100000"
+        }
+      ],
+      "account": {
+        "stopped": false,
+        "revision": "1",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+        "environment": "simulator",
+        "quarantined": false,
+        "canonical_account": "sim-account"
+      },
+      "windows": [
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "account:simulator:sim-account"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:16.485922+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:16.485892+00:00",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "tenant"
+        }
+      ],
+      "disposition": null,
+      "reservations": [
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "account:simulator:sim-account",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "scope:d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "window_id": "window-1",
+          "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+          "dimension_key": "tenant",
+          "settlement_reason": "ISSUED"
+        }
+      ],
+      "exposure_digest": "e0c5e13cffabdafa79c19521d194b40e0651e6e6d0e2aabba9f6739c70ee1315"
+    },
+    "budgets": [
+      {
+        "held": "0",
+        "spent": "2811",
+        "approved": "20000",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "7",
+        "approved": "12",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "5",
+        "approved": "10",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "2",
+        "revision": "1",
+        "scope_id": "d7ff26bf-8fb9-4d5b-b6b6-e20ee4309a74",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_budgets": [
+      {
+        "held": "0",
+        "spent": "2811",
+        "approved": "1000000",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "7",
+        "approved": "1000000",
+        "dimension": "attempt_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "5",
+        "approved": "1000000",
+        "dimension": "read_calls",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "send_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "write_ops",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73"
+      }
+    ],
+    "tenant_stopped": false,
+    "action_decisions": [
+      {
+        "action": "inspect_evidence",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "approve_bundle",
+        "reason": "ALREADY_APPROVED",
+        "allowed": false
+      },
+      {
+        "action": "reserve_branch",
+        "reason": "RESERVATION_NOT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_refund",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "admit_notice",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "run_workflow",
+        "reason": "WORKFLOW_PAUSED_OR_TERMINAL",
+        "allowed": false
+      },
+      {
+        "action": "resume_workflow",
+        "reason": "UNSAFE_RESUME_POINT",
+        "allowed": false
+      },
+      {
+        "action": "observe_refund",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "observe_notice",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "refresh_payment",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "stop",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_account",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_tenant",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "acknowledge_quarantine",
+        "reason": "NOT_QUARANTINED",
+        "allowed": false
+      },
+      {
+        "action": "close_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "close_notice_unknown",
+        "reason": "UNKNOWN_OUTCOME_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "authorize_reprepare",
+        "reason": "CONSUMED_INTENT_CANNOT_REPREPARE",
+        "allowed": false
+      },
+      {
+        "action": "decline_bundle",
+        "reason": "WORKFLOW_CURSOR_BLOCKED",
+        "allowed": false
+      }
+    ],
+    "compatibility": "PINNED",
+    "reprepared_as": null,
+    "workflow": {
+      "run": {
+        "state": "COMPLETED",
+        "node_id": "complete",
+        "revision": "13",
+        "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+        "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+        "node_reads": {
+          "observe": "2"
+        },
+        "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "observation_reads": "2"
+      },
+      "node": {
+        "id": "complete",
+        "block": {
+          "name": "terminal.success",
+          "digest": "2f636d2d9210d6d05b7bfad22c7a49d6c79c5b8e72e206e577638b5aea076bdd",
+          "version": "1"
+        },
+        "config": {
+          "predicates": [
+            "notice.accepted",
+            "refund.issued"
+          ]
+        },
+        "inputs": {},
+        "outcomes": {}
+      },
+      "version": {
+        "digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+        "diagram": {
+          "edges": [
+            {
+              "to": "refund",
+              "from": "approve",
+              "outcome": "approved"
+            },
+            {
+              "to": "declined",
+              "from": "approve",
+              "outcome": "declined"
+            },
+            {
+              "to": "inspect",
+              "from": "confirm",
+              "outcome": "confirmed"
+            },
+            {
+              "to": "render",
+              "from": "inspect",
+              "outcome": "done"
+            },
+            {
+              "to": "source_unavailable",
+              "from": "inspect",
+              "outcome": "unknown"
+            },
+            {
+              "to": "complete",
+              "from": "notify",
+              "outcome": "done"
+            },
+            {
+              "to": "notice_unknown",
+              "from": "notify",
+              "outcome": "unknown"
+            },
+            {
+              "to": "notice_failed",
+              "from": "notify",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "failed",
+              "from": "observe",
+              "outcome": "failed"
+            },
+            {
+              "to": "notify",
+              "from": "observe",
+              "outcome": "issued"
+            },
+            {
+              "to": "pending",
+              "from": "observe",
+              "outcome": "pending"
+            },
+            {
+              "to": "unknown",
+              "from": "observe",
+              "outcome": "unknown"
+            },
+            {
+              "to": "approve",
+              "from": "prepare",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "done"
+            },
+            {
+              "to": "observe",
+              "from": "refund",
+              "outcome": "unknown"
+            },
+            {
+              "to": "failed",
+              "from": "refund",
+              "outcome": "no_effect"
+            },
+            {
+              "to": "prepare",
+              "from": "render",
+              "outcome": "done"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "confirm",
+              "kind": "HUMAN",
+              "label": "case.confirm"
+            },
+            {
+              "id": "inspect",
+              "kind": "OBSERVE",
+              "label": "payment.inspect"
+            },
+            {
+              "id": "render",
+              "kind": "PURE",
+              "label": "notice.render"
+            },
+            {
+              "id": "source_unavailable",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "prepare",
+              "kind": "PURE",
+              "label": "bundle.prepare_notice"
+            },
+            {
+              "id": "approve",
+              "kind": "HUMAN",
+              "label": "approval.exact"
+            },
+            {
+              "id": "declined",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "refund",
+              "kind": "EFFECT",
+              "label": "refund.create"
+            },
+            {
+              "id": "observe",
+              "kind": "OBSERVE",
+              "label": "refund.observe"
+            },
+            {
+              "id": "failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notify",
+              "kind": "EFFECT",
+              "label": "notice.send"
+            },
+            {
+              "id": "pending",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            },
+            {
+              "id": "complete",
+              "kind": "TERMINAL",
+              "label": "terminal.success"
+            },
+            {
+              "id": "notice_failed",
+              "kind": "TERMINAL",
+              "label": "terminal.failed"
+            },
+            {
+              "id": "notice_unknown",
+              "kind": "TERMINAL",
+              "label": "terminal.pause"
+            }
+          ]
+        },
+        "revoked": false,
+        "front_panel": {
+          "controls": {
+            "case": {
+              "type": "Case",
+              "source": "confirmed_case",
+              "provenance": "CONFIRMED",
+              "sensitivity": "FINANCIAL"
+            }
+          },
+          "mandatory_fields": [
+            "case_id",
+            "eligibility_revision",
+            "account",
+            "environment",
+            "charge",
+            "policy_slot",
+            "amount_minor",
+            "currency",
+            "fee_ceiling_minor",
+            "contact",
+            "contact_revision",
+            "notification_account",
+            "financial_limits",
+            "liabilities",
+            "exact_requests",
+            "unknown_outcomes"
+          ]
+        },
+        "compiler_digest": "a46966c13b0ccf17f9d3b59d1c887466aa70008c72bebb5fab3fe687a42b0c77",
+        "registry_digest": "9347b6d5ba098c207b6e2792354752eebcbdf3d65ee47ffcc8aa89f610bc4642"
+      },
+      "steps": [
+        {
+          "node_id": "confirm",
+          "outcome": "confirmed",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "confirm",
+            "outcome": "confirmed",
+            "revision": "1",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "1",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.186544+00:00",
+          "evidence_digest": "165aa35740ac4056f6c90f5d370047e0270bfb5892444bbf93cf2a058f5985f4"
+        },
+        {
+          "node_id": "inspect",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "inspect",
+            "outcome": "done",
+            "revision": "2",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "2",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.25862+00:00",
+          "evidence_digest": "0de3e3cc53cab648c42adf4ac938cd7b6f1634857639ec3c9833414109a1c7e9"
+        },
+        {
+          "node_id": "render",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "render",
+            "outcome": "done",
+            "revision": "3",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "3",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.293525+00:00",
+          "evidence_digest": "bb76b2303bb27ed727c1df7731cc52b656ba0074ba302af840d9da7a1a1b710f"
+        },
+        {
+          "node_id": "prepare",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "prepare",
+            "outcome": "done",
+            "revision": "4",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "4",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.329949+00:00",
+          "evidence_digest": "e0adcdfb07fdf4f91347703ce380d744c8bfb10c6f5d9440374be33ee2e22525"
+        },
+        {
+          "node_id": "approve",
+          "outcome": "approved",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "approve",
+            "outcome": "approved",
+            "revision": "5",
+            "processing": "UNOBSERVED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "5",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.585472+00:00",
+          "evidence_digest": "39e5988d404e42e11fc4169f3ffaa18d21b7d46423962ff63a74ee70332346cc"
+        },
+        {
+          "node_id": "refund",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "refund",
+            "outcome": "done",
+            "revision": "6",
+            "processing": "UNOBSERVED",
+            "operation_id": "72dbb5af-d780-5347-b2d9-5ed4465497d6",
+            "attempt_count": "1",
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": "d32c82902b54db1ac2d27e1346e486f2ae0ffd202f4a23f696f2109149f8852f",
+            "operation_state": "SUCCEEDED",
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "0"
+          },
+          "revision": "6",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:17.865798+00:00",
+          "evidence_digest": "4d6126bc0056f89a41c74c8bc4ca0b85815759125d87425cd48dde67f952fafc"
+        },
+        {
+          "node_id": "observe",
+          "outcome": "pending",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "observe",
+            "outcome": "pending",
+            "revision": "7",
+            "processing": "PENDING",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "1"
+          },
+          "revision": "7",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.015285+00:00",
+          "evidence_digest": "168cc749b80025a4fe709223ccd35b1d2563f17b22523f95e7fdccb7d76e2bbc"
+        },
+        {
+          "node_id": "pending",
+          "outcome": "paused",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "pending",
+            "outcome": "paused",
+            "revision": "8",
+            "processing": "PENDING",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "1"
+          },
+          "revision": "8",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.050425+00:00",
+          "evidence_digest": "42dc0dc81274f667d85dea31f032a590dad5e40e52f1747596c079ebaf9c450f"
+        },
+        {
+          "node_id": "pending",
+          "outcome": "resume_observation",
+          "actor_id": "244e3d27-bf90-430c-9d32-0259e3fb2884",
+          "evidence": {
+            "node_id": "pending",
+            "outcome": "resume_observation",
+            "revision": "9",
+            "processing": null,
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": null
+          },
+          "revision": "9",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.189708+00:00",
+          "evidence_digest": "1a6fc9c4e8b46a0e6f16ced9e096e89463bf6bb8f9c311f410897fc5dfc27b82"
+        },
+        {
+          "node_id": "observe",
+          "outcome": "issued",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "observe",
+            "outcome": "issued",
+            "revision": "10",
+            "processing": "ISSUED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "2"
+          },
+          "revision": "10",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.374003+00:00",
+          "evidence_digest": "9e3d94f20adbb95b9abf09d17c40e6b85764e6f2afaed654dde80de714303af7"
+        },
+        {
+          "node_id": "notify",
+          "outcome": "done",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "notify",
+            "outcome": "done",
+            "revision": "11",
+            "processing": "ISSUED",
+            "operation_id": "9fdb3b80-5bf1-5de1-8866-1a29c51c6db0",
+            "attempt_count": "1",
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": "ac6a47fe47661b8b87fc2e1b1abc58fd76eca2bbc8c8e73be6d038735c7ce4c6",
+            "operation_state": "SUCCEEDED",
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "2"
+          },
+          "revision": "11",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.630264+00:00",
+          "evidence_digest": "fa6a4b96e21cabfacd0df3717de15e6450582c784e66baac0490ec3a453ef91d"
+        },
+        {
+          "node_id": "complete",
+          "outcome": "completed",
+          "actor_id": "7a7f1f56-23ec-437c-9040-a5066cea7b0c",
+          "evidence": {
+            "node_id": "complete",
+            "outcome": "completed",
+            "revision": "12",
+            "processing": "ISSUED",
+            "operation_id": null,
+            "attempt_count": null,
+            "bundle_digest": "059bda0c740b1adb265a3d101a195a77c84465978dc231a1ffd0da346825d840",
+            "request_digest": null,
+            "operation_state": null,
+            "workflow_digest": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657",
+            "observation_sequence": "2"
+          },
+          "revision": "12",
+          "bundle_id": "5467440e-0d22-5611-9eef-63570a9c7019",
+          "tenant_id": "035b2589-f86c-4f3d-b5e5-974f4f36cd73",
+          "created_at": "2026-11-10T16:04:18.670006+00:00",
+          "evidence_digest": "44ce2d44fb75056ed0be6c197c4f7932e676b38e84e4a84dc374ccc42ac0f307"
+        }
+      ],
+      "observation_limit": "8"
+    },
+    "allowed_next_actions": [
+      "inspect_evidence",
+      "observe_refund",
+      "observe_notice",
+      "stop",
+      "stop_account",
+      "stop_tenant"
+    ]
+  },
+  {
+    "schema_version": "steerarco.job_view/2",
+    "job_id": "93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+    "view_revision": "4",
+    "lifecycle": "QUIESCENT",
+    "envelope": {
+      "revision": "1",
+      "policy_epoch": "1",
+      "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+      "deadline": "2026-11-10T17:04:18.784234+00:00"
+    },
+    "workflow_pin": "refund_then_notice",
+    "selected_branch": [],
+    "case": {
+      "charge": "charge-93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+      "account": "sim-account",
+      "case_id": "case-93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+      "contact": "customer@example.invalid",
+      "currency": "USD",
+      "environment": "simulator",
+      "policy_slot": "customer-refund",
+      "amount_minor": "5000",
+      "contact_revision": "1",
+      "eligibility_revision": "1",
+      "notification_account": "sim-mail-account"
+    },
+    "bundle_id": "91d06a92-04c3-5665-8c51-e01e18ee283d",
+    "bundle_digest": "41068238000f6dfacae183acfaaf6e694d991bccf4edb953a99006e11707dcc6",
+    "profile": "SIMULATOR",
+    "execution": {
+      "refund": "SUCCEEDED",
+      "notice": "CONSERVATIVE_SPENT"
+    },
+    "acceptance": {
+      "refund_record": "SUCCEEDED",
+      "email": "UNKNOWN"
+    },
+    "observation": {
+      "refund": "ISSUED",
+      "sequence": "2"
+    },
+    "financial_processing": "ISSUED",
+    "bank_posting": "UNOBSERVED",
+    "payment_observation": {
+      "fresh": true,
+      "complete": true,
+      "conflict": false,
+      "valid_until": "2026-11-10T16:06:18.854939+00:00",
+      "sequence": "1",
+      "refundable_minor": "1000000"
+    },
+    "email_delivery": "UNOBSERVED",
+    "goal": "UNKNOWN",
+    "disposition": "CLOSED_UNCERTAIN",
+    "incident": false,
+    "liabilities": {
+      "limits": [
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "account:simulator:sim-account",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "tenant",
+          "liability_ceiling": "100000"
+        }
+      ],
+      "account": {
+        "stopped": false,
+        "revision": "1",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+        "environment": "simulator",
+        "quarantined": false,
+        "canonical_account": "sim-account"
+      },
+      "windows": [
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "account:simulator:sim-account"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "tenant"
+        }
+      ],
+      "disposition": {
+        "state": "CLOSED_UNCERTAIN",
+        "reason": "Synthetic owner closure; delivery and acceptance remain unknown",
+        "actor_id": "3f506116-3009-498d-8210-dbf38cc73adf",
+        "bundle_id": "91d06a92-04c3-5665-8c51-e01e18ee283d",
+        "closed_at": "2026-11-10T16:04:19.537133+00:00",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      "reservations": [
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "account:simulator:sim-account",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "tenant",
+          "settlement_reason": "ISSUED"
+        }
+      ],
+      "exposure_digest": "165c770d957d0bce63013c08c5933ea74de618f009f5cc7a98c15b415f5d3d4e"
+    },
+    "budgets": [
+      {
+        "held": "0",
+        "spent": "2033",
+        "approved": "20000",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "5",
+        "approved": "12",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "attempt_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "3",
+        "approved": "10",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "read_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "send_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "2",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "write_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      }
+    ],
+    "tenant_budgets": [
+      {
+        "held": "0",
+        "spent": "2033",
+        "approved": "1000000",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "5",
+        "approved": "1000000",
+        "dimension": "attempt_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "3",
+        "approved": "1000000",
+        "dimension": "read_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "send_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "write_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      }
+    ],
+    "tenant_stopped": false,
+    "action_decisions": [
+      {
+        "action": "inspect_evidence",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "approve_bundle",
+        "reason": "ALREADY_APPROVED",
+        "allowed": false
+      },
+      {
+        "action": "reserve_branch",
+        "reason": "RESERVATION_NOT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_refund",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "admit_notice",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "run_workflow",
+        "reason": "PUBLISHED_WORKFLOW_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "resume_workflow",
+        "reason": "UNSAFE_RESUME_POINT",
+        "allowed": false
+      },
+      {
+        "action": "observe_refund",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "observe_notice",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "refresh_payment",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "stop",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "stop_account",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_tenant",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "acknowledge_quarantine",
+        "reason": "NOT_QUARANTINED",
+        "allowed": false
+      },
+      {
+        "action": "close_unknown",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "close_notice_unknown",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "authorize_reprepare",
+        "reason": "CONSUMED_INTENT_CANNOT_REPREPARE",
+        "allowed": false
+      },
+      {
+        "action": "decline_bundle",
+        "reason": "WORKFLOW_CURSOR_BLOCKED",
+        "allowed": false
+      }
+    ],
+    "compatibility": "PINNED",
+    "reprepared_as": null,
+    "workflow": null,
+    "allowed_next_actions": [
+      "inspect_evidence",
+      "observe_refund",
+      "observe_notice",
+      "stop_account",
+      "stop_tenant"
+    ]
+  },
+  {
+    "schema_version": "steerarco.job_view/2",
+    "job_id": "93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+    "view_revision": "5",
+    "lifecycle": "QUIESCENT",
+    "envelope": {
+      "revision": "1",
+      "policy_epoch": "1",
+      "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+      "deadline": "2026-11-10T17:04:18.784234+00:00"
+    },
+    "workflow_pin": "refund_then_notice",
+    "selected_branch": [],
+    "case": {
+      "charge": "charge-93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+      "account": "sim-account",
+      "case_id": "case-93f7b7b3-7491-4778-ad6e-8cd82906aff4",
+      "contact": "customer@example.invalid",
+      "currency": "USD",
+      "environment": "simulator",
+      "policy_slot": "customer-refund",
+      "amount_minor": "5000",
+      "contact_revision": "1",
+      "eligibility_revision": "1",
+      "notification_account": "sim-mail-account"
+    },
+    "bundle_id": "91d06a92-04c3-5665-8c51-e01e18ee283d",
+    "bundle_digest": "41068238000f6dfacae183acfaaf6e694d991bccf4edb953a99006e11707dcc6",
+    "profile": "SIMULATOR",
+    "execution": {
+      "refund": "SUCCEEDED",
+      "notice": "CONSERVATIVE_SPENT"
+    },
+    "acceptance": {
+      "refund_record": "SUCCEEDED",
+      "email": "SUCCEEDED"
+    },
+    "observation": {
+      "refund": "ISSUED",
+      "sequence": "2"
+    },
+    "financial_processing": "ISSUED",
+    "bank_posting": "UNOBSERVED",
+    "payment_observation": {
+      "fresh": true,
+      "complete": true,
+      "conflict": false,
+      "valid_until": "2026-11-10T16:06:18.854939+00:00",
+      "sequence": "1",
+      "refundable_minor": "1000000"
+    },
+    "email_delivery": "UNOBSERVED",
+    "goal": "SATISFIED",
+    "disposition": "CLOSED_UNCERTAIN",
+    "incident": false,
+    "liabilities": {
+      "limits": [
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "account:simulator:sim-account",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+          "liability_ceiling": "100000"
+        },
+        {
+          "currency": "USD",
+          "liability": "0",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "dimension_key": "tenant",
+          "liability_ceiling": "100000"
+        }
+      ],
+      "account": {
+        "stopped": false,
+        "revision": "1",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+        "environment": "simulator",
+        "quarantined": false,
+        "canonical_account": "sim-account"
+      },
+      "windows": [
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "account:simulator:sim-account"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5"
+        },
+        {
+          "held": "0",
+          "spent": "5000",
+          "ends_at": "2026-11-10T17:04:18.893899+00:00",
+          "approved": "100000",
+          "currency": "USD",
+          "revision": "1",
+          "timezone": "UTC",
+          "starts_at": "2026-11-10T15:04:18.893864+00:00",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "recurrence": "FIXED",
+          "dimension_key": "tenant"
+        }
+      ],
+      "disposition": {
+        "state": "CLOSED_UNCERTAIN",
+        "reason": "Synthetic owner closure; delivery and acceptance remain unknown",
+        "actor_id": "3f506116-3009-498d-8210-dbf38cc73adf",
+        "bundle_id": "91d06a92-04c3-5665-8c51-e01e18ee283d",
+        "closed_at": "2026-11-10T16:04:19.537133+00:00",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      "reservations": [
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "account:simulator:sim-account",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "scope:dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+          "settlement_reason": "ISSUED"
+        },
+        {
+          "state": "SPENT",
+          "currency": "USD",
+          "quantity": "5000",
+          "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253",
+          "window_id": "window-1",
+          "operation_id": "e549e2cb-7049-5aeb-909e-54251d79bb6d",
+          "dimension_key": "tenant",
+          "settlement_reason": "ISSUED"
+        }
+      ],
+      "exposure_digest": "165c770d957d0bce63013c08c5933ea74de618f009f5cc7a98c15b415f5d3d4e"
+    },
+    "budgets": [
+      {
+        "held": "0",
+        "spent": "2289",
+        "approved": "20000",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "6",
+        "approved": "12",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "attempt_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "4",
+        "approved": "10",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "read_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "send_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "2",
+        "revision": "1",
+        "scope_id": "dff0d461-ae56-4ce8-91b1-5fea0fdb56b5",
+        "dimension": "write_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      }
+    ],
+    "tenant_budgets": [
+      {
+        "held": "0",
+        "spent": "2289",
+        "approved": "1000000",
+        "dimension": "app_egress_bytes",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "6",
+        "approved": "1000000",
+        "dimension": "attempt_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "4",
+        "approved": "1000000",
+        "dimension": "read_calls",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "send_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      },
+      {
+        "held": "0",
+        "spent": "1",
+        "approved": "1000000",
+        "dimension": "write_ops",
+        "tenant_id": "6e1b6560-5f95-40a8-b07d-8ee4bd146253"
+      }
+    ],
+    "tenant_stopped": false,
+    "action_decisions": [
+      {
+        "action": "inspect_evidence",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "approve_bundle",
+        "reason": "ALREADY_APPROVED",
+        "allowed": false
+      },
+      {
+        "action": "reserve_branch",
+        "reason": "RESERVATION_NOT_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "admit_refund",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "admit_notice",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "run_workflow",
+        "reason": "PUBLISHED_WORKFLOW_REQUIRED",
+        "allowed": false
+      },
+      {
+        "action": "resume_workflow",
+        "reason": "UNSAFE_RESUME_POINT",
+        "allowed": false
+      },
+      {
+        "action": "observe_refund",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "observe_notice",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "refresh_payment",
+        "reason": "INVOCATION_CONSUMED",
+        "allowed": false
+      },
+      {
+        "action": "stop",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "stop_account",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "stop_tenant",
+        "reason": "ALLOWED",
+        "allowed": true
+      },
+      {
+        "action": "acknowledge_quarantine",
+        "reason": "NOT_QUARANTINED",
+        "allowed": false
+      },
+      {
+        "action": "close_unknown",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "close_notice_unknown",
+        "reason": "CLOSED_UNCERTAIN",
+        "allowed": false
+      },
+      {
+        "action": "authorize_reprepare",
+        "reason": "CONSUMED_INTENT_CANNOT_REPREPARE",
+        "allowed": false
+      },
+      {
+        "action": "decline_bundle",
+        "reason": "WORKFLOW_CURSOR_BLOCKED",
+        "allowed": false
+      }
+    ],
+    "compatibility": "PINNED",
+    "reprepared_as": null,
+    "workflow": null,
+    "allowed_next_actions": [
+      "inspect_evidence",
+      "observe_refund",
+      "observe_notice",
+      "stop_account",
+      "stop_tenant"
+    ]
+  }
+]

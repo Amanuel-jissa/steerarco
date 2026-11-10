@@ -54,8 +54,8 @@ The complete baseline path inventory is available in the workspace at
 
 ## Adopted order and requirement mapping
 
-The C decisions below are sourced from the **Engineer Build Prompt**, pending
-comparison with the missing Companion section 24. Each checkpoint includes
+The C decisions below are sourced from the **Engineer Build Prompt** under the
+user's source clarification above; C3 is controlled by its section 5. Each checkpoint includes
 implementation and executable regressions in one local Git commit.
 
 | Order | Checkpoint | Requirements and cases |
