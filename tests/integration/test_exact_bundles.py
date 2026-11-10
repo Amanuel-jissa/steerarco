@@ -65,7 +65,7 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1', context
         Jsonb({'principal_id': human, 'capability': 'job_approver'})))
     execution = Bundles(env['bundle_broker_dsn'], env['store'])
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
-    provider.seed_payment(context['account'], context['charge'])
+    provider.seed_payment(context['account'], context['charge'], currency=context['currency'])
     execution.record_resolution(s, provider.resolve(context['account'], context['charge']))
     provider.seed_case(context, workflow)
     case = execution.record_case(s, provider.inspect_case(context['case_id'], context['eligibility_revision']))

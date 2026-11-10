@@ -50,7 +50,10 @@ def job_view(snapshot):
     processing = snapshot['processing']
     financial = snapshot.get('financial', {})
     closed = bool(financial.get('disposition'))
-    acceptance = notice['state'] if notice else 'NOT_REQUIRED'
+    acceptance = ('UNKNOWN' if notice['state'] == 'CONSERVATIVE_SPENT' else notice['state']) if notice else 'NOT_REQUIRED'
+    if notice and notice['state'] == 'CONSERVATIVE_SPENT' and any(
+            r['operation_id'] == notice['operation_id'] and r['kind'] == 'ACCEPTED' for r in snapshot.get('receipts', [])):
+        acceptance = 'SUCCEEDED'
     unknown = any(o['state'] in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT') for o in effects.values())
     if processing['incident']:
         goal = 'INCIDENT'
@@ -83,6 +86,12 @@ def job_view(snapshot):
         actions.append('admit_refund')
     if refund['attempt_count'] == '1':
         actions.append('observe_refund')
+    elif refund['state'] in ('PROPOSED', 'RESERVED'):
+        actions.append('refresh_payment')
+    if notice and notice['attempt_count'] == '1':
+        actions.append('observe_notice')
+    if notice and notice['state'] == 'OUTCOME_UNKNOWN' and not closed:
+        actions.append('close_notice_unknown')
     if not blocked and not processing['incident'] and processing['state'] == 'ISSUED' and notice and notice['state'] == 'RESERVED':
         actions.append('admit_notice')
     if not stopped and not closed:

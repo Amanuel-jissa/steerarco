@@ -7,7 +7,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from ..contracts import ContractError, canonical
+from ..contracts import ContractError, canonical, uint63
 from ..domains.common import now_plus
 from .runtime import DEFAULT_RUNTIME
 
@@ -26,6 +26,10 @@ class Simulator:
                     PRIMARY KEY(canonical_account,alias));
                 CREATE TABLE IF NOT EXISTS cases(case_id TEXT, revision TEXT, body TEXT,
                     PRIMARY KEY(case_id,revision));
+                CREATE TABLE IF NOT EXISTS payments(canonical_account TEXT, canonical_charge TEXT,
+                    currency TEXT, refundable_minor TEXT, revision INTEGER,
+                    PRIMARY KEY(canonical_account,canonical_charge));
+                CREATE TABLE IF NOT EXISTS reads(id INTEGER PRIMARY KEY, kind TEXT, identity TEXT);
             ''')
 
     def connection(self):
@@ -50,17 +54,30 @@ class Simulator:
             raise ContractError('CASE_NOT_FOUND')
         return {'body': json.loads(row[0]), 'valid_until': now_plus(600), 'qualification': 'SIMULATOR'}
 
-    def seed_payment(self, canonical_account, canonical_charge, *, account_aliases=(), charge_aliases=()):
+    def seed_payment(self, canonical_account, canonical_charge, *, account_aliases=(), charge_aliases=(),
+                     currency='USD', refundable_minor='1000000'):
         """Synthetic provider fixture setup, never a job/agent endpoint."""
         with self.connection() as conn:
+            uint63(refundable_minor)
+            conn.execute('INSERT OR IGNORE INTO payments VALUES(?,?,?,?,1)',
+                         (canonical_account, canonical_charge, currency, refundable_minor))
             for alias in set(account_aliases) | {canonical_account}:
                 conn.execute('INSERT OR IGNORE INTO account_aliases VALUES(?,?)', (alias, canonical_account))
             for alias in set(charge_aliases) | {canonical_charge}:
                 conn.execute('INSERT OR IGNORE INTO charge_aliases VALUES(?,?,?)', (canonical_account, alias, canonical_charge))
 
+    def payment_state(self, canonical_account, canonical_charge, *, refundable_minor, currency=None):
+        """Synthetic provider-side change, independently recorded from SteerArco."""
+        uint63(refundable_minor)
+        with self.connection() as conn:
+            conn.execute('UPDATE payments SET refundable_minor=?,currency=coalesce(?,currency),revision=revision+1 '
+                         'WHERE canonical_account=? AND canonical_charge=?',
+                         (refundable_minor, currency, canonical_account, canonical_charge))
+
     def resolve(self, account_alias, charge_alias):
         """Connector-observed identity comes from the independent provider store."""
         with self.connection() as conn:
+            conn.execute('INSERT INTO reads(kind,identity) VALUES(?,?)', ('payment', account_alias + ':' + charge_alias))
             account = conn.execute('SELECT canonical_account FROM account_aliases WHERE alias=?', (account_alias,)).fetchone()
             if not account:
                 raise ContractError('ACCOUNT_IDENTITY_UNRESOLVED')
@@ -69,9 +86,12 @@ class Simulator:
                 raise ContractError('CHARGE_IDENTITY_UNRESOLVED')
             accounts = [r[0] for r in conn.execute('SELECT alias FROM account_aliases WHERE canonical_account=? ORDER BY alias', (account[0],))]
             charges = [r[0] for r in conn.execute('SELECT alias FROM charge_aliases WHERE canonical_account=? AND canonical_charge=? ORDER BY alias', (account[0], charge[0]))]
+            payment = conn.execute('SELECT currency,refundable_minor,revision FROM payments WHERE canonical_account=? AND canonical_charge=?', (account[0], charge[0])).fetchone()
         return {'canonical_account': account[0], 'canonical_charge': charge[0], 'environment': 'simulator',
             'qualification': 'SIMULATOR', 'account_aliases': accounts, 'charge_aliases': charges,
-            'account_revision': '1', 'charge_revision': '1', 'valid_until': now_plus(600)}
+            'account_revision': '1', 'charge_revision': '1', 'valid_until': now_plus(600),
+            'eligibility': {'currency': payment[0], 'refundable_minor': payment[1], 'sequence': str(payment[2]),
+                            'complete': True, 'valid_until': now_plus(120)}}
 
     def fault(self, operation_id, mode):
         if mode not in ('refuse', 'lose_reply', 'invalid_receipt', 'normal'):
@@ -87,12 +107,25 @@ class Simulator:
             fault = conn.execute('SELECT mode FROM faults WHERE operation_id=?', (operation_id,)).fetchone()
             mode = fault[0] if fault else 'normal'
             provider_id = 'sim-' + operation_id
+            payment = None
+            existing = conn.execute('SELECT id FROM effects WHERE operation_id=?', (operation_id,)).fetchone()
+            if mode != 'refuse' and not existing and request['destination'] == 'simulator://payments/refunds':
+                payment = conn.execute('SELECT p.canonical_account,p.canonical_charge,p.currency,p.refundable_minor '
+                    'FROM payments p JOIN account_aliases a ON a.canonical_account=p.canonical_account '
+                    'JOIN charge_aliases c ON c.canonical_account=p.canonical_account AND c.canonical_charge=p.canonical_charge '
+                    'WHERE a.alias=? AND c.alias=?', (request['account'], request['body']['charge'])).fetchone()
+                if (payment is None or payment[2] != request['body']['currency']
+                        or uint63(payment[3]) < uint63(request['body']['amount_minor'])):
+                    mode = 'refuse'
             if mode != 'refuse':
                 state = 'PENDING' if request['destination'] == 'simulator://payments/refunds' else 'ACCEPTED'
                 # Deliberately count physical calls even if idempotency prevents a
                 # duplicate effect. Both counters are acceptance evidence.
-                conn.execute('INSERT OR IGNORE INTO effects(operation_id,request,provider_id,state,sequence) VALUES(?,?,?,?,1)',
-                             (operation_id, canonical(request), provider_id, state))
+                inserted = conn.execute('INSERT OR IGNORE INTO effects(operation_id,request,provider_id,state,sequence) VALUES(?,?,?,?,1)',
+                                        (operation_id, canonical(request), provider_id, state)).rowcount
+                if inserted and payment:
+                    conn.execute('UPDATE payments SET refundable_minor=?,revision=revision+1 WHERE canonical_account=? AND canonical_charge=?',
+                                 (str(uint63(payment[3]) - uint63(request['body']['amount_minor'])), payment[0], payment[1]))
         if mode == 'lose_reply':
             raise ConnectionError('Synthetic reply loss after independent effect commit')
         if mode == 'refuse':
@@ -107,10 +140,15 @@ class Simulator:
 
     def read_record(self, operation_id):
         with self.connection() as conn:
+            conn.execute('INSERT INTO reads(kind,identity) VALUES(?,?)', ('record', operation_id))
             row = conn.execute('SELECT request,provider_id,state,sequence FROM effects WHERE operation_id=?', (operation_id,)).fetchone()
         if row is None:
             return None
         return {'request_bytes': row[0], 'provider_id': row[1], 'state': row[2], 'sequence': str(row[3])}
+
+    def read_counts(self):
+        with self.connection() as conn:
+            return dict(conn.execute('SELECT kind,count(*) FROM reads GROUP BY kind'))
 
     def processing(self, operation_id, state):
         if state not in ('PENDING', 'ISSUED', 'FAILED', 'UNKNOWN'):

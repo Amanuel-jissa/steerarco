@@ -39,6 +39,7 @@ ROUTES = {
     'recovery': ('recovery_command', {'renew'}),
     'control': ('authority_control', {'workflow_role', 'membership', 'tenant_quota',
                                     'tenant_stop_release', 'account_stop_release'}),
+    'evaluation': ('evaluation_recovery_command', {'close_notice_unknown'}),
 }
 COOKIE = 'steerarco_authority'
 ITERATIONS = 600_000

@@ -41,6 +41,10 @@ class Bundles:
     def snapshot(self, identity, bundle_id):
         return self._query(identity, 'SELECT steerarco.bundle_snapshot(%s) AS result', (bundle_id,))
 
+    def recovery(self, identity, route, key, payload):
+        return self._query(identity, 'SELECT steerarco.evaluation_recovery_command(%s,%s,%s) AS result',
+                           (route, key, Jsonb(payload)))
+
     def view(self, identity, bundle_id):
         return job_view(self.snapshot(identity, bundle_id))
 
@@ -204,6 +208,41 @@ class BundleBroker:
                 observation = {**observed, 'operation_id': op['operation_id'],
                     'request_digest': op['request_digest'], 'binding': snap['bundle']['body']['context']}
                 self.execution.command(identity, 'observe', key, {'bundle_id': bundle_id, 'observation': observation})
+        return self.execution.view(identity, bundle_id)
+
+    def refresh_payment(self, identity, bundle_id, key=None):
+        snap = self.execution.snapshot(identity, bundle_id)
+        op = next(o for o in snap['operations'] if o['effect_role'] == 'refund')
+        pinned_verifier(op['manifest']['request']['verifier_digest'])
+        admission = self.execution.recovery(identity, 'payment_refresh_admit', key or str(uuid4()), {
+            'bundle_id': bundle_id, 'verifier_digest': op['manifest']['request']['verifier_digest']})
+        if admission['admitted']:
+            context = snap['bundle']['body']['context']
+            observed = self.provider.resolve(context['account'], context['charge'])
+            self.execution.record_resolution(identity, observed)
+        return self.execution.view(identity, bundle_id)
+
+    def observe_notice(self, identity, bundle_id, key=None):
+        snap = self.execution.snapshot(identity, bundle_id)
+        op = next((o for o in snap['operations'] if o['effect_role'] == 'notice'), None)
+        if op is None:
+            raise ContractError('UNSUPPORTED_EFFECT')
+        request = op['manifest']['request']
+        verifier = pinned_verifier(request['verifier_digest'])
+        key = key or str(uuid4())
+        admission = self.execution.recovery(identity, 'notice_read_admit', key,
+            {'bundle_id': bundle_id, 'verifier_digest': request['verifier_digest']})
+        if admission['admitted']:
+            try:
+                record = self.provider.read_record(op['operation_id'])
+            except (ConnectionError, TimeoutError):
+                record = None
+            if verifier.matches(request, record) and record['state'] == 'ACCEPTED':
+                self.execution.recovery(identity, 'notice_record', key, {'bundle_id': bundle_id,
+                    'operation_id': op['operation_id'], 'request_digest': op['request_digest'],
+                    'provider_id': record['provider_id'], 'verifier_digest': request['verifier_digest'],
+                    'evidence': {'state': 'ACCEPTED', 'sequence': record['sequence'],
+                                 'request_digest': op['request_digest'], 'reason': 'PINNED_MATCHED_READBACK'}})
         return self.execution.view(identity, bundle_id)
 
 

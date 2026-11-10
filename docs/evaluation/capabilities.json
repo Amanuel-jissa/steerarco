@@ -115,7 +115,13 @@
     "published_workflow_runtime": {
       "status": "PASS",
       "scope": "Published programs control actual admission and dispatch; UI/API completion follows",
-      "report": "workflow-runtime-results.json"
+      "report": "workflow-runtime-results.json",
+      "commit": "1d6440b43d6b5efb691990da1da477c8d0a11af2"
+    },
+    "qualified_recovery": {
+      "status": "PASS",
+      "scope": "Complete simulator payment predicates, bounded readback and unknown notice closure",
+      "report": "qualified-recovery-results.json"
     }
   },
   "simulator_currencies": {
@@ -141,5 +147,11 @@
     "max_observations_per_node": "32",
     "max_effects_per_job": "2",
     "max_exact_request_bytes": "8192"
+  },
+  "payment_observation": {
+    "validity_seconds": "120",
+    "complete_required": true,
+    "conflict_blocks": true,
+    "recovery_read_limit_per_family": "8"
   }
 }

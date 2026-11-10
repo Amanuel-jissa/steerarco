@@ -29,7 +29,11 @@ WIDENINGS += [('service_connection_command', route) for route in
 def test_real_api_login_cannot_widen_even_spoofing_human(env, function, route):
     ids = env['ids']
     with env['runtime_db'].connection(ids['tenant'], ids['human']) as conn:
-        with pytest.raises(psycopg.errors.RaiseException, match='AUTHORITY_SERVICE_REQUIRED'):
+        # Dedicated recovery entry has no API EXECUTE grant at all; older
+        # multiplexed entries retain the role guard for their narrowing routes.
+        denied = psycopg.errors.InsufficientPrivilege if function == 'evaluation_recovery_command' else psycopg.errors.RaiseException
+        message = 'permission denied' if function == 'evaluation_recovery_command' else 'AUTHORITY_SERVICE_REQUIRED'
+        with pytest.raises(denied, match=message):
             conn.execute(sql.SQL('SELECT steerarco.{}(%s,%s,%s)').format(sql.Identifier(function)),
                          (route, str(uuid4()), Jsonb({})))
 

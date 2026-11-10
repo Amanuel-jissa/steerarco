@@ -1,0 +1,76 @@
+{
+  "checkpoint": "qualified-recovery",
+  "status": "PASS",
+  "scope": "Complete simulator payment predicates, bounded readback and unknown notice closure",
+  "source_parent_commit": "1d6440b43d6b5efb691990da1da477c8d0a11af2",
+  "requirements": [
+    "C1",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "REQ-13",
+    "REQ-16",
+    "REQ-24",
+    "REQ-25",
+    "REQ-26"
+  ],
+  "changed_files": [
+    "db/033_qualified_recovery.sql",
+    "backend/steerarco/evaluation/simulator.py",
+    "backend/steerarco/evaluation/bundles.py",
+    "backend/steerarco/evaluation/fintech.py",
+    "backend/steerarco/authority.py",
+    "tests/integration/test_qualified_recovery.py",
+    "tests/integration/test_exact_bundles.py",
+    "tests/integration/test_authority_boundary.py"
+  ],
+  "source_sha256": {
+    "db/033_qualified_recovery.sql": "6603e77a8565e9a6c5b99d1fe682c9298defda359d4bfa9a28c1c94aec3bf57f",
+    "backend/steerarco/evaluation/simulator.py": "9df4525fe356ccd3842878d3e225d31d489bcff5218e88698283aa17e37813e1",
+    "backend/steerarco/evaluation/bundles.py": "f2342c3e331ae5a6a80cd71248248a4027c3a7eccfe62799c37ddff7c138edc1",
+    "backend/steerarco/evaluation/fintech.py": "6ca1dbc68bd1d59a5cdf86e2eed095942fec20d17c1404c6cfff2b9f50731171",
+    "backend/steerarco/authority.py": "5d57e1f08290dc1d1ad0bf5f46ab1a753661f25394ab085c00b042e10aeaf51d",
+    "tests/integration/test_qualified_recovery.py": "ba43c58a844c9731315e7adc4e6349533bf598eae70ae8a6af2e8deb3d944522",
+    "tests/integration/test_exact_bundles.py": "c7e9689950a01776de3dfe8376e33fc521ef2d2255951bae65272b60fb239683",
+    "tests/integration/test_authority_boundary.py": "1fe34eb980471c8e7bcf21c96c28d733ede995b956e6ecafa1bbf37481c77a4f"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "postgresql": "18.6",
+    "profile": "SIMULATOR",
+    "provider": "Independent durable SQLite read/mutation/effect counters"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_qualified_recovery.py tests/integration/test_workflow_runtime.py tests/integration/test_exact_bundles.py tests/integration/test_entitlement_identity.py tests/integration/test_financial_exposure.py tests/integration/test_runtime_compatibility.py tests/integration/test_authority_boundary.py tests/integration/test_intent_obligations.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/qualified-recovery/combined.xml",
+      "results": {
+        "tests": 139,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 80.289,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/qualified-recovery/combined.xml",
+      "junit_sha256": "0ec6b47d1b153cefcaf7de884b74246c75370c5c4bf3bb6888ac520a5ce0fb98"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py tests/unit/test_evaluation_money.py tests/unit/test_api_sessions.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/qualified-recovery/unit.xml",
+      "results": {
+        "tests": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 3.864,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/qualified-recovery/unit.xml",
+      "junit_sha256": "4fe7ea55e760dc19191ebec49ba766ca4a4b0e5842430d5ff6145d32bfa61222"
+    }
+  ],
+  "not_run": [
+    "v2 contracts and browser recovery journeys (following checkpoint)",
+    "External provider qualification (requires user authorization and designated test accounts)",
+    "C8 restore rehearsal (following checkpoint)",
+    "Production gate (DISABLED)"
+  ]
+}
