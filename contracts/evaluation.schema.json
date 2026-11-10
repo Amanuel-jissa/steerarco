@@ -312,10 +312,8 @@
           "$ref": "#/$defs/CaseBinding"
         },
         "workflow": {
-          "enum": [
-            "refund_only",
-            "refund_then_notice"
-          ]
+          "type": "string",
+          "pattern": "^(refund_only|refund_then_notice|published:[0-9a-f]{64})$"
         },
         "effects": {
           "type": "array",

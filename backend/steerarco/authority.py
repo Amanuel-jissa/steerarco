@@ -147,7 +147,7 @@ class Authority:
 
     def command(self, identity, area, route, key, payload):
         intent_confirmation = area == 'intent' and route == 'confirm'
-        workflow_command = area == 'workflow' and route in ('draft', 'validate', 'publish', 'layout')
+        workflow_command = area == 'workflow' and route in ('draft', 'validate', 'publish', 'layout', 'configure')
         if not (intent_confirmation or workflow_command) and (area not in ROUTES or route not in ROUTES[area][1]):
             raise ContractError('NOT_FOUND')
         if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,128}', key) or not isinstance(payload, dict):

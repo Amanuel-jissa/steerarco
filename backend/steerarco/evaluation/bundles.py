@@ -71,8 +71,7 @@ class Bundles:
 
     def prepare(self, identity, root_id, scope_id, context, workflow, key, challenge):
         validate_context(context)
-        if workflow not in ('refund_only', 'refund_then_notice'):
-            raise ContractError('UNSUPPORTED_WORKFLOW')
+        self.workflow_roles(identity, workflow)
         bundle_id = child_id(root_id, 'exact-bundle-v2')
         try:
             existing = self.snapshot(identity, bundle_id)
@@ -91,11 +90,10 @@ class Bundles:
 
     def prepare_payload(self, identity, root_id, scope_id, context, workflow, challenge):
         validate_context(context)
-        if workflow not in ('refund_only', 'refund_then_notice'):
-            raise ContractError('UNSUPPORTED_WORKFLOW')
+        roles = self.workflow_roles(identity, workflow)
         bundle_id = child_id(root_id, 'exact-bundle-v2')
         effects = []
-        for role in (['refund'] if workflow == 'refund_only' else ['refund', 'notice']):
+        for role in roles:
             request = prepare_request(root_id, context, role, self.runtime)
             raw = canonical(request)
             ref = self.store.register_bytes(identity['tenant_id'], raw, 'application/json')
@@ -112,6 +110,14 @@ class Bundles:
             'scope_id': scope_id, 'body': body, 'digest': semantic_digest('exact-bundle', body),
             'challenge_digest': hashlib.sha256(challenge.encode()).hexdigest()}
 
+    def workflow_roles(self, identity, workflow):
+        if isinstance(workflow, str) and workflow.startswith('published:'):
+            from .workflow_runtime import installed_version
+            return installed_version(self, identity, workflow)['compiled']['effect_roles']
+        if workflow not in ('refund_only', 'refund_then_notice'):
+            raise ContractError('UNSUPPORTED_WORKFLOW')
+        return ['refund'] if workflow == 'refund_only' else ['refund', 'notice']
+
     def approve(self, identity, snapshot, challenge, key):
         return self.command(identity, 'approve', key, {'bundle_id': snapshot['bundle']['bundle_id'],
             'digest': snapshot['bundle']['digest'], 'challenge_digest': hashlib.sha256(challenge.encode()).hexdigest()})
@@ -119,7 +125,10 @@ class Bundles:
     def admit(self, identity, key, payload, invocation):
         # _query returns only after a positively acknowledged COMMIT. Exceptions
         # (including a lost COMMIT reply) cannot construct or recreate a permit.
+        from .workflows import compiler_digest
+        from .blocks import REGISTRY_DIGEST
         result = self.command(identity, 'admit', key, {**payload,
+            'compiler_digest': compiler_digest(), 'registry_digest': REGISTRY_DIGEST,
             'adapter_digest': self.runtime.adapter_digest, 'verifier_digest': self.runtime.verifier_digest})
         status = result['operation']
         permit = DispatchPermit(invocation, identity['tenant_id'], status['operation_id']) if result['fresh'] is True else None
@@ -144,6 +153,14 @@ class BundleBroker:
         verifier = pinned_verifier(request['verifier_digest'])
         body = self.execution.store.read(identity['tenant_id'], op['payload_resource_id'])
         verify_request(snap['bundle']['root_id'], snap['bundle']['body']['context'], op['manifest'], body, self.execution.runtime)
+        if snap['bundle']['body']['workflow'].startswith('published:'):
+            from .workflow_runtime import installed_version
+            from .workflow_native import verify_concrete_segment
+            version = installed_version(self.execution, identity, snap['bundle']['body']['workflow'])
+            payloads = {e['role']: self.execution.store.read(identity['tenant_id'], e['payload_resource_id'])
+                        for e in snap['bundle']['body']['effects']}
+            verify_concrete_segment(version['program'], snap['workflow_run']['node_id'],
+                                    snap['bundle']['body']['context'], snap['bundle'], payloads, snap)
         invocation = object()
         request = {'bundle_id': bundle_id, 'operation_id': op['operation_id'],
             'request_digest': op['request_digest'], 'worker_id': self.worker_id}

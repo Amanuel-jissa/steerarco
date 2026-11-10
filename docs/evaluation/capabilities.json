@@ -50,7 +50,7 @@
   ],
   "basic_editor": {
     "required": true,
-    "implementation": "COMPILER_PUBLICATION_VALIDATED_UI_RUNTIME_PENDING",
+    "implementation": "COMPILER_PUBLICATION_RUNTIME_VALIDATED_UI_PENDING",
     "source": "Explicit Engineer Build Prompt scope clarification"
   },
   "evaluation_restore": {
@@ -109,7 +109,13 @@
     "immutable_publication": {
       "status": "PASS",
       "scope": "Independent human publication, revisions, immutable versions, lineage diff, layout and revocation; runtime/editor follow",
-      "report": "publication-results.json"
+      "report": "publication-results.json",
+      "commit": "c2d1e8111c270493d9d0868e3414da891cf1245b"
+    },
+    "published_workflow_runtime": {
+      "status": "PASS",
+      "scope": "Published programs control actual admission and dispatch; UI/API completion follows",
+      "report": "workflow-runtime-results.json"
     }
   },
   "simulator_currencies": {

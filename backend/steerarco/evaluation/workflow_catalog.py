@@ -24,6 +24,14 @@ def layout_schema(layout, program):
 
 
 class WorkflowCatalog(Bundles):
+    def configure(self, identity, key, payload):
+        from .workflows import compiler_digest
+        from .blocks import REGISTRY_DIGEST
+        shape(payload, ['expected_revision'])
+        uint63(payload['expected_revision'])
+        return self._query(identity, 'SELECT steerarco.workflow_configure(%s,%s) AS result',
+            (key, Jsonb({**payload, 'compiler_digest': compiler_digest(), 'registry_digest': REGISTRY_DIGEST})))
+
     def read(self, identity, kind, id_=None):
         return self._query(identity, 'SELECT steerarco.workflow_read(%s,%s) AS result', (kind, id_))
 

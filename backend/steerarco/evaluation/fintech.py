@@ -68,6 +68,11 @@ def job_view(snapshot):
     incompatible = any(o['attempt_count'] == '0' and o['state'] in ('PROPOSED', 'RESERVED') and
         (o['manifest']['request']['adapter_digest'] != runtime.get('adapter_digest') or
          o['manifest']['request']['verifier_digest'] != runtime.get('verifier_digest')) for o in effects.values())
+    run = snapshot.get('workflow_run')
+    version = snapshot.get('workflow_version') or {}
+    policy = snapshot.get('workflow_policy') or {}
+    workflow_incompatible = bool(run) and any(version.get(k) != policy.get(k) for k in ('compiler_digest', 'registry_digest'))
+    incompatible = incompatible or workflow_incompatible
     blocked = stopped or closed or incompatible or account.get('quarantined') or account.get('stopped')
     actions = ['inspect_evidence']
     if not blocked and not snapshot['approval']:
@@ -88,6 +93,20 @@ def job_view(snapshot):
         actions.append('close_unknown')
     if incompatible and all(o['attempt_count'] == '0' for o in effects.values()):
         actions.append('authorize_reprepare')
+    if run:
+        name = snapshot['workflow_node']['block']['name']
+        actions = [a for a in actions if a not in ('admit_refund', 'admit_notice')]
+        if name != 'approval.exact' or run['state'] != 'RUNNING' or version.get('revoked'):
+            actions = [a for a in actions if a not in ('approve_bundle', 'reserve_branch')]
+        if int(run['observation_reads']) >= int(snapshot['workflow_observation_limit']):
+            actions = [a for a in actions if a != 'observe_refund']
+        if run['state'] == 'RUNNING' and not blocked and not version.get('revoked'):
+            actions.append('run_workflow')
+        if (run['state'] == 'PAUSED' and snapshot['workflow_node']['config'].get('resume')
+                and int(run['observation_reads']) < int(snapshot['workflow_observation_limit'])):
+            actions.append('resume_workflow')
+        if run['state'] == 'FAILED' and goal == 'PENDING':
+            goal = 'FAILED'
     return {'schema_version': 'steerarco.job_view/2', 'job_id': snapshot['bundle']['root_id'],
         'bundle_id': snapshot['bundle']['bundle_id'], 'bundle_digest': snapshot['bundle']['digest'],
         'profile': 'SIMULATOR', 'execution': {k: o['state'] for k, o in effects.items()},
@@ -99,4 +118,7 @@ def job_view(snapshot):
         'liabilities': financial, 'budgets': snapshot['budgets'],
         'compatibility': 'REPREPARATION_REQUIRED' if incompatible else 'PINNED',
         'reprepared_as': snapshot.get('reprepared_as'),
+        'workflow': None if not run else {'run': run, 'node': snapshot['workflow_node'],
+            'version': version, 'steps': snapshot['workflow_steps'],
+            'observation_limit': snapshot['workflow_observation_limit']},
         'allowed_next_actions': actions}

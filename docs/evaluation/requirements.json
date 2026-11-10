@@ -268,7 +268,7 @@
       "title": "Restricted program, not arbitrary code",
       "case_prefix": "EVAL-REQ-10",
       "status": "PARTIAL_PASS",
-      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -292,6 +292,24 @@
           "cases": [
             "tests/unit/test_workflow_compiler.py",
             "tests/integration/test_workflow_concrete.py"
+          ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
         }
       }
@@ -301,7 +319,7 @@
       "title": "Compile and runtime checks",
       "case_prefix": "EVAL-REQ-11",
       "status": "PARTIAL_PASS",
-      "mapping": "Restricted compiler and independent static/concrete validation pass; publication, runtime and editor gates continue.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C2": {
           "status": "PASS",
@@ -326,6 +344,24 @@
             "tests/unit/test_workflow_compiler.py",
             "tests/integration/test_workflow_concrete.py"
           ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
+          ]
         }
       }
     },
@@ -334,7 +370,7 @@
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
       "status": "PARTIAL_PASS",
-      "mapping": "Independent immutable workflow publication and lineage diffs pass; runtime/editor gates continue.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C4": {
           "status": "PASS",
@@ -373,6 +409,24 @@
           "evidence": "publication-results.json",
           "cases": [
             "tests/integration/test_workflow_publication.py"
+          ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
         }
       }
@@ -533,7 +587,7 @@
       "title": "Reference journey",
       "case_prefix": "EVAL-REQ-17",
       "status": "PARTIAL_PASS",
-      "mapping": "C2 independent confirmed intent conformance passes; compiler/editor and full release gates remain separately tracked.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -570,6 +624,24 @@
             "tests/integration/test_intent_obligations.py::test_python_and_sql_catalogue_hashes_are_identical",
             "tests/integration/test_intent_obligations.py::test_missing_intent_confirmation_blocks_actual_path_and_authority_receipt_is_idempotent"
           ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
+          ]
         }
       }
     },
@@ -578,7 +650,7 @@
       "title": "Explicit transitions",
       "case_prefix": "EVAL-REQ-18",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -617,6 +689,24 @@
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
           ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
+          ]
         }
       }
     },
@@ -625,7 +715,7 @@
       "title": "No network transaction and no queue authority",
       "case_prefix": "EVAL-REQ-19",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -643,6 +733,24 @@
             "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
         }
       }
@@ -713,7 +821,7 @@
       "title": "Executable evidence policy",
       "case_prefix": "EVAL-REQ-24",
       "status": "PARTIAL_PASS",
-      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "mapping": "Published workflow runtime passes; remaining client and release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -758,6 +866,24 @@
             "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
             "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
             "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
+          ]
+        },
+        "published_workflow_runtime": {
+          "status": "PASS",
+          "evidence": "workflow-runtime-results.json",
+          "cases": [
+            "tests/integration/test_workflow_runtime.py::test_published_compositions_pause_and_resume_only_the_original_observation",
+            "tests/integration/test_workflow_runtime.py::test_customer_structural_variation_enforces_amount_guard_without_new_block_code",
+            "tests/integration/test_workflow_runtime.py::test_direct_broker_admission_cannot_skip_workflow_cursor",
+            "tests/integration/test_workflow_runtime.py::test_published_final_admission_replay_and_lost_commit_never_reissue_permit",
+            "tests/integration/test_workflow_runtime.py::test_duplicate_workflow_workers_cannot_create_another_effect",
+            "tests/integration/test_workflow_runtime.py::test_published_observations_are_bounded_and_resume_never_returns_to_mutation",
+            "tests/integration/test_workflow_runtime.py::test_revocation_and_installed_compiler_change_block_unstarted_work_but_allow_original_readback",
+            "tests/integration/test_workflow_runtime.py::test_runtime_roles_cannot_configure_or_forge_steps_and_api_resume_cannot_choose_target",
+            "tests/integration/test_workflow_runtime.py::test_step_receipt_is_status_only_and_old_revision_cannot_skip_a_barrier",
+            "tests/integration/test_workflow_runtime.py::test_unqualified_inspection_is_unknown_and_lost_read_commit_does_not_read_again",
+            "tests/integration/test_workflow_runtime.py::test_unselected_observation_branch_cannot_expand_compiled_path_budget",
+            "tests/integration/test_workflow_runtime.py::test_compiler_upgrade_before_start_and_current_approver_revocation_consume_nothing"
           ]
         }
       }
