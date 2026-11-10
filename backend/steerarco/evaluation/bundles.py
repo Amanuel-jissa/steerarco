@@ -42,6 +42,9 @@ class Bundles:
     def view(self, identity, bundle_id):
         return job_view(self.snapshot(identity, bundle_id))
 
+    def record_resolution(self, identity, observed):
+        return self._query(identity, 'SELECT steerarco.payment_resolution_record(%s) AS result', (Jsonb(observed),))
+
     def prepare(self, identity, root_id, scope_id, context, workflow, key, challenge):
         validate_context(context)
         if workflow not in ('refund_only', 'refund_then_notice'):
@@ -101,8 +104,13 @@ class BundleBroker:
         body = self.execution.store.read(identity['tenant_id'], op['payload_resource_id'])
         verify_request(snap['bundle']['root_id'], snap['bundle']['body']['context'], op['manifest'], body)
         invocation = object()
-        admission = self.execution.admit(identity, key or str(uuid4()), {'bundle_id': bundle_id,
-            'operation_id': op['operation_id'], 'request_digest': op['request_digest'], 'worker_id': self.worker_id}, invocation)
+        request = {'bundle_id': bundle_id, 'operation_id': op['operation_id'],
+            'request_digest': op['request_digest'], 'worker_id': self.worker_id}
+        if role == 'notice':
+            tokens = [t for t in snap['resume_tokens'] if t['target_operation_id'] == op['operation_id'] and t['consumed_at'] is None]
+            if tokens:
+                request['resume_token'] = tokens[0]['token_id']
+        admission = self.execution.admit(identity, key or str(uuid4()), request, invocation)
         if admission.permit is None:
             return self.execution.view(identity, bundle_id)
         # No transaction is open while the independently counted provider runs.

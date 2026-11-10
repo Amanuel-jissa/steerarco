@@ -1,0 +1,50 @@
+{
+  "checkpoint": "C5",
+  "status": "PASS",
+  "scope": "Simulator identity and scoped evidence; financial rollover follows C6",
+  "source_parent_commit": "9c39a551d97119c84472768434a1f62ec62bdb02",
+  "source_sha256": {
+    "db/026_entitlement_identity.sql": "52e74b3fa76dca1dbb63a4c92ba2407899f90f81a6e632b984643c1e409ea1b9",
+    "backend/steerarco/evaluation/bundles.py": "34f93b6f578c8cf580edf948850d9bee106f436e2ad546448cec574539acb7ec",
+    "backend/steerarco/evaluation/simulator.py": "848a465732382da31fdbb58d5d73bf2d44094fed22e7d65f17d1ca3b934c7c25",
+    "tests/integration/test_exact_bundles.py": "e581cfba174858951f3750a1ed4c75caeaa81d96b45162247155afa2e00c5241",
+    "tests/integration/test_entitlement_identity.py": "8947c161e37e5fbeaf92cd00df643186e944fc7464d76ed999539ff8a3b817ce"
+  },
+  "environment": {
+    "postgresql": "18.6 disposable local instance, max_connections=200, fsync=on, synchronous_commit=on",
+    "python": "3.12.14",
+    "provider": "Independent SQLite simulator"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_exact_bundles.py tests/integration/test_entitlement_identity.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c5/combined.xml",
+      "results": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 10.892,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c5/combined.xml",
+      "junit_sha256": "d3a0e10b0d6c1747c7d562a6ef69da1b994afe878ce15cdb3ce6c484aa0ce0cd"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c5/contracts.xml",
+      "results": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.091,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c5/contracts.xml",
+      "junit_sha256": "6b0b7f561e9404f48d2fdc428776d5661624f65326c3fbb6b5d745a3716cf0ad"
+    }
+  ],
+  "not_run": [
+    "External provider alias qualification",
+    "Actual money-window rollover (introduced at C6)",
+    "Unstarted compatibility re-preparation (C7)",
+    "Complete customer browser journeys"
+  ]
+}

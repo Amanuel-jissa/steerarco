@@ -97,15 +97,31 @@
       "id": "REQ-08",
       "title": "Durable business identity",
       "case_prefix": "EVAL-REQ-08",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C5": {
+          "status": "PASS",
+          "evidence": "C5-results.json",
+          "cases": [
+            "tests/integration/test_entitlement_identity.py::test_new_root_case_revision_amount_and_workflow_do_not_create_new_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_two_account_and_charge_aliases_race_for_one_canonical_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_unknown_and_stale_aliases_fail_before_preparation_or_admission",
+            "tests/integration/test_entitlement_identity.py::test_identity_mapping_cannot_remap_existing_alias_and_revision_changes_block",
+            "tests/integration/test_entitlement_identity.py::test_resume_token_is_bound_to_root_workflow_intent_source_and_target",
+            "tests/integration/test_entitlement_identity.py::test_repeated_issuance_does_not_mint_another_resume_token",
+            "tests/integration/test_entitlement_identity.py::test_api_role_cannot_register_aliases_with_spoofed_service_identity",
+            "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-09",
       "title": "A no-effect outcome does not silently replenish intent",
       "case_prefix": "EVAL-REQ-09",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -123,6 +139,20 @@
             "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        },
+        "C5": {
+          "status": "PASS",
+          "evidence": "C5-results.json",
+          "cases": [
+            "tests/integration/test_entitlement_identity.py::test_new_root_case_revision_amount_and_workflow_do_not_create_new_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_two_account_and_charge_aliases_race_for_one_canonical_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_unknown_and_stale_aliases_fail_before_preparation_or_admission",
+            "tests/integration/test_entitlement_identity.py::test_identity_mapping_cannot_remap_existing_alias_and_revision_changes_block",
+            "tests/integration/test_entitlement_identity.py::test_resume_token_is_bound_to_root_workflow_intent_source_and_target",
+            "tests/integration/test_entitlement_identity.py::test_repeated_issuance_does_not_mint_another_resume_token",
+            "tests/integration/test_entitlement_identity.py::test_api_role_cannot_register_aliases_with_spoofed_service_identity",
+            "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
           ]
         }
       }
@@ -376,7 +406,7 @@
       "title": "Executable evidence policy",
       "case_prefix": "EVAL-REQ-24",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C5 canonical identity and operation-scoped evidence pass in simulator; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -396,6 +426,20 @@
             "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        },
+        "C5": {
+          "status": "PASS",
+          "evidence": "C5-results.json",
+          "cases": [
+            "tests/integration/test_entitlement_identity.py::test_new_root_case_revision_amount_and_workflow_do_not_create_new_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_two_account_and_charge_aliases_race_for_one_canonical_entitlement",
+            "tests/integration/test_entitlement_identity.py::test_unknown_and_stale_aliases_fail_before_preparation_or_admission",
+            "tests/integration/test_entitlement_identity.py::test_identity_mapping_cannot_remap_existing_alias_and_revision_changes_block",
+            "tests/integration/test_entitlement_identity.py::test_resume_token_is_bound_to_root_workflow_intent_source_and_target",
+            "tests/integration/test_entitlement_identity.py::test_repeated_issuance_does_not_mint_another_resume_token",
+            "tests/integration/test_entitlement_identity.py::test_api_role_cannot_register_aliases_with_spoofed_service_identity",
+            "tests/integration/test_entitlement_identity.py::test_same_tenant_other_root_resume_token_cannot_authorize_notice"
           ]
         }
       }

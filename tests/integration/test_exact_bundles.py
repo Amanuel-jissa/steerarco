@@ -33,7 +33,7 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1'):
     with psycopg.connect(env['owner']) as conn:
         conn.execute('INSERT INTO steerarco.tenants(tenant_id,policy_epoch) VALUES(%s,1)', (tenant,))
         conn.execute('INSERT INTO steerarco.policy_versions VALUES(%s,1,%s,%s,now())',
-                     (tenant, Jsonb({'evaluation': True}), 'a' * 64))
+                     (tenant, Jsonb({'evaluation': True, 'evaluation_policy_slots': ['customer-refund']}), 'a' * 64))
         for principal, kind, role in ((human, 'HUMAN', 'owner'), (service, 'SERVICE', 'service')):
             conn.execute('INSERT INTO steerarco.memberships VALUES(%s,%s,%s,%s,%s,1,NULL)',
                 (tenant, principal, kind, role, Jsonb({'evaluation': True, 'client_ids': [c['client_id']]})))
@@ -54,6 +54,8 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1'):
     api = Bundles(env['db'], env['store'])
     execution = Bundles(env['bundle_broker_dsn'], env['store'])
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
+    provider.seed_payment(context['account'], context['charge'])
+    execution.record_resolution(s, provider.resolve(context['account'], context['charge']))
     broker = BundleBroker(execution, provider)
     challenge = new_challenge()
     snapshot = execution.prepare(s, root, scope, context, workflow, str(uuid4()), challenge)

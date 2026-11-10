@@ -67,7 +67,13 @@
     "C1": {
       "status": "PASS",
       "scope": "simulator exact-bundle runtime",
-      "report": "C1-results.json"
+      "report": "C1-results.json",
+      "commit": "9c39a551d97119c84472768434a1f62ec62bdb02"
+    },
+    "C5": {
+      "status": "PASS",
+      "scope": "simulator canonical identity and scoped evidence",
+      "report": "C5-results.json"
     }
   }
 }

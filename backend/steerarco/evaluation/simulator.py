@@ -8,6 +8,7 @@ import sqlite3
 from pathlib import Path
 
 from ..contracts import ContractError, canonical
+from ..domains.common import now_plus
 
 
 class Simulator:
@@ -18,10 +19,36 @@ class Simulator:
                 CREATE TABLE IF NOT EXISTS calls(id INTEGER PRIMARY KEY, operation_id TEXT, request BLOB);
                 CREATE TABLE IF NOT EXISTS effects(id INTEGER PRIMARY KEY, operation_id TEXT UNIQUE, request BLOB, provider_id TEXT, state TEXT, sequence INTEGER);
                 CREATE TABLE IF NOT EXISTS faults(operation_id TEXT PRIMARY KEY, mode TEXT);
+                CREATE TABLE IF NOT EXISTS account_aliases(alias TEXT PRIMARY KEY, canonical_account TEXT);
+                CREATE TABLE IF NOT EXISTS charge_aliases(canonical_account TEXT, alias TEXT, canonical_charge TEXT,
+                    PRIMARY KEY(canonical_account,alias));
             ''')
 
     def connection(self):
         return sqlite3.connect(self.path, timeout=10)
+
+    def seed_payment(self, canonical_account, canonical_charge, *, account_aliases=(), charge_aliases=()):
+        """Synthetic provider fixture setup, never a job/agent endpoint."""
+        with self.connection() as conn:
+            for alias in set(account_aliases) | {canonical_account}:
+                conn.execute('INSERT OR IGNORE INTO account_aliases VALUES(?,?)', (alias, canonical_account))
+            for alias in set(charge_aliases) | {canonical_charge}:
+                conn.execute('INSERT OR IGNORE INTO charge_aliases VALUES(?,?,?)', (canonical_account, alias, canonical_charge))
+
+    def resolve(self, account_alias, charge_alias):
+        """Connector-observed identity comes from the independent provider store."""
+        with self.connection() as conn:
+            account = conn.execute('SELECT canonical_account FROM account_aliases WHERE alias=?', (account_alias,)).fetchone()
+            if not account:
+                raise ContractError('ACCOUNT_IDENTITY_UNRESOLVED')
+            charge = conn.execute('SELECT canonical_charge FROM charge_aliases WHERE canonical_account=? AND alias=?', (account[0], charge_alias)).fetchone()
+            if not charge:
+                raise ContractError('CHARGE_IDENTITY_UNRESOLVED')
+            accounts = [r[0] for r in conn.execute('SELECT alias FROM account_aliases WHERE canonical_account=? ORDER BY alias', (account[0],))]
+            charges = [r[0] for r in conn.execute('SELECT alias FROM charge_aliases WHERE canonical_account=? AND canonical_charge=? ORDER BY alias', (account[0], charge[0]))]
+        return {'canonical_account': account[0], 'canonical_charge': charge[0], 'environment': 'simulator',
+            'qualification': 'SIMULATOR', 'account_aliases': accounts, 'charge_aliases': charges,
+            'account_revision': '1', 'charge_revision': '1', 'valid_until': now_plus(600)}
 
     def fault(self, operation_id, mode):
         if mode not in ('refuse', 'lose_reply', 'invalid_receipt', 'normal'):
