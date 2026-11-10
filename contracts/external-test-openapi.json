@@ -1,0 +1,25 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "SteerArco candidate external-test webhook ingress", "version": "1.0.0", "description": "UNQUALIFIED. Loopback qualification listener only; events are hints, not authoritative facts. No provider dispatch or automatic forwarding."},
+  "servers": [{"url": "http://127.0.0.1:8930", "description": "Explicitly started loopback qualification listener"}],
+  "paths": {
+    "/external-test/stripe/events": {
+      "post": {
+        "operationId": "recordStripeTestEventHint",
+        "description": "Verify exact raw-body HMAC and timestamp before parsing. refund.updated/refund.failed accepted; charge.refund.updated requires explicit legacy configuration. Account/test-mode binding and PostgreSQL deduplication follow. No authoritative settlement or dispatch.",
+        "parameters": [{"name": "Stripe-Signature", "in": "header", "required": true, "schema": {"type": "string", "maxLength": 2048}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "description": "Provider event envelope, at most 524288 raw bytes. Current official payload qualification is NOT_RUN; duplicate JSON keys are refused.", "required": ["id", "object", "type", "created", "livemode", "data"], "properties": {"id": {"type": "string", "pattern": "^evt_[A-Za-z0-9]{1,128}$"}, "object": {"const": "event"}, "type": {"enum": ["refund.updated", "refund.failed", "charge.refund.updated"]}, "account": {"type": "string", "pattern": "^acct_[A-Za-z0-9]{1,128}$"}, "created": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807}, "livemode": {"const": false}, "data": {"type": "object", "required": ["object"], "properties": {"object": {"type": "object", "required": ["id", "object"], "properties": {"id": {"type": "string", "pattern": "^re_[A-Za-z0-9]{1,128}$"}, "object": {"const": "refund"}}}}}}}}}},
+        "responses": {
+          "200": {"description": "Durably recorded or duplicate hint; no dispatch permit", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/EventReceipt"}}}},
+          "409": {"description": "Conflicting bytes under the same event identity", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/EventReceipt"}}}},
+          "403": {"description": "Signature, freshness, account, mode or event-policy refusal", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+          "503": {"description": "Ingress unavailable; provider retry can only deduplicate the same hint", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+        }
+      }
+    }
+  },
+  "components": {"schemas": {
+    "Error": {"type": "object", "additionalProperties": false, "required": ["code"], "properties": {"code": {"type": "string"}}},
+    "EventReceipt": {"type": "object", "additionalProperties": false, "required": ["schema_version", "event_id", "status", "profile", "dispatch_permit", "authoritative_fact"], "properties": {"schema_version": {"const": "steerarco.external_event/1"}, "event_id": {"type": "string"}, "status": {"enum": ["RECORDED", "DUPLICATE", "CONFLICT"]}, "profile": {"const": "EXTERNAL_TEST_UNQUALIFIED"}, "dispatch_permit": {"const": false}, "authoritative_fact": {"const": false}}}
+  }}
+}

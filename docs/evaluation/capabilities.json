@@ -10,9 +10,10 @@
       "real_money": false
     },
     "external_test": {
-      "implementation": "NOT_COMPLETE",
+      "implementation": "OFFLINE_CANDIDATE_CONNECTORS_AND_EVENT_INGRESS_TESTED",
       "qualification": "NOT_RUN",
-      "requires": "User authorization and designated test accounts"
+      "requires": "User authorization and designated test accounts",
+      "activation": "DISABLED_PENDING_OFFICIAL_API_AND_ACCOUNT_QUALIFICATION"
     },
     "supervised_live": {
       "implementation": "DISABLED",
@@ -151,7 +152,13 @@
     "command_receipts": {
       "status": "PASS",
       "report": "command-receipts-results.json",
-      "scope": "Status-only command references, payload/path checking in both clients, current replayed JobView"
+      "scope": "Status-only command references, payload/path checking in both clients, current replayed JobView",
+      "commit": "e0ba59d063bae010a29e4a66fb66893234352105"
+    },
+    "external_candidate": {
+      "status": "PASS",
+      "report": "external-test-results.json",
+      "scope": "Offline candidate protocol and real PG/loopback webhook ingress only; no external provider qualification or product activation"
     }
   },
   "simulator_currencies": {

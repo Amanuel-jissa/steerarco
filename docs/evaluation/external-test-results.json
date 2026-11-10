@@ -1,0 +1,68 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "base_commit": "e0ba59d063bae010a29e4a66fb66893234352105",
+  "requirements": [
+    "REQ-21",
+    "REQ-22",
+    "REQ-23",
+    "REQ-24",
+    "REQ-28"
+  ],
+  "profile": "OFFLINE_EXTERNAL_CANDIDATE",
+  "provider_qualification": "NOT_RUN",
+  "changed_files": [
+    "backend/steerarco/evaluation/external_test.py",
+    "backend/steerarco/evaluation/external_webhooks.py",
+    "contracts/external-test-openapi.json",
+    "db/038_external_event_inbox.sql",
+    "docs/evaluation/external-test.md",
+    "tests/integration/test_external_webhooks.py",
+    "tests/unit/test_external_test_connectors.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/evaluation/external_test.py": "116bccc3176abb690c6417342595c172a9c5d207d3c96ef4bdac6deb7bc9ef7c",
+    "backend/steerarco/evaluation/external_webhooks.py": "db23d5a7153b6bff1785a07e55b9d8400b4ff0b478bdd487c45204a911b242e3",
+    "contracts/external-test-openapi.json": "8cc1ef82d13fdb949c452d9c218a186ff65afd3aa87d25a3c113ac94cc619e3b",
+    "db/038_external_event_inbox.sql": "f91b255b81d648e8a6251e4b6f8ab7df6995a0dfd71d5545b8e2c15f60405321",
+    "docs/evaluation/external-test.md": "049386d0552947fd32d0a2e19d28809bd8cd9e45f2f9cd8a738c909399dd941a",
+    "tests/integration/test_external_webhooks.py": "2fa5c8d8c88db91cef27dd529ff18e5750cc4b11215fe3df12045bcdad56dea4",
+    "tests/unit/test_external_test_connectors.py": "8536d7318bc1d58dd8920c039290c3360b0c50d71a9c375227363476c403ddd3"
+  },
+  "runs": [
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_external_test_connectors.py tests/unit/test_service_adapters.py tests/unit/test_token_renewal.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/external-test-final-unit-2.xml",
+      "results": {
+        "tests": 174,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "sha256": "17d13806a82cdfcbfe0ae862bcddbd17f7641ebf5d5b425969bc269a213badae"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_external_webhooks.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/external-webhooks-final.xml",
+      "results": {
+        "tests": 11,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "sha256": "ed90ed127d3e7db579e74d58902da5072c91736a6c41922e77b3542cbe49c1f4"
+    },
+    {
+      "command": "python -m json.tool contracts/external-test-openapi.json",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "not_run": [
+    "Current official Stripe/Gmail API verification: user approval needed before provider contact.",
+    "Designated Stripe test account and Gmail test account/recipient qualification.",
+    "Protected external profile activation on product admission path: blocked pending official request/verifier qualification.",
+    "Live/production release: disabled."
+  ],
+  "network_calls": "Only loopback HTTP and disposable PostgreSQL; zero external provider calls."
+}
