@@ -73,7 +73,29 @@
     "C5": {
       "status": "PASS",
       "scope": "simulator canonical identity and scoped evidence",
-      "report": "C5-results.json"
+      "report": "C5-results.json",
+      "commit": "c542d99f2a8c3719d112d22daf9c856638b1c24b"
+    },
+    "C6": {
+      "status": "PASS",
+      "scope": "currency windows, cross-window exposure and conservative closure in simulator",
+      "report": "C6-results.json"
     }
+  },
+  "simulator_currencies": {
+    "USD": {
+      "exponent": "2"
+    },
+    "JPY": {
+      "exponent": "0"
+    },
+    "KWD": {
+      "exponent": "3"
+    }
+  },
+  "financial_windows": {
+    "timezone": "UTC",
+    "recurrence": "FIXED",
+    "new_window_requires_authority": true
   }
 }

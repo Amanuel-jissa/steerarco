@@ -15,16 +15,22 @@ from tests.integration.test_exact_bundles import setup, approve_reserve, issued
 from tests.integration.test_recovery import env, rows, sqlrun
 
 
-def new_root(env, x, **changes):
+def new_root(env, x, *, financial_window=None, **changes):
     root, scope = str(uuid4()), str(uuid4())
     context = {**x.context, **changes}
     c = deepcopy(rows(env, 'SELECT body FROM steerarco.contract_revisions WHERE tenant_id=%s AND root_id=%s',
                       (x.h['tenant_id'], x.root))[0]['body'])
     c['root_id'] = root; c['evaluation']['binding'] = context; c['scope']['evaluation_binding'] = context
+    if financial_window:
+        c['evaluation']['financial_window'] = financial_window
     env['db'].command(x.h['tenant_id'], x.h['principal_id'], 'draft', str(uuid4()), {'root_id': root, 'scope_id': scope,
         'contract': c, 'contract_digest': semantic_digest('task', c), 'budgets': c['budgets'], 'deadline': c['deadline']})
     env['db'].command(x.h['tenant_id'], x.h['principal_id'], 'confirm', str(uuid4()), {'root_id': root, 'expected_revision': '1',
         'contract_digest': semantic_digest('task', c), 'challenge_digest': hashlib.sha256(root.encode()).hexdigest()})
+    window = rows(env, "SELECT * FROM steerarco.financial_windows WHERE tenant_id=%s AND dimension_key=%s", (x.h['tenant_id'], 'scope:' + x.scope))[0]
+    x.api.configure_finance(x.h, [{'dimension_key': 'scope:' + scope, 'currency': window['currency'], 'window_id': financial_window or window['window_id'],
+        'approved': str(window['approved']), 'liability_ceiling': '100000', 'starts_at': window['starts_at'].isoformat(),
+        'ends_at': window['ends_at'].isoformat(), 'timezone': 'UTC', 'recurrence': 'FIXED'}])
     return root, scope, context
 
 

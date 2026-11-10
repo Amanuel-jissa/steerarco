@@ -189,15 +189,34 @@
       "id": "REQ-14",
       "title": "Checked quantities and currency",
       "case_prefix": "EVAL-REQ-14",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-15",
       "title": "Atomic accounting",
       "case_prefix": "EVAL-REQ-15",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -218,6 +237,23 @@
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
           ]
+        },
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
+          ]
         }
       }
     },
@@ -226,7 +262,7 @@
       "title": "Financial processing is separate from record creation",
       "case_prefix": "EVAL-REQ-16",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -246,6 +282,23 @@
             "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        },
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
           ]
         }
       }
@@ -448,22 +501,60 @@
       "id": "REQ-25",
       "title": "Stop has defined scope",
       "case_prefix": "EVAL-REQ-25",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-26",
       "title": "Closure is not factual resolution",
       "case_prefix": "EVAL-REQ-26",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "checkpoints": {
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-27",
       "title": "JobView is computed once on the server",
       "case_prefix": "EVAL-REQ-27",
       "status": "PARTIAL_PASS",
-      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -483,6 +574,23 @@
             "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
             "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
             "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        },
+        "C6": {
+          "status": "PASS",
+          "evidence": "C6-results.json",
+          "cases": [
+            "tests/integration/test_financial_exposure.py::test_worked_pending_issued_notice_trace_settles_money_separately",
+            "tests/integration/test_financial_exposure.py::test_created_then_failed_releases_only_money_and_unstarted_notice",
+            "tests/integration/test_financial_exposure.py::test_late_failure_never_credits_already_spent_money",
+            "tests/integration/test_financial_exposure.py::test_money_failure_rolls_back_all_logical_holds_and_ancestor_money",
+            "tests/integration/test_financial_exposure.py::test_unknown_stop_and_close_retain_exposure_then_block_new_window",
+            "tests/integration/test_financial_exposure.py::test_late_evidence_after_closure_resolves_liability_preserves_disposition_and_spend",
+            "tests/integration/test_financial_exposure.py::test_stale_quarantine_acknowledgment_cannot_widen_authority",
+            "tests/integration/test_financial_exposure.py::test_two_roots_compete_for_shared_money_and_liability_once",
+            "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
+            "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
+            "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
           ]
         }
       }

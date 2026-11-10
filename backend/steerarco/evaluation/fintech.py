@@ -4,6 +4,7 @@ import re
 from ..contracts import ContractError, canonical, semantic_digest, uint63
 from ..domains.common import child_id
 from .contracts import validate
+from .money import display_minor, liability
 
 CONTEXT_FIELDS = {'case_id', 'eligibility_revision', 'account', 'environment', 'charge',
                   'policy_slot', 'amount_minor', 'currency', 'contact', 'contact_revision',
@@ -15,15 +16,14 @@ ADAPTER_DIGEST = semantic_digest('adapter', {'implementation': SIMULATOR_REVISIO
 
 def validate_context(context):
     validate(context, 'CaseBinding')
-    if not isinstance(context, dict) or set(context) != CONTEXT_FIELDS:
+    if not isinstance(context, dict) or set(context) - {'fee_ceiling_minor'} != CONTEXT_FIELDS:
         raise ContractError('INVALID_CASE_BINDING')
     if any(not isinstance(v, str) or not v or len(v) > 256 or any(ord(c) < 32 for c in v)
            for v in context.values()):
         raise ContractError('INVALID_CASE_BINDING')
-    if context['environment'] != 'simulator' or context['currency'] != 'USD':
+    if context['environment'] != 'simulator':
         raise ContractError('UNQUALIFIED_PROFILE')
-    if uint63(context['amount_minor']) == 0:
-        raise ContractError('INVALID_AMOUNT')
+    liability(context)
     for field in ('eligibility_revision', 'contact_revision'):
         if uint63(context[field]) == 0:
             raise ContractError('INVALID_REVISION')
@@ -40,9 +40,9 @@ def prepare_request(root_id, context, role):
         body = {k: context[k] for k in ('charge', 'amount_minor', 'currency', 'case_id')}
     elif role == 'notice':
         account, destination = context['notification_account'], 'simulator://mail/messages'
-        amount = uint63(context['amount_minor'])
+        amount = display_minor(context['currency'], context['amount_minor'])
         body = {'to': context['contact'], 'subject': 'Refund issued for case ' + context['case_id'],
-            'text': f"Your refund of USD {amount // 100}.{amount % 100:02d} for case {context['case_id']} has been issued. "
+            'text': f"Your refund of {context['currency']} {amount} for case {context['case_id']} has been issued. "
                     'Your bank may take additional time to post the funds.'}
     else:
         raise ContractError('UNSUPPORTED_EFFECT')
@@ -66,6 +66,8 @@ def job_view(snapshot):
     effects = {o['effect_role']: o for o in snapshot['operations']}
     refund, notice = effects['refund'], effects.get('notice')
     processing = snapshot['processing']
+    financial = snapshot.get('financial', {})
+    closed = bool(financial.get('disposition'))
     acceptance = notice['state'] if notice else 'NOT_REQUIRED'
     unknown = any(o['state'] in ('ATTEMPT_STARTED', 'OUTCOME_UNKNOWN', 'CONSERVATIVE_SPENT') for o in effects.values())
     if processing['incident']:
@@ -79,26 +81,32 @@ def job_view(snapshot):
     else:
         goal = 'UNKNOWN' if unknown else 'PENDING'
     stopped = snapshot['root']['lifecycle'] == 'STOP_REQUESTED'
+    account = financial.get('account') or {}
+    blocked = stopped or closed or account.get('quarantined') or account.get('stopped')
     actions = ['inspect_evidence']
-    if not stopped and not snapshot['approval']:
+    if not blocked and not snapshot['approval']:
         actions.append('approve_bundle')
-    if not stopped and snapshot['approval'] and all(o['state'] == 'PROPOSED' for o in effects.values()):
+    if not blocked and snapshot['approval'] and all(o['state'] == 'PROPOSED' for o in effects.values()):
         actions.append('reserve_branch')
-    if not stopped and refund['state'] == 'RESERVED':
+    if not blocked and refund['state'] == 'RESERVED':
         actions.append('admit_refund')
     if refund['attempt_count'] == '1':
         actions.append('observe_refund')
-    if not stopped and not processing['incident'] and processing['state'] == 'ISSUED' and notice and notice['state'] == 'RESERVED':
+    if not blocked and not processing['incident'] and processing['state'] == 'ISSUED' and notice and notice['state'] == 'RESERVED':
         actions.append('admit_notice')
-    if not stopped:
+    if not stopped and not closed:
         actions.append('stop')
+    if account.get('quarantined'):
+        actions.append('acknowledge_quarantine')
+    if refund['state'] == 'OUTCOME_UNKNOWN' and not closed:
+        actions.append('close_unknown')
     return {'schema_version': 'steerarco.job_view/2', 'job_id': snapshot['bundle']['root_id'],
         'bundle_id': snapshot['bundle']['bundle_id'], 'bundle_digest': snapshot['bundle']['digest'],
         'profile': 'SIMULATOR', 'execution': {k: o['state'] for k, o in effects.items()},
-        'acceptance': {'refund_record': refund['state'], 'email': acceptance},
+        'acceptance': {'refund_record': 'UNKNOWN' if refund['state'] == 'CONSERVATIVE_SPENT' else refund['state'], 'email': acceptance},
         'observation': {'refund': processing['state'], 'sequence': processing['observation_sequence']},
         'financial_processing': processing['state'], 'bank_posting': 'UNOBSERVED',
         'email_delivery': 'UNOBSERVED' if notice else 'NOT_REQUIRED', 'goal': goal,
-        'disposition': 'STOPPED' if stopped else 'OPEN', 'incident': processing['incident'],
-        'liabilities': {'status': 'C6_NOT_IMPLEMENTED'}, 'budgets': snapshot['budgets'],
+        'disposition': 'CLOSED_UNCERTAIN' if closed else 'STOPPED' if stopped else 'OPEN', 'incident': processing['incident'],
+        'liabilities': financial, 'budgets': snapshot['budgets'],
         'allowed_next_actions': actions}

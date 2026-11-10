@@ -1,0 +1,66 @@
+{
+  "checkpoint": "C6",
+  "status": "PASS",
+  "source_parent_commit": "c542d99f2a8c3719d112d22daf9c856638b1c24b",
+  "source_sha256": {
+    "db/027_financial_exposure.sql": "6f1a4ac0027baef450159f0399e90a41528621d74b3516c650d0301c35f48ab2",
+    "backend/steerarco/evaluation/money.py": "d7fa87105bb76e8c3174da852bc50df2421d869085c3e712572b0556f8ff7ab6",
+    "backend/steerarco/evaluation/bundles.py": "fa438eb3b3b13d5990051fd293e92ad1d9bb30f2bf169fa649ba5084d326b8e8",
+    "backend/steerarco/evaluation/fintech.py": "49735d4e9183698aa3829f8c40eee781a12420af4b31c2a59d9609fbb267803e",
+    "backend/steerarco/evaluation/simulator.py": "c5f0c8f4819c952aea6423593ec29a3ecb348e71e0c55b364f911b5831b76fa0",
+    "contracts/evaluation.schema.json": "f39dc54d8c42d83799459f74cebe9f1ae39a7737b2df08603e16f674de75135c",
+    "tests/integration/test_exact_bundles.py": "9f03f60f27fc2bdddacfd9427d26696895cde90e2f5dfbfa1655fc38306b8278",
+    "tests/integration/test_entitlement_identity.py": "be2e6edbb859908debcff3d609ebe42f8f97cd0d1955c19cfa3aa7ca6e82dd00",
+    "tests/integration/test_financial_exposure.py": "6788ae9a52141798023bc7a7147f03b6a19c17250ea0c47e7dab52531a63a162",
+    "tests/unit/test_evaluation_money.py": "daf7b8ef3dda0916790403b1404ef2638f4c93841a4a765bcd7c3502dc8a9039"
+  },
+  "environment": {
+    "postgresql": "18.6 disposable local instance; max_connections=200, fsync=on, synchronous_commit=on",
+    "python": "3.12.14",
+    "provider": "Independent SQLite simulator, no external provider"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_exact_bundles.py tests/integration/test_entitlement_identity.py tests/integration/test_financial_exposure.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c6/combined.xml",
+      "results": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 20.67,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c6/combined.xml",
+      "junit_sha256": "36a3a7f319a9d7dfebad51bf0eb84a07de23524eb7e699b235b411a9ba026135"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py tests/unit/test_evaluation_money.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c6/contracts-money.xml",
+      "results": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.074,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c6/contracts-money.xml",
+      "junit_sha256": "60842c2c146aba7d886e9a5d62b9bde6d8cf640706b0c8e6881a0f674a6d3436"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres STEERARCO_EVIDENCE_DIR=/workspace/steerarco-evaluation-evidence/c6/ledger PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c6/integration.xml",
+      "results": {
+        "tests": 228,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 271.957,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c6/integration.xml",
+      "junit_sha256": "c43a6907ac37b5f8fcb4fa8b86438e49232b6f37f7b449cf0100a750f6dc7ea1"
+    }
+  ],
+  "not_run": [
+    "External provider monetary/fee qualification",
+    "Browser recovery journeys",
+    "C4 independent authority origin and SQL role",
+    "Production restore/fencing qualification"
+  ]
+}

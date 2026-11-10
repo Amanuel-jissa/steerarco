@@ -96,7 +96,8 @@ class Simulator:
         if row[0] != canonical(request):
             raise ContractError('OBSERVATION_BINDING_MISMATCH')
         return {'provider_id': row[1], 'state': row[2], 'sequence': str(row[3]),
-                'event_id': row[1] + ':' + str(row[3])}
+                'event_id': row[1] + ':' + str(row[3]), 'fee_minor': '0',
+                'no_remaining_liability': row[2] == 'FAILED'}
 
     def counts(self, operation_id=None):
         with self.connection() as conn:

@@ -45,6 +45,9 @@ class Bundles:
     def record_resolution(self, identity, observed):
         return self._query(identity, 'SELECT steerarco.payment_resolution_record(%s) AS result', (Jsonb(observed),))
 
+    def configure_finance(self, identity, limits):
+        return self._query(identity, 'SELECT steerarco.financial_configure(%s) AS result', (Jsonb({'limits': limits}),))
+
     def prepare(self, identity, root_id, scope_id, context, workflow, key, challenge):
         validate_context(context)
         if workflow not in ('refund_only', 'refund_then_notice'):

@@ -19,16 +19,18 @@ from steerarco.evaluation.simulator import Simulator
 from tests.integration.test_recovery import env, ledger, rows, sqlrun
 
 
-def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1'):
+def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1', context_updates=None,
+          financial_cap='100000', liability_ceiling='100000', delegated=False):
     tenant, human, service, root, scope = [str(uuid4()) for _ in range(5)]
     context = {'case_id': 'case-' + root, 'eligibility_revision': '1', 'account': 'sim-account',
         'environment': 'simulator', 'charge': 'charge-' + root, 'policy_slot': 'customer-refund',
         'amount_minor': '5000', 'currency': 'USD', 'contact': 'customer@example.invalid',
         'contact_revision': '1', 'notification_account': 'sim-mail-account'}
+    context.update(context_updates or {})
     c = {'schema_version': 'steerarco.evaluation_contract/2', 'tenant_id': tenant,
         'root_id': root, 'owner_id': human, 'client_id': str(uuid4()), 'deadline': now_plus(3600),
-        'scope': {'evaluation_binding': context}, 'evaluation': {'binding': context},
-        'limits': {'max_nodes': '128'}, 'budgets': {'write_ops': '2', 'read_calls': '10',
+        'scope': {'evaluation_binding': context}, 'evaluation': {'binding': context, 'financial_window': 'window-1'},
+        'limits': {'max_nodes': '128', 'max_depth': '4', 'max_leaves': '16'}, 'budgets': {'write_ops': '2', 'read_calls': '10',
             'attempt_calls': '12', 'app_egress_bytes': '20000', 'send_ops': send_cap}}
     with psycopg.connect(env['owner']) as conn:
         conn.execute('INSERT INTO steerarco.tenants(tenant_id,policy_epoch) VALUES(%s,1)', (tenant,))
@@ -51,16 +53,26 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1'):
         'contract': c, 'contract_digest': semantic_digest('task', c), 'budgets': c['budgets'], 'deadline': c['deadline']})
     env['db'].command(tenant, human, 'confirm', str(uuid4()), {'root_id': root, 'expected_revision': '1',
         'contract_digest': semantic_digest('task', c), 'challenge_digest': 'a' * 64})
+    root_scope = scope
+    if delegated:
+        scope = str(uuid4())
+        env['db'].command(tenant, human, 'delegate', str(uuid4()), {'root_id': root, 'scope_id': scope,
+            'parent_scope_id': root_scope, 'principal_id': human, 'scope': c['scope'], 'budgets': c['budgets']})
     api = Bundles(env['db'], env['store'])
     execution = Bundles(env['bundle_broker_dsn'], env['store'])
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
     provider.seed_payment(context['account'], context['charge'])
     execution.record_resolution(s, provider.resolve(context['account'], context['charge']))
+    start, end = now_plus(-3600), now_plus(3600)
+    dimensions = {'tenant', 'account:simulator:sim-account', 'scope:' + scope, 'scope:' + root_scope}
+    api.configure_finance(h, [{'dimension_key': dimension, 'currency': context['currency'], 'window_id': 'window-1',
+        'approved': financial_cap, 'liability_ceiling': liability_ceiling, 'starts_at': start, 'ends_at': end,
+        'timezone': 'UTC', 'recurrence': 'FIXED'} for dimension in sorted(dimensions)])
     broker = BundleBroker(execution, provider)
     challenge = new_challenge()
     snapshot = execution.prepare(s, root, scope, context, workflow, str(uuid4()), challenge)
     return SimpleNamespace(api=api, execution=execution, broker=broker, provider=provider, h=h, s=s,
-        root=root, scope=scope, context=context, snapshot=snapshot, challenge=challenge,
+        root=root, scope=scope, root_scope=root_scope, context=context, snapshot=snapshot, challenge=challenge,
         bundle=snapshot['bundle']['bundle_id'], refund=snapshot['operations'][0]['operation_id'],
         notice=snapshot['operations'][1]['operation_id'] if len(snapshot['operations']) == 2 else None)
 
@@ -163,7 +175,8 @@ def test_wrong_operation_observation_cannot_unlock_notice(env, tmp_path):
     x = setup(env, tmp_path); approve_reserve(x); x.broker.dispatch(x.s, x.bundle, 'refund')
     op = x.snapshot['operations'][0]
     obs = {'provider_id': 'sim-' + x.refund, 'state': 'ISSUED', 'sequence': '2', 'event_id': 'wrong',
-        'operation_id': x.notice, 'binding': x.context, 'request_digest': op['request_digest']}
+        'operation_id': x.notice, 'binding': x.context, 'request_digest': op['request_digest'],
+        'fee_minor': '0', 'no_remaining_liability': False}
     with pytest.raises(KernelError, match='OBSERVATION_BINDING_MISMATCH'):
         x.execution.command(x.s, 'observe', str(uuid4()), {'bundle_id': x.bundle, 'observation': obs})
     with pytest.raises(KernelError, match='ISSUANCE_REQUIRED'):
@@ -238,7 +251,7 @@ def test_lost_refund_reply_reconciles_original_effect_without_another_call(env, 
     assert reconciled['execution']['refund'] == 'SUCCEEDED' and reconciled['financial_processing'] == 'PENDING'
     assert ledger(env, x.scope, 'write_ops')['spent'] == 1
     assert x.provider.counts() == {'calls': 1, 'effects': 1}
-    with pytest.raises(KernelError, match='ISSUANCE_REQUIRED'):
+    with pytest.raises(KernelError, match='ACCOUNT_QUARANTINED_OR_STOPPED'):
         rebuilt.dispatch(x.s, x.bundle, 'notice')
 
 
