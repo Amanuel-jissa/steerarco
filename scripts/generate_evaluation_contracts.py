@@ -219,6 +219,14 @@ def schema():
     d['SimulatorStats'] = obj({'schema_version':{'const':'steerarco.simulator/2'},'profile':{'const':'SIMULATOR'},
         'physical_mutations':obj({'calls':ref('Quantity'),'effects':ref('Quantity')}),
         'reads':{'type':'object','additionalProperties':ref('Quantity')},'external_test':{'const':'NOT_QUALIFIED'},'production':{'const':'DISABLED'}})
+    d['CommandReceipt']=obj({'schema_version':{'const':'steerarco.command_receipt/2'},'command_id':ref('Digest'),
+        'command':{'type':'string','pattern':'^/v2/evaluation/'},'request_digest':ref('Digest'),
+        'result_kind':{'const':'CURRENT_STATUS'},'dispatch_permit':{'const':False}})
+    for name in ('JobRecord','ProposalRecord','DraftRecord','VersionRecord','ValidationReport','AdminResponse',
+                 'FixtureReceipt','EnrollmentRecord','ConnectedAgent'):
+        # Shared GET shapes do not require a receipt. OpenAPI requires it on
+        # successful v2 command responses, and both clients check it on POST.
+        d[name]['properties']['command_receipt']=ref('CommandReceipt')
     return {'$schema':'https://json-schema.org/draft/2020-12/schema',
             '$id':'https://steerarco.local/contracts/evaluation-api.schema.json','$defs':d}
 

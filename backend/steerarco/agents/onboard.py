@@ -22,7 +22,7 @@ from uuid import UUID
 from .client import GovernanceError, NoRedirect, endpoint_url, json_object
 
 MAX_BYTES = 1_048_576
-VERSION = '0.5.0'
+VERSION = '0.6.0'
 START = '# BEGIN STEERARCO MANAGED MCP v1'
 END = '# END STEERARCO MANAGED MCP v1'
 

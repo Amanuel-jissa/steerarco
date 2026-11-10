@@ -1,5 +1,5 @@
 import './evaluation.css';
-import { strictParse } from './contracts';
+import { strictParse,digest as wireDigest } from './contracts';
 import { validateEvaluation } from './evaluation-contracts';
 import type { JobRecord, JobView, ExactReview, CaseOption, VersionRecord, WorkflowProgram, Session, AdminResponse } from './evaluation-types';
 
@@ -71,6 +71,10 @@ async function request<T=any>(path:string,payload?:any,definition?:string,key?:s
   if(!response.ok){if(value.view&&active)active={...active,view:validateEvaluation<JobView>(value.view,'JobView')};
     if(response.status===503&&pending)uncertain=pending;
     throw Error((value.code||'REQUEST_REFUSED')+': '+(value.message||'Refresh current state.'));}
+  if(mutation&&path.startsWith(base+'/')){
+    const receipt=validateEvaluation<any>(value.command_receipt,'CommandReceipt');
+    if(receipt.command!==path||receipt.request_digest!==await wireDigest('evaluation-wire-request',payload))throw Error('COMMAND_RECEIPT_MISMATCH');
+  }
   if(pending)uncertain=null;
   return definition?validateEvaluation<T>(value,definition):value;
 }
@@ -109,6 +113,7 @@ function activeHeader() {
   if(!active)return;
   main.append(box('row spread',badge(active.job.case_id),button('Refresh job status',async()=>{await refreshJob();await render();})));
   main.append(details([['Job identifier',active.job.root_id],['Published workflow',active.job.workflow_digest]]));
+  if(active.command_receipt)main.append(details([['Command receipt',active.command_receipt.command_id]]));
   if(uncertain)main.append(box('callout danger',paragraph('A reply was unavailable. No result should be inferred.'),
     button('Repeat identical request',async()=>{const p=uncertain!;await request(p.path,p.payload,undefined,p.key);await refreshJob();await render();})));
 }

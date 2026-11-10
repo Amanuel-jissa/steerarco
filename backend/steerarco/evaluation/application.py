@@ -10,7 +10,7 @@ from uuid import UUID
 
 from psycopg.types.json import Jsonb
 
-from ..contracts import ContractError
+from ..contracts import ContractError,digest,semantic_digest
 from .api_contracts import validate
 from .blocks import PALETTE, REGISTRY_DIGEST, template
 from .bundles import Bundles
@@ -96,6 +96,19 @@ class EvaluationApplication:
 
     def mutate(self, actor, path, key, payload):
         command_key(key)
+        result=self._mutate(actor,path,key,payload)
+        request_digest=digest('evaluation-wire-request',payload)
+        receipt=validate({'schema_version':'steerarco.command_receipt/2',
+            'command_id':semantic_digest('evaluation-wire-receipt',{'tenant_id':actor['tenant_id'],
+                'principal_id':actor['principal_id'],'command':path,'key':key,'request_digest':request_digest}),
+            'command':path,'request_digest':request_digest,'result_kind':'CURRENT_STATUS','dispatch_permit':False},'CommandReceipt')
+        # A reference to the acknowledged command, never a dispatch capability.
+        # Domain receipts remain durable in SQL; replay still runs the domain's
+        # status-only path and returns current JobView. No result is manufactured
+        # when an underlying COMMIT or broker reply is unavailable.
+        return {**result,'command_receipt':receipt}
+
+    def _mutate(self, actor, path, key, payload):
         if path == '/v2/evaluation/proposals':
             validate(payload, 'Nomination')
             return validate(self.query(actor, 'evaluation_nominate', key, Jsonb(payload)),'ProposalRecord')

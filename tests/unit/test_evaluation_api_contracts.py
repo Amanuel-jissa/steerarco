@@ -39,3 +39,24 @@ def test_exact_approval_wire_requires_digest_challenge_and_current_view_revision
         with pytest.raises(ContractError): validate(bad,'ApproveBundle')
     with pytest.raises(ContractError): validate({**p,'expected_view_revision':'01'},'ApproveBundle')
     with pytest.raises(ContractError): strict_loads('{"digest":"a","digest":"b"}')
+
+
+@pytest.mark.parametrize('mutation', ['grant','path','payload','missing'])
+def test_sdk_refuses_a_receipt_for_different_content_or_an_authority_claim(monkeypatch,mutation):
+    from steerarco.agents.client import EvaluationClient,GovernanceError
+    from steerarco.contracts import digest
+    payload={'case_id':'synthetic-€','workflow_digest':'a'*64,'note':'untrusted note'}
+    receipt={'schema_version':'steerarco.command_receipt/2','command_id':'b'*64,
+        'request_digest':digest('evaluation-wire-request',payload),'command':'/v2/evaluation/proposals',
+        'result_kind':'CURRENT_STATUS','dispatch_permit':False}
+    result={'tenant_id':VIEWS[0]['job_id'],'proposal_id':VIEWS[0]['job_id'],'actor_id':VIEWS[0]['job_id'],
+        'case_id':payload['case_id'],'workflow_digest':'a'*64,'note':payload['note'],'root_id':None,
+        'created_at':'2026-11-10T00:00:00Z','command_receipt':receipt}
+    client=EvaluationClient('http://127.0.0.1:8900','synthetic-token')
+    monkeypatch.setattr(client.http,'request',lambda *a,**kw:result)
+    assert client.propose(payload['case_id'],payload['workflow_digest'],payload['note'],key='synthetic')==result
+    if mutation=='grant':receipt['dispatch_permit']=True
+    elif mutation=='path':receipt['command']='/v2/evaluation/jobs'
+    elif mutation=='payload':receipt['request_digest']='0'*64
+    else:result.pop('command_receipt')
+    with pytest.raises(GovernanceError):client.propose(payload['case_id'],payload['workflow_digest'],payload['note'],key='synthetic')

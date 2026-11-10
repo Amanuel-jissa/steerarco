@@ -145,7 +145,13 @@
     "payment_freshness": {
       "status": "PASS",
       "report": "payment-freshness-results.json",
-      "scope": "Source time, 30-second default, policy cap, actual admission and delayed browser review"
+      "scope": "Source time, 30-second default, policy cap, actual admission and delayed browser review",
+      "commit": "de7ba45d077ecc7bcd92975079f0a04d3e38c885"
+    },
+    "command_receipts": {
+      "status": "PASS",
+      "report": "command-receipts-results.json",
+      "scope": "Status-only command references, payload/path checking in both clients, current replayed JobView"
     }
   },
   "simulator_currencies": {

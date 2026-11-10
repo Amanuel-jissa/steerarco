@@ -597,7 +597,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -789,7 +804,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProposalRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ProposalRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1282,7 +1312,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1479,7 +1524,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminResponse"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/AdminResponse"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1592,7 +1652,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FixtureReceipt"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/FixtureReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1705,7 +1780,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FixtureReceipt"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/FixtureReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1818,7 +1908,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FixtureReceipt"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/FixtureReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1931,7 +2036,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FixtureReceipt"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/FixtureReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2044,7 +2164,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FixtureReceipt"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/FixtureReceipt"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2159,7 +2294,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2274,7 +2424,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2389,7 +2554,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2504,7 +2684,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2619,7 +2814,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2734,7 +2944,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2849,7 +3074,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -2970,7 +3210,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3091,7 +3346,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3212,7 +3482,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3333,7 +3618,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3454,7 +3754,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3575,7 +3890,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3696,7 +4026,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -3817,7 +4162,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JobRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JobRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4377,7 +4737,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DraftRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/DraftRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4490,7 +4865,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationReport"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationReport"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4603,7 +4993,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationReport"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationReport"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4716,7 +5121,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VersionRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/VersionRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4829,7 +5249,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VersionRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/VersionRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -4942,7 +5377,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VersionRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/VersionRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5055,7 +5505,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5168,7 +5633,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5281,7 +5761,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5394,7 +5889,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5507,7 +6017,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5620,7 +6145,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/JsonValue"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JsonValue"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5733,7 +6273,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnrollmentRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/EnrollmentRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5947,7 +6502,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnrollmentRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/EnrollmentRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -6152,7 +6722,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConnectedAgent"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ConnectedAgent"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -6273,7 +6858,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ConnectedAgent"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ConnectedAgent"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -6394,7 +6994,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnrollmentRecord"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/EnrollmentRecord"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "command_receipt"
+                      ],
+                      "properties": {
+                        "command_receipt": {
+                          "$ref": "#/components/schemas/CommandReceipt"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -8912,6 +9527,9 @@
                 "type": "null"
               }
             ]
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -9330,6 +9948,9 @@
                 "type": "null"
               }
             ]
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -9377,6 +9998,9 @@
           },
           "updated_at": {
             "$ref": "#/components/schemas/Timestamp"
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -9596,6 +10220,9 @@
                 "type": "null"
               }
             ]
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -9692,6 +10319,9 @@
                 }
               }
             }
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -10007,6 +10637,9 @@
                 "$ref": "#/components/schemas/Quantity"
               }
             }
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -10439,6 +11072,9 @@
                 "const": "sha256-pinned-zipapp"
               }
             }
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -10515,6 +11151,9 @@
           },
           "isolation": {
             "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -10800,6 +11439,9 @@
           },
           "status_only": {
             "type": "boolean"
+          },
+          "command_receipt": {
+            "$ref": "#/components/schemas/CommandReceipt"
           }
         }
       },
@@ -10848,6 +11490,39 @@
           },
           "production": {
             "const": "DISABLED"
+          }
+        }
+      },
+      "CommandReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "command_id",
+          "command",
+          "request_digest",
+          "result_kind",
+          "dispatch_permit"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "steerarco.command_receipt/2"
+          },
+          "command_id": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "command": {
+            "type": "string",
+            "pattern": "^/v2/evaluation/"
+          },
+          "request_digest": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "result_kind": {
+            "const": "CURRENT_STATUS"
+          },
+          "dispatch_permit": {
+            "const": false
           }
         }
       }

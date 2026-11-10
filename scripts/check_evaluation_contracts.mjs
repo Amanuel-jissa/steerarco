@@ -26,4 +26,8 @@ for(const raw of ['{"view_revision":"1","view_revision":"2"}','{"amount_minor":1
 const approval={bundle_id:views[0].bundle_id,digest:views[0].bundle_digest,challenge_digest:'a'.repeat(64),expected_view_revision:views[0].view_revision};
 check(contract.validateEvaluation(approval,'ApproveBundle').expected_view_revision===views[0].view_revision,'expected revision required');
 rejects(()=>contract.validateEvaluation({...approval,expected_view_revision:'-1'},'ApproveBundle'),'invalid revision');
+const receipt={schema_version:'steerarco.command_receipt/2',command_id:'a'.repeat(64),request_digest:'b'.repeat(64),command:'/v2/evaluation/proposals',result_kind:'CURRENT_STATUS',dispatch_permit:false};
+check(contract.validateEvaluation(receipt,'CommandReceipt').dispatch_permit===false,'receipt is data only');
+rejects(()=>contract.validateEvaluation({...receipt,dispatch_permit:true},'CommandReceipt'),'receipt cannot grant a permit');
+rejects(()=>contract.validateEvaluation({...receipt,authority:true},'CommandReceipt'),'receipt cannot smuggle authority');
 console.log(JSON.stringify({status:'PASS',runtime:process.version,server_views:views.length,assertions,implementation:'client/src/evaluation-contracts.ts'}));

@@ -2240,6 +2240,9 @@
               "type": "null"
             }
           ]
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -2658,6 +2661,9 @@
               "type": "null"
             }
           ]
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -2705,6 +2711,9 @@
         },
         "updated_at": {
           "$ref": "#/$defs/Timestamp"
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -2924,6 +2933,9 @@
               "type": "null"
             }
           ]
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -3020,6 +3032,9 @@
               }
             }
           }
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -3335,6 +3350,9 @@
               "$ref": "#/$defs/Quantity"
             }
           }
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -3767,6 +3785,9 @@
               "const": "sha256-pinned-zipapp"
             }
           }
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -3843,6 +3864,9 @@
         },
         "isolation": {
           "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -4128,6 +4152,9 @@
         },
         "status_only": {
           "type": "boolean"
+        },
+        "command_receipt": {
+          "$ref": "#/$defs/CommandReceipt"
         }
       }
     },
@@ -4176,6 +4203,39 @@
         },
         "production": {
           "const": "DISABLED"
+        }
+      }
+    },
+    "CommandReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "command_id",
+        "command",
+        "request_digest",
+        "result_kind",
+        "dispatch_permit"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.command_receipt/2"
+        },
+        "command_id": {
+          "$ref": "#/$defs/Digest"
+        },
+        "command": {
+          "type": "string",
+          "pattern": "^/v2/evaluation/"
+        },
+        "request_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "result_kind": {
+          "const": "CURRENT_STATUS"
+        },
+        "dispatch_permit": {
+          "const": false
         }
       }
     }

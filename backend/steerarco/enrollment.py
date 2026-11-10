@@ -18,7 +18,7 @@ from .agents.client import endpoint_url
 from .contracts import ContractError
 from .database import wire
 
-ARTIFACT_VERSION = '0.5.0'
+ARTIFACT_VERSION = '0.6.0'
 # The pairing command runs under the newest Python 3.12+ on PATH. A bare
 # `python3` is often an older system or Anaconda interpreter on a Mac; the
 # installed MCP entry then pointed at that interpreter. Extra arguments after

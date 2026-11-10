@@ -27,6 +27,9 @@ def generate():
             'description':description or 'Current SQL membership and policy apply. Receipt replay returns status and grants no dispatch permit.',
             'security':security,'parameters':parameters,'responses':{'200':{'description':'Current result','content':content(response)},**errors}}
         if request: value['requestBody']={'required':True,'content':content(request)}
+        if method=='post' and path.startswith('/v2/evaluation/'):
+            value['responses']['200']['content']['application/json']['schema']={'allOf':[ref(response),
+                {'type':'object','required':['command_receipt'],'properties':{'command_receipt':ref('CommandReceipt')}}]}
         paths.setdefault(path,{})[method]=value
     base='/v2/evaluation'
     endpoint('/authority/login','post','LoginResponse','Login',human=True,public=True,idempotent=False)

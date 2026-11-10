@@ -87,7 +87,11 @@ def test_application_compositions_exact_review_and_replay_return_current_status(
     completed=action(x,job,'resume_workflow')
     assert completed['view']['goal']=='SATISFIED'
     counts=x.provider.counts(); reads=x.provider.read_counts()
-    assert action(x,job,'run_workflow',key=runkey)==completed
+    replay=action(x,job,'run_workflow',key=runkey)
+    assert replay['view']==completed['view'] and replay['job']==completed['job']
+    assert replay['command_receipt']==job['command_receipt']
+    assert replay['command_receipt']['dispatch_permit'] is False
+    assert replay['command_receipt']!=completed['command_receipt']
     assert x.provider.counts()==counts and x.provider.read_counts()==reads
     assert counts['calls']==(1 if workflow=='refund_only' else 2)
 

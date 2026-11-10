@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ipaddress
+import hashlib
 import json
 import re
 import time
@@ -201,7 +202,17 @@ class EvaluationClient:
     def propose(self, case_id, workflow_digest, note='', *, key):
         from .evaluation_wire import validate
         payload=validate({'case_id':case_id,'workflow_digest':workflow_digest,'note':note},'Nomination')
-        return self.http.request('POST','/v2/evaluation/proposals',payload,key=key)
+        return self._command('/v2/evaluation/proposals',payload,key,'ProposalRecord')
+
+    def _command(self,path,payload,key,definition):
+        from .evaluation_wire import validate
+        result=validate(self.http.request('POST',path,payload,key=key),definition)
+        receipt=validate(result.get('command_receipt'),'CommandReceipt')
+        request_digest=hashlib.sha256(b'steerarco:evaluation-wire-request:1\n'+
+            json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+        if receipt['command']!=path or receipt['request_digest']!=request_digest:
+            raise GovernanceError('COMMAND_RECEIPT_MISMATCH')
+        return result
 
     def proposals(self):
         return self.http.request('GET','/v2/evaluation/proposals')
@@ -225,4 +236,4 @@ class EvaluationClient:
             payload=validate({'expected_view_revision':expected_view_revision},'JobAction')
         elif expected_view_revision is not None:
             raise GovernanceError('INVALID_TOOL_ARGUMENTS')
-        return validate(self.http.request('POST','/v2/evaluation/jobs/'+resource_id(root_id)+'/actions/'+action,payload,key=key),'JobRecord')
+        return self._command('/v2/evaluation/jobs/'+resource_id(root_id)+'/actions/'+action,payload,key,'JobRecord')
