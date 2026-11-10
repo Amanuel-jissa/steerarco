@@ -1,0 +1,159 @@
+{
+  "checkpoint": "application-api",
+  "status": "PASS",
+  "source_parent_commit": "44ed5fb97747f0ea56f62658f88ff048046471ca",
+  "requirements": [
+    "C2",
+    "C3",
+    "C4",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-07",
+    "REQ-12",
+    "REQ-18",
+    "REQ-23",
+    "REQ-27",
+    "REQ-28",
+    "REQ-29",
+    "REQ-30"
+  ],
+  "changed_files": [
+    "backend/steerarco/agents/__init__.py",
+    "backend/steerarco/agents/client.py",
+    "backend/steerarco/agents/mcp.py",
+    "backend/steerarco/agents/onboard.py",
+    "backend/steerarco/authority.py",
+    "backend/steerarco/enrollment.py",
+    "client/src/evaluation-schema.ts",
+    "client/src/evaluation-types.ts",
+    "contracts/evaluation-api.schema.json",
+    "scripts/generate_evaluation_contracts.py",
+    "tests/unit/test_enrollment_clients.py",
+    "tests/unit/test_evaluation_api_contracts.py",
+    "backend/steerarco/agents/evaluation_schema.py",
+    "backend/steerarco/agents/evaluation_wire.py",
+    "backend/steerarco/evaluation/application.py",
+    "backend/steerarco/evaluation/bootstrap.py",
+    "backend/steerarco/evaluation/broker_service.py",
+    "backend/steerarco/evaluation/server.py",
+    "contracts/evaluation-openapi.json",
+    "db/035_evaluation_application.sql",
+    "scripts/generate_evaluation_openapi.py",
+    "tests/integration/test_evaluation_application.py",
+    "tests/integration/test_evaluation_http.py"
+  ],
+  "source_sha256": {
+    "backend/steerarco/agents/__init__.py": "750a5de455fe5f85950bd2711dd9ef47c0a7bdfcb30db18ea88cd0616ad9f7cc",
+    "backend/steerarco/agents/client.py": "617eca9786d0e0250156b7d15cd852590c50ff1709a75417ce8c811b5dec7d4c",
+    "backend/steerarco/agents/mcp.py": "4bd2ee9171901ceada3cb5043a74cc99a28e8495d483afcfa31aa5a087840dac",
+    "backend/steerarco/agents/onboard.py": "d24073598734f26a816824498fb69cef0f58fe95ecc9d2b516fa2f1b14ebfc7b",
+    "backend/steerarco/authority.py": "ae484e82b42ddd2de05bdae1579ad1935ad3ea4000b02620e43beb87942bb0f3",
+    "backend/steerarco/enrollment.py": "8b28c46d212cfe9c7907bc152e07cc62757d7929a0c46910da960a7d6726401d",
+    "client/src/evaluation-schema.ts": "262faf6cce48fccfebd6ba4fea779ccf0118c8636d6f434a209b7befde59b9e5",
+    "client/src/evaluation-types.ts": "054e577c7fb3279ac2d744ac9b56f8f51c1c3c9702d0d0c8d7505a89780a4582",
+    "contracts/evaluation-api.schema.json": "6831359da8c578153fba2e9ca8881b1e70969f0ca4b04a74666f0f152e7856b6",
+    "scripts/generate_evaluation_contracts.py": "b2033040cb4dea919bf4f02e09cf44d644e81a2778340cef53c3954203639a72",
+    "tests/unit/test_enrollment_clients.py": "2162cd72504232be378e076b231d036ea31fd44f6bd229556deba15322c7c0cc",
+    "tests/unit/test_evaluation_api_contracts.py": "aca82a8406fde2e69d4d01237c196e65d905392e4777b520e7166237ab27cf61",
+    "backend/steerarco/agents/evaluation_schema.py": "47d5aa081f2a07c3a7f761c6246f3ad5bba67186fb73c32f7db5324b6339ab42",
+    "backend/steerarco/agents/evaluation_wire.py": "879cf7a9e5d199c641919f41c11162c82eee4c9064b1f6d361b34fca39ec59f5",
+    "backend/steerarco/evaluation/application.py": "e1f003aea14160bacd8cec14baf58ce014e649f17f4a000f770dfdfc919820d3",
+    "backend/steerarco/evaluation/bootstrap.py": "9faa16448fd65d75e5ec448a5a218533aa2404e4ae48fb37755a9efa4d2bebb6",
+    "backend/steerarco/evaluation/broker_service.py": "09b95efa6d7b074924877b1df846f11b033749b12684e2154c89335e6f17cf18",
+    "backend/steerarco/evaluation/server.py": "f0b5c9fa9f2fd927f07fcae31a2d296c96955be11dbdf788045ca29dc12e4bf9",
+    "contracts/evaluation-openapi.json": "972c801cf271a6936e9415483002457b2750c0170e2bf0d47eb37b7feecbc26d",
+    "db/035_evaluation_application.sql": "12a46bed334877be34e03a073277d74f098e97252c08845d19f8431745433003",
+    "scripts/generate_evaluation_openapi.py": "c0a1567c329397ecf5a42d5ae1f90a4e7a98548a1a845433062f4095cd62f0d3",
+    "tests/integration/test_evaluation_application.py": "3cba2d36db1e5f021378c5dea5771d70c66e0fe7e881b71a0954b9854759991d",
+    "tests/integration/test_evaluation_http.py": "04010e80555da4b007d207db2b5d7c71dc24a3296be97dfab2c03504eb22ad1c"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_evaluation_application.py tests/integration/test_evaluation_http.py tests/integration/test_authority_boundary.py tests/integration/test_job_projection.py tests/integration/test_workflow_runtime.py tests/integration/test_workflow_publication.py tests/integration/test_enrollment.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/application/combined.xml",
+      "results": {
+        "tests": 108,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 83.941,
+      "junit_sha256": "e0bb44fae2fccbdae8676598639d50a509b590951b1814c04b0d1e6e0295d5b7"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_evaluation_application.py tests/integration/test_evaluation_http.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/application/final-http.xml",
+      "results": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 24.944,
+      "junit_sha256": "31fe052dccf81825abecbbad55a57f4e80ffe427322fbdffdf1693ca9d89da97"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_agent_clients.py tests/unit/test_enrollment_clients.py tests/unit/test_evaluation_api_contracts.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/application/unit.xml",
+      "results": {
+        "tests": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 9.095,
+      "junit_sha256": "9c88eef9e578e7b47ef71ad3de5e6daedc533f64afad85612e973b2954a5a369"
+    },
+    {
+      "command": "node scripts/check_evaluation_contracts.mjs",
+      "result": "PASS: 46 assertions over 5 actual PostgreSQL views"
+    },
+    {
+      "command": "npm --prefix client run build",
+      "result": "PASS: TypeScript and Vite"
+    },
+    {
+      "command": "/workspace/steerarco-evaluation-venv/bin/python scripts/generate_evaluation_contracts.py --check",
+      "result": "PASS"
+    },
+    {
+      "command": "/workspace/steerarco-evaluation-venv/bin/python scripts/generate_evaluation_openapi.py --check",
+      "result": "PASS"
+    },
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m steerarco.evaluation.bootstrap --output /workspace/steerarco-evaluation-runtime --cases 24",
+      "result": "PASS",
+      "manifest": {
+        "schema_version": "steerarco.local_setup/2",
+        "database": "evaluation_cbef8c39fb8a",
+        "profile": "SIMULATOR",
+        "tenant_id": "558d9175-a640-4271-829e-6c3a97b59da4",
+        "client_id": "e8263db4-28b3-4efe-92a3-a31002dcdaa6",
+        "operator_url": "http://localhost:8901",
+        "agent_url": "http://127.0.0.1:8900",
+        "versions": {
+          "refund_only": "14c7b632ab1cb8a6327dda18e733d903eaeccd3a09b24168b794977be2e04e0e",
+          "refund_then_notice": "588317434d7d1c2fb26e4603673d51a57615940efbb85a422c59dbc791733657"
+        },
+        "fixture_cases": "24",
+        "window_id": "evaluation-week",
+        "window_ends_at": "2026-11-17T16:40:10.861010Z",
+        "configuration_directory": "/workspace/steerarco-evaluation-runtime",
+        "credentials_file": "/workspace/steerarco-evaluation-runtime/synthetic-logins.json",
+        "external_test": "NOT_QUALIFIED",
+        "production": "DISABLED"
+      }
+    }
+  ],
+  "run_scope": "Combined integration preceded a NULL-payload guard, artifact version metadata update and the real stdio MCP assertion; final HTTP and unit runs cover the final changes.",
+  "resolved_development_failures": [
+    "Digest domain names use hyphens, not dots.",
+    "Explicit table join avoids ambiguous tenant_id after contract join.",
+    "Device pairing uses the existing /enrollment path.",
+    "Artifact allowlist includes generated client schema and stdlib validator; still no server/provider code."
+  ],
+  "not_run": [
+    "Eight-view operator UI and browser journeys (next checkpoint)",
+    "External provider qualification (authorization and designated test accounts required)",
+    "C8 disposable restore rehearsal (later checkpoint)",
+    "Production DISABLED"
+  ]
+}

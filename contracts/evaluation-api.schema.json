@@ -2038,6 +2038,1812 @@
           ]
         }
       }
+    },
+    "Empty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "Nomination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "workflow_digest",
+        "note"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "BudgetLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read_calls",
+        "write_ops",
+        "send_ops",
+        "attempt_calls",
+        "app_egress_bytes"
+      ],
+      "properties": {
+        "read_calls": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "write_ops": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "send_ops": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "attempt_calls": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "app_egress_bytes": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "CreateJob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "case_digest",
+        "template_digest",
+        "workflow_digest",
+        "window_id",
+        "exposure_limit_minor",
+        "budgets",
+        "deadline",
+        "agent_id",
+        "proposal_id"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "case_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "template_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "exposure_limit_minor": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "budgets": {
+          "$ref": "#/$defs/BudgetLimits"
+        },
+        "deadline": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposal_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "JobSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "root_id",
+        "scope_id",
+        "workflow_digest",
+        "case_id",
+        "created_at",
+        "bundle_id"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "root_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "bundle_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        }
+      }
+    },
+    "JobRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "job",
+        "view"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.job/2"
+        },
+        "job": {
+          "$ref": "#/$defs/JobSummary"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JobView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "CaseOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "client_id",
+        "context",
+        "case_digest",
+        "template_id",
+        "template_digest",
+        "valid_until",
+        "fresh"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "client_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "context": {
+          "$ref": "#/$defs/CaseBinding"
+        },
+        "case_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "template_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "valid_until": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "fresh": {
+          "type": "boolean"
+        }
+      }
+    },
+    "VersionSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "name",
+        "author_id",
+        "publisher_id",
+        "template_id",
+        "published_at",
+        "revoked"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "name": {
+          "type": "string"
+        },
+        "author_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "publisher_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "published_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "revoked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "EvaluationContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "profile",
+        "cases",
+        "versions",
+        "authority",
+        "qualified_mutation_replay"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.evaluation_context/2"
+        },
+        "profile": {
+          "const": "SIMULATOR"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CaseOption"
+          }
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionSummary"
+          }
+        },
+        "authority": {
+          "const": false
+        },
+        "qualified_mutation_replay": {
+          "const": false
+        }
+      }
+    },
+    "BundleApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "bundle_id",
+        "actor_id",
+        "entitlement_revision",
+        "digest",
+        "approved_at",
+        "expires_at"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "entitlement_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "approved_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "ExactReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "view",
+        "body",
+        "challenge_digest",
+        "review_until",
+        "approval"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.exact_review/2"
+        },
+        "view": {
+          "$ref": "#/$defs/JobView"
+        },
+        "body": {
+          "$ref": "#/$defs/ExactBundle"
+        },
+        "challenge_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "review_until": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BundleApproval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "JobAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_view_revision"
+      ],
+      "properties": {
+        "expected_view_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "exposure_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "Layout": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y"
+        ],
+        "properties": {
+          "x": {
+            "$ref": "#/$defs/Quantity"
+          },
+          "y": {
+            "$ref": "#/$defs/Quantity"
+          }
+        }
+      }
+    },
+    "SaveDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id",
+        "expected_revision",
+        "program",
+        "layout"
+      ],
+      "properties": {
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "program": {
+          "$ref": "#/$defs/WorkflowProgram"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "base_digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "DraftReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id"
+      ],
+      "properties": {
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        }
+      }
+    },
+    "PublishDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id",
+        "expected_revision",
+        "digest"
+      ],
+      "properties": {
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        }
+      }
+    },
+    "SaveLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "expected_revision",
+        "layout"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        }
+      }
+    },
+    "RevokeVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "reason"
+      ],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "ConfigureCompiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_revision"
+      ],
+      "properties": {
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "ProposalRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "proposal_id",
+        "actor_id",
+        "case_id",
+        "workflow_digest",
+        "note",
+        "created_at",
+        "root_id"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "proposal_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "workflow_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "note": {
+          "type": "string"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "root_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "DraftRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "draft_id",
+        "author_id",
+        "revision",
+        "program",
+        "layout",
+        "base_digest",
+        "updated_at"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "author_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "program": {
+          "$ref": "#/$defs/WorkflowProgram"
+        },
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "base_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "CompiledWorkflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "digest",
+        "compiler_digest",
+        "registry_digest",
+        "program",
+        "effect_roles",
+        "terminal_predicates",
+        "maximum_costs",
+        "validation",
+        "segments",
+        "front_panel",
+        "diagram"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.compiled_workflow/2"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "compiler_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "registry_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "program": {
+          "$ref": "#/$defs/WorkflowProgram"
+        },
+        "effect_roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "refund",
+              "notice"
+            ]
+          }
+        },
+        "terminal_predicates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maximum_costs": {
+          "$ref": "#/$defs/BudgetLimits"
+        },
+        "validation": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "nodes",
+              "requires_concrete_validation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "HUMAN",
+                  "OBSERVE",
+                  "PURE",
+                  "EFFECT",
+                  "TERMINAL"
+                ]
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_concrete_validation": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "front_panel": {
+          "$ref": "#/$defs/FrontPanel"
+        },
+        "diagram": {
+          "$ref": "#/$defs/Diagram"
+        }
+      }
+    },
+    "VersionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "digest",
+        "name",
+        "author_id",
+        "publisher_id",
+        "draft_id",
+        "draft_revision",
+        "template_id",
+        "program",
+        "compiled",
+        "compiler_digest",
+        "registry_digest",
+        "published_at",
+        "layout",
+        "revocation"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "name": {
+          "type": "string"
+        },
+        "author_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "publisher_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "draft_revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "program": {
+          "$ref": "#/$defs/WorkflowProgram"
+        },
+        "compiled": {
+          "$ref": "#/$defs/CompiledWorkflow"
+        },
+        "compiler_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "registry_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "published_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tenant_id",
+            "digest",
+            "revision",
+            "layout"
+          ],
+          "properties": {
+            "tenant_id": {
+              "$ref": "#/$defs/UUID"
+            },
+            "digest": {
+              "$ref": "#/$defs/Digest"
+            },
+            "revision": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "layout": {
+              "$ref": "#/$defs/Layout"
+            }
+          }
+        },
+        "revocation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tenant_id",
+                "digest",
+                "actor_id",
+                "reason",
+                "revoked_at"
+              ],
+              "properties": {
+                "tenant_id": {
+                  "$ref": "#/$defs/UUID"
+                },
+                "digest": {
+                  "$ref": "#/$defs/Digest"
+                },
+                "actor_id": {
+                  "$ref": "#/$defs/UUID"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "revoked_at": {
+                  "$ref": "#/$defs/Timestamp"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ValidationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id",
+        "revision",
+        "compiled",
+        "authority_diff",
+        "authorization"
+      ],
+      "properties": {
+        "draft_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "compiled": {
+          "$ref": "#/$defs/CompiledWorkflow"
+        },
+        "authority_diff": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "authorization": {
+          "const": false
+        },
+        "simulation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "provider_calls",
+            "paths",
+            "creates_authority"
+          ],
+          "properties": {
+            "profile": {
+              "const": "EXPLANATION_ONLY"
+            },
+            "provider_calls": {
+              "const": "0"
+            },
+            "paths": {
+              "$ref": "#/$defs/Quantity"
+            },
+            "creates_authority": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "EvidenceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "view",
+        "snapshot"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.evidence/2"
+        },
+        "view": {
+          "$ref": "#/$defs/JobView"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/JsonValue",
+          "description": "Append-only kernel records with their own schema versions; data, never an authorization certificate."
+        }
+      }
+    },
+    "CasesResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.cases/2"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CaseOption"
+          }
+        }
+      }
+    },
+    "JobsResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.jobs/2"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JobSummary"
+          }
+        }
+      }
+    },
+    "ProposalsResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.proposals/2"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProposalRecord"
+          }
+        }
+      }
+    },
+    "VersionsResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.workflow_list/2"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionSummary"
+          }
+        }
+      }
+    },
+    "DraftsResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.workflow_list/2"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DraftRecord"
+          }
+        }
+      }
+    },
+    "AdminResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.admin/2"
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "memberships",
+            "workflow_roles",
+            "quotas",
+            "accounts",
+            "limits",
+            "windows",
+            "audit",
+            "tenant_stopped"
+          ],
+          "properties": {
+            "memberships": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tenant_id",
+                  "principal_id",
+                  "principal_kind",
+                  "role",
+                  "entitlement",
+                  "revision",
+                  "revoked_at"
+                ],
+                "properties": {
+                  "tenant_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "principal_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "principal_kind": {
+                    "enum": [
+                      "HUMAN",
+                      "AGENT",
+                      "SERVICE"
+                    ]
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "entitlement": {
+                    "$ref": "#/$defs/JsonValue"
+                  },
+                  "revision": {
+                    "$ref": "#/$defs/Quantity"
+                  },
+                  "revoked_at": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Timestamp"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "workflow_roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tenant_id",
+                  "principal_id",
+                  "capability",
+                  "granted_by",
+                  "revision",
+                  "revoked_at"
+                ],
+                "properties": {
+                  "tenant_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "principal_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "capability": {
+                    "enum": [
+                      "author",
+                      "publisher",
+                      "job_approver"
+                    ]
+                  },
+                  "granted_by": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "revision": {
+                    "$ref": "#/$defs/Quantity"
+                  },
+                  "revoked_at": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Timestamp"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "quotas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TenantBudget"
+              }
+            },
+            "accounts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AccountState"
+              }
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FinancialLimit"
+              }
+            },
+            "windows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FinancialWindow"
+              }
+            },
+            "audit": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tenant_id",
+                  "event_id",
+                  "actor_id",
+                  "action",
+                  "command_key",
+                  "request_digest",
+                  "created_at"
+                ],
+                "properties": {
+                  "tenant_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "event_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "actor_id": {
+                    "$ref": "#/$defs/UUID"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "command_key": {
+                    "type": "string"
+                  },
+                  "request_digest": {
+                    "$ref": "#/$defs/Digest"
+                  },
+                  "created_at": {
+                    "$ref": "#/$defs/Timestamp"
+                  }
+                }
+              }
+            },
+            "tenant_stopped": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "MembershipGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "kind",
+        "role",
+        "entitlement",
+        "expected_revision"
+      ],
+      "properties": {
+        "principal_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "kind": {
+          "enum": [
+            "HUMAN",
+            "AGENT"
+          ]
+        },
+        "role": {
+          "enum": [
+            "owner",
+            "admin",
+            "reviewer",
+            "viewer",
+            "agent"
+          ]
+        },
+        "entitlement": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "WorkflowRoleGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "capability"
+      ],
+      "properties": {
+        "principal_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "capability": {
+          "enum": [
+            "author",
+            "publisher",
+            "job_approver"
+          ]
+        }
+      }
+    },
+    "TenantQuota": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "approved",
+        "expected_approved"
+      ],
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "approved": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "expected_approved": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "TenantStopRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_policy_epoch"
+      ],
+      "properties": {
+        "expected_policy_epoch": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "AccountStopRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account",
+        "environment",
+        "expected_revision"
+      ],
+      "properties": {
+        "account": {
+          "type": "string"
+        },
+        "environment": {
+          "const": "simulator"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "principal_id",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "kind": {
+          "enum": [
+            "HUMAN",
+            "AGENT"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "Session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "csrf"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "csrf": {
+          "type": "string"
+        }
+      }
+    },
+    "Login": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "username",
+        "password"
+      ],
+      "properties": {
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      }
+    },
+    "LoginResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "csrf",
+        "profile"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "csrf": {
+          "type": "string"
+        },
+        "profile": {
+          "const": "local-human-authority/1"
+        }
+      }
+    },
+    "LogoutResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signed_out"
+      ],
+      "properties": {
+        "signed_out": {
+          "const": true
+        }
+      }
+    },
+    "PaletteResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "registry_digest",
+        "blocks",
+        "templates"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.palette/2"
+        },
+        "registry_digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkflowProgram"
+          }
+        }
+      }
+    },
+    "EnrollmentCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "agent_type",
+        "server_url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "agent_type": {
+          "enum": [
+            "codex",
+            "claude",
+            "http"
+          ]
+        },
+        "server_url": {
+          "type": "string"
+        },
+        "expires_in": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "EnrollmentApprove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_fingerprint",
+        "expected_revision"
+      ],
+      "properties": {
+        "device_fingerprint": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "EnrollmentRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enrollment_id",
+        "name",
+        "agent_type",
+        "server_url",
+        "revision",
+        "state",
+        "expires_at",
+        "device_fingerprint",
+        "agent_id"
+      ],
+      "properties": {
+        "enrollment_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "name": {
+          "type": "string"
+        },
+        "agent_type": {
+          "enum": [
+            "codex",
+            "claude",
+            "http"
+          ]
+        },
+        "server_url": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "state": {
+          "enum": [
+            "WAITING_DEVICE",
+            "WAITING_APPROVAL",
+            "APPROVED",
+            "REDEEMED",
+            "EXPIRED"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "device_fingerprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agent_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UUID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "sha256",
+            "integrity"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "sha256": {
+              "$ref": "#/$defs/Digest"
+            },
+            "integrity": {
+              "const": "sha256-pinned-zipapp"
+            }
+          }
+        }
+      }
+    },
+    "ConnectedAgent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "name",
+        "agent_type",
+        "owner_id",
+        "status",
+        "revision",
+        "created_at",
+        "last_seen_at",
+        "registration",
+        "connection",
+        "task_authorization",
+        "isolation"
+      ],
+      "properties": {
+        "agent_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "name": {
+          "type": "string"
+        },
+        "agent_type": {
+          "enum": [
+            "codex",
+            "claude",
+            "http"
+          ]
+        },
+        "owner_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "status": {
+          "enum": [
+            "ACTIVE",
+            "SUSPENDED",
+            "REVOKED"
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "last_seen_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "registration": {
+          "const": "REGISTERED"
+        },
+        "connection": {
+          "enum": [
+            "UNSEEN",
+            "CONNECTED",
+            "SUSPENDED",
+            "REVOKED"
+          ]
+        },
+        "task_authorization": {
+          "const": "PER_ROOT_REQUIRED"
+        },
+        "isolation": {
+          "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+        }
+      }
+    },
+    "AgentsResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "agents"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "steerarco.connected_agents/1"
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConnectedAgent"
+          }
+        }
+      }
+    },
+    "AgentReconnect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "server_url",
+        "expected_revision"
+      ],
+      "properties": {
+        "server_url": {
+          "type": "string"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "ExpectedRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_revision"
+      ],
+      "properties": {
+        "expected_revision": {
+          "$ref": "#/$defs/Quantity"
+        }
+      }
+    },
+    "PairingProof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim",
+        "device_secret"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32,128}$"
+        },
+        "device_secret": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32,128}$"
+        }
+      }
+    },
+    "PairedAgent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "name",
+        "agent_type",
+        "owner_id",
+        "status",
+        "revision",
+        "created_at",
+        "last_seen_at",
+        "registration",
+        "connection",
+        "task_authorization",
+        "isolation",
+        "tenant_id",
+        "principal_id",
+        "kind",
+        "token"
+      ],
+      "properties": {
+        "agent_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "name": {
+          "type": "string"
+        },
+        "agent_type": {
+          "enum": [
+            "codex",
+            "claude",
+            "http"
+          ]
+        },
+        "owner_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "status": {
+          "enum": [
+            "ACTIVE",
+            "SUSPENDED",
+            "REVOKED"
+          ]
+        },
+        "revision": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "last_seen_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "registration": {
+          "const": "REGISTERED"
+        },
+        "connection": {
+          "enum": [
+            "UNSEEN",
+            "CONNECTED",
+            "SUSPENDED",
+            "REVOKED"
+          ]
+        },
+        "task_authorization": {
+          "const": "PER_ROOT_REQUIRED"
+        },
+        "isolation": {
+          "const": "EXTERNAL_BOUNDARY_UNVERIFIED"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "principal_id": {
+          "$ref": "#/$defs/UUID"
+        },
+        "kind": {
+          "const": "AGENT"
+        },
+        "token": {
+          "type": "string"
+        }
+      }
     }
   }
 }

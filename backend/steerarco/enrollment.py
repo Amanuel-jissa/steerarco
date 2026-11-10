@@ -18,7 +18,7 @@ from .agents.client import endpoint_url
 from .contracts import ContractError
 from .database import wire
 
-ARTIFACT_VERSION = '0.4.0'
+ARTIFACT_VERSION = '0.5.0'
 # The pairing command runs under the newest Python 3.12+ on PATH. A bare
 # `python3` is often an older system or Anaconda interpreter on a Mac; the
 # installed MCP entry then pointed at that interpreter. Extra arguments after
@@ -53,7 +53,7 @@ class Enrollment:
         root = Path(__file__).resolve().parent
         sources = {'steerarco/__init__.py': b'', 'steerarco/agents/__init__.py': b'',
                    '__main__.py': b'from steerarco.agents.onboard import main\nraise SystemExit(main())\n'}
-        for name in ('client.py', 'onboard.py', 'mcp.py'):
+        for name in ('client.py', 'onboard.py', 'mcp.py', 'evaluation_schema.py', 'evaluation_wire.py'):
             sources['steerarco/agents/'+name] = (root/'agents'/name).read_bytes()
         result = io.BytesIO()
         with zipfile.ZipFile(result, 'w', zipfile.ZIP_STORED) as archive:

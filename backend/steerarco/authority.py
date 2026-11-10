@@ -114,7 +114,7 @@ class Authority:
             raise ContractError('UNAUTHENTICATED')
         identity = {k: user[k] for k in ('tenant_id', 'principal_id', 'name')}
         identity['kind'] = 'HUMAN'
-        self.db.require_authority(identity)
+        self.check_identity(identity)
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
         with self.lock:
             self.failures.pop(remote, None)
@@ -143,8 +143,11 @@ class Authority:
                 raise ContractError('UNAUTHENTICATED')
         if mutation and not hmac.compare_digest(headers.get('X-CSRF-Token', ''), record['csrf']):
             raise ContractError('CSRF_REQUIRED')
-        self.db.require_authority(record['identity'])
+        self.check_identity(record['identity'])
         return record
+
+    def check_identity(self, identity):
+        self.db.require_authority(identity)
 
     def command(self, identity, area, route, key, payload):
         intent_confirmation = area == 'intent' and route == 'confirm'

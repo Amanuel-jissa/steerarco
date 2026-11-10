@@ -15,6 +15,7 @@ VIEWS=json.loads((ROOT/'fixtures/evaluation/job-views.json').read_text())
 
 def test_generated_contracts_are_current_and_actual_status_axes_remain_distinct():
     subprocess.run([sys.executable,str(ROOT/'scripts/generate_evaluation_contracts.py'),'--check'],check=True)
+    subprocess.run([sys.executable,str(ROOT/'scripts/generate_evaluation_openapi.py'),'--check'],check=True)
     for view in VIEWS: validate(view,'JobView')
     assert any(v['financial_processing']=='PENDING' and v['acceptance']['refund_record']=='SUCCEEDED' for v in VIEWS)
     assert any(v['disposition']=='CLOSED_UNCERTAIN' and v['goal']=='UNKNOWN' for v in VIEWS)

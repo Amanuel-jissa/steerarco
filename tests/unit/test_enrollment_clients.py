@@ -66,7 +66,8 @@ class EnrollmentClientTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(artifact)) as archive:
             self.assertEqual(set(archive.namelist()), {'__main__.py', 'steerarco/__init__.py',
                 'steerarco/agents/__init__.py', 'steerarco/agents/client.py',
-                'steerarco/agents/mcp.py', 'steerarco/agents/onboard.py'})
+                'steerarco/agents/mcp.py', 'steerarco/agents/onboard.py',
+                'steerarco/agents/evaluation_schema.py', 'steerarco/agents/evaluation_wire.py'})
             self.assertIn(b'raise SystemExit(main())', archive.read('__main__.py'))
 
     def test_fixed_root_mcp_denies_switching_approvals_and_proxying(self):

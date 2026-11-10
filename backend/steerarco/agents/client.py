@@ -184,3 +184,45 @@ class GovernedClient:
             if remaining <= 0:
                 return {"status": "WAIT_TIMEOUT", "last_observed": result}
             time.sleep(min(poll_interval, remaining))
+
+
+class EvaluationClient:
+    """Proposal/status/bounded action client. No author, publish or approve API."""
+    def __init__(self, base_url, token, **options):
+        parsed=urlsplit(base_url)
+        if parsed.path not in ('','/'):
+            raise ValueError('EVALUATION_BASE_ORIGIN_REQUIRED')
+        self.http=JSONHTTP(base_url,token,**options)
+
+    def context(self):
+        from .evaluation_wire import validate
+        return validate(self.http.request('GET','/v2/evaluation/context'),'EvaluationContext')
+
+    def propose(self, case_id, workflow_digest, note='', *, key):
+        from .evaluation_wire import validate
+        payload=validate({'case_id':case_id,'workflow_digest':workflow_digest,'note':note},'Nomination')
+        return self.http.request('POST','/v2/evaluation/proposals',payload,key=key)
+
+    def proposals(self):
+        return self.http.request('GET','/v2/evaluation/proposals')
+
+    def jobs(self):
+        return self.http.request('GET','/v2/evaluation/jobs')
+
+    def status(self, root_id):
+        from .evaluation_wire import validate
+        return validate(self.http.request('GET','/v2/evaluation/jobs/'+resource_id(root_id)),'JobRecord')
+
+    def evidence(self, root_id):
+        return self.http.request('GET','/v2/evaluation/jobs/'+resource_id(root_id)+'/evidence')
+
+    def request_action(self, root_id, action, *, key, expected_view_revision=None):
+        from .evaluation_wire import validate
+        if action not in ('prepare','run_workflow','resume_workflow','observe_refund','observe_notice','refresh_payment','reserve_branch'):
+            raise GovernanceError('UNREGISTERED_TOOL')
+        payload={}
+        if action=='reserve_branch':
+            payload=validate({'expected_view_revision':expected_view_revision},'JobAction')
+        elif expected_view_revision is not None:
+            raise GovernanceError('INVALID_TOOL_ARGUMENTS')
+        return validate(self.http.request('POST','/v2/evaluation/jobs/'+resource_id(root_id)+'/actions/'+action,payload,key=key),'JobRecord')

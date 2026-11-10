@@ -127,7 +127,13 @@
     "shared_job_view": {
       "status": "PASS",
       "report": "job-view-results.json",
-      "scope": "Current shared revision, caller permissions, exact approval CAS and Python/TypeScript conformance"
+      "scope": "Current shared revision, caller permissions, exact approval CAS and Python/TypeScript conformance",
+      "commit": "44ed5fb97747f0ea56f62658f88ff048046471ca"
+    },
+    "application_api": {
+      "status": "PASS",
+      "report": "application-api-results.json",
+      "scope": "Separate local services, human confirmation, pairing/delegation, one-use gateway requests, HTTP/SDK/MCP and fresh simulator bootstrap"
     }
   },
   "simulator_currencies": {

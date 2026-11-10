@@ -18,10 +18,10 @@ import stat
 import sys
 from uuid import UUID, uuid4
 
-from .client import GovernedClient, GovernanceError, json_object
+from .client import GovernedClient, GovernanceError, EvaluationClient, json_object
 
 MAX_FRAME = 1_048_576
-VERSION = '0.4.0'
+VERSION = '0.5.0'
 
 # Plain-language next steps returned after the fixed reason code.
 HINTS = {
@@ -172,6 +172,41 @@ class GovernedMCP:
         return response
 
 
+class EvaluationMCP(GovernedMCP):
+    def tools(self):
+        return [tool('steerarco_context','Read entitled synthetic cases and published versions. This grants no job rights.',{}),
+            tool('steerarco_propose','Nominate a case/version for human confirmation. The note is untrusted data.',
+                 {'case_id':{'type':'string'},'workflow_digest':{'type':'string'},'note':{'type':'string'},'idempotency_key':KEY},('case_id','workflow_digest')),
+            tool('steerarco_proposals','List this agent’s nominations and human-bound root IDs.',{}),
+            tool('steerarco_jobs','List explicitly delegated jobs.',{}),
+            tool('steerarco_status','Read the authoritative shared JobView; unknown never permits resend.',{'root_id':ROOT},('root_id',)),
+            tool('steerarco_evidence','Inspect original exact requests and qualified receipts; no provider read.',{'root_id':ROOT},('root_id',)),
+            tool('steerarco_request_action','Request a bounded action under current delegation and exact approval. Replays return status.',
+                 {'root_id':ROOT,'action':{'enum':['prepare','reserve_branch','run_workflow','resume_workflow','observe_refund','observe_notice','refresh_payment']},
+                  'expected_view_revision':{'type':'string','description':'Required for reserve_branch; preserve it when retrying the same key.'},
+                  'idempotency_key':KEY},('root_id','action'))]
+
+    def call(self,name,arguments):
+        definition=next((x for x in self.tools() if x['name']==name),None)
+        if not definition or not isinstance(arguments,dict): raise GovernanceError('UNREGISTERED_TOOL')
+        schema=definition['inputSchema']
+        if set(arguments)-set(schema['properties']) or not set(schema['required'])<=set(arguments): raise GovernanceError('INVALID_TOOL_ARGUMENTS')
+        key=arguments.get('idempotency_key') or ('nomination-'+envelope_key(arguments) if name=='steerarco_propose' else 'action-'+uuid4().hex)
+        try:
+            if name=='steerarco_context': return self.client.context()
+            if name=='steerarco_propose': return self.client.propose(arguments['case_id'],arguments['workflow_digest'],arguments.get('note',''),key=key)
+            if name=='steerarco_proposals': return self.client.proposals()
+            if name=='steerarco_jobs': return self.client.jobs()
+            if name=='steerarco_status': return self.client.status(arguments['root_id'])
+            if name=='steerarco_evidence': return self.client.evidence(arguments['root_id'])
+            if name=='steerarco_request_action': return self.client.request_action(arguments['root_id'],arguments['action'],key=key,
+                expected_view_revision=arguments.get('expected_view_revision'))
+        except GovernanceError as exc:
+            if exc.code=='TRANSPORT_UNCERTAIN': raise GovernanceError(exc.code,'idempotency_key used: '+key) from None
+            raise
+        raise GovernanceError('UNREGISTERED_TOOL')
+
+
 def explain(exc):
     """Fixed reason code first (agents parse it), then a short next step."""
     if isinstance(exc, GovernanceError):
@@ -212,14 +247,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--credential-file', type=Path, required=True)
     parser.add_argument('--root', help='One immutable root capability boundary for this MCP process')
+    parser.add_argument('--evaluation',action='store_true',help='Customer evaluation v2 proposal/status/bounded-action tools')
     args = parser.parse_args(argv)
     try:
         mode = args.credential_file.stat().st_mode
         if not stat.S_ISREG(mode) or stat.S_IMODE(mode) & 0o077 or args.credential_file.is_symlink():
             raise GovernanceError('INSECURE_CREDENTIAL_FILE')
         record = json_object(args.credential_file.read_bytes())
-        client = GovernedClient(record['server_url'], record['token'])
-        serve(GovernedMCP(client, root=args.root), sys.stdin.buffer, sys.stdout.buffer)
+        if args.evaluation and args.root: raise GovernanceError('INVALID_MCP_CONFIGURATION')
+        client = (EvaluationClient if args.evaluation else GovernedClient)(record['server_url'], record['token'])
+        serve(EvaluationMCP(client) if args.evaluation else GovernedMCP(client, root=args.root), sys.stdin.buffer, sys.stdout.buffer)
     except (GovernanceError, ValueError, KeyError, OSError) as exc:
         print('BLOCKED: '+(exc.code if isinstance(exc, GovernanceError) else 'INVALID_MCP_CONFIGURATION'), file=sys.stderr)
         return 1
