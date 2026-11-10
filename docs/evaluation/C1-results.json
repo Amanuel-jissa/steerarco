@@ -1,0 +1,68 @@
+{
+  "checkpoint": "C1",
+  "status": "PASS",
+  "scope": "Exact bundle and issuance barrier runtime, simulator profile; complete customer release remains IN_PROGRESS",
+  "source_parent_commit": "80f86c427c88495f14493e7138d05a59c49fd28b",
+  "source_sha256": {
+    "backend/steerarco/evaluation/bundles.py": "a6e9f6ff1553ed079783fe568f8784d9e2324e527713d88fc9e8f044a0b67be2",
+    "backend/steerarco/evaluation/__init__.py": "366c6a7f8d37d070a5c8cf849b97f5a6ad444d38267c1c21db18531640aee76d",
+    "backend/steerarco/evaluation/simulator.py": "2b26c61d4805023df90cb620b5ae51f275b0230710127e95b88304728bf1066a",
+    "backend/steerarco/evaluation/fintech.py": "5b12daeb350f0c55eddd48d0c67b0d4cd7db7e64c9e2b63c1ed40a20e49eb4c9",
+    "backend/steerarco/evaluation/contracts.py": "d6026daba467cd808347cac66a3775497854757658a30dc249e1faf3817041f6",
+    "db/025_exact_bundles.sql": "c40475e2bf676557b0614ac9fc7c9a67d53cb3ad4208c1014d76b04c8e0eefb6",
+    "contracts/evaluation.schema.json": "ec39a0b2557a02b7b1f20e3971e53d57ee1bd4af857e36230b8f24ffabc300a7",
+    "tests/integration/test_exact_bundles.py": "11ddeab931102004c009292e2fe530117074cc078adf1892409ea4689bb187cd",
+    "tests/unit/test_evaluation_contracts.py": "035fbc642f77c5b833ea2f539b14da24cec2a728ee1f6e22049b2d82184e2f39"
+  },
+  "environment": {
+    "database": "Disposable PostgreSQL 18.6, max_connections=200, fsync=on, synchronous_commit=on",
+    "STEERARCO_TEST_ADMIN_DSN": "postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres",
+    "python": "3.12.14",
+    "provider": "Independent durable SQLite simulator, no network"
+  },
+  "runs": [
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration/test_exact_bundles.py -xq --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c1/bundles.xml",
+      "results": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 6.996,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c1/bundles.xml",
+      "junit_sha256": "192e57598662254e624d548d54042c21c5b09ece58717bb050a36f6c9533726c"
+    },
+    {
+      "command": "PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/unit/test_evaluation_contracts.py -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c1/contracts.xml",
+      "results": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.064,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c1/contracts.xml",
+      "junit_sha256": "4ca7f7999333ff4ea4d5b54e47b0676cc660101b9c6ba69315fc6f5f716c9b02"
+    },
+    {
+      "command": "STEERARCO_EVIDENCE_DIR=/workspace/steerarco-evaluation-evidence/c1/ledger PYTHONPATH=backend /workspace/steerarco-evaluation-venv/bin/python -m pytest tests/integration -q --tb=short --junitxml=/workspace/steerarco-evaluation-evidence/c1/integration.xml",
+      "results": {
+        "tests": 208,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 257.236,
+      "junit_file": "/workspace/steerarco-evaluation-evidence/c1/integration.xml",
+      "junit_sha256": "a1acbfacbeb71bddadef584e7100f07f23a9dd8a2834083817dcfcb5258473f3"
+    }
+  ],
+  "not_run": [
+    "C5 cross-root entitlement uniqueness",
+    "C6 monetary holds and liabilities",
+    "C4 independent authority service",
+    "Customer browser journeys and constrained editor",
+    "External test, live and production qualification"
+  ]
+}

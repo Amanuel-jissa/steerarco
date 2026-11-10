@@ -57,5 +57,17 @@
     "mechanism": "Fenced supervised runbook",
     "rehearsal": "NOT_RUN",
     "independent_journal_guarantee": false
+  },
+  "checkpoints": {
+    "C3": {
+      "status": "PASS",
+      "report": "C3-results.json",
+      "commit": "80f86c427c88495f14493e7138d05a59c49fd28b"
+    },
+    "C1": {
+      "status": "PASS",
+      "scope": "simulator exact-bundle runtime",
+      "report": "C1-results.json"
+    }
   }
 }

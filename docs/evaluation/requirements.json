@@ -68,8 +68,30 @@
       "id": "REQ-07",
       "title": "Approval binding and revisions",
       "case_prefix": "EVAL-REQ-07",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-08",
@@ -144,29 +166,95 @@
       "id": "REQ-15",
       "title": "Atomic accounting",
       "case_prefix": "EVAL-REQ-15",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-16",
       "title": "Financial processing is separate from record creation",
       "case_prefix": "EVAL-REQ-16",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-17",
       "title": "Reference journey",
       "case_prefix": "EVAL-REQ-17",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-18",
       "title": "Explicit transitions",
       "case_prefix": "EVAL-REQ-18",
       "status": "PARTIAL_PASS",
-      "mapping": "C3 connected admission/dispatch boundary passes; remaining requirement scope awaits later checkpoints.",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
       "checkpoints": {
         "C3": {
           "status": "PASS",
@@ -184,6 +272,26 @@
             "tests/integration/test_dispatch_permits.py::test_old_sql_entry_is_not_executable_by_runtime_broker",
             "tests/integration/test_dispatch_permits.py::test_worker_killed_after_admission_leaves_consumed_right_and_unknown",
             "tests/integration/test_dispatch_permits.py::test_no_effect_does_not_replenish_consumed_invocation"
+          ]
+        },
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
           ]
         }
       }
@@ -267,8 +375,30 @@
       "id": "REQ-24",
       "title": "Executable evidence policy",
       "case_prefix": "EVAL-REQ-24",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-25",
@@ -288,8 +418,30 @@
       "id": "REQ-27",
       "title": "JobView is computed once on the server",
       "case_prefix": "EVAL-REQ-27",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C1 exact bundle and issuance barrier pass; remaining requirement scope awaits later checkpoints.",
+      "checkpoints": {
+        "C1": {
+          "status": "PASS",
+          "evidence": "C1-results.json",
+          "cases": [
+            "tests/integration/test_exact_bundles.py::test_exact_bundle_approval_reserves_both_effects_and_waits_for_issuance",
+            "tests/integration/test_exact_bundles.py::test_issued_notice_later_failure_opens_incident_without_replacement",
+            "tests/integration/test_exact_bundles.py::test_notice_failure_never_reverses_or_resends",
+            "tests/integration/test_exact_bundles.py::test_refund_only_uses_same_preparation_and_issuance_barrier",
+            "tests/integration/test_exact_bundles.py::test_atomic_branch_reservation_rolls_back_refund_when_notice_capacity_missing",
+            "tests/integration/test_exact_bundles.py::test_changed_bundle_challenge_and_generic_kernel_bypasses_refused",
+            "tests/integration/test_exact_bundles.py::test_wrong_operation_observation_cannot_unlock_notice",
+            "tests/integration/test_exact_bundles.py::test_known_failed_refund_keeps_logical_write_and_cancels_unstarted_notice",
+            "tests/integration/test_exact_bundles.py::test_bundle_duplicate_admission_and_lost_commit_reply_obey_c3",
+            "tests/integration/test_exact_bundles.py::test_two_brokers_competing_for_same_invocation_create_one_physical_call",
+            "tests/integration/test_exact_bundles.py::test_stop_after_issuance_cancels_notice_and_preserves_refund",
+            "tests/integration/test_exact_bundles.py::test_lost_refund_reply_reconciles_original_effect_without_another_call",
+            "tests/integration/test_exact_bundles.py::test_pending_duplicate_evidence_does_not_become_issuance_and_conflict_is_incident",
+            "tests/integration/test_exact_bundles.py::test_revoked_approver_blocks_admission_without_spending_invocation"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-28",
