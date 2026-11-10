@@ -58,29 +58,83 @@
       "id": "REQ-04",
       "title": "Separation of authority and execution",
       "case_prefix": "EVAL-REQ-04",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "checkpoints": {
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-05",
       "title": "Roles are checked, not inferred",
       "case_prefix": "EVAL-REQ-05",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "checkpoints": {
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-06",
       "title": "Approval modes remain distinct",
       "case_prefix": "EVAL-REQ-06",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "checkpoints": {
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-07",
       "title": "Approval binding and revisions",
       "case_prefix": "EVAL-REQ-07",
       "status": "PARTIAL_PASS",
-      "mapping": "C7 simulator upgrade behavior passes; remaining release gates are tracked separately.",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
       "checkpoints": {
         "C1": {
           "status": "PASS",
@@ -111,6 +165,22 @@
             "tests/integration/test_runtime_compatibility.py::test_missing_pinned_verifier_retains_unknown_and_all_exposure",
             "tests/integration/test_runtime_compatibility.py::test_authorized_unstarted_repreparation_preserves_identity_and_requires_new_approval",
             "tests/integration/test_runtime_compatibility.py::test_started_occurrence_cannot_be_replaced_by_upgrade"
+          ]
+        },
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
           ]
         }
       }
@@ -197,8 +267,26 @@
       "id": "REQ-12",
       "title": "Publication and change",
       "case_prefix": "EVAL-REQ-12",
-      "status": "NOT_RUN",
-      "mapping": "To be implemented and linked to executable cases by checkpoint."
+      "status": "PARTIAL_PASS",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
+      "checkpoints": {
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
+          ]
+        }
+      }
     },
     {
       "id": "REQ-13",
@@ -548,7 +636,7 @@
       "title": "Stop has defined scope",
       "case_prefix": "EVAL-REQ-25",
       "status": "PARTIAL_PASS",
-      "mapping": "C6 monetary accounting and retained exposure pass in simulator; remaining release gates are tracked separately.",
+      "mapping": "C4 local independent authority and deployed role boundary pass; workflow publication and complete UI gates tracked separately.",
       "checkpoints": {
         "C6": {
           "status": "PASS",
@@ -565,6 +653,22 @@
             "tests/integration/test_financial_exposure.py::test_bounded_fee_reserves_max_then_spends_only_verified_actual",
             "tests/integration/test_financial_exposure.py::test_unqualified_failure_cannot_release_money",
             "tests/integration/test_financial_exposure.py::test_currency_catalog_exponent_and_exact_minor_units"
+          ]
+        },
+        "C4": {
+          "status": "PASS",
+          "evidence": "C4-results.json",
+          "cases": [
+            "tests/integration/test_authority_boundary.py::test_real_api_login_cannot_widen_even_spoofing_human",
+            "tests/integration/test_authority_boundary.py::test_authority_login_cannot_turn_agent_claim_into_human",
+            "tests/integration/test_authority_boundary.py::test_role_membership_private_bypasses_and_table_grants",
+            "tests/integration/test_authority_boundary.py::test_process_role_refuses_shared_or_admin_login",
+            "tests/integration/test_authority_boundary.py::test_current_human_workflow_role_required_separately_for_job_approval",
+            "tests/integration/test_authority_boundary.py::test_narrowing_stop_is_audited_on_api_release_requires_authority",
+            "tests/integration/test_authority_boundary.py::test_revoked_then_regranted_job_role_does_not_revive_prior_approval",
+            "tests/integration/test_authority_boundary.py::test_revocation_and_quota_change_serialize_and_are_revision_checked",
+            "tests/integration/test_authority_boundary.py::test_http_independent_password_origin_cookie_csrf_and_current_revocation",
+            "tests/integration/test_authority_boundary.py::test_runtime_v1_route_cannot_confirm_with_runtime_operator_cookie"
           ]
         }
       }

@@ -85,7 +85,13 @@
     "C7": {
       "status": "PASS",
       "scope": "simulator compatibility and pinned verification",
-      "report": "C7-results.json"
+      "report": "C7-results.json",
+      "commit": "05f97dbc23b74c40e333fc413ebe7891a4ae4dfc"
+    },
+    "C4": {
+      "status": "PASS",
+      "scope": "Independent local human authority and deployed SQL roles; external identity qualification excluded",
+      "report": "C4-results.json"
     }
   },
   "simulator_currencies": {

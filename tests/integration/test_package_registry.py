@@ -74,7 +74,7 @@ def test_package_install_human_only_immutable_and_tenant_scoped(env):
 
 
 def test_proposals_create_no_authority_and_binding_is_immutable(env):
-    ids = env['ids']; registry = PackageRegistry(env['api']); request = envelope()
+    ids = env['ids']; registry = PackageRegistry(env['db']); request = envelope()
     registry.install(ids['tenant'], ids['human'], resolve('invoice').manifest(), str(uuid4()))
     before = len(rows(env, 'select root_id from steerarco.roots'))
     key = str(uuid4()); proposed = registry.propose(ids['tenant'], ids['agent'], request, key)

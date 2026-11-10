@@ -62,7 +62,7 @@ class WorkflowTests(SendPinCases, ReviewMutationCases, unittest.TestCase):
         cls.admin=make_conninfo(admin_dsn,dbname=cls.dbname);cls.dsns={'admin':cls.admin}
         with psycopg.connect(cls.admin,autocommit=True) as conn:
             for migration in sorted((REPO/'db').glob('[0-9]*.sql')):conn.execute(migration.read_text(),prepare=False)
-            for role in ('api','worker','broker','writer','recovery','janitor'):
+            for role in ('api','authority','worker','broker','writer','recovery','janitor'):
                 login=cls.dbname+'_'+role;password=secrets.token_urlsafe(32)
                 conn.execute(sql.SQL('CREATE ROLE {} LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD {}').format(sql.Identifier(login),sql.Literal(password)))
                 conn.execute(sql.SQL('GRANT {} TO {}').format(sql.Identifier('steerarco_'+role),sql.Identifier(login)))
@@ -75,8 +75,8 @@ class WorkflowTests(SendPinCases, ReviewMutationCases, unittest.TestCase):
         cls.writer=cls.launch(['steerarco.storage','serve','--root',cls.temp.name+'/store','--port',str(cls.store_port)],DATABASE_URL=cls.dsns['writer'])
         cls.fake=cls.launch(['steerarco.broker','--fake-provider','--port',str(cls.fake_port)])
         cls.wait_http(cls.store_port);cls.wait_http(cls.fake_port)
-        cls.store=HTTPStore(cls.env['STEERARCO_STORE_URL'],cls.env['STEERARCO_STORE_TOKEN']);cls.db=Database(cls.dsns['api'])
-        cls.app=Application(cls.db,cls.store,'workflow-human-secret',recovery=RecoveryService(cls.dsns['api'],cls.store))
+        cls.store=HTTPStore(cls.env['STEERARCO_STORE_URL'],cls.env['STEERARCO_STORE_TOKEN']);cls.db=Database(cls.dsns['authority'])
+        cls.app=Application(cls.db,cls.store,'workflow-human-secret',recovery=RecoveryService(cls.dsns['authority'],cls.store))
         cls.http=ThreadingHTTPServer(('127.0.0.1',0),Handler);cls.http.app=cls.app;threading.Thread(target=cls.http.serve_forever,daemon=True).start()
         cls.human=next(i for i in fixtures.identities() if i['token']=='local-human-a');cls.agent=next(i for i in fixtures.identities() if i['token']=='local-agent-a');cls.other=next(i for i in fixtures.identities() if i['token']=='local-human-b')
         cls.traces=[];cls.observed=[]

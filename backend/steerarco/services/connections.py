@@ -274,6 +274,8 @@ class ServiceConnections:
         if not create and not m:
             raise ContractError('NOT_FOUND')
         route = 'create' if create else m[2]
+        if route in ('create', 'restrict', 'reconnect', 'refresh'):
+            self.app.db.require_authority(identity)
         connection = str(uuid5(UUID(identity['tenant_id']), 'service-connection:' + identity['principal_id'] + ':' + key)) if create else _uuid(m[1])
         # Authorization precedes cache reads and network calls. Cached connection
         # setup is not a usable execution approval; current dispatch gates recheck.

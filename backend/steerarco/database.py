@@ -73,6 +73,8 @@ class Database:
             raise KernelError('SCHEMA_VERSION_MISMATCH')
         if not before.timestamp()-2 <= info['server_time'].timestamp() <= after.timestamp()+2:
             raise KernelError('CLOCK_SKEW')
+        if '029_authority_boundary' not in installed:
+            raise KernelError('SCHEMA_VERSION_MISMATCH')
         return wire(info)
 
     @contextmanager
@@ -84,6 +86,30 @@ class Database:
             yield conn
 
     transaction = connection
+
+    def require_authority(self, identity):
+        """Check the independent login before credential access or provider I/O."""
+        try:
+            with self.connection(identity['tenant_id'], identity['principal_id']) as conn:
+                conn.execute('SELECT steerarco.require_authority()')
+        except psycopg.errors.RaiseException as exc:
+            raise KernelError(exc.diag.message_primary) from exc
+
+    def require_process_role(self, role):
+        if role not in ('api', 'authority', 'broker'):
+            raise ValueError('Unsupported process role')
+        with psycopg.connect(self.dsn) as conn:
+            row = conn.execute("""SELECT rolsuper,rolbypassrls,rolcreaterole,rolcreatedb,
+                pg_has_role(session_user,'steerarco_api','member'),
+                pg_has_role(session_user,'steerarco_authority','member'),
+                pg_has_role(session_user,'steerarco_broker','member')
+                FROM pg_roles WHERE rolname=session_user""").fetchone()
+        api, authority, broker = row[4:]
+        allowed = {'api': api and not authority and not broker,
+                   'authority': authority and not broker,
+                   'broker': broker and not authority and not api}[role]
+        if any(row[:4]) or not allowed:
+            raise KernelError('PROCESS_ROLE_MISMATCH')
 
     def command(self, tenant_id: str, principal_id: str, route: str,
                 command_key: str, payload: dict[str, Any]) -> dict[str, Any]:

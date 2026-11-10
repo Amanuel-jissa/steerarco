@@ -499,7 +499,7 @@ def main():
     from .recovery import RecoveryService
     key=os.environ.get('STEERARCO_OPERATOR_KEY')
     if not key and mode=='local-fixture':key=Path(os.environ['STEERARCO_OPERATOR_KEY_FILE']).read_text().strip()
-    db=Database(os.environ['DATABASE_URL']);db.startup_check();store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
+    db=Database(os.environ['DATABASE_URL']);db.startup_check();db.require_process_role('api');store=HTTPStore();recovery=RecoveryService(os.environ['DATABASE_URL'],store)
     server=ThreadingHTTPServer((args.host,args.port),Handler);server.app=Application(db,store,key,os.environ.get('STEERARCO_CHALLENGE_SECRET'),recovery,mode=mode);server.serve_forever()
 
 if __name__=='__main__':main()

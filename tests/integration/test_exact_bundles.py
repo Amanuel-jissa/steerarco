@@ -60,6 +60,8 @@ def setup(env, tmp_path, *, workflow='refund_then_notice', send_cap='1', context
             'parent_scope_id': root_scope, 'principal_id': human, 'scope': c['scope'], 'budgets': c['budgets']})
     api = Bundles(env['db'], env['store'])
     api.configure_runtime(h, api.runtime)
+    api._query(h, 'SELECT steerarco.authority_control(%s,%s,%s) AS result', ('workflow_role', str(uuid4()),
+        Jsonb({'principal_id': human, 'capability': 'job_approver'})))
     execution = Bundles(env['bundle_broker_dsn'], env['store'])
     provider = Simulator(tmp_path / ('provider-' + root + '.sqlite'))
     provider.seed_payment(context['account'], context['charge'])

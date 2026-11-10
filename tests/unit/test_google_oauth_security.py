@@ -37,6 +37,8 @@ def browser_flow():
         jwks_url=GOOGLE_JWKS, current=current)
     app = Application(Database('unused'), None, '', 'protocol-challenge',
                       mode='live-tenant', authentication=authentication)
+    # Protocol-only fixture. Real login/role preflight has separate SQL tests.
+    app.db.require_authority = lambda identity: None
     app.sessions['original-browser-session'] = identity
     calls, mutations = [], []
 

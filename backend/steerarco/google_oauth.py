@@ -173,6 +173,7 @@ class GoogleOAuth:
 
     def connection_start(self, identity, key, payload, origin):
         self._origin(origin)
+        self.app.db.require_authority(identity)
         self.app.authentication.current(identity)
         manager = self.app.services._live(identity)
         if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,128}', key):

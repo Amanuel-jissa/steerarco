@@ -44,13 +44,15 @@ class LedgerAcceptance(unittest.TestCase):
             with psycopg.connect(cls.dsns['admin'],autocommit=True) as conn:
                 for migration in sorted((Path(__file__).resolve().parents[2]/'db').glob('[0-9]*.sql')):
                     conn.execute(migration.read_text(),prepare=False)
-                for role in ('api','worker','broker','writer','recovery','janitor'):
+                for role in ('api','authority','worker','broker','writer','recovery','janitor'):
                     login=name+'_'+role;password=secrets.token_urlsafe(32)
                     conn.execute(sql.SQL('CREATE ROLE {} LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD {}').format(sql.Identifier(login),sql.Literal(password)))
                     conn.execute(sql.SQL('GRANT {} TO {}').format(sql.Identifier('steerarco_'+role),sql.Identifier(login)))
                     cls.dsns[role]=make_conninfo(cls.dsns['admin'],user=login,password=password)
             os.environ['STEERARCO_MODE']='local-fixture';seed_fixture(cls.dsns['admin'])
-        cls.api=Database(cls.dsns['api']);cls.broker=Database(cls.dsns['broker']);cls.writer=Database(cls.dsns['writer'])
+        # Human algorithm fixtures use the authority login. The separate API
+        # login remains restricted and is exercised directly by C4 role tests.
+        cls.api=Database(cls.dsns['authority']);cls.broker=Database(cls.dsns['broker']);cls.writer=Database(cls.dsns['writer'])
         cls.ids=fixture_ids('a');cls.t=cls.ids['tenant'];cls.h=cls.ids['human'];cls.s=cls.ids['service']
         with psycopg.connect(cls.dsns['admin']) as c:
             version=c.execute('SHOW server_version').fetchone()[0]

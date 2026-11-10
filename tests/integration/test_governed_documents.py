@@ -103,7 +103,7 @@ def test_forged_approval_changed_plan_and_agent_self_approval_have_no_effect(env
     with pytest.raises(ContractError,match='HUMAN_APPROVAL_REQUIRED'):adapter.approve(agent,root,context,{k:review[k] for k in ('binding_digest','plan_digest','challenge')},str(uuid4()))
     current=adapter.documents.inspect(ids['tenant'],ids['agent'],root,obligation_id=review['obligation_id'])
     c=adapter.app.root(agent,root)[0]['contract'];_,validation=adapter._validate(current['execution_plan']['plan']['native'],c,approved=True)
-    with pytest.raises(KernelError,match='HUMAN_APPROVAL_REQUIRED'):
+    with pytest.raises(KernelError,match='POLICY_DENIED'):
         adapter.documents.approve(ids['tenant'],ids['agent'],root,review['obligation_id'],review['binding_digest'],review['plan_digest'],validation,str(uuid4()))
     with pytest.raises(KernelError,match='APPROVAL_REQUIRED'):
         adapter.documents.execute(ids['tenant'],ids['agent'],root,review['obligation_id'],review['binding_digest'],review['plan_digest'],validation,str(uuid4()))

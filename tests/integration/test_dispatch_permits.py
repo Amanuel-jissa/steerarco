@@ -151,7 +151,7 @@ def test_successful_broker_dispatch_has_one_effect_and_one_attempt(env):
 def test_api_login_cannot_get_permit_even_with_service_principal(env):
     app, h, s, root, scope, provider, broker, op = ready(env)
     with pytest.raises(KernelError, match='POLICY_DENIED'):
-        ConnectedExecution(app.db, app.store).admit(s, str(uuid4()), payload(broker, op), object())
+        ConnectedExecution(env['api'], app.store).admit(s, str(uuid4()), payload(broker, op), object())
     assert provider.effects == [] and app.snapshot(h, root)['attempts'] == []
 
 

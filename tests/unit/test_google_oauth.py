@@ -50,9 +50,12 @@ class Connections:
 
 
 @pytest.fixture
-def setup():
+def setup(monkeypatch):
     auth = Auth()
     app = Application(Database('unused'), None, None, 'fixture-challenge', mode='live-tenant', authentication=auth)
+    # These are OAuth protocol tests with an injected authority boundary;
+    # the deployed role is proved against PostgreSQL in test_authority_boundary.
+    monkeypatch.setattr(app.db, 'require_authority', lambda identity: None)
     app._services = Connections()
     requests = []
     def exchange(url, data):

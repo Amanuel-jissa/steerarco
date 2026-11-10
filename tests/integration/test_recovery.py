@@ -47,7 +47,7 @@ def env(tmp_path_factory):
             c.execute(path.read_text(), prepare=False)
     dsns = {'owner': owner}
     with psycopg.connect(owner, autocommit=True) as c:
-        for group in ('api', 'writer', 'janitor'):
+        for group in ('api', 'authority', 'writer', 'janitor'):
             login = f'recovery_{group}_{suffix}'
             password = uuid4().hex
             c.execute(sql.SQL('CREATE ROLE {} LOGIN INHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD {}').format(sql.Identifier(login), sql.Literal(password)))
@@ -58,7 +58,10 @@ def env(tmp_path_factory):
     store = FileStore(tmp_path_factory.mktemp('encrypted-objects'), dsns['writer'])
     source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
     source_hashes = {str(p.relative_to(REPO)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*(REPO/'db').glob('*.sql'),REPO/'backend/steerarco/storage.py',REPO/'backend/steerarco/recovery.py',Path(__file__)]}
-    env = {**dsns, 'ids': ids, 'store': store, 'service': RecoveryService(dsns['api'], store), 'db': Database(dsns['api']), 'database': name}
+    # Legacy algorithm fixtures represent entitled human control-plane calls.
+    # Keep the actual runtime API DSN separate for C4 impersonation/ACL tests.
+    env = {**dsns, 'ids': ids, 'store': store, 'service': RecoveryService(dsns['authority'], store),
+           'db': Database(dsns['authority']), 'runtime_db': Database(dsns['api']), 'database': name}
     yield env
     # Leave durable evidence; never drop a database used for acceptance.
     evidence_dir = os.environ.get('STEERARCO_RECOVERY_EVIDENCE_DIR')
