@@ -153,7 +153,7 @@ def test_generated_command_keeps_the_claim_last_and_has_no_python3_prefix():
     issued = enrollment._issued({}, 'C' * 43, 'http://localhost:18020')
     words = shlex.split(issued['command'])
     assert words[:2] == ['sh', '-c'] and words[-1] == 'C' * 43 and words[3] == 'steerarco-pair'
-    assert issued['artifact']['version'] == '0.4.0'
+    assert issued['artifact']['version'] == onboard.VERSION == '0.6.0'
 
 
 def test_blocked_pairing_explains_how_to_continue(home, capsys, monkeypatch):
