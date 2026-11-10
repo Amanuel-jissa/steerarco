@@ -1,5 +1,11 @@
 # SteerArco — governed domains and agents
 
+**Customer-evaluation release:** use the [local simulator handoff](docs/evaluation/HANDOFF.md)
+for the refund workflows, guided editor, exact review and recovery application.
+Its [capability manifest](docs/evaluation/capabilities.json) separates simulator
+acceptance from external test, supervised live and production qualification.
+The setup links below describe the preserved earlier application.
+
 SteerArco keeps one governance kernel for approved domain packages and agent
 clients. A package supplies bounded planning models and the execution contracts;
 an agent proposes work through the governed API. Exact human approval, current

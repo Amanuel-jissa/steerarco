@@ -1,0 +1,53 @@
+{
+  "schema_version": "steerarco.checkpoint/1",
+  "base_commit": "1b7e076462db6091a37e365903b5daa76e4ab209",
+  "requirements": [
+    "REQ-02",
+    "REQ-03",
+    "REQ-29",
+    "REQ-30",
+    "REQ-32"
+  ],
+  "changed_files": [
+    "scripts/evaluation-setup.sh",
+    "scripts/evaluation-run.sh",
+    "fixtures/evaluation/setup.env.example",
+    "docs/evaluation/HANDOFF.md",
+    "docs/evaluation/CUSTOMER_SESSION.md",
+    "README.md",
+    ".gitignore"
+  ],
+  "source_sha256": {
+    "scripts/evaluation-setup.sh": "4052e29a862abe7f48cf8d081827316ce0083a6cc54080b66a99997c448d6717",
+    "scripts/evaluation-run.sh": "ad7b45738853826433316bcb8989364ed59c2d00ba8e11c716d05cdcfa8c589f",
+    "fixtures/evaluation/setup.env.example": "63037091a23b414142efbb055cc2c1be3f45167ac21ff61fb13db4e17109a805",
+    "docs/evaluation/HANDOFF.md": "7d57fd0f9b369c8bf9108d94281f789d6b8f986bcabef3103dc76ecad908bf5c",
+    "docs/evaluation/CUSTOMER_SESSION.md": "e90c3f294231aea63017ed9aa9e2e50b0a9b6b1c7c086c725720ff528bbd4b9c",
+    "README.md": "fdcafe0a3bfff0c8f332705e18ededa28dc69cd59024231b628638373e8eb906",
+    ".gitignore": "ceb18a346fe965e5922a36079ae34a72731d9277aaccbcc2fc0cc9a230c0ad48"
+  },
+  "runs": [
+    {
+      "command": "STEERARCO_TEST_ADMIN_DSN=postgresql://postgres:synthetic-evaluation-only@127.0.0.1:55432/postgres STEERARCO_EVALUATION_VENV=/workspace/steerarco-evaluation-venv scripts/evaluation-setup.sh /workspace/steerarco-evaluation-final-browser --api-port 8930 --authority-port 8931 --broker-port 8932",
+      "result": "PASS: pinned dependency install, client build, new PG18 database, all 39 migrations, 24 synthetic cases and separate role configs",
+      "log": "/workspace/steerarco-evaluation-evidence/setup-final-2.log"
+    },
+    {
+      "command": "STEERARCO_EVALUATION_VENV=/workspace/steerarco-evaluation-venv scripts/evaluation-run.sh /workspace/steerarco-evaluation-final-browser",
+      "result": "PASS: three services running; GET http://localhost:8931/ returns 200 with built evaluation HTML"
+    },
+    {
+      "command": "scripts/evaluation-setup.sh /workspace/steerarco-evaluation-final-browser",
+      "result": "PASS: existing directory refused with exit 2; manifest bytes preserved"
+    },
+    {
+      "command": "bash -n scripts/evaluation-setup.sh scripts/evaluation-run.sh; git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "not_run": [
+    "Customer usability sessions: supplied protocol and score sheet; no measured claim.",
+    "External-test/supervised-live/production qualification: disabled pending their separate gates."
+  ],
+  "initial_failure": "npm default cache unavailable in managed workspace; setup now provides a writable cache and succeeds."
+}

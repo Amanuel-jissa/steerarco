@@ -165,7 +165,8 @@
     "C8": {
       "status": "PASS",
       "scope": "Supervised local restore, real worker kill, credential revocation, restriction replay and persistent refusal to resume",
-      "report": "C8-results.json"
+      "report": "C8-results.json",
+      "commit": "1b7e076462db6091a37e365903b5daa76e4ab209"
     }
   },
   "simulator_currencies": {

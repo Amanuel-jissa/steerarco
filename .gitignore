@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-evaluation/
+.evaluation/
 node_modules/
 client/dist/
 .runtime/
